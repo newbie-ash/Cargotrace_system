@@ -18,145 +18,81 @@ defineEmits(['scrollToTrack']);
 <template>
     <section
         aria-label="Hero Section Delixie"
-        class="relative min-h-[88vh] lg:min-h-[92vh] overflow-hidden bg-transparent text-[#FAEFDB] pt-32 pb-20 sm:pb-24 px-6 sm:px-12 lg:px-16 flex flex-col justify-center"
+        class="relative min-h-[88vh] lg:min-h-[92vh] overflow-hidden bg-[#012B23] text-[#FAEFDB] pt-32 pb-20 sm:pb-24 px-6 sm:px-12 lg:px-16 flex flex-col justify-center"
     >
-        <!-- Background Layer: Ambient Lights, Geospatial Grid & Subtle Cargo Silhouettes -->
+        <!-- Background Layer: 4K Cargo Silhouette with Liquid Glass Diffusion -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-            <!-- 1. Ambient Deep Teal & Magenta Backlight Glows -->
-            <div class="absolute -top-32 -right-24 w-[720px] h-[720px] rounded-full bg-gradient-to-br from-[#02332A] via-[#0A3D32]/50 to-[#BE2388]/18 blur-[110px]"></div>
-            <div class="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-[#BE2388]/15 blur-[120px]"></div>
-            <div class="absolute -bottom-36 -left-28 w-[580px] h-[580px] rounded-full bg-[#001F18]/80 blur-[120px]"></div>
+            <!-- 1. 4K Transport Cargo Silhouette (Airplane, Ship, Truck & Cranes) -->
+            <picture class="absolute inset-0 w-full h-full">
+                <source srcset="/images/landing-silhouette-bg.webp" type="image/webp" />
+                <img
+                    src="/images/landing-silhouette-bg.jpg"
+                    alt="Delixie Global Cargo Logistics Silhouette"
+                    class="w-full h-full object-cover object-[72%_center] sm:object-right-bottom opacity-95 brightness-110 contrast-105 scale-[1.01]"
+                />
+            </picture>
 
-            <!-- 2. High-Precision Geospatial SVG Logistics Grid & Animated Route Arcs -->
+            <!-- 2. LIQUID GLASS DIFFUSION & OPTICAL REFRACTION VEIL -->
+            <!-- Soft micro-blur dissolves compression noise, rendering smooth liquid glass luminescence -->
+            <div class="absolute inset-0 backdrop-blur-[1px] bg-[#012B23]/10"></div>
+
+            <!-- 3. Multi-Stop Directional Liquid Glass Gradients -->
+            <!-- Left-side deep gradient protects typography legibility (WCAG AAA) while right-side remains luminous -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#012B23] via-[#012B23]/80 via-40% to-transparent"></div>
+            <!-- Top & bottom vignette for seamless blending into navbar and Section 2 -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#012B23]/80 via-transparent to-[#012B23]"></div>
+
+            <!-- 4. Liquid Glass Specular Sheen & Ambient Glows -->
+            <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(250,239,219,0.05)_0%,transparent_35%,rgba(190,35,136,0.06)_65%,transparent_100%)]"></div>
+            <div class="absolute -top-32 -right-24 w-[720px] h-[720px] rounded-full bg-gradient-to-br from-[#02332A] via-[#0A3D32]/25 to-[#BE2388]/15 blur-[120px]"></div>
+            <div class="absolute top-1/3 right-1/4 w-[480px] h-[480px] rounded-full bg-[#BE2388]/10 blur-[130px]"></div>
+
+            <!-- 5. High-Precision Geospatial SVG Logistics Grid & Animated Route Arcs -->
             <svg
-                class="absolute inset-0 w-full h-full opacity-60"
+                class="absolute inset-0 w-full h-full opacity-35"
                 xmlns="http://www.w3.org/2000/svg"
                 preserveAspectRatio="xMidYMid slice"
                 viewBox="0 0 1440 900"
             >
                 <defs>
                     <pattern id="hero-geo-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                        <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(250, 239, 219, 0.035)" stroke-width="1" />
-                        <circle cx="80" cy="80" r="1" fill="rgba(250, 239, 219, 0.12)" />
+                        <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(250, 239, 219, 0.03)" stroke-width="1" />
+                        <circle cx="80" cy="80" r="1" fill="rgba(250, 239, 219, 0.08)" />
                     </pattern>
 
                     <linearGradient id="route-asia-eu" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#BE2388" stop-opacity="0.2" />
-                        <stop offset="40%" stop-color="#D42B8A" stop-opacity="0.85" />
-                        <stop offset="75%" stop-color="#FAEFDB" stop-opacity="0.75" />
-                        <stop offset="100%" stop-color="#BE2388" stop-opacity="0.25" />
+                        <stop offset="0%" stop-color="#BE2388" stop-opacity="0.15" />
+                        <stop offset="40%" stop-color="#D42B8A" stop-opacity="0.80" />
+                        <stop offset="75%" stop-color="#FAEFDB" stop-opacity="0.70" />
+                        <stop offset="100%" stop-color="#BE2388" stop-opacity="0.20" />
                     </linearGradient>
 
                     <linearGradient id="route-transpacific" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FAEFDB" stop-opacity="0.12" />
-                        <stop offset="50%" stop-color="#BE2388" stop-opacity="0.7" />
-                        <stop offset="100%" stop-color="#D42B8A" stop-opacity="0.2" />
-                    </linearGradient>
-
-                    <linearGradient id="route-intermodal-land" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#FAEFDB" stop-opacity="0.6" />
-                        <stop offset="100%" stop-color="#BE2388" stop-opacity="0.15" />
+                        <stop offset="0%" stop-color="#FAEFDB" stop-opacity="0.10" />
+                        <stop offset="50%" stop-color="#BE2388" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#D42B8A" stop-opacity="0.18" />
                     </linearGradient>
                 </defs>
 
-                <!-- Full Area Geodetic Grid -->
                 <rect width="1440" height="900" fill="url(#hero-geo-grid)" />
 
-                <!-- Dynamic Curving Logistics Trajectories -->
                 <g fill="none">
                     <path
                         d="M 60 740 C 340 660, 520 460, 840 470 C 1120 480, 1260 300, 1420 220"
                         stroke="url(#route-asia-eu)"
-                        stroke-width="2.5"
+                        stroke-width="2"
                         stroke-linecap="round"
                         class="hero-route-line-1"
                     />
                     <path
                         d="M 960 780 C 1040 610, 1180 500, 1420 480"
                         stroke="url(#route-transpacific)"
-                        stroke-width="2"
+                        stroke-width="1.8"
                         stroke-linecap="round"
                         class="hero-route-line-2"
                     />
-                    <path
-                        d="M 220 860 C 440 820, 640 760, 820 620"
-                        stroke="url(#route-intermodal-land)"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        class="hero-route-line-3"
-                    />
                 </g>
             </svg>
-
-            <!-- 3. SUBTLE CARGO TRANSPORT SILHOUETTES (Plane, Container Ship, Freight Truck) -->
-            <!-- Opacity: 0.07, soft blend, logistics identity without typographic interference -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]">
-                <svg
-                    class="w-full h-full object-cover"
-                    viewBox="0 0 1600 900"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <!-- Air Cargo Jet Silhouette (High Altitude Sky Corridor) -->
-                    <g transform="translate(780, 160) scale(1.1) rotate(-8)">
-                        <!-- Fuselage -->
-                        <path
-                            d="M 20 65 Q 120 52, 280 54 Q 380 56, 460 72 Q 490 80, 500 88 Q 480 94, 420 90 Q 280 88, 140 82 Q 60 80, 20 65 Z"
-                            fill="#FAEFDB"
-                        />
-                        <!-- Swept Main Wing -->
-                        <path d="M 190 70 L 110 -10 L 155 -10 L 295 72 Z" fill="#FAEFDB" />
-                        <!-- Winglet / Far Wing Tip -->
-                        <path d="M 240 85 L 340 165 L 315 165 L 210 82 Z" fill="#FAEFDB" />
-                        <!-- T-Tail & Vertical Stabilizer -->
-                        <path d="M 40 68 L 0 -5 L 35 -5 L 95 65 Z" fill="#FAEFDB" />
-                        <!-- Turbofan Engines -->
-                        <ellipse cx="205" cy="50" rx="22" ry="8" fill="#FAEFDB" />
-                        <ellipse cx="255" cy="115" rx="22" ry="8" fill="#FAEFDB" />
-                    </g>
-
-                    <!-- Maritime Container Ship Silhouette (Mid/Lower Ocean Horizon) -->
-                    <g transform="translate(180, 560) scale(0.95)">
-                        <!-- Ship Hull with Bow & Keel Lines -->
-                        <path
-                            d="M 60 120 L 780 120 C 820 120, 850 140, 870 170 L 40 170 C 32 155, 36 135, 60 120 Z"
-                            fill="#FAEFDB"
-                        />
-                        <!-- Stern Bridge / Deckhouse -->
-                        <rect x="90" y="45" width="75" height="75" rx="3" fill="#FAEFDB" />
-                        <rect x="115" y="20" width="18" height="25" rx="2" fill="#FAEFDB" />
-                        <rect x="80" y="40" width="95" height="8" rx="2" fill="#FAEFDB" />
-                        <!-- Container Stacks (Bays) -->
-                        <rect x="190" y="55" width="85" height="65" rx="2" fill="#FAEFDB" />
-                        <rect x="290" y="55" width="85" height="65" rx="2" fill="#FAEFDB" />
-                        <rect x="390" y="55" width="85" height="65" rx="2" fill="#FAEFDB" />
-                        <rect x="490" y="55" width="85" height="65" rx="2" fill="#FAEFDB" />
-                        <rect x="590" y="65" width="85" height="55" rx="2" fill="#FAEFDB" />
-                        <rect x="690" y="80" width="75" height="40" rx="2" fill="#FAEFDB" />
-                        <!-- Bow Forecastle Deck -->
-                        <polygon points="775,120 840,120 865,160 775,160" fill="#FAEFDB" />
-                    </g>
-
-                    <!-- Freight Logistics Semi-Truck Silhouette (Lower Ground Highway Corridor) -->
-                    <g transform="translate(980, 680) scale(0.85)">
-                        <!-- 40ft Container Box Trailer -->
-                        <rect x="20" y="20" width="340" height="130" rx="4" fill="#FAEFDB" />
-                        <!-- Cab / Tractor Unit -->
-                        <path
-                            d="M 370 40 L 450 35 L 490 90 L 515 110 L 515 150 L 370 150 Z"
-                            fill="#FAEFDB"
-                        />
-                        <!-- Aero Roof Deflector -->
-                        <polygon points="370,40 450,35 440,20 370,25" fill="#FAEFDB" />
-                        <!-- Wheels -->
-                        <circle cx="80" cy="165" r="18" fill="#FAEFDB" />
-                        <circle cx="130" cy="165" r="18" fill="#FAEFDB" />
-                        <circle cx="310" cy="165" r="18" fill="#FAEFDB" />
-                        <circle cx="360" cy="165" r="18" fill="#FAEFDB" />
-                        <circle cx="475" cy="165" r="18" fill="#FAEFDB" />
-                    </g>
-                </svg>
-            </div>
         </div>
 
         <!-- Main Content Grid: Headline on Left, 3D Globe on Right -->
@@ -164,7 +100,7 @@ defineEmits(['scrollToTrack']);
             <!-- Kolom Kiri: Editorial Typography & High-Impact CTA -->
             <div class="lg:col-span-7 flex flex-col justify-center space-y-7">
                 <!-- Status Kicker Pill -->
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#001F18]/85 border border-[#FAEFDB]/18 text-xs font-mono font-bold text-[#FAEFDB] w-fit shadow-xs">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#001F18]/85 border border-[#FAEFDB]/18 text-xs font-mono font-bold text-[#FAEFDB] w-fit shadow-xs backdrop-blur-md">
                     <span class="w-2 h-2 rounded-full bg-[#BE2388] animate-pulse"></span>
                     <span>VISIBILITAS LOGISTIK GLOBAL</span>
                 </div>
@@ -247,9 +183,5 @@ defineEmits(['scrollToTrack']);
 .hero-route-line-2 {
     stroke-dasharray: 8 6;
     animation: heroRouteFlow 10s linear infinite reverse;
-}
-.hero-route-line-3 {
-    stroke-dasharray: 6 10;
-    animation: heroRouteFlow 16s linear infinite;
 }
 </style>
