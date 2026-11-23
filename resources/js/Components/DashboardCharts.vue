@@ -35,15 +35,15 @@ const renderCharts = () => {
                 datasets: [{
                     data,
                     backgroundColor: [
-                        '#13293D', // CREATED
-                        '#265D7A', // BOOKED
-                        '#67C7C6', // PICKED_UP
+                        '#012B23', // CREATED
+                        '#0A3D32', // BOOKED
+                        '#BE2388', // PICKED_UP
                         '#F59E0B', // IN_TRANSIT
                         '#10B981', // DELIVERED
                         '#F43F5E', // CANCELLED
                     ],
                     borderWidth: 3,
-                    borderColor: '#FFFFFF',
+                    borderColor: '#FAEFDB',
                 }],
             },
             options: {
@@ -55,7 +55,7 @@ const renderCharts = () => {
                         labels: {
                             boxWidth: 10,
                             padding: 12,
-                            color: '#13293D',
+                            color: '#012B23',
                             font: {
                                 family: 'Plus Jakarta Sans, sans-serif',
                                 size: 11,
@@ -84,8 +84,8 @@ const renderCharts = () => {
                 datasets: [{
                     label: 'Jumlah Kargo',
                     data: labels.length ? data : [0],
-                    backgroundColor: '#265D7A',
-                    hoverBackgroundColor: '#67C7C6',
+                    backgroundColor: '#012B23',
+                    hoverBackgroundColor: '#BE2388',
                     borderRadius: 8,
                     maxBarThickness: 32,
                 }],
@@ -103,16 +103,16 @@ const renderCharts = () => {
                         beginAtZero: true,
                         ticks: {
                             stepSize: 1,
-                            color: '#265D7A',
+                            color: '#012B23',
                             font: { family: 'JetBrains Mono, monospace', size: 10 },
                         },
                         grid: {
-                            color: 'rgba(38, 93, 122, 0.12)',
+                            color: 'rgba(1, 43, 35, 0.10)',
                         },
                     },
                     x: {
                         ticks: {
-                            color: '#13293D',
+                            color: '#012B23',
                             font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, weight: '600' },
                         },
                         grid: {
@@ -141,16 +141,16 @@ onUnmounted(() => {
 
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <!-- Status Doughnut Chart Card -->
-        <div class="bg-white/65 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 shadow-[0_16px_40px_rgba(19,41,61,0.08)]">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#265D7A]/15">
+        <!-- Status Doughnut Chart Card in Warm Bone (30% Secondary Surface) -->
+        <div class="bg-[#FAEFDB] border border-white/80 rounded-3xl p-6 shadow-md text-[#012B23]">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#012B23]/15">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-[#EAF6F4] border border-[#265D7A]/20 text-[#265D7A] flex items-center justify-center text-xs">
-                        <i class="bi bi-pie-chart-fill"></i>
+                    <div class="w-8 h-8 rounded-xl bg-white border border-[#012B23]/15 text-[#012B23] flex items-center justify-center text-xs shadow-2xs">
+                        <i class="bi bi-pie-chart-fill text-[#BE2388]"></i>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold text-[#13293D] uppercase tracking-wider">Distribusi Status Kargo</h3>
-                        <p class="text-[11px] font-normal text-[#265D7A]">Proporsi pengiriman menurut fase siklus hidup</p>
+                        <h3 class="text-xs font-bold text-[#012B23] uppercase tracking-wider">Distribusi Status Kargo</h3>
+                        <p class="text-[11px] font-normal text-[#012B23]/70">Proporsi pengiriman menurut fase siklus hidup</p>
                     </div>
                 </div>
             </div>
@@ -159,16 +159,16 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Carrier Bar Chart Card -->
-        <div class="bg-white/65 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 shadow-[0_16px_40px_rgba(19,41,61,0.08)]">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#265D7A]/15">
+        <!-- Carrier Bar Chart Card in Warm Bone (30% Secondary Surface) -->
+        <div class="bg-[#FAEFDB] border border-white/80 rounded-3xl p-6 shadow-md text-[#012B23]">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#012B23]/15">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-600/25 text-emerald-800 flex items-center justify-center text-xs">
-                        <i class="bi bi-bar-chart-fill"></i>
+                    <div class="w-8 h-8 rounded-xl bg-white border border-[#012B23]/15 text-[#012B23] flex items-center justify-center text-xs shadow-2xs">
+                        <i class="bi bi-bar-chart-fill text-[#012B23]"></i>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold text-[#13293D] uppercase tracking-wider">Volume Muatan per Carrier</h3>
-                        <p class="text-[11px] font-normal text-[#265D7A]">Jumlah kargo aktif yang diangkut per armada</p>
+                        <h3 class="text-xs font-bold text-[#012B23] uppercase tracking-wider">Volume Muatan per Carrier</h3>
+                        <p class="text-[11px] font-normal text-[#012B23]/70">Jumlah kargo aktif yang diangkut per armada</p>
                     </div>
                 </div>
             </div>

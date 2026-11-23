@@ -178,13 +178,13 @@ defineExpose({
 <template>
     <!-- SECTION 2: CENTERED TRACKING COMMAND BAR & KEY STATS STRIP -->
     <section id="utility-hub" aria-label="Tracking Command Bar" class="relative z-30 max-w-6xl mx-auto px-6 py-20 sm:py-24">
-        <!-- Main Tabbed Glass Command Bar -->
-        <div class="rounded-[32px] bg-[#02332A]/80 backdrop-blur-2xl border border-[#FAEFDB]/18 p-6 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)] relative overflow-hidden transition-all duration-300 text-[#FAEFDB]">
-            <!-- Ambient Glow inside card -->
-            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#BE2388]/15 blur-3xl pointer-events-none"></div>
+        <!-- Main Tabbed Warm Bone Command Bar (30% Secondary Surface) -->
+        <div class="rounded-[32px] bg-[#FAEFDB] text-[#012B23] p-6 sm:p-10 shadow-[0_28px_70px_rgba(0,0,0,0.45)] border border-white/80 relative overflow-hidden transition-all duration-300">
+            <!-- Subtle Accent Glow inside card -->
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#BE2388]/10 blur-3xl pointer-events-none"></div>
 
             <!-- 3-Tab Selector Bar -->
-            <div class="flex flex-wrap gap-2 p-1.5 bg-[#001F18]/85 rounded-2xl mb-8 border border-[#FAEFDB]/15 relative z-10">
+            <div class="flex flex-wrap gap-2 p-1.5 bg-[#012B23]/8 rounded-2xl mb-8 border border-[#012B23]/10 relative z-10">
                 <button
                     type="button"
                     @click="activeTab = 'track'"
@@ -192,7 +192,7 @@ defineExpose({
                         'flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'track'
                             ? 'bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-md shadow-[#BE2388]/30'
-                            : 'text-[#FAEFDB]/70 hover:text-white hover:bg-white/5'
+                            : 'text-[#012B23]/70 hover:text-[#012B23] hover:bg-black/5'
                     ]"
                 >
                     <i class="bi bi-search" aria-hidden="true"></i>
@@ -206,7 +206,7 @@ defineExpose({
                         'flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'tariff'
                             ? 'bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-md shadow-[#BE2388]/30'
-                            : 'text-[#FAEFDB]/70 hover:text-white hover:bg-white/5'
+                            : 'text-[#012B23]/70 hover:text-[#012B23] hover:bg-black/5'
                     ]"
                 >
                     <i class="bi bi-calculator" aria-hidden="true"></i>
@@ -220,7 +220,7 @@ defineExpose({
                         'flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'hubs'
                             ? 'bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-md shadow-[#BE2388]/30'
-                            : 'text-[#FAEFDB]/70 hover:text-white hover:bg-white/5'
+                            : 'text-[#012B23]/70 hover:text-[#012B23] hover:bg-black/5'
                     ]"
                 >
                     <i class="bi bi-geo-alt" aria-hidden="true"></i>
@@ -231,18 +231,18 @@ defineExpose({
             <!-- TAB 1: CEK RESI INSTAN -->
             <div v-if="activeTab === 'track'" class="space-y-5 relative z-10">
                 <div>
-                    <label for="tracking-main-input" class="block text-xs font-bold text-[#FAEFDB] mb-2">
+                    <label for="tracking-main-input" class="block text-xs font-bold text-[#012B23] mb-2">
                         Nomor Resi / Referensi Pengiriman (Pencarian Publik Tanpa Login)
                     </label>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
-                            <i class="bi bi-upc-scan absolute left-4 top-3.5 text-[#FAEFDB]/60" aria-hidden="true"></i>
+                            <i class="bi bi-upc-scan absolute left-4 top-3.5 text-[#012B23]/50" aria-hidden="true"></i>
                             <input
                                 id="tracking-main-input"
                                 v-model="trackingInput"
                                 type="text"
                                 placeholder="Contoh: TRK-2026-0001 atau PO-2026-SEA-001"
-                                class="w-full h-12 pl-11 pr-4 bg-[#01241D] border border-[#FAEFDB]/25 rounded-2xl text-sm text-[#FAEFDB] placeholder-[#FAEFDB]/45 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/50 focus:border-transparent font-mono"
+                                class="w-full h-12 pl-11 pr-4 bg-white border border-[#012B23]/15 rounded-2xl text-sm font-medium text-[#012B23] placeholder-[#012B23]/40 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent font-mono shadow-xs"
                                 @keyup.enter="runPublicTrack()"
                             />
                         </div>
@@ -262,21 +262,21 @@ defineExpose({
 
                     <!-- Sample Quick Pills -->
                     <div v-if="sampleShipments.length" class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="text-[#FAEFDB]/60 text-[11px] font-mono">Resi Sampel:</span>
+                        <span class="text-[#012B23]/60 text-[11px] font-mono font-medium">Resi Sampel:</span>
                         <button
                             v-for="code in sampleShipments"
                             :key="code"
                             type="button"
                             @click="runPublicTrack(code)"
-                            class="px-2.5 py-1 rounded-lg bg-[#001F18]/80 hover:bg-[#BE2388]/30 text-[#FAEFDB]/80 hover:text-white border border-[#FAEFDB]/15 text-[11px] font-mono transition cursor-pointer"
+                            class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#012B23] text-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/15 text-[11px] font-mono transition cursor-pointer shadow-2xs font-semibold"
                         >
                             {{ code }}
                         </button>
                     </div>
 
                     <!-- Error Alert -->
-                    <div v-if="trackingError" class="mt-4 p-4 rounded-2xl bg-rose-950/60 border border-rose-500/30 text-rose-200 text-xs flex items-center gap-2.5">
-                        <i class="bi bi-exclamation-triangle-fill text-rose-400 text-base" aria-hidden="true"></i>
+                    <div v-if="trackingError" class="mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2.5">
+                        <i class="bi bi-exclamation-triangle-fill text-rose-600 text-base" aria-hidden="true"></i>
                         <span>{{ trackingError }}</span>
                     </div>
                 </div>
@@ -287,14 +287,14 @@ defineExpose({
                     enter-from-class="opacity-0 -translate-y-2"
                     enter-to-class="opacity-100 translate-y-0"
                 >
-                    <div v-if="trackingResult" class="mt-6 pt-6 border-t border-[#FAEFDB]/15 space-y-4">
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#001F18]/80 border border-[#FAEFDB]/15">
+                    <div v-if="trackingResult" class="mt-6 pt-6 border-t border-[#012B23]/15 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-[#012B23]/15 shadow-xs">
                             <div>
-                                <span class="text-[10px] uppercase font-mono tracking-wider text-[#FAEFDB]/60 font-semibold block">HASIL PELACAKAN RESI</span>
-                                <div class="text-base font-extrabold font-mono text-[#FAEFDB]">
+                                <span class="text-[10px] uppercase font-mono tracking-wider text-[#012B23]/60 font-semibold block">HASIL PELACAKAN RESI</span>
+                                <div class="text-base font-extrabold font-mono text-[#012B23]">
                                     {{ trackingResult.tracking_number }}
                                 </div>
-                                <div class="text-xs text-[#FAEFDB]/70 mt-0.5">
+                                <div class="text-xs text-[#012B23]/70 mt-0.5">
                                     {{ trackingResult.origin?.city }} &rarr; {{ trackingResult.destination?.city }}
                                 </div>
                             </div>
@@ -304,7 +304,7 @@ defineExpose({
                         </div>
 
                         <!-- Progress Step Flow -->
-                        <div class="p-4 rounded-2xl bg-[#001F18]/60 border border-[#FAEFDB]/10">
+                        <div class="p-4 rounded-2xl bg-white border border-[#012B23]/15 shadow-xs">
                             <div class="flex items-center justify-between text-xs font-mono font-bold">
                                 <div
                                     v-for="step in lifecycleSteps"
@@ -315,17 +315,17 @@ defineExpose({
                                         :class="[
                                             'w-7 h-7 rounded-full flex items-center justify-center text-xs transition-colors',
                                             isStepReached(step, trackingResult.status)
-                                                ? 'bg-[#BE2388] text-white ring-4 ring-[#BE2388]/20'
-                                                : 'bg-[#01241D] text-[#FAEFDB]/40 border border-[#FAEFDB]/15'
+                                                 ? 'bg-[#BE2388] text-white ring-4 ring-[#BE2388]/20'
+                                                : 'bg-[#FAEFDB] text-[#012B23]/40 border border-[#012B23]/20'
                                         ]"
                                     >
                                         <i v-if="isStepReached(step, trackingResult.status)" class="bi bi-check-lg" aria-hidden="true"></i>
-                                        <span v-else class="w-1.5 h-1.5 rounded-full bg-[#FAEFDB]/30"></span>
+                                        <span v-else class="w-1.5 h-1.5 rounded-full bg-[#012B23]/30"></span>
                                     </div>
                                     <span
                                         :class="[
                                             'text-[10px] hidden sm:block',
-                                            isStepReached(step, trackingResult.status) ? 'text-[#FAEFDB]' : 'text-[#FAEFDB]/40'
+                                            isStepReached(step, trackingResult.status) ? 'text-[#012B23] font-bold' : 'text-[#012B23]/40'
                                         ]"
                                     >
                                         {{ step }}
@@ -341,8 +341,8 @@ defineExpose({
             <div v-if="activeTab === 'tariff'" class="space-y-5 relative z-10">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
-                        <label for="origin-select" class="block font-bold text-[#FAEFDB] mb-1.5">Pelabuhan / Hub Asal</label>
-                        <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-[#01241D] border border-[#FAEFDB]/25 rounded-xl text-[#FAEFDB] font-medium focus:outline-none focus:border-[#BE2388]">
+                        <label for="origin-select" class="block font-bold text-[#012B23] mb-1.5">Pelabuhan / Hub Asal</label>
+                        <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-white border border-[#012B23]/15 rounded-xl text-[#012B23] font-medium focus:outline-none focus:ring-2 focus:ring-[#BE2388] shadow-xs">
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
                             </option>
@@ -350,8 +350,8 @@ defineExpose({
                     </div>
 
                     <div>
-                        <label for="dest-select" class="block font-bold text-[#FAEFDB] mb-1.5">Pelabuhan / Hub Tujuan</label>
-                        <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-[#01241D] border border-[#FAEFDB]/25 rounded-xl text-[#FAEFDB] font-medium focus:outline-none focus:border-[#BE2388]">
+                        <label for="dest-select" class="block font-bold text-[#012B23] mb-1.5">Pelabuhan / Hub Tujuan</label>
+                        <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-white border border-[#012B23]/15 rounded-xl text-[#012B23] font-medium focus:outline-none focus:ring-2 focus:ring-[#BE2388] shadow-xs">
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
                             </option>
@@ -359,8 +359,8 @@ defineExpose({
                     </div>
 
                     <div>
-                        <label for="mode-select" class="block font-bold text-[#FAEFDB] mb-1.5">Moda Transportasi</label>
-                        <select id="mode-select" v-model="calcMode" class="w-full h-11 px-3.5 bg-[#01241D] border border-[#FAEFDB]/25 rounded-xl text-[#FAEFDB] font-medium focus:outline-none focus:border-[#BE2388]">
+                        <label for="mode-select" class="block font-bold text-[#012B23] mb-1.5">Moda Transportasi</label>
+                        <select id="mode-select" v-model="calcMode" class="w-full h-11 px-3.5 bg-white border border-[#012B23]/15 rounded-xl text-[#012B23] font-medium focus:outline-none focus:ring-2 focus:ring-[#BE2388] shadow-xs">
                             <option value="SEA">Laut (Sea Freight Container)</option>
                             <option value="AIR">Udara (Air Freight Cargo)</option>
                             <option value="LAND">Darat (Intermodal Road / Rail)</option>
@@ -368,13 +368,13 @@ defineExpose({
                     </div>
 
                     <div>
-                        <label for="weight-input" class="block font-bold text-[#FAEFDB] mb-1.5">Estimasi Bobot Kargo (kg)</label>
+                        <label for="weight-input" class="block font-bold text-[#012B23] mb-1.5">Estimasi Bobot Kargo (kg)</label>
                         <input
                             id="weight-input"
                             v-model.number="calcWeight"
                             type="number"
                             min="1"
-                            class="w-full h-11 px-3.5 bg-[#01241D] border border-[#FAEFDB]/25 rounded-xl text-[#FAEFDB] font-medium focus:outline-none focus:border-[#BE2388]"
+                            class="w-full h-11 px-3.5 bg-white border border-[#012B23]/15 rounded-xl text-[#012B23] font-medium focus:outline-none focus:ring-2 focus:ring-[#BE2388] shadow-xs"
                             placeholder="Contoh: 250"
                         />
                     </div>
@@ -393,7 +393,7 @@ defineExpose({
                 </div>
 
                 <!-- Tariff Error -->
-                <div v-if="calcError" class="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-200 text-xs flex items-center gap-2">
+                <div v-if="calcError" class="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
                     <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
                     <span>{{ calcError }}</span>
                 </div>
@@ -404,11 +404,11 @@ defineExpose({
                     enter-from-class="opacity-0 -translate-y-2"
                     enter-to-class="opacity-100 translate-y-0"
                 >
-                    <div v-if="calcResult" class="p-5 rounded-2xl bg-[#001F18]/80 border border-[#FAEFDB]/15 space-y-3 text-xs">
-                        <div class="flex items-center justify-between pb-3 border-b border-[#FAEFDB]/10">
+                    <div v-if="calcResult" class="p-5 rounded-2xl bg-white border border-[#012B23]/15 space-y-3 text-xs shadow-xs">
+                        <div class="flex items-center justify-between pb-3 border-b border-[#012B23]/10">
                             <div>
-                                <span class="text-[10px] text-[#FAEFDB]/60 font-mono font-semibold block">KORIDOR RUTE</span>
-                                <div class="font-bold text-[#FAEFDB]">
+                                <span class="text-[10px] text-[#012B23]/60 font-mono font-semibold block">KORIDOR RUTE</span>
+                                <div class="font-bold text-[#012B23]">
                                     {{ calcResult.origin.code }} ({{ calcResult.origin.city }}) &rarr; {{ calcResult.destination.code }} ({{ calcResult.destination.city }})
                                 </div>
                             </div>
@@ -418,21 +418,21 @@ defineExpose({
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-1">
-                            <div class="p-4 rounded-xl bg-[#001F18]/90 border border-[#FAEFDB]/15">
-                                <span class="text-[10px] text-[#FAEFDB]/70 block font-mono font-semibold">ESTIMASI BIAYA</span>
-                                <div class="text-lg font-extrabold font-mono text-[#FAEFDB] mt-0.5">
+                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15">
+                                <span class="text-[10px] text-[#012B23]/70 block font-mono font-semibold">ESTIMASI BIAYA</span>
+                                <div class="text-lg font-extrabold font-mono text-[#012B23] mt-0.5">
                                     {{ formatIdr(calcResult.total_cost_idr) }}
                                 </div>
-                                <span class="text-[11px] font-mono text-[#FAEFDB]/70">
+                                <span class="text-[11px] font-mono text-[#012B23]/70">
                                     &asymp; ${{ Number(calcResult.total_cost_usd).toFixed(2) }} USD
                                 </span>
                             </div>
-                            <div class="p-4 rounded-xl bg-[#001F18]/90 border border-[#FAEFDB]/15">
-                                <span class="text-[10px] text-[#FAEFDB]/70 block font-mono font-semibold">ESTIMASI TRANSIT</span>
-                                <div class="text-lg font-extrabold font-mono text-emerald-400 mt-0.5">
+                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15">
+                                <span class="text-[10px] text-[#012B23]/70 block font-mono font-semibold">ESTIMASI TRANSIT</span>
+                                <div class="text-lg font-extrabold font-mono text-emerald-800 mt-0.5">
                                     {{ calcResult.estimated_transit_days }} Hari
                                 </div>
-                                <span class="text-[11px] font-mono text-[#FAEFDB]/70">
+                                <span class="text-[11px] font-mono text-[#012B23]/70">
                                     &asymp; {{ calcResult.estimated_transit_hours }} Jam (Bobot {{ calcResult.effective_weight_kg }} kg)
                                 </span>
                             </div>
@@ -444,12 +444,12 @@ defineExpose({
             <!-- TAB 3: JARINGAN HUB -->
             <div v-if="activeTab === 'hubs'" class="space-y-4 relative z-10">
                 <div class="relative">
-                    <i class="bi bi-search absolute left-3.5 top-3.5 text-[#FAEFDB]/60 text-xs" aria-hidden="true"></i>
+                    <i class="bi bi-search absolute left-3.5 top-3.5 text-[#012B23]/50 text-xs" aria-hidden="true"></i>
                     <input
                         v-model="hubQuery"
                         type="text"
                         placeholder="Cari kode pelabuhan, nama kota, atau negara..."
-                        class="w-full h-11 pl-10 pr-4 bg-[#01241D] border border-[#FAEFDB]/25 rounded-xl text-xs text-[#FAEFDB] placeholder-[#FAEFDB]/45 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/50"
+                        class="w-full h-11 pl-10 pr-4 bg-white border border-[#012B23]/15 rounded-xl text-xs text-[#012B23] placeholder-[#012B23]/40 focus:outline-none focus:ring-2 focus:ring-[#BE2388] shadow-xs"
                     />
                 </div>
 
@@ -457,17 +457,17 @@ defineExpose({
                     <div
                         v-for="hub in filteredHubs"
                         :key="hub.id"
-                        class="p-3.5 rounded-xl bg-[#001F18]/85 hover:bg-[#001F18] border border-[#FAEFDB]/15 transition flex items-start justify-between gap-2 shadow-xs"
+                        class="p-3.5 rounded-xl bg-white hover:bg-white/80 border border-[#012B23]/15 transition flex items-start justify-between gap-2 shadow-xs"
                     >
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <span class="font-mono font-extrabold text-xs text-[#BE2388]">{{ hub.code }}</span>
-                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#012B23] text-[#FAEFDB] border border-[#FAEFDB]/20 font-bold font-mono">{{ hub.type }}</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#012B23] text-[#FAEFDB] border border-[#012B23]/20 font-bold font-mono">{{ hub.type }}</span>
                             </div>
-                            <div class="font-bold text-xs text-[#FAEFDB] truncate mt-0.5">{{ hub.name }}</div>
-                            <div class="text-[11px] font-normal text-[#FAEFDB]/70">{{ hub.city }}, {{ hub.country }}</div>
+                            <div class="font-bold text-xs text-[#012B23] truncate mt-0.5">{{ hub.name }}</div>
+                            <div class="text-[11px] font-normal text-[#012B23]/70">{{ hub.city }}, {{ hub.country }}</div>
                         </div>
-                        <div class="text-right font-mono text-[10px] text-[#FAEFDB]/60 shrink-0">
+                        <div class="text-right font-mono text-[10px] text-[#012B23]/60 shrink-0">
                             {{ parseFloat(hub.latitude).toFixed(2) }},<br>{{ parseFloat(hub.longitude).toFixed(2) }}
                         </div>
                     </div>

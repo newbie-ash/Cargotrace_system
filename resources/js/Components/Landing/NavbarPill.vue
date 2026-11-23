@@ -45,18 +45,20 @@ onUnmounted(() => {
             class="pointer-events-auto w-full rounded-full flex items-center transition-all duration-500 ease-out relative overflow-hidden backdrop-blur-2xl"
             :class="[
                 isScrolled
-                    ? 'max-w-[56px] h-14 justify-center p-0 shadow-[0_16px_36px_rgba(0,0,0,0.55)] hover:scale-110 hover:shadow-[0_0_24px_rgba(190,35,136,0.6)] cursor-pointer'
-                    : 'max-w-4xl justify-between py-2.5 px-6 gap-4 sm:gap-8 shadow-[0_16px_40px_0_rgba(0,0,0,0.40)]'
+                    ? 'max-w-[56px] h-14 justify-center p-0 shadow-[0_20px_45px_rgba(0,0,0,0.55)] hover:scale-110 hover:shadow-[0_0_28px_rgba(190,35,136,0.65)] cursor-pointer'
+                    : 'max-w-4xl justify-between py-2.5 px-6 gap-4 sm:gap-8 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.50)]'
             ]"
             style="
-                background: linear-gradient(135deg, rgba(4, 43, 35, 0.85) 0%, rgba(1, 35, 28, 0.72) 100%);
-                box-shadow: inset 0 1.5px 1px 0 rgba(250, 239, 219, 0.20), inset 0 -2px 6px 0 rgba(0, 0, 0, 0.35), 0 16px 38px -8px rgba(0, 0, 0, 0.50);
-                border: 1.5px solid rgba(250, 239, 219, 0.18);
+                background: linear-gradient(135deg, rgba(250, 239, 219, 0.26) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(250, 239, 219, 0.20) 100%);
+                backdrop-filter: blur(32px) saturate(200%);
+                -webkit-backdrop-filter: blur(32px) saturate(200%);
+                border: 1.2px solid rgba(250, 239, 219, 0.35);
+                box-shadow: inset 0 2px 3px 0 rgba(255, 255, 255, 0.50), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.25), 0 20px 45px -10px rgba(0, 0, 0, 0.55), 0 0 25px rgba(250, 239, 219, 0.10);
             "
         >
-            <!-- Specular Top Highlight Beam -->
+            <!-- Specular Top Highlight Beam (Frosted Glass Edge) -->
             <div
-                class="absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FAEFDB]/40 to-transparent pointer-events-none"
+                class="absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/70 to-transparent pointer-events-none"
                 aria-hidden="true"
             ></div>
 
@@ -71,7 +73,7 @@ onUnmounted(() => {
                 <DelixieLogo
                     :size-class="isScrolled ? 'w-8 h-8' : 'w-7 h-7'"
                     :show-wordmark="!isScrolled"
-                    wordmark-class="font-extrabold tracking-tight text-[#FAEFDB] text-base sm:text-lg transition-all duration-300"
+                    wordmark-class="font-extrabold tracking-tight text-[#FAEFDB] text-base sm:text-lg transition-all duration-300 drop-shadow-xs"
                 />
             </Link>
 
@@ -81,31 +83,31 @@ onUnmounted(() => {
                 class="flex items-center justify-between flex-1 gap-4 sm:gap-8 transition-opacity duration-300"
             >
                 <!-- Nav Links -->
-                <div class="hidden md:flex items-center font-bold text-[#FAEFDB]/90 gap-7 text-xs">
+                <div class="hidden md:flex items-center font-bold text-[#FAEFDB] gap-7 text-xs">
                     <button
                         type="button"
                         @click="emit('scrollTo', 'track')"
-                        class="hover:text-white transition cursor-pointer"
+                        class="hover:text-white transition cursor-pointer drop-shadow-xs"
                     >
                         Cek Resi
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'tariff')"
-                        class="hover:text-white transition cursor-pointer"
+                        class="hover:text-white transition cursor-pointer drop-shadow-xs"
                     >
                         Cek Tarif
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'hubs')"
-                        class="hover:text-white transition cursor-pointer"
+                        class="hover:text-white transition cursor-pointer drop-shadow-xs"
                     >
                         Jaringan Hub
                     </button>
                     <a
                         href="#bento"
-                        class="hover:text-white transition cursor-pointer"
+                        class="hover:text-white transition cursor-pointer drop-shadow-xs"
                     >
                         Arsitektur
                     </a>
