@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
     locations: {
@@ -46,6 +46,15 @@ onMounted(() => {
     animateCounter(displayShipments, props.stats?.total_shipments ?? 8, 800);
     animateCounter(displayCarriers, props.stats?.active_carriers ?? 7, 800);
     animateCounter(displayLocations, props.stats?.total_locations ?? 8, 800);
+
+    if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        const trackParam = params.get('track') || params.get('number');
+        if (trackParam) {
+            activeTab.value = 'track';
+            runPublicTrack(trackParam);
+        }
+    }
 });
 
 // Tab 1: Public Tracking
@@ -53,6 +62,74 @@ const trackingInput = ref(props.sampleShipments[0] || '');
 const trackingLoading = ref(false);
 const trackingError = ref('');
 const trackingResult = ref(null);
+
+const isPublicPolling = ref(true);
+const publicSyncing = ref(false);
+const lastPublicSyncAt = ref(new Date());
+const publicTimeAgo = ref('baru saja');
+let publicPollTimer = null;
+let publicTimeAgoTimer = null;
+
+const updatePublicTimeAgo = () => {
+    if (!lastPublicSyncAt.value) return;
+    const diffSec = Math.floor((new Date() - lastPublicSyncAt.value) / 1000);
+    if (diffSec < 10) {
+        publicTimeAgo.value = 'baru saja';
+    } else if (diffSec < 60) {
+        publicTimeAgo.value = `${diffSec} dtk lalu`;
+    } else {
+        const mins = Math.floor(diffSec / 60);
+        publicTimeAgo.value = `${mins} mnt lalu`;
+    }
+};
+
+const syncPublicTracking = async (silent = false) => {
+    const code = trackingResult.value?.shipment_number || trackingResult.value?.tracking_number || trackingInput.value.trim();
+    if (!code) return;
+
+    if (!silent) publicSyncing.value = true;
+
+    try {
+        const res = await fetch(`/track-public?tracking_number=${encodeURIComponent(code)}`, {
+            headers: { Accept: 'application/json' },
+        });
+        const data = await res.json();
+        if (res.ok && data.found) {
+            trackingResult.value = data.shipment;
+            lastPublicSyncAt.value = new Date();
+            updatePublicTimeAgo();
+        }
+    } catch {
+        // Keep existing snapshot on network hiccup
+    } finally {
+        if (!silent) publicSyncing.value = false;
+    }
+};
+
+const startPublicPolling = () => {
+    stopPublicPolling();
+    publicPollTimer = setInterval(() => {
+        if (isPublicPolling.value && trackingResult.value && typeof document !== 'undefined' && !document.hidden) {
+            syncPublicTracking(true);
+        }
+    }, 30000);
+};
+
+const stopPublicPolling = () => {
+    if (publicPollTimer) {
+        clearInterval(publicPollTimer);
+        publicPollTimer = null;
+    }
+};
+
+const togglePublicPolling = () => {
+    isPublicPolling.value = !isPublicPolling.value;
+    if (isPublicPolling.value) {
+        startPublicPolling();
+    } else {
+        stopPublicPolling();
+    }
+};
 
 const runPublicTrack = async (customCode = null) => {
     const code = (customCode ?? trackingInput.value).trim();
@@ -77,15 +154,32 @@ const runPublicTrack = async (customCode = null) => {
 
         if (!res.ok || !data.found) {
             trackingError.value = data.message || 'Nomor resi tidak ditemukan dalam sistem Delixie.';
+            stopPublicPolling();
         } else {
             trackingResult.value = data.shipment;
+            lastPublicSyncAt.value = new Date();
+            updatePublicTimeAgo();
+            startPublicPolling();
         }
     } catch {
         trackingError.value = 'Gagal menghubungi server pelacakan. Silakan coba lagi.';
+        stopPublicPolling();
     } finally {
         trackingLoading.value = false;
     }
 };
+
+onMounted(() => {
+    publicTimeAgoTimer = setInterval(updatePublicTimeAgo, 5000);
+});
+
+onUnmounted(() => {
+    stopPublicPolling();
+    if (publicTimeAgoTimer) {
+        clearInterval(publicTimeAgoTimer);
+        publicTimeAgoTimer = null;
+    }
+});
 
 const lifecycleSteps = ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED'];
 const isStepReached = (stepName, currentStatus) => {
@@ -143,6 +237,28 @@ const runTariffEstimate = async () => {
     }
 };
 
+// GLEC Carbon Computation with Fallback
+const calcCarbon = computed(() => {
+    if (!calcResult.value) return null;
+    if (calcResult.value.carbon) {
+        return calcResult.value.carbon;
+    }
+    const mode = calcMode.value || 'SEA';
+    const factor = mode === 'AIR' ? 0.500 : (mode === 'LAND' ? 0.095 : 0.015);
+    const dist = calcResult.value.distance_km || 1000;
+    const weightTonnes = (calcResult.value.effective_weight_kg || calcWeight.value || 250) / 1000;
+    const emissions = Math.round(dist * weightTonnes * factor * 10) / 10;
+    return {
+        emissions_kg: emissions,
+        factor_g_tkm: Math.round(factor * 1000),
+        eco_rating: mode === 'AIR' ? 'High-Speed Express' : (mode === 'LAND' ? 'Standard Intermodal' : 'Efisiensi Maritim Tinggi'),
+        trees_equivalent: Math.max(1, Math.round(emissions / 21)),
+        comparison_note: mode === 'AIR'
+            ? 'Emisi kargo udara ~33x lipat lebih tinggi dari armada kapal laut.'
+            : (mode === 'LAND' ? 'Emisi jalan raya ~6x lipat lebih tinggi dari armada kapal laut.' : 'Moda paling ramah lingkungan: hemat hingga 97% emisi karbon.'),
+    };
+});
+
 // Tab 3: Hub Search
 const hubQuery = ref('');
 const filteredHubs = computed(() => {
@@ -192,7 +308,7 @@ defineExpose({
                         'flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'track'
                             ? 'bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-md shadow-[#BE2388]/30'
-                            : 'text-[#012B23]/70 hover:text-[#012B23] hover:bg-black/5'
+                            : 'text-[#012B23] hover:text-black hover:bg-black/5'
                     ]"
                 >
                     <i class="bi bi-search" aria-hidden="true"></i>
@@ -206,7 +322,7 @@ defineExpose({
                         'flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'tariff'
                             ? 'bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-md shadow-[#BE2388]/30'
-                            : 'text-[#012B23]/70 hover:text-[#012B23] hover:bg-black/5'
+                            : 'text-[#012B23] hover:text-black hover:bg-black/5'
                     ]"
                 >
                     <i class="bi bi-calculator" aria-hidden="true"></i>
@@ -220,7 +336,7 @@ defineExpose({
                         'flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'hubs'
                             ? 'bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-md shadow-[#BE2388]/30'
-                            : 'text-[#012B23]/70 hover:text-[#012B23] hover:bg-black/5'
+                            : 'text-[#012B23] hover:text-black hover:bg-black/5'
                     ]"
                 >
                     <i class="bi bi-geo-alt" aria-hidden="true"></i>
@@ -236,13 +352,13 @@ defineExpose({
                     </label>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
-                            <i class="bi bi-upc-scan absolute left-4 top-3.5 text-[#012B23]/50" aria-hidden="true"></i>
+                            <i class="bi bi-upc-scan absolute left-4 top-3.5 text-[#012B23]/70" aria-hidden="true"></i>
                             <input
                                 id="tracking-main-input"
                                 v-model="trackingInput"
                                 type="text"
                                 placeholder="Contoh: TRK-2026-0001 atau PO-2026-SEA-001"
-                                class="w-full h-12 pl-11 pr-4 bg-white border border-[#012B23]/15 rounded-2xl text-sm font-medium text-[#012B23] placeholder-[#012B23]/40 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent font-mono shadow-xs"
+                                class="w-full h-12 pl-11 pr-4 bg-white border border-[#012B23]/25 rounded-2xl text-sm font-semibold text-[#012B23] placeholder-[#012B23]/55 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent font-mono shadow-xs"
                                 @keyup.enter="runPublicTrack()"
                             />
                         </div>
@@ -262,13 +378,13 @@ defineExpose({
 
                     <!-- Sample Quick Pills -->
                     <div v-if="sampleShipments.length" class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="text-[#012B23]/60 text-[11px] font-mono font-medium">Resi Sampel:</span>
+                        <span class="text-[#012B23] text-[11px] font-mono font-bold">Resi Sampel:</span>
                         <button
                             v-for="code in sampleShipments"
                             :key="code"
                             type="button"
                             @click="runPublicTrack(code)"
-                            class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#012B23] text-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/15 text-[11px] font-mono transition cursor-pointer shadow-2xs font-semibold"
+                            class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#012B23] text-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/30 text-[11px] font-mono transition cursor-pointer shadow-2xs font-bold"
                         >
                             {{ code }}
                         </button>
@@ -290,16 +406,41 @@ defineExpose({
                     <div v-if="trackingResult" class="mt-6 pt-6 border-t border-[#012B23]/15 space-y-4">
                         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-[#012B23]/15 shadow-xs">
                             <div>
-                                <span class="text-[10px] uppercase font-mono tracking-wider text-[#012B23]/60 font-semibold block">HASIL PELACAKAN RESI</span>
-                                <div class="text-base font-extrabold font-mono text-[#012B23]">
-                                    {{ trackingResult.tracking_number }}
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-[10px] uppercase font-mono tracking-wider text-[#012B23] font-bold block">HASIL PELACAKAN RESI</span>
+                                    <button
+                                        type="button"
+                                        @click="togglePublicPolling"
+                                        :class="[
+                                            'px-2 py-0.5 rounded text-[9px] font-mono font-bold inline-flex items-center gap-1 transition cursor-pointer',
+                                            isPublicPolling ? 'bg-[#012B23] text-[#A7E4DB]' : 'bg-slate-200 text-slate-600'
+                                        ]"
+                                        :title="isPublicPolling ? 'Klik untuk jeda auto-sync' : 'Klik untuk aktifkan auto-sync'"
+                                    >
+                                        <span v-if="isPublicPolling" class="w-1.5 h-1.5 rounded-full bg-[#67C7C6] animate-pulse"></span>
+                                        <span v-else class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                        <span>{{ isPublicPolling ? 'LIVE SYNC (30s)' : 'SYNC PAUSED' }}</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        @click="syncPublicTracking(false)"
+                                        :disabled="publicSyncing"
+                                        class="p-1 rounded hover:bg-slate-100 text-[#012B23] transition cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
+                                        title="Perbarui telemetri sekarang"
+                                    >
+                                        <i :class="['bi bi-arrow-clockwise text-xs', publicSyncing ? 'animate-spin text-[#BE2388]' : 'text-[#012B23]']"></i>
+                                        <span class="text-[9px] font-mono text-slate-500 hidden sm:inline">{{ publicSyncing ? 'Sync...' : publicTimeAgo }}</span>
+                                    </button>
                                 </div>
-                                <div class="text-xs text-[#012B23]/70 mt-0.5">
+                                <div class="text-base font-extrabold font-mono text-[#012B23]">
+                                    {{ trackingResult.shipment_number || trackingResult.tracking_number }}
+                                </div>
+                                <div class="text-xs text-[#0A3D32] font-semibold mt-0.5">
                                     {{ trackingResult.origin?.city }} &rarr; {{ trackingResult.destination?.city }}
                                 </div>
                             </div>
                             <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#BE2388] text-white">
-                                {{ trackingResult.status }}
+                                {{ trackingResult.current_status || trackingResult.status }}
                             </span>
                         </div>
 
@@ -417,24 +558,60 @@ defineExpose({
                             </span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-1">
-                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15">
-                                <span class="text-[10px] text-[#012B23]/70 block font-mono font-semibold">ESTIMASI BIAYA</span>
-                                <div class="text-lg font-extrabold font-mono text-[#012B23] mt-0.5">
-                                    {{ formatIdr(calcResult.total_cost_idr) }}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 py-1">
+                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] text-[#012B23]/70 block font-mono font-semibold">ESTIMASI BIAYA</span>
+                                    <div class="text-lg font-extrabold font-mono text-[#012B23] mt-0.5">
+                                        {{ formatIdr(calcResult.total_cost_idr) }}
+                                    </div>
+                                    <span class="text-[11px] font-mono text-[#012B23]/70">
+                                        &asymp; ${{ Number(calcResult.total_cost_usd).toFixed(2) }} USD
+                                    </span>
                                 </div>
-                                <span class="text-[11px] font-mono text-[#012B23]/70">
-                                    &asymp; ${{ Number(calcResult.total_cost_usd).toFixed(2) }} USD
-                                </span>
+                                <div class="mt-2.5 pt-2 border-t border-[#012B23]/10 text-[10px] text-[#012B23]/70 flex items-center gap-1">
+                                    <i class="bi bi-shield-check text-[#BE2388] shrink-0" aria-hidden="true"></i>
+                                    <span>Termasuk handling &amp; base fee</span>
+                                </div>
                             </div>
-                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15">
-                                <span class="text-[10px] text-[#012B23]/70 block font-mono font-semibold">ESTIMASI TRANSIT</span>
-                                <div class="text-lg font-extrabold font-mono text-emerald-800 mt-0.5">
-                                    {{ calcResult.estimated_transit_days }} Hari
+
+                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] text-[#012B23]/70 block font-mono font-semibold">ESTIMASI TRANSIT</span>
+                                    <div class="text-lg font-extrabold font-mono text-emerald-800 mt-0.5">
+                                        {{ calcResult.estimated_transit_days }} Hari
+                                    </div>
+                                    <span class="text-[11px] font-mono text-[#012B23]/70">
+                                        &asymp; {{ calcResult.estimated_transit_hours }} Jam (Bobot {{ calcResult.effective_weight_kg }} kg)
+                                    </span>
                                 </div>
-                                <span class="text-[11px] font-mono text-[#012B23]/70">
-                                    &asymp; {{ calcResult.estimated_transit_hours }} Jam (Bobot {{ calcResult.effective_weight_kg }} kg)
-                                </span>
+                                <div class="mt-2.5 pt-2 border-t border-[#012B23]/10 text-[10px] text-[#012B23]/70 flex items-center gap-1">
+                                    <i class="bi bi-speedometer2 text-[#BE2388] shrink-0" aria-hidden="true"></i>
+                                    <span>Kecepatan rute standar</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-[#FAEFDB] border border-[#012B23]/15 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-1 mb-0.5">
+                                        <span class="text-[10px] text-[#012B23]/70 font-mono font-semibold">JEJAK KARBON (GLEC)</span>
+                                        <span class="inline-flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded-full font-mono font-bold bg-emerald-500/20 text-emerald-900 border border-emerald-600/30">
+                                            <i class="bi bi-patch-check-fill text-emerald-600 text-[10px]" aria-hidden="true"></i> {{ calcCarbon?.factor_g_tkm }}g/tkm
+                                        </span>
+                                    </div>
+                                    <div class="text-lg font-extrabold font-mono text-[#012B23] mt-0.5 flex items-baseline gap-1.5">
+                                        <span>{{ calcCarbon?.emissions_kg }}</span>
+                                        <span class="text-xs font-semibold text-[#012B23]/70">kg CO₂e</span>
+                                    </div>
+                                    <span class="text-[11px] font-mono text-[#012B23]/80 flex items-center gap-1 mt-0.5">
+                                        <i class="bi bi-tree-fill text-emerald-700" aria-hidden="true"></i>
+                                        <span>&asymp; {{ calcCarbon?.trees_equivalent }} pohon/thn offset</span>
+                                    </span>
+                                </div>
+                                <div class="mt-2.5 pt-2 border-t border-[#012B23]/10 text-[10px] text-[#012B23]/70 flex items-center gap-1">
+                                    <i class="bi bi-info-circle text-[#BE2388] shrink-0" aria-hidden="true"></i>
+                                    <span class="truncate" :title="calcCarbon?.comparison_note">{{ calcCarbon?.comparison_note }}</span>
+                                </div>
                             </div>
                         </div>
                     </div>

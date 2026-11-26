@@ -124,6 +124,8 @@ class DashboardAndSearchTest extends TestCase
                 ->where('stats.delay_rate', 50)
                 ->has('stats.status_distribution')
                 ->has('stats.carrier_distribution')
+                ->has('stats.carrier_scorecard')
+                ->has('stats.recent_audits')
                 ->has('stats.recent_shipments', 2)
             );
     }
@@ -246,5 +248,61 @@ class DashboardAndSearchTest extends TestCase
                 ->has('stats.recent_shipments.0.tracking_events')
                 ->has('stats.synced_at')
             );
+    }
+
+    public function test_admin_dashboard_renders_carrier_reliability_scorecard_with_tiers(): void
+    {
+        $this->actingAs($this->admin);
+        $shipmentService = app(ShipmentService::class);
+
+        // Carrier A (MSC): 1 shipment, delayed -> 0% On-Time -> Tier C
+        $sA = $shipmentService->createShipment([
+            'customer_id' => $this->customer->id,
+            'carrier_id' => $this->carrierA->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'cargo_type' => 'Raw Materials',
+            'expected_departure' => now()->subDays(3),
+            'expected_arrival' => now()->addDays(5),
+        ], creatorId: $this->admin->id);
+        $sA->update(['is_delayed' => true, 'current_status' => 'IN_TRANSIT']);
+
+        // Carrier B (HAPAG): 2 shipments, both on time -> 100% On-Time -> Tier A+
+        $sB1 = $shipmentService->createShipment([
+            'customer_id' => $this->customer->id,
+            'carrier_id' => $this->carrierB->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'cargo_type' => 'Electronics',
+            'expected_departure' => now()->subDays(6),
+            'expected_arrival' => now()->subDay(),
+        ], creatorId: $this->admin->id);
+        $sB1->update(['is_delayed' => false, 'current_status' => 'DELIVERED']);
+
+        $sB2 = $shipmentService->createShipment([
+            'customer_id' => $this->customer->id,
+            'carrier_id' => $this->carrierB->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'cargo_type' => 'Medical Equipment',
+            'expected_departure' => now()->subDays(1),
+            'expected_arrival' => now()->addDays(4),
+        ], creatorId: $this->admin->id);
+        $sB2->update(['is_delayed' => false, 'current_status' => 'IN_TRANSIT']);
+
+        $this->get('/dashboard')
+            ->assertOk()
+            ->assertInertia(function (Assert $page) {
+                $page->component('Dashboard/Index')
+                    ->has('stats.carrier_scorecard', 2)
+                    ->where('stats.carrier_scorecard.0.code', 'HAPAG')
+                    ->where('stats.carrier_scorecard.0.total_shipments', 2)
+                    ->where('stats.carrier_scorecard.0.on_time_rate', 100)
+                    ->where('stats.carrier_scorecard.0.tier.code', 'TIER_A_PLUS')
+                    ->where('stats.carrier_scorecard.1.code', 'MSC')
+                    ->where('stats.carrier_scorecard.1.total_shipments', 1)
+                    ->where('stats.carrier_scorecard.1.on_time_rate', 0)
+                    ->where('stats.carrier_scorecard.1.tier.code', 'TIER_C');
+            });
     }
 }

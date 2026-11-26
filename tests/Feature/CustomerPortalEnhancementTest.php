@@ -141,4 +141,33 @@ class CustomerPortalEnhancementTest extends TestCase
             ],
         ]);
     }
+
+    public function test_customer_dashboard_renders_isolated_shipments_with_carrier_and_events(): void
+    {
+        $ownShipment = Shipment::create([
+            'shipment_number' => 'CT-CUST-2026-LIVE',
+            'customer_id' => $this->customer->id,
+            'carrier_id' => $this->carrier->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'created_by' => $this->customer->id,
+            'cargo_type' => 'PHARMACEUTICALS',
+            'expected_departure' => now()->subDay(),
+            'expected_arrival' => now()->addDays(3),
+            'estimated_arrival' => now()->addDays(3),
+            'current_status' => 'IN_TRANSIT',
+        ]);
+
+        $response = $this->actingAs($this->customer)->get('/dashboard');
+
+        $response->assertOk();
+        $response->assertInertia(fn ($page) => $page
+            ->component('Dashboard/Index')
+            ->where('stats.total_shipments', 1)
+            ->where('stats.in_transit', 1)
+            ->has('stats.recent_shipments', 1)
+            ->where('stats.recent_shipments.0.shipment_number', 'CT-CUST-2026-LIVE')
+            ->where('stats.recent_shipments.0.cargo_type', 'PHARMACEUTICALS')
+        );
+    }
 }

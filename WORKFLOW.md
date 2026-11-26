@@ -57,6 +57,7 @@ To ensure two-way communication and $100\%$ readiness for the **Code Ownership I
 
 ### Phase 5: Operational Dashboard, Search/Filter & Notifications (Days 21–24 | Milestone P13)
 - [ ] Build dynamic Operational Dashboard powered by real database queries and **Chart.js** (Total Shipments, In Transit, Delivered, Delayed, Open Exceptions, Shipment by Status/Carrier, Delay/Exception Rate).
+- [ ] Refactor UI architecture from liquid-glass translucency to **Clean Minimalist & Solid Design** (Solid Warm Bone `#FAEFDB` surfaces, crisp 1px `#012B23/10` borders, zero GPU blur artifacts, high data density).
 - [ ] Implement multi-parameter Search & Filter (shipment/reference number, status, carrier, origin, destination, date range, delay status) with sorting and server-side pagination.
 - [ ] Implement In-App Notifications (and optional Email notifications) for status updates, delays, and exceptions.
 
@@ -66,13 +67,48 @@ To ensure two-way communication and $100\%$ readiness for the **Code Ownership I
 - [ ] Run full automated test suite (`php artisan test`) and document test evidence.
 
 ### Phase 7: Cloud Deployment, English Documentation & Interview Prep (Days 28–30 | Milestone P15)
-- [ ] Deploy live application to Cloud/VPS (with Docker / GitHub Actions CI/CD if applicable) and verify live demo accounts.
-- [ ] Write comprehensive **English `README.md`** (Problem, Features, ERD, Architecture Diagram, Setup, Running Tests, API Docs, Attribution, Known Limitations).
+- [x] Deploy live application to Cloud/VPS (with Docker / GitHub Actions CI/CD if applicable) and verify live demo accounts.
+- [x] Write comprehensive **English `README.md`** (Problem, Features, ERD, Architecture Diagram, Setup, Running Tests, API Docs, Attribution, Known Limitations).
 - [ ] Conduct **Mock Code Ownership Interview** with Agent Antigravity (random file explanations + live threshold/rule modification practice).
 
 ---
 
-## 3. Git Commit & Workflow Conventions
+## 3. Future Development Roadmap (Post-UAS Strategic Extensions)
+
+The following 3 prioritized extensions are planned to enhance enterprise compliance, operational visibility, and reporting:
+
+### Extension 1: Dedicated Admin Audit Trail Viewer (`/audit-logs`)
+- **Objective:** Provide a dedicated administrative GUI to browse, filter, and inspect immutable system audit records stored in `audit_logs`.
+- **Key Capabilities:**
+  - Filtering by mutation event (`CREATED`, `UPDATED`, `DELETED`), actor (`user_id`, `system`), target entity, and IP address.
+  - Interactive JSON diff modal comparing pre-change and post-change payloads (`old_values` vs. `new_values`).
+  - Read-only integrity lock ensuring audit records cannot be truncated or manipulated through the web interface.
+
+### Extension 2: Live Weather Overlay Badges on Leaflet Map Checkpoints
+- **Objective:** Visually enrich the Shipment Detail and Bento world maps with contextual atmospheric data.
+- **Key Capabilities:**
+  - Floating weather badges pinned directly above Leaflet location markers displaying current temperature (°C), meteorological icon (sun, rain, fog), and maritime wind velocity (knots).
+  - Pre-cached Open-Meteo API ingestion ensuring zero latency penalty for frontend map interactions.
+  - Severe weather alert beacons highlighting maritime corridors experiencing high waves or tropical storms.
+
+### Extension 3: Export Manifest & Operational SLA Reports (CSV & PDF)
+- **Objective:** Enable one-click report generation for cargo compliance and customer shipping manifests.
+- **Key Capabilities:**
+  - Structured CSV export for shipment manifests, milestone tracking history, and open exception queues.
+  - Publication-grade PDF e-Waybill & Carbon Audit Certificate generation with official Delixie letterhead, QR verification code, and customer stamp.
+  - Role-based export limits ensuring customers can only export their authenticated company shipments.
+
+### Extension 4: Interactive Logistics AI Copilot with Draggable Floating Widget
+- **Objective:** Embed an intelligent, conversational logistics copilot (Delixie AI) accessible via a repositionable floating widget to guide users through tracking inquiries, delay diagnoses, and tariff calculations.
+- **Key Capabilities:**
+  - **Draggable Floating Launcher:** Free-floating AI button with smooth pointer and touch drag physics (clamped within viewport bounds), enabling users to move the launcher anywhere so it never obscures critical data tables or maps.
+  - **Contextual Inquiries & Delay Diagnosis:** Natural language explanations for cargo delay causes (e.g., weather severity, port congestion), next-step suggestions, and arrival forecasts.
+  - **Smart Rate & Route Advisor:** Instant tariff estimation comparisons (Air vs. Sea vs. Land) and GLEC carbon footprint benchmarks via conversational prompts.
+  - **Enterprise Role-Scoping:** Enforces tenant data isolation so customer users can only query shipments belonging to their authenticated corporation.
+
+---
+
+## 4. Git Commit & Workflow Conventions
 
 To satisfy the **Anti-Copy-Paste Policy** and prove organic engineering progress, commit frequently after every sub-feature using *Conventional Commits*:
 - `feat(db): add migrations and eloquent relations for 9 core cargotrace tables`

@@ -11,11 +11,22 @@ use Illuminate\Support\Facades\DB;
 
 class TrackingService
 {
+    public const STATUS_RANKS = [
+        'CREATED' => 1,
+        'BOOKED' => 2,
+        'PICKED_UP' => 3,
+        'IN_TRANSIT' => 4,
+        'DELIVERED' => 5,
+    ];
+
     public function __construct(
         protected ShipmentService $shipmentService,
         protected AuditLogService $auditLogService,
-        protected ExternalIntegrationService $externalIntegrationService
-    ) {}
+        protected ExternalIntegrationService $externalIntegrationService,
+        protected ?EtaService $etaService = null
+    ) {
+        $this->etaService = $etaService ?? app(EtaService::class);
+    }
 
     /**
      * Append a new immutable tracking event with chronological validation.
@@ -36,6 +47,26 @@ class TrackingService
             }
 
             $eventStatus = $data['status'] ?? $shipment->current_status;
+
+            // Sequential Status Validation: Reject backward status regressions or actions on terminal states
+            if ($eventStatus !== $shipment->current_status) {
+                if (in_array($shipment->current_status, ['DELIVERED', 'CANCELLED'], true)) {
+                    throw new DomainException(
+                        "Terminal state violation: Cannot transition shipment {$shipment->shipment_number} from terminal status '{$shipment->current_status}'."
+                    );
+                }
+
+                if ($eventStatus !== 'CANCELLED') {
+                    $currentRank = self::STATUS_RANKS[$shipment->current_status] ?? 0;
+                    $targetRank = self::STATUS_RANKS[$eventStatus] ?? 0;
+
+                    if ($targetRank < $currentRank) {
+                        throw new DomainException(
+                            "Status sequence violation: Cannot regress shipment status from '{$shipment->current_status}' to '{$eventStatus}'. Status progression must be monotonic."
+                        );
+                    }
+                }
+            }
 
             // Fetch live weather snapshot if coordinates are provided and snapshot is absent
             $weatherSnapshot = $data['weather_snapshot'] ?? null;
@@ -63,7 +94,7 @@ class TrackingService
             }
 
             // Forward status transition if applicable
-            if ($eventStatus !== $shipment->current_status && $this->shipmentService->canTransition($shipment->current_status, $eventStatus)) {
+            if ($eventStatus !== $shipment->current_status) {
                 $shipmentUpdates['current_status'] = $eventStatus;
                 if ($eventStatus === 'DELIVERED') {
                     $shipmentUpdates['actual_arrival'] = $occurredAt;
@@ -73,6 +104,9 @@ class TrackingService
             if (! empty($shipmentUpdates)) {
                 $shipment->update($shipmentUpdates);
             }
+
+            // Real-time deterministic ETA & delay evaluation
+            $this->etaService->evaluateDelay($shipment);
 
             $this->auditLogService->log('tracking_event.appended', $trackingEvent, null, $trackingEvent->toArray());
 
@@ -87,5 +121,67 @@ class TrackingService
 
             return $trackingEvent->load('location');
         });
+    }
+
+    /**
+     * Automatically simulate and append the next realistic tracking waypoint for demo presentations.
+     *
+     * @throws DomainException
+     */
+    public function simulateNextCheckpoint(Shipment $shipment): TrackingEvent
+    {
+        if (in_array($shipment->current_status, ['DELIVERED', 'CANCELLED'], true)) {
+            throw new DomainException("Pengiriman {$shipment->shipment_number} sudah berada dalam status terminal '{$shipment->current_status}' dan tidak dapat disimulasikan lebih lanjut.");
+        }
+
+        $origin = $shipment->originLocation;
+        $dest = $shipment->destinationLocation;
+
+        $originLat = $origin ? (float) $origin->latitude : -6.1042;
+        $originLng = $origin ? (float) $origin->longitude : 106.8833;
+        $destLat = $dest ? (float) $dest->latitude : 35.1796;
+        $destLng = $dest ? (float) $dest->longitude : 129.0756;
+
+        $existingEventsCount = $shipment->trackingEvents()->where('event_type', 'NORMAL')->count();
+        $stepIndex = $existingEventsCount + 1;
+        $totalSteps = 5;
+
+        $fraction = min(1.0, $stepIndex / (float) $totalSteps);
+
+        // Compute simulated position along interpolated route with slight oceanic curve
+        $nextLat = round($originLat + $fraction * ($destLat - $originLat) + (sin($stepIndex) * 0.08), 6);
+        $nextLng = round($originLng + $fraction * ($destLng - $originLng) + (cos($stepIndex) * 0.08), 6);
+
+        if ($fraction >= 1.0) {
+            $nextStatus = 'DELIVERED';
+            $nextLat = $destLat;
+            $nextLng = $destLng;
+            $locationId = $dest?->id;
+            $desc = "Simulasi Selesai: Kontainer sukses bersandar dan dibongkar di pelabuhan tujuan " . ($dest?->name ?? 'Tujuan') . " (" . ($dest?->code ?? 'DEST') . ").";
+        } else {
+            $nextStatus = 'IN_TRANSIT';
+            $locationId = null;
+            $carrierName = $shipment->carrier?->name ?? 'Carrier';
+            $desc = "Simulasi Demo Waypoint #{$stepIndex}: Armada {$carrierName} melintasi koridor perairan internasional. Telemetri transmisi normal.";
+        }
+
+        $latestEvent = $shipment->trackingEvents()->reorder()->latest('occurred_at')->first();
+        $occurredAt = $latestEvent
+            ? Carbon::parse($latestEvent->occurred_at)->addHours(2)
+            : now()->subHours(4);
+
+        if ($latestEvent && $occurredAt->lte(Carbon::parse($latestEvent->occurred_at))) {
+            $occurredAt = Carbon::parse($latestEvent->occurred_at)->addMinutes(30);
+        }
+
+        return $this->appendEvent($shipment, [
+            'status' => $nextStatus,
+            'location_id' => $locationId,
+            'latitude' => $nextLat,
+            'longitude' => $nextLng,
+            'description' => $desc,
+            'event_type' => 'NORMAL',
+            'occurred_at' => $occurredAt,
+        ], auth()->id());
     }
 }

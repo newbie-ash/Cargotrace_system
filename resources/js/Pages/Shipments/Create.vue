@@ -86,12 +86,12 @@ const submit = () => {
         <Head title="Buat Pengiriman Baru" />
 
         <div class="max-w-5xl mx-auto">
-            <div class="bg-white/65 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 mb-6 shadow-[0_16px_40px_rgba(19,41,61,0.08)] flex items-center justify-between">
+            <div class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl text-[#012B23] p-6 mb-6 shadow-xs flex items-center justify-between">
                 <div>
-                    <h1 class="text-xl font-extrabold tracking-tight text-[#13293D]">Registrasi Order Pengiriman Kargo</h1>
-                    <p class="text-xs font-normal text-[#265D7A] mt-0.5">Input rute asal, tujuan, operator logistik, dan rincian manifest barang.</p>
+                    <h1 class="text-xl font-extrabold tracking-tight text-[#012B23]">Registrasi Order Pengiriman Kargo</h1>
+                    <p class="text-xs font-normal text-[#0A3D32] mt-0.5">Input rute asal, tujuan, operator logistik, dan rincian manifest barang.</p>
                 </div>
-                <Link href="/shipments" class="px-3.5 py-1.5 border border-[#265D7A]/20 bg-white/80 hover:bg-white text-xs font-semibold rounded-full text-[#13293D] transition inline-flex items-center gap-1.5">
+                <Link href="/shipments" class="px-3.5 py-1.5 border border-[#0A3D32]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#012B23] transition inline-flex items-center gap-1.5">
                     <i class="bi bi-arrow-left"></i>
                     <span>Kembali</span>
                 </Link>
@@ -100,13 +100,13 @@ const submit = () => {
             <form @submit.prevent="submit" class="space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- Left: Logistics Routing -->
-                    <div class="lg:col-span-2 bg-white/65 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 shadow-[0_16px_40px_rgba(19,41,61,0.08)] space-y-4">
-                        <h2 class="text-sm font-bold text-[#13293D] pb-2 border-b border-[#265D7A]/15">1. Parameter Rute &amp; Mitra Logistik</h2>
+                    <div class="lg:col-span-2 bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl text-[#012B23] p-6 shadow-xs space-y-4">
+                        <h2 class="text-sm font-bold text-[#012B23] pb-2 border-b border-[#0A3D32]/15">1. Parameter Rute &amp; Mitra Logistik</h2>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Customer Akun <span class="text-rose-600">*</span></label>
-                                <select v-model="form.customer_id" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]">
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Customer Akun <span class="text-rose-600">*</span></label>
+                                <select v-model="form.customer_id" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]">
                                     <option value="">Pilih Customer...</option>
                                     <option v-for="c in customers" :key="c.id" :value="c.id">
                                         {{ c.name }} ({{ c.company_name || c.email }})
@@ -116,8 +116,8 @@ const submit = () => {
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Carrier Pelayaran <span class="text-rose-600">*</span></label>
-                                <select v-model="form.carrier_id" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]">
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Carrier Pelayaran <span class="text-rose-600">*</span></label>
+                                <select v-model="form.carrier_id" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]">
                                     <option value="">Pilih Carrier...</option>
                                     <option v-for="car in carriers" :key="car.id" :value="car.id">
                                         {{ car.name }} ({{ car.code }} &bull; {{ car.transport_mode }})
@@ -129,8 +129,8 @@ const submit = () => {
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Pelabuhan Asal (Origin) <span class="text-rose-600">*</span></label>
-                                <select v-model="form.origin_location_id" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]">
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Pelabuhan Asal (Origin) <span class="text-rose-600">*</span></label>
+                                <select v-model="form.origin_location_id" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]">
                                     <option value="">Pilih Lokasi Asal...</option>
                                     <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                         {{ loc.code }} &bull; {{ loc.name }} ({{ loc.city }})
@@ -140,8 +140,8 @@ const submit = () => {
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Pelabuhan Tujuan (Dest) <span class="text-rose-600">*</span></label>
-                                <select v-model="form.destination_location_id" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]">
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Pelabuhan Tujuan (Dest) <span class="text-rose-600">*</span></label>
+                                <select v-model="form.destination_location_id" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]">
                                     <option value="">Pilih Lokasi Tujuan...</option>
                                     <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                         {{ loc.code }} &bull; {{ loc.name }} ({{ loc.city }})
@@ -153,8 +153,8 @@ const submit = () => {
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Klasifikasi Kargo <span class="text-rose-600">*</span></label>
-                                <select v-model="form.cargo_type" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]">
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Klasifikasi Kargo <span class="text-rose-600">*</span></label>
+                                <select v-model="form.cargo_type" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]">
                                     <option value="Container FCL">Container FCL (Full Load)</option>
                                     <option value="Container LCL">Container LCL (Less Container)</option>
                                     <option value="Electronics & Tech">Electronics &amp; Tech</option>
@@ -165,70 +165,70 @@ const submit = () => {
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">No. Referensi PO Customer</label>
-                                <input v-model="form.reference_number" type="text" placeholder="PO-2026-9001" class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] placeholder-[#265D7A]/60 focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]" />
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">No. Referensi PO Customer</label>
+                                <input v-model="form.reference_number" type="text" placeholder="PO-2026-9001" class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Keberangkatan (ETD) <span class="text-rose-600">*</span></label>
-                                <input v-model="form.expected_departure" type="datetime-local" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]" />
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Keberangkatan (ETD) <span class="text-rose-600">*</span></label>
+                                <input v-model="form.expected_departure" type="datetime-local" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-[#13293D] mb-1">Kedatangan (ETA) <span class="text-rose-600">*</span></label>
-                                <input v-model="form.expected_arrival" type="datetime-local" required class="w-full h-10 px-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]" />
+                                <label class="block text-xs font-bold text-[#012B23] mb-1">Kedatangan (ETA) <span class="text-rose-600">*</span></label>
+                                <input v-model="form.expected_arrival" type="datetime-local" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-[#13293D] mb-1">Catatan Operasional / Penanganan Khusus</label>
-                            <textarea v-model="form.notes" rows="2" placeholder="Instruksi stowage, penanganan suhu, atau nomor container..." class="w-full p-3 bg-white/90 border border-[#265D7A]/20 rounded-xl text-xs text-[#13293D] placeholder-[#265D7A]/60 focus:outline-none focus:ring-2 focus:ring-[#67C7C6]/45 focus:border-[#265D7A]"></textarea>
+                            <label class="block text-xs font-bold text-[#012B23] mb-1">Catatan Operasional / Penanganan Khusus</label>
+                            <textarea v-model="form.notes" rows="2" placeholder="Instruksi stowage, penanganan suhu, atau nomor container..." class="w-full p-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#012B23] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]"></textarea>
                         </div>
                     </div>
 
                     <!-- Right: Live Manifest Metrics -->
-                    <div class="bg-white/65 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 shadow-[0_16px_40px_rgba(19,41,61,0.08)] flex flex-col justify-between">
+                    <div class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl text-[#012B23] p-6 shadow-xs flex flex-col justify-between">
                         <div>
-                            <h2 class="text-sm font-bold text-[#13293D] pb-2 border-b border-[#265D7A]/15 mb-4">Ringkasan Muatan</h2>
+                            <h2 class="text-sm font-bold text-[#012B23] pb-2 border-b border-[#0A3D32]/15 mb-4">Ringkasan Muatan</h2>
 
                             <div class="grid grid-cols-2 gap-3 text-center mb-4">
-                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#265D7A]/15">
-                                    <div class="text-[10px] font-mono font-bold text-[#265D7A] uppercase">Total Berat</div>
-                                    <div class="text-lg font-mono font-extrabold text-[#13293D] mt-0.5">{{ totalWeight.toFixed(2) }} <span class="text-xs font-normal text-[#265D7A]">kg</span></div>
+                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#0A3D32]/15">
+                                    <div class="text-[10px] font-mono font-bold text-[#0A3D32] uppercase">Total Berat</div>
+                                    <div class="text-lg font-mono font-extrabold text-[#012B23] mt-0.5">{{ totalWeight.toFixed(2) }} <span class="text-xs font-normal text-[#0A3D32]">kg</span></div>
                                 </div>
-                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#265D7A]/15">
-                                    <div class="text-[10px] font-mono font-bold text-[#265D7A] uppercase">Total Volume</div>
-                                    <div class="text-lg font-mono font-extrabold text-[#13293D] mt-0.5">{{ totalVolume.toFixed(2) }} <span class="text-xs font-normal text-[#265D7A]">CBM</span></div>
+                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#0A3D32]/15">
+                                    <div class="text-[10px] font-mono font-bold text-[#0A3D32] uppercase">Total Volume</div>
+                                    <div class="text-lg font-mono font-extrabold text-[#012B23] mt-0.5">{{ totalVolume.toFixed(2) }} <span class="text-xs font-normal text-[#0A3D32]">CBM</span></div>
                                 </div>
-                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#265D7A]/15">
-                                    <div class="text-[10px] font-mono font-bold text-[#265D7A] uppercase">Total Item</div>
-                                    <div class="text-lg font-mono font-extrabold text-[#265D7A] mt-0.5">{{ totalQuantity }} <span class="text-xs font-normal text-[#265D7A]">unit</span></div>
+                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#0A3D32]/15">
+                                    <div class="text-[10px] font-mono font-bold text-[#0A3D32] uppercase">Total Item</div>
+                                    <div class="text-lg font-mono font-extrabold text-[#0A3D32] mt-0.5">{{ totalQuantity }} <span class="text-xs font-normal text-[#0A3D32]">unit</span></div>
                                 </div>
-                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#265D7A]/15">
-                                    <div class="text-[10px] font-mono font-bold text-[#265D7A] uppercase">Declared Value</div>
+                                <div class="p-3 rounded-2xl bg-[#EAF6F4] border border-[#0A3D32]/15">
+                                    <div class="text-[10px] font-mono font-bold text-[#0A3D32] uppercase">Declared Value</div>
                                     <div class="text-lg font-mono font-extrabold text-emerald-800 mt-0.5">${{ totalDeclaredValue.toLocaleString() }}</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-[#13293D] text-[#D9F2EE] text-[11px] leading-relaxed">
-                            <i class="bi bi-info-circle me-1 text-[#A7E4DB]"></i>
-                            Nomor shipment unik (<code class="font-mono text-[#A7E4DB] font-bold">CT-YYYY-XXXXXX</code>) dan checkpoint pelacakan awal di lokasi asal dibuat otomatis saat shipment didaftarkan.
+                        <div class="p-3.5 rounded-2xl bg-[#012B23] text-[#D9F2EE] text-[11px] leading-relaxed">
+                            <i class="bi bi-info-circle me-1 text-[#FAEFDB]"></i>
+                            Nomor shipment unik (<code class="font-mono text-[#FAEFDB] font-bold">CT-YYYY-XXXXXX</code>) dan checkpoint pelacakan awal di lokasi asal dibuat otomatis saat shipment didaftarkan.
                         </div>
                     </div>
                 </div>
 
                 <!-- Dynamic Line Items Manifest Builder -->
-                <div class="bg-white/65 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 shadow-[0_16px_40px_rgba(19,41,61,0.08)]">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#265D7A]/15">
+                <div class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl text-[#012B23] p-6 shadow-xs">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#0A3D32]/15">
                         <div>
-                            <h2 class="text-sm font-bold text-[#13293D]">2. Manifest Barang Kargo (Line Items)</h2>
-                            <p class="text-xs font-normal text-[#265D7A]">Rincian item muatan yang dikemas dalam pengiriman ini.</p>
+                            <h2 class="text-sm font-bold text-[#012B23]">2. Manifest Barang Kargo (Line Items)</h2>
+                            <p class="text-xs font-normal text-[#0A3D32]">Rincian item muatan yang dikemas dalam pengiriman ini.</p>
                         </div>
-                        <button type="button" @click="addItem" class="px-3.5 py-1.5 bg-[#EAF6F4] hover:bg-[#67C7C6]/35 border border-[#265D7A]/20 rounded-full text-xs font-bold text-[#13293D] transition inline-flex items-center gap-1.5 cursor-pointer">
-                            <i class="bi bi-plus-circle text-[#265D7A]"></i>
+                        <button type="button" @click="addItem" class="px-3.5 py-1.5 bg-[#EAF6F4] hover:bg-[#BE2388]/35 border border-[#0A3D32]/20 rounded-full text-xs font-bold text-[#012B23] transition inline-flex items-center gap-1.5 cursor-pointer">
+                            <i class="bi bi-plus-circle text-[#0A3D32]"></i>
                             <span>Tambah Item</span>
                         </button>
                     </div>
@@ -236,7 +236,7 @@ const submit = () => {
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="bg-[#EAF6F4] border-b border-[#265D7A]/15 text-[#265D7A] font-mono font-bold uppercase tracking-wider text-[10px]">
+                                <tr class="bg-[#EAF6F4] border-b border-[#0A3D32]/15 text-[#0A3D32] font-mono font-bold uppercase tracking-wider text-[10px]">
                                     <th class="py-2.5 px-3">SKU</th>
                                     <th class="py-2.5 px-3">Deskripsi Barang <span class="text-rose-600">*</span></th>
                                     <th class="py-2.5 px-3 w-20">Qty <span class="text-rose-600">*</span></th>
@@ -246,25 +246,25 @@ const submit = () => {
                                     <th class="py-2.5 px-3 w-12 text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-[#265D7A]/10">
+                            <tbody class="divide-y divide-[#0A3D32]/10">
                                 <tr v-for="(item, idx) in form.items" :key="idx">
                                     <td class="py-2 px-2">
-                                        <input v-model="item.sku" type="text" placeholder="SKU-001" class="w-full h-9 px-2 bg-white/90 border border-[#265D7A]/20 rounded-lg font-mono text-xs text-[#13293D]" />
+                                        <input v-model="item.sku" type="text" placeholder="SKU-001" class="w-full h-9 px-2 bg-white border border-[#0A3D32]/20 rounded-lg font-mono text-xs text-[#012B23]" />
                                     </td>
                                     <td class="py-2 px-2">
-                                        <input v-model="item.description" type="text" placeholder="Nama komoditas" required class="w-full h-9 px-2 bg-white/90 border border-[#265D7A]/20 rounded-lg text-xs text-[#13293D]" />
+                                        <input v-model="item.description" type="text" placeholder="Nama komoditas" required class="w-full h-9 px-2 bg-white border border-[#0A3D32]/20 rounded-lg text-xs text-[#012B23]" />
                                     </td>
                                     <td class="py-2 px-2">
-                                        <input v-model.number="item.quantity" type="number" min="1" required class="w-full h-9 px-2 bg-white/90 border border-[#265D7A]/20 rounded-lg text-xs text-center font-mono text-[#13293D]" />
+                                        <input v-model.number="item.quantity" type="number" min="1" required class="w-full h-9 px-2 bg-white border border-[#0A3D32]/20 rounded-lg text-xs text-center font-mono text-[#012B23]" />
                                     </td>
                                     <td class="py-2 px-2">
-                                        <input v-model.number="item.weight_kg" type="number" step="0.01" min="0" placeholder="0.00" class="w-full h-9 px-2 bg-white/90 border border-[#265D7A]/20 rounded-lg text-xs text-right font-mono text-[#13293D]" />
+                                        <input v-model.number="item.weight_kg" type="number" step="0.01" min="0" placeholder="0.00" class="w-full h-9 px-2 bg-white border border-[#0A3D32]/20 rounded-lg text-xs text-right font-mono text-[#012B23]" />
                                     </td>
                                     <td class="py-2 px-2">
-                                        <input v-model.number="item.volume_cbm" type="number" step="0.01" min="0" placeholder="0.00" class="w-full h-9 px-2 bg-white/90 border border-[#265D7A]/20 rounded-lg text-xs text-right font-mono text-[#13293D]" />
+                                        <input v-model.number="item.volume_cbm" type="number" step="0.01" min="0" placeholder="0.00" class="w-full h-9 px-2 bg-white border border-[#0A3D32]/20 rounded-lg text-xs text-right font-mono text-[#012B23]" />
                                     </td>
                                     <td class="py-2 px-2">
-                                        <input v-model.number="item.declared_value" type="number" step="0.01" min="0" placeholder="0.00" class="w-full h-9 px-2 bg-white/90 border border-[#265D7A]/20 rounded-lg text-xs text-right font-mono text-[#13293D]" />
+                                        <input v-model.number="item.declared_value" type="number" step="0.01" min="0" placeholder="0.00" class="w-full h-9 px-2 bg-white border border-[#0A3D32]/20 rounded-lg text-xs text-right font-mono text-[#012B23]" />
                                     </td>
                                     <td class="py-2 px-2 text-center">
                                         <button type="button" @click="removeItem(idx)" :disabled="form.items.length <= 1" aria-label="Hapus Item" class="p-1.5 text-rose-700 hover:bg-rose-500/15 rounded-lg transition disabled:opacity-30 cursor-pointer">
@@ -279,10 +279,10 @@ const submit = () => {
 
                 <!-- Submit Bar -->
                 <div class="flex justify-end gap-3 pt-2">
-                    <Link href="/shipments" class="px-5 py-2.5 border border-[#265D7A]/20 bg-white/80 hover:bg-white text-xs font-semibold rounded-full text-[#13293D] transition">
+                    <Link href="/shipments" class="px-5 py-2.5 border border-[#0A3D32]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#012B23] transition">
                         Batal
                     </Link>
-                    <button type="submit" :disabled="form.processing" class="px-6 py-2.5 bg-[#265D7A] hover:bg-[#13293D] text-white text-xs font-semibold rounded-full transition shadow-lg shadow-[#13293D]/20 disabled:opacity-60 flex items-center gap-2 cursor-pointer">
+                    <button type="submit" :disabled="form.processing" class="px-6 py-2.5 bg-[#BE2388] hover:bg-[#A61D75] text-white shadow-xs text-xs font-semibold rounded-full transition shadow-lg shadow-[#012B23]/20 disabled:opacity-60 flex items-center gap-2 cursor-pointer">
                         <span v-if="form.processing" class="inline-block w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                         <i v-else class="bi bi-check2-circle"></i>
                         <span>Registrasikan Shipment</span>

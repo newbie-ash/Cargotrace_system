@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ShipmentController extends Controller
 {
@@ -143,11 +144,9 @@ class ShipmentController extends Controller
             'exceptions',
         ]);
 
-        $locations = Location::orderBy('name')->get();
-
         return Inertia::render('Shipments/Show', [
             'shipment' => $shipment,
-            'locations' => $locations,
+            'locations' => fn () => Location::orderBy('name')->get(),
         ]);
     }
 
@@ -224,6 +223,164 @@ class ShipmentController extends Controller
 
         return redirect()->route('shipments.index')
             ->with('success', "Shipment {$number} deleted successfully.");
+    }
+
+    /**
+     * Stream CSV export of shipment records respecting customer data boundaries.
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $user = auth()->user();
+        $query = Shipment::with(['carrier', 'originLocation', 'destinationLocation', 'customer']);
+
+        if ($user->isCustomer()) {
+            $query->where('customer_id', $user->id);
+        }
+
+        if ($request->filled('search')) {
+            $search = $request->query('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('shipment_number', 'like', "%{$search}%")
+                  ->orWhere('reference_number', 'like', "%{$search}%")
+                  ->orWhere('cargo_type', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('current_status', $request->query('status'));
+        }
+
+        if ($request->filled('carrier_id')) {
+            $query->where('carrier_id', $request->query('carrier_id'));
+        }
+
+        if ($request->filled('origin_id')) {
+            $query->where('origin_location_id', $request->query('origin_id'));
+        }
+
+        if ($request->filled('destination_id')) {
+            $query->where('destination_location_id', $request->query('destination_id'));
+        }
+
+        if ($request->filled('delay')) {
+            if ($request->query('delay') === 'delayed') {
+                $query->where('is_delayed', true);
+            } elseif ($request->query('delay') === 'on_time') {
+                $query->where('is_delayed', false);
+            }
+        }
+
+        $filename = 'cargotrace_shipments_' . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        // ponytail: streamed chunking avoids memory exhaustion on large sets; add queue if > 50k rows
+        return response()->stream(function () use ($query) {
+            $handle = fopen('php://output', 'w');
+            fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
+            fputcsv($handle, [
+                'Shipment Number',
+                'Customer',
+                'Carrier',
+                'Transport Mode',
+                'Origin Code',
+                'Origin Port',
+                'Destination Code',
+                'Destination Port',
+                'Current Status',
+                'Cargo Type',
+                'Total Weight (kg)',
+                'Total Volume (CBM)',
+                'Delay Status',
+                'Delay (hours)',
+                'ETD Departure',
+                'ETA Arrival',
+                'Actual Arrival',
+                'Created At',
+            ]);
+
+            $query->chunk(200, function ($shipments) use ($handle) {
+                foreach ($shipments as $s) {
+                    fputcsv($handle, [
+                        $s->shipment_number,
+                        $s->customer?->name ?? 'N/A',
+                        $s->carrier?->name ?? 'N/A',
+                        $s->carrier?->transport_mode ?? 'SEA',
+                        $s->originLocation?->code ?? '',
+                        $s->originLocation?->name ?? '',
+                        $s->destinationLocation?->code ?? '',
+                        $s->destinationLocation?->name ?? '',
+                        $s->current_status,
+                        $s->cargo_type ?? '',
+                        $s->total_weight_kg,
+                        $s->total_volume_cbm,
+                        $s->is_delayed ? 'DELAYED' : 'ON-TIME',
+                        $s->delay_duration_hours ?? 0,
+                        $s->expected_departure,
+                        $s->estimated_arrival ?? $s->expected_arrival,
+                        $s->actual_arrival ?? '',
+                        $s->created_at,
+                    ]);
+                }
+            });
+
+            fclose($handle);
+        }, 200, $headers);
+    }
+
+    /**
+     * Stream CSV export of cargo line items (Bill of Lading manifest items).
+     */
+    public function exportManifest(Shipment $shipment): StreamedResponse
+    {
+        $user = auth()->user();
+        if ($user->isCustomer() && $shipment->customer_id !== $user->id) {
+            abort(403, 'Unauthorized access to this shipment manifest.');
+        }
+
+        $shipment->load('items');
+
+        $filename = "manifest_{$shipment->shipment_number}_" . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        return response()->stream(function () use ($shipment) {
+            $handle = fopen('php://output', 'w');
+            fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
+            fputcsv($handle, [
+                'Shipment Number',
+                'SKU',
+                'Description',
+                'Quantity',
+                'Weight (kg)',
+                'Volume (CBM)',
+                'Declared Value (USD)',
+            ]);
+
+            foreach ($shipment->items as $item) {
+                fputcsv($handle, [
+                    $shipment->shipment_number,
+                    $item->sku ?? '-',
+                    $item->description,
+                    $item->quantity,
+                    $item->weight_kg,
+                    $item->volume_cbm,
+                    $item->declared_value,
+                ]);
+            }
+
+            fclose($handle);
+        }, 200, $headers);
     }
 
     protected function authorizeAdminOrOperator(): void

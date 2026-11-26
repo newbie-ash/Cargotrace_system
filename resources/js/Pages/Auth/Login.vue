@@ -17,19 +17,6 @@ const submit = () => {
         onFinish: () => form.reset('password'),
     });
 };
-
-const fillDemo = (role) => {
-    if (role === 'admin') {
-        form.email = 'admin@cargotrace.app';
-        form.password = 'password';
-    } else if (role === 'operator') {
-        form.email = 'operator@cargotrace.app';
-        form.password = 'password';
-    } else if (role === 'customer') {
-        form.email = 'customer@cargotrace.app';
-        form.password = 'password';
-    }
-};
 </script>
 
 <template>
@@ -79,7 +66,7 @@ const fillDemo = (role) => {
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#012B23]">
                             Log in to your account
                         </h2>
-                        <p class="text-xs font-medium text-[#012B23]/70 mt-1.5 leading-relaxed">
+                        <p class="text-xs font-semibold text-[#0A3D32] mt-1.5 leading-relaxed">
                             Akses dashboard kendali dan pantau logistik Anda.
                         </p>
                     </div>
@@ -92,7 +79,7 @@ const fillDemo = (role) => {
                                 Email address
                             </label>
                             <div class="relative">
-                                <i class="bi bi-envelope absolute left-4 top-3.5 text-[#012B23]/50 text-base" aria-hidden="true"></i>
+                                <i class="bi bi-envelope absolute left-4 top-3.5 text-[#012B23]/75 text-base" aria-hidden="true"></i>
                                 <input
                                     id="login-email"
                                     v-model="form.email"
@@ -100,7 +87,7 @@ const fillDemo = (role) => {
                                     required
                                     autofocus
                                     autocomplete="username"
-                                    class="w-full h-12 pl-11 pr-4 bg-white border border-[#012B23]/15 rounded-2xl text-sm font-medium text-[#012B23] placeholder-[#012B23]/40 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent transition shadow-xs"
+                                    class="w-full h-12 pl-11 pr-4 bg-white border border-[#012B23]/25 rounded-2xl text-sm font-semibold text-[#012B23] placeholder-[#012B23]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent transition shadow-xs"
                                     placeholder="Enter your email"
                                 />
                             </div>
@@ -116,20 +103,20 @@ const fillDemo = (role) => {
                                 Password
                             </label>
                             <div class="relative">
-                                <i class="bi bi-lock absolute left-4 top-3.5 text-[#012B23]/50 text-base" aria-hidden="true"></i>
+                                <i class="bi bi-lock absolute left-4 top-3.5 text-[#012B23]/75 text-base" aria-hidden="true"></i>
                                 <input
                                     id="login-password"
                                     v-model="form.password"
                                     :type="showPassword ? 'text' : 'password'"
                                     required
                                     autocomplete="current-password"
-                                    class="w-full h-12 pl-11 pr-11 bg-white border border-[#012B23]/15 rounded-2xl text-sm font-medium text-[#012B23] placeholder-[#012B23]/40 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent transition shadow-xs"
+                                    class="w-full h-12 pl-11 pr-11 bg-white border border-[#012B23]/25 rounded-2xl text-sm font-semibold text-[#012B23] placeholder-[#012B23]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388] focus:border-transparent transition shadow-xs"
                                     placeholder="Enter your password"
                                 />
                                 <button
                                     type="button"
                                     @click="showPassword = !showPassword"
-                                    class="absolute right-4 top-3.5 text-[#012B23]/50 hover:text-[#012B23] transition cursor-pointer"
+                                    class="absolute right-4 top-3.5 text-[#012B23]/75 hover:text-[#012B23] transition cursor-pointer"
                                     :title="showPassword ? 'Sembunyikan password' : 'Lihat password'"
                                     aria-label="Toggle password visibility"
                                 >
@@ -144,22 +131,21 @@ const fillDemo = (role) => {
 
                         <!-- Remember Me & Forgot Password Helper Row -->
                         <div class="flex items-center justify-between pt-1">
-                            <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-[#012B23]/70 hover:text-[#012B23]">
+                            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#012B23] hover:text-black">
                                 <input
                                     v-model="form.remember"
                                     type="checkbox"
-                                    class="w-4 h-4 rounded-md border-[#012B23]/25 bg-white text-[#BE2388] focus:ring-[#BE2388]"
+                                    class="w-4 h-4 rounded-md border-[#012B23]/35 bg-white text-[#BE2388] focus:ring-[#BE2388]"
                                 />
                                 <span>Remember me</span>
                             </label>
 
-                            <a
-                                href="#"
-                                @click.prevent="fillDemo('admin')"
+                            <Link
+                                href="/forgot-password"
                                 class="text-xs font-bold text-[#BE2388] hover:underline"
                             >
                                 Forgot password?
-                            </a>
+                            </Link>
                         </div>
 
                         <!-- Primary CTA Button (High Impact Magenta Gradient Pill) -->
@@ -178,52 +164,10 @@ const fillDemo = (role) => {
                         </div>
                     </form>
 
-                    <!-- Divider 'or' (Exact Reference from Image 2) -->
-                    <div class="relative my-6">
-                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-[#012B23]/15"></div>
-                        </div>
-                        <div class="relative flex justify-center text-xs">
-                            <span class="bg-[#FAEFDB] px-3 font-mono font-bold text-[#012B23]/50 uppercase text-[10px] tracking-wider">
-                                Atau Akses Cepat Akun Demo (UAS)
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Quick Demo Account Buttons for Code Ownership Demo -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <button
-                            type="button"
-                            @click="fillDemo('admin')"
-                            class="py-2.5 px-2 text-xs font-bold rounded-xl bg-white hover:bg-[#012B23] text-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/15 transition text-center shadow-xs cursor-pointer flex flex-col items-center gap-0.5 group"
-                        >
-                            <span class="font-extrabold">Admin</span>
-                            <span class="text-[9px] font-mono text-[#012B23]/50 group-hover:text-[#FAEFDB]/70">Full Access</span>
-                        </button>
-                        <button
-                            type="button"
-                            @click="fillDemo('operator')"
-                            class="py-2.5 px-2 text-xs font-bold rounded-xl bg-white hover:bg-[#012B23] text-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/15 transition text-center shadow-xs cursor-pointer flex flex-col items-center gap-0.5 group"
-                        >
-                            <span class="font-extrabold">Operator</span>
-                            <span class="text-[9px] font-mono text-[#012B23]/50 group-hover:text-[#FAEFDB]/70">Field Dispatch</span>
-                        </button>
-                        <button
-                            type="button"
-                            @click="fillDemo('customer')"
-                            class="py-2.5 px-2 text-xs font-bold rounded-xl bg-white hover:bg-[#012B23] text-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/15 transition text-center shadow-xs cursor-pointer flex flex-col items-center gap-0.5 group"
-                        >
-                            <span class="font-extrabold">Customer</span>
-                            <span class="text-[9px] font-mono text-[#012B23]/50 group-hover:text-[#FAEFDB]/70">Client View</span>
-                        </button>
-                    </div>
-
-                    <!-- Bottom Signup / Help Prompt -->
-                    <div class="mt-6 text-center text-xs text-[#012B23]/70 font-medium">
-                        Belum memiliki kredensial akun?
-                        <a href="mailto:support@cargotrace.app" class="font-bold text-[#BE2388] hover:underline">
-                            Hubungi Admin
-                        </a>
+                    <!-- Bottom Signup / Documentation Prompt -->
+                    <div class="mt-8 pt-6 border-t border-[#012B23]/15 text-center text-xs text-[#012B23] font-semibold space-y-1">
+                        <p>Kredensial akun uji coba dapat dilihat pada dokumen resmi <a href="https://github.com/newbie-ash/inventory_system_elektronik#8-default-demonstration-credentials" target="_blank" class="font-bold text-[#BE2388] hover:underline">README.md</a>.</p>
+                        <p class="text-[11px] text-[#0A3D32]">Membutuhkan bantuan akses? <a href="mailto:support@cargotrace.app" class="font-bold text-[#012B23] hover:underline">Hubungi Admin</a></p>
                     </div>
                 </div>
             </div>

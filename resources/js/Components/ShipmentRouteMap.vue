@@ -148,32 +148,52 @@ const initMap = () => {
 
         const isCurrentActive = idx === activeIdx && status !== 'DELIVERED' && status !== 'CANCELLED';
 
+        // Weather Overlay Badge floating atop pin
+        let weatherBadgeHtml = '';
+        if (wp.weather) {
+            const condition = (wp.weather.condition || '').toLowerCase();
+            const icon = condition.includes('rain') || condition.includes('hujan') ? '🌧️'
+                       : (condition.includes('cloud') || condition.includes('berawan') ? '⛅'
+                       : (condition.includes('wind') || condition.includes('angin') ? '💨' : '☀️'));
+            const temp = wp.weather.temperature !== undefined ? `${wp.weather.temperature}°C` : '';
+            weatherBadgeHtml = `
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#012B23] border border-[#FAEFDB]/40 text-[#FAEFDB] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
+                    <span>${icon}</span>
+                    <span>${temp}</span>
+                </div>
+            `;
+        }
+
         let iconHtml = '';
         if (isCurrentActive) {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-9 h-9">
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#67C7C6] opacity-75 animate-ping"></span>
-                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#13293D] text-[#67C7C6] border-2 border-[#67C7C6] shadow-[0_0_18px_#67C7C6]">
-                        <i class="bi bi-broadcast text-xs font-bold"></i>
+                <div class="relative flex items-center justify-center w-10 h-10">
+                    ${weatherBadgeHtml}
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#BE2388] opacity-75 animate-ping"></span>
+                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#012B23] text-[#FAEFDB] border-2 border-[#BE2388] shadow-[0_0_18px_#BE2388]">
+                        <i class="bi bi-broadcast text-xs font-bold text-amber-300"></i>
                     </div>
                 </div>
             `;
         } else if (wp.type === 'ORIGIN') {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-slate-950 font-bold shadow-[0_0_14px_#10b981] border-2 border-[#13293D]">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white font-bold shadow-[0_0_14px_#10b981] border-2 border-[#012B23]">
                     <i class="bi bi-geo-alt-fill text-xs"></i>
                 </div>
             `;
         } else if (wp.type === 'DESTINATION') {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-rose-500 text-white font-bold shadow-[0_0_14px_#f43f5e] border-2 border-[#13293D]">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-rose-600 text-white font-bold shadow-[0_0_14px_#f43f5e] border-2 border-[#012B23]">
                     <i class="bi bi-flag-fill text-xs"></i>
                 </div>
             `;
         } else {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-7 h-7 rounded-full bg-[#67C7C6] text-[#13293D] font-black font-mono shadow-[0_0_12px_#67C7C6] border-2 border-[#13293D]">
-                    <span class="text-[10px]">${wp.sequence || '•'}</span>
+                <div class="relative flex items-center justify-center w-7 h-7">
+                    ${weatherBadgeHtml}
+                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#012B23] text-[#FAEFDB] font-black font-mono shadow-[0_0_12px_#012B23] border-2 border-[#FAEFDB]">
+                        <span class="text-[10px]">${wp.sequence || '•'}</span>
+                    </div>
                 </div>
             `;
         }
@@ -284,6 +304,19 @@ const resetBounds = () => {
         }
     }
 };
+
+const focusCoordinate = (lat, lng, zoom = 8) => {
+    if (map && lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng)) {
+        map.flyTo([parseFloat(lat), parseFloat(lng)], zoom, {
+            duration: 1.2,
+        });
+    }
+};
+
+defineExpose({
+    resetBounds,
+    focusCoordinate,
+});
 
 onMounted(() => {
     nextTick(() => {
@@ -410,42 +443,6 @@ onUnmounted(() => {
         </div>
     </div>
 </template>
-
-<style>
-/* Leaflet Ocean Tint styling matching 3D Globe (#13293D ocean + #265D7A land) */
-.ocean-map-container .leaflet-container {
-    background: linear-gradient(180deg, #1A3A54 0%, #13293D 50%, #0C1B28 100%) !important;
-}
-.ocean-map-container .leaflet-tile-pane {
-    filter: brightness(0.9) sepia(1) hue-rotate(170deg) saturate(3.2);
-}
-
-/* Leaflet Dark Canvas styling overrides */
-.leaflet-popup-content-wrapper {
-    background: #13293D !important;
-    border: 1px solid rgba(167, 228, 219, 0.35) !important;
-    border-radius: 18px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
-    color: #F8FAFC !important;
-}
-.leaflet-popup-tip {
-    background: #13293D !important;
-    border: 1px solid rgba(167, 228, 219, 0.35) !important;
-}
-.custom-leaflet-pin {
-    background: transparent !important;
-    border: none !important;
-}
-.leaflet-bar a {
-    background-color: #13293D !important;
-    border-color: rgba(255, 255, 255, 0.2) !important;
-    color: #F8FAFC !important;
-}
-.leaflet-bar a:hover {
-    background-color: #265D7A !important;
-    color: #FFFFFF !important;
-}
-</style>
 
 <style>
 /* Leaflet Ocean Tint styling matching 3D Globe (#13293D ocean + #265D7A land) */

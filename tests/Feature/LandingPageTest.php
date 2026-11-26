@@ -244,6 +244,15 @@ class LandingPageTest extends TestCase
         $this->assertArrayHasKey('base_fee_usd', $data['breakdown']);
         $this->assertArrayHasKey('weight_cost_usd', $data['breakdown']);
         $this->assertArrayHasKey('distance_cost_usd', $data['breakdown']);
+
+        // GLEC Carbon metrics assertions
+        $this->assertArrayHasKey('carbon', $data);
+        $this->assertGreaterThan(0, $data['carbon']['emissions_kg']);
+        $this->assertEquals(0.015, $data['carbon']['factor_kg_tkm']);
+        $this->assertEquals(15, $data['carbon']['factor_g_tkm']);
+        $this->assertEquals('Efisiensi Maritim Tinggi', $data['carbon']['eco_rating']);
+        $this->assertGreaterThanOrEqual(1, $data['carbon']['trees_equivalent']);
+        $this->assertNotEmpty($data['carbon']['comparison_note']);
     }
 
     public function test_tariff_estimation_enforces_minimum_weight(): void

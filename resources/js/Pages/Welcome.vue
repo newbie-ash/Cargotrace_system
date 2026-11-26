@@ -3,10 +3,11 @@ import { ref, computed } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
 import NavbarPill from '@/Components/Landing/NavbarPill.vue';
 import HeroSection from '@/Components/Landing/HeroSection.vue';
+import MaritimeTicker from '@/Components/Landing/MaritimeTicker.vue';
 import FloatingUtilityWidget from '@/Components/Landing/FloatingUtilityWidget.vue';
 import AsymmetricBentoGrid from '@/Components/Landing/AsymmetricBentoGrid.vue';
 import FooterSection from '@/Components/Landing/FooterSection.vue';
-import FixieAssistantFab from '@/Components/Landing/FixieAssistantFab.vue';
+import DraggableAiCopilot from '@/Components/DraggableAiCopilot.vue';
 
 const props = defineProps({
     stats: {
@@ -65,6 +66,9 @@ const handleFixieTrack = (code) => {
         <!-- 2. Section 1: Hero Section + Subtle Cargo Silhouettes -->
         <HeroSection :locations="locations" @scroll-to-track="scrollToUtility('track')" />
 
+        <!-- 2b. Maritime Bottleneck Live Ticker Strip -->
+        <MaritimeTicker />
+
         <!-- 3. Section 2: Centered Tracking Command Bar & Key Stats Strip -->
         <FloatingUtilityWidget
             ref="utilityRef"
@@ -79,11 +83,7 @@ const handleFixieTrack = (code) => {
         <!-- 5. Section 5: Minimalist Single-Row Footer -->
         <FooterSection :auth-user="authUser" />
 
-        <!-- 6. AI Copilot Fixie Floating Action Button & Mascot (Auto-Collapses on Scroll) -->
-        <FixieAssistantFab
-            :sample-shipments="sampleShipments"
-            @trigger-track="handleFixieTrack"
-            @scroll-to-tab="scrollToUtility"
-        />
+        <!-- 6. Interactive Draggable AI Copilot Fixie (Google Gemini Powered) -->
+        <DraggableAiCopilot :sample-shipments="sampleShipments" />
     </div>
 </template>

@@ -11,6 +11,16 @@ class TariffEstimatorService
     public const USD_TO_IDR_RATE = 15800;
 
     /**
+     * GLEC (Global Logistics Emissions Council) framework standard emission factors
+     * in kg CO2 per metric tonne-kilometer (tkm).
+     */
+    public const GLEC_EMISSION_FACTORS = [
+        'SEA' => 0.015,     // Container vessel average (15 g CO2/tkm)
+        'AIR' => 0.500,     // Dedicated cargo freighter average (500 g CO2/tkm)
+        'LAND' => 0.095,    // Heavy-duty road freight truck average (95 g CO2/tkm)
+    ];
+
+    /**
      * Calculate Haversine distance in kilometers between two coordinates.
      */
     public function calculateDistanceKm(float $lat1, float $lng1, float $lat2, float $lng2): float
@@ -62,6 +72,25 @@ class TariffEstimatorService
         $transitHours = (int) ceil(($distanceKm / max(1, $tariff->avg_speed_kmh)) + $tariff->handling_hours);
         $transitDays = max(1, (int) ceil($transitHours / 24));
 
+        // Carbon Footprint Estimation (GLEC Framework standard)
+        $modeKey = strtoupper($tariff->transport_mode);
+        $emissionFactor = self::GLEC_EMISSION_FACTORS[$modeKey] ?? self::GLEC_EMISSION_FACTORS['SEA'];
+        $weightTonnes = $effectiveWeight / 1000.0;
+        $carbonEmissionsKg = round($distanceKm * $weightTonnes * $emissionFactor, 1);
+        $treesEquivalent = max(1, (int) round($carbonEmissionsKg / 21)); // 1 mature tree absorbs ~21 kg CO2/year
+
+        $ecoRating = match ($modeKey) {
+            'AIR' => 'High-Speed Express',
+            'LAND' => 'Standard Intermodal',
+            default => 'Efisiensi Maritim Tinggi',
+        };
+
+        $ecoComparison = match ($modeKey) {
+            'AIR' => 'Emisi kargo udara ~33x lipat lebih tinggi dari armada kapal laut.',
+            'LAND' => 'Emisi jalan raya ~6x lipat lebih tinggi dari armada kapal laut.',
+            default => 'Moda paling ramah lingkungan: hemat hingga 97% emisi karbon.',
+        };
+
         return [
             'service_name' => $tariff->service_name,
             'transport_mode' => $tariff->transport_mode,
@@ -90,6 +119,14 @@ class TariffEstimatorService
             ],
             'total_cost_usd' => $totalCostUsd,
             'total_cost_idr' => $totalCostIdr,
+            'carbon' => [
+                'emissions_kg' => $carbonEmissionsKg,
+                'factor_kg_tkm' => $emissionFactor,
+                'factor_g_tkm' => (int) ($emissionFactor * 1000),
+                'eco_rating' => $ecoRating,
+                'trees_equivalent' => $treesEquivalent,
+                'comparison_note' => $ecoComparison,
+            ],
         ];
     }
 }

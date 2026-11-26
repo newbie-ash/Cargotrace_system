@@ -108,7 +108,7 @@ onUnmounted(() => {
                         @click="closeAssistant"
                         type="button"
                         aria-label="Tutup Panel Fixie"
-                        class="w-7 h-7 rounded-full bg-[#001F18] hover:bg-[#BE2388]/30 border border-[#FAEFDB]/15 flex items-center justify-center text-[#FAEFDB]/80 hover:text-white transition cursor-pointer"
+                        class="w-9 h-9 rounded-full bg-[#001F18] hover:bg-[#BE2388]/40 border border-[#FAEFDB]/20 flex items-center justify-center text-[#FAEFDB]/80 hover:text-white transition cursor-pointer shrink-0"
                     >
                         <i class="bi bi-x-lg text-xs" aria-hidden="true"></i>
                     </button>
@@ -122,19 +122,19 @@ onUnmounted(() => {
 
                     <div class="flex items-center gap-2">
                         <div class="relative flex-1">
-                            <i class="bi bi-search absolute left-3 top-2.5 text-[#FAEFDB]/50" aria-hidden="true"></i>
+                            <i class="bi bi-search absolute left-3 top-3.5 text-[#FAEFDB]/50 text-xs" aria-hidden="true"></i>
                             <input
                                 v-model="quickSearchCode"
                                 type="text"
                                 placeholder="Contoh: TRK-2026-0001"
-                                class="w-full h-9 pl-8 pr-3 bg-[#01241D] border border-[#FAEFDB]/20 rounded-xl text-xs font-mono text-[#FAEFDB] placeholder-[#FAEFDB]/40 focus:outline-none focus:border-[#BE2388]"
+                                class="w-full h-11 pl-8 pr-3 bg-[#01241D] border border-[#FAEFDB]/20 rounded-xl text-xs font-mono text-[#FAEFDB] placeholder-[#FAEFDB]/40 focus:outline-none focus:border-[#BE2388] shadow-xs"
                                 @keyup.enter="handleQuickTrack(quickSearchCode)"
                             />
                         </div>
                         <button
                             type="button"
                             @click="handleQuickTrack(quickSearchCode)"
-                            class="h-9 px-3.5 rounded-xl bg-[#BE2388] hover:bg-[#D42B8A] text-white font-bold font-mono transition cursor-pointer"
+                            class="h-11 px-4 min-w-[64px] rounded-xl bg-[#BE2388] hover:bg-[#D42B8A] text-white font-bold font-mono transition cursor-pointer flex items-center justify-center shadow-xs"
                         >
                             Cari
                         </button>
@@ -146,31 +146,31 @@ onUnmounted(() => {
                     <div class="text-[10px] uppercase font-mono tracking-wider text-[#FAEFDB]/70 font-bold">
                         Pilihan Cepat
                     </div>
-                    <div class="flex flex-wrap gap-1.5">
+                    <div class="flex flex-wrap gap-2">
                         <button
                             v-for="sample in sampleShipments"
                             :key="sample"
                             type="button"
                             @click="handleQuickTrack(sample)"
-                            class="px-2.5 py-1 rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#FAEFDB] hover:text-white border border-[#FAEFDB]/20 text-[11px] font-mono font-bold transition cursor-pointer"
+                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#FAEFDB] hover:text-white border border-[#FAEFDB]/20 text-[11px] font-mono font-bold transition cursor-pointer flex items-center"
                         >
-                            <i class="bi bi-box-seam mr-1 text-[#FAEFDB]/60" aria-hidden="true"></i>{{ sample }}
+                            <i class="bi bi-box-seam mr-1.5 text-[#FAEFDB]/60" aria-hidden="true"></i>{{ sample }}
                         </button>
 
                         <button
                             type="button"
                             @click="handleTabAction('tariff')"
-                            class="px-2.5 py-1 rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#FAEFDB] hover:text-white border border-[#FAEFDB]/20 text-[11px] font-semibold transition cursor-pointer"
+                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#FAEFDB] hover:text-white border border-[#FAEFDB]/20 text-[11px] font-semibold transition cursor-pointer flex items-center"
                         >
-                            <i class="bi bi-calculator mr-1" aria-hidden="true"></i>Kalkulator Tarif
+                            <i class="bi bi-calculator mr-1.5" aria-hidden="true"></i>Kalkulator Tarif
                         </button>
 
                         <button
                             type="button"
                             @click="handleTabAction('hubs')"
-                            class="px-2.5 py-1 rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#FAEFDB] hover:text-white border border-[#FAEFDB]/20 text-[11px] font-semibold transition cursor-pointer"
+                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#FAEFDB] hover:text-white border border-[#FAEFDB]/20 text-[11px] font-semibold transition cursor-pointer flex items-center"
                         >
-                            <i class="bi bi-geo-alt mr-1" aria-hidden="true"></i>Jaringan Pelabuhan
+                            <i class="bi bi-geo-alt mr-1.5" aria-hidden="true"></i>Jaringan Pelabuhan
                         </button>
                     </div>
                 </div>

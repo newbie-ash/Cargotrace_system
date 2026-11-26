@@ -41,9 +41,9 @@ const toastConfig = computed(() => {
             return {
                 label: 'INFO TELEMETRI',
                 icon: 'bi-info-circle-fill',
-                badgeBg: 'bg-[#67C7C6]/20 text-[#13293D] border-[#67C7C6]/40',
-                iconColor: 'text-[#265D7A]',
-                barColor: 'bg-[#67C7C6]',
+                badgeBg: 'bg-[#BE2388]/20 text-[#012B23] border-[#BE2388]/40',
+                iconColor: 'text-[#0A3D32]',
+                barColor: 'bg-[#BE2388]',
                 glow: 'rgba(103, 199, 198, 0.35)',
             };
         case 'success':
@@ -148,7 +148,7 @@ onUnmounted(() => {
 
 <template>
     <div
-        class="fixed top-4 inset-x-0 z-[60] flex justify-center px-4 pointer-events-none select-none"
+        class="fixed top-20 inset-x-0 z-[70] flex justify-center px-4 pointer-events-none select-none"
         aria-live="polite"
     >
         <Transition
@@ -193,7 +193,7 @@ onUnmounted(() => {
                         <span :class="['shrink-0 px-2 py-0.5 rounded-full border text-[9px] font-mono font-bold tracking-wider uppercase', toastConfig.badgeBg]">
                             {{ toastConfig.label }}
                         </span>
-                        <p class="text-xs font-semibold text-[#13293D] truncate max-w-[200px] sm:max-w-xs">
+                        <p class="text-xs font-semibold text-[#012B23] truncate max-w-[200px] sm:max-w-xs">
                             {{ currentToast.message }}
                         </p>
                     </div>
@@ -203,7 +203,7 @@ onUnmounted(() => {
                 <button
                     type="button"
                     @click="dismiss"
-                    class="shrink-0 p-1 rounded-full text-[#265D7A] hover:text-[#13293D] hover:bg-black/5 transition cursor-pointer"
+                    class="shrink-0 p-1 rounded-full text-[#0A3D32] hover:text-[#012B23] hover:bg-black/5 transition cursor-pointer"
                     title="Tutup Notifikasi"
                     aria-label="Tutup Notifikasi"
                 >

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\AiCopilotController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\CarrierController;
@@ -9,6 +11,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ShipmentController;
+use App\Http\Controllers\ShipmentExceptionController;
 use App\Http\Controllers\TrackingEventController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/track-public', [LandingController::class, 'trackPublic'])->middleware('throttle:30,1')->name('public.track');
 Route::get('/estimate-tariff', [LandingController::class, 'estimateTariff'])->middleware('throttle:30,1')->name('public.estimate');
+Route::post('/copilot/query', [AiCopilotController::class, 'query'])->middleware('throttle:60,1')->name('copilot.query');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -53,7 +57,9 @@ Route::middleware('auth')->group(function () {
 
     // Shipments: Common visibility (index & show) with controller-level customer isolation
     Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipments.index');
+    Route::get('/shipments/export', [ShipmentController::class, 'export'])->name('shipments.export');
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show')->whereNumber('shipment');
+    Route::get('/shipments/{shipment}/export-manifest', [ShipmentController::class, 'exportManifest'])->name('shipments.export_manifest')->whereNumber('shipment');
 
     // Centralized e-Bill of Lading Documents Hub
     Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
@@ -70,6 +76,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/shipments/{shipment}', [ShipmentController::class, 'update'])->name('shipments.update')->whereNumber('shipment');
         Route::post('/shipments/{shipment}/transition', [ShipmentController::class, 'transition'])->name('shipments.transition')->whereNumber('shipment');
         Route::post('/shipments/{shipment}/tracking', [TrackingEventController::class, 'store'])->name('shipments.tracking.store')->whereNumber('shipment');
+        Route::post('/shipments/{shipment}/simulate-checkpoint', [TrackingEventController::class, 'simulate'])->name('shipments.simulate_checkpoint')->whereNumber('shipment');
+        Route::post('/exceptions/{exception}/resolve', [ShipmentExceptionController::class, 'resolve'])->name('exceptions.resolve')->whereNumber('exception');
     });
 
     // Shipments: Deletion exclusively for Admin
@@ -87,8 +95,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/locations/{location}', [LocationController::class, 'show'])->name('locations.show')->whereNumber('location');
     });
 
-    // Master Data: Mutations restricted exclusively to Admin
+    // Master Data & Audit Logs: Mutations restricted exclusively to Admin
     Route::middleware('role:admin')->group(function () {
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit_logs.index');
         Route::resource('carriers', CarrierController::class)->except(['index', 'show']);
         Route::resource('locations', LocationController::class)->except(['index', 'show']);
         Route::resource('users', UserController::class);

@@ -18,7 +18,7 @@ defineEmits(['scrollToTrack']);
 <template>
     <section
         aria-label="Hero Section Delixie"
-        class="relative min-h-[88vh] lg:min-h-[92vh] overflow-hidden bg-[#012B23] text-[#FAEFDB] pt-32 pb-20 sm:pb-24 px-6 sm:px-12 lg:px-16 flex flex-col justify-center"
+        class="relative min-h-[85vh] lg:min-h-[92vh] overflow-hidden bg-[#012B23] text-[#FAEFDB] pt-28 sm:pt-32 pb-14 sm:pb-24 px-4 sm:px-12 lg:px-16 flex flex-col justify-center"
     >
         <!-- Background Layer: 4K Cargo Silhouette with Liquid Glass Diffusion -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
@@ -99,12 +99,6 @@ defineEmits(['scrollToTrack']);
         <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center relative z-10">
             <!-- Kolom Kiri: Editorial Typography & High-Impact CTA -->
             <div class="lg:col-span-7 flex flex-col justify-center space-y-7">
-                <!-- Status Kicker Pill -->
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#001F18]/85 border border-[#FAEFDB]/18 text-xs font-mono font-bold text-[#FAEFDB] w-fit shadow-xs backdrop-blur-md">
-                    <span class="w-2 h-2 rounded-full bg-[#BE2388] animate-pulse"></span>
-                    <span>VISIBILITAS LOGISTIK GLOBAL</span>
-                </div>
-
                 <!-- Massive Editorial Headline -->
                 <h1 class="text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-tight leading-[1.08] text-[#FAEFDB] drop-shadow-md">
                     End-to-End
@@ -123,7 +117,7 @@ defineEmits(['scrollToTrack']);
                     <button
                         type="button"
                         @click="$emit('scrollToTrack')"
-                        class="px-8 py-4 rounded-full bg-gradient-to-r from-[#BE2388] via-[#C82A8F] to-[#D42B8A] hover:brightness-110 text-white font-extrabold text-sm sm:text-base transition-all duration-300 shadow-[0_12px_32px_rgba(190,35,136,0.40)] hover:-translate-y-0.5 flex items-center gap-2.5 group cursor-pointer"
+                        class="w-full sm:w-auto px-8 py-4 min-h-[48px] rounded-full bg-gradient-to-r from-[#BE2388] via-[#C82A8F] to-[#D42B8A] hover:brightness-110 text-white font-extrabold text-sm sm:text-base transition-all duration-300 shadow-[0_12px_32px_rgba(190,35,136,0.40)] hover:-translate-y-0.5 flex items-center justify-center gap-2.5 group cursor-pointer"
                     >
                         <span>Lacak Kargo Sekarang</span>
                         <i class="bi bi-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
@@ -132,7 +126,7 @@ defineEmits(['scrollToTrack']);
             </div>
 
             <!-- Kolom Kanan: Interactive 3D Globe & Minimalist Telemetry Overlay -->
-            <div class="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[420px]">
+            <div class="lg:col-span-5 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[420px]">
                 <div class="relative w-full max-w-md">
                     <!-- 3D Globe -->
                     <div class="relative flex items-center justify-center opacity-95 hover:opacity-100 transition-opacity">
@@ -140,7 +134,7 @@ defineEmits(['scrollToTrack']);
                     </div>
 
                     <!-- Floating Frosted Glass Telemetry Card -->
-                    <div class="relative z-20 mt-4 sm:mt-0 sm:absolute -bottom-2 right-0 sm:right-2 backdrop-blur-2xl bg-[#012B23]/85 border border-[#FAEFDB]/20 rounded-2xl p-4 sm:p-5 shadow-[0_18px_40px_rgba(0,0,0,0.50)] max-w-xs mx-auto transition-transform duration-300 hover:-translate-y-1">
+                    <div class="relative z-20 mt-2 sm:mt-0 sm:absolute -bottom-2 right-0 sm:right-2 backdrop-blur-2xl bg-[#012B23]/90 border border-[#FAEFDB]/25 rounded-2xl p-4 sm:p-5 shadow-[0_18px_40px_rgba(0,0,0,0.50)] w-full max-w-xs mx-auto transition-transform duration-300 hover:-translate-y-1">
                         <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[#FAEFDB]/15">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
@@ -152,11 +146,11 @@ defineEmits(['scrollToTrack']);
                         </div>
                         <div class="mt-2.5 flex items-center justify-between text-xs">
                             <div>
-                                <span class="text-[10px] text-[#FAEFDB]/65 font-mono font-semibold block">KORIDOR MARITIM</span>
+                                <span class="text-[10px] text-[#FAEFDB]/70 font-mono font-semibold block">KORIDOR MARITIM</span>
                                 <strong class="font-mono text-[#FAEFDB] text-xs">IDJKT &rarr; NLRTM</strong>
                             </div>
                             <div class="text-right">
-                                <span class="text-[10px] text-[#FAEFDB]/65 font-mono font-semibold block">STATUS</span>
+                                <span class="text-[10px] text-[#FAEFDB]/70 font-mono font-semibold block">STATUS</span>
                                 <span class="text-xs font-mono font-bold text-emerald-400">On Schedule</span>
                             </div>
                         </div>

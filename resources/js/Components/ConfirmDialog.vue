@@ -52,10 +52,10 @@ const config = computed(() => {
         case 'info':
             return {
                 icon: 'bi-info-circle-fill',
-                iconColor: 'text-[#265D7A]',
-                haloBg: 'bg-[#67C7C6]/25',
-                btnBg: 'bg-[#265D7A] hover:bg-[#13293D] text-white shadow-[#13293D]/20',
-                badgeBg: 'bg-[#EAF6F4] text-[#13293D] border-[#265D7A]/25',
+                iconColor: 'text-[#0A3D32]',
+                haloBg: 'bg-[#BE2388]/25',
+                btnBg: 'bg-[#0A3D32] hover:bg-[#012B23] text-white shadow-[#012B23]/20',
+                badgeBg: 'bg-[#EAF6F4] text-[#012B23] border-[#0A3D32]/25',
             };
         case 'danger':
         default:
@@ -82,11 +82,11 @@ const config = computed(() => {
             </div>
 
             <!-- Title & Message -->
-            <h3 class="text-base sm:text-lg font-bold text-[#13293D] tracking-tight">
+            <h3 class="text-base sm:text-lg font-bold text-[#012B23] tracking-tight">
                 {{ title }}
             </h3>
 
-            <p class="text-xs text-[#265D7A] mt-1.5 leading-relaxed max-w-sm">
+            <p class="text-xs text-[#0A3D32] mt-1.5 leading-relaxed max-w-sm">
                 {{ message }}
             </p>
 
@@ -101,7 +101,7 @@ const config = computed(() => {
                     type="button"
                     @click="emit('close')"
                     :disabled="loading"
-                    class="px-5 py-2 rounded-full border border-[#265D7A]/20 bg-white/85 hover:bg-white text-xs font-semibold text-[#13293D] transition cursor-pointer disabled:opacity-60"
+                    class="px-5 py-2 rounded-full border border-[#0A3D32]/20 bg-white/85 hover:bg-white text-xs font-semibold text-[#012B23] transition cursor-pointer disabled:opacity-60"
                 >
                     {{ cancelText }}
                 </button>
