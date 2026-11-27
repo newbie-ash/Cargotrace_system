@@ -27,6 +27,7 @@ RUN apk update && apk add --no-cache \
     libzip-dev \
     icu-dev \
     oniguruma-dev \
+    libxml2-dev \
     shadow
 
 # Configure and install PHP extensions
@@ -45,18 +46,14 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Install Composer dependencies first (cached layer)
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist
-
 # Copy application files
 COPY . .
 
 # Copy compiled frontend assets from Stage 1
 COPY --from=frontend /app/public/build ./public/build
 
-# Finish Composer autoloader optimization
-RUN composer dump-autoload --optimize --no-dev --classmap-authoritative
+# Install Composer production dependencies & optimize autoloader
+RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --ignore-platform-reqs
 
 # Copy Docker configurations
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
