@@ -295,4 +295,24 @@ class LandingPageTest extends TestCase
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['transport_mode']);
     }
+
+    public function test_maintenance_page_renders_successfully(): void
+    {
+        $response = $this->get('/maintenance');
+
+        $response->assertStatus(200);
+    }
+
+    public function test_maintenance_mode_redirects_visitors_when_enabled(): void
+    {
+        config(['app.maintenance_enabled' => true]);
+
+        $response = $this->get('/');
+        $response->assertRedirect('/maintenance');
+
+        // API receives 503 JSON
+        $apiResponse = $this->getJson('/api/public-stats');
+        $apiResponse->assertStatus(503)
+            ->assertJson(['status' => 'maintenance']);
+    }
 }

@@ -146,7 +146,7 @@ onUnmounted(() => {
                         href="/login"
                         class="rounded-full bg-gradient-to-r from-[#BE2388] to-[#D42B8A] hover:brightness-110 text-white font-bold transition-all duration-200 inline-flex items-center gap-2 px-5 py-2 text-xs shadow-md shadow-[#BE2388]/30 cursor-pointer"
                     >
-                        <span>Masuk Portal</span>
+                        <span>Join Member</span>
                         <i class="bi bi-arrow-up-right text-[10px]" aria-hidden="true"></i>
                     </Link>
                 </div>

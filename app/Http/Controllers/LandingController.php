@@ -20,6 +20,14 @@ class LandingController extends Controller
     ) {}
 
     /**
+     * Render the scheduled maintenance page.
+     */
+    public function maintenance(): Response
+    {
+        return Inertia::render('Maintenance');
+    }
+
+    /**
      * Render the public CargoTrace landing page with live database statistics.
      */
     public function index(): Response

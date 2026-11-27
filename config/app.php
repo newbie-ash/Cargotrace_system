@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'maintenance_enabled' => env('APP_MAINTENANCE', false),
+
 ];

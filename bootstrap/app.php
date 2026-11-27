@@ -16,10 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Trust all proxies for Cloudflare Tunnel / reverse proxies (enables HTTPS detection)
         $middleware->trustProxies(at: '*');
 
-        // Global Security Middlewares (XSS defense & OWASP security headers)
+        // Global Security & Maintenance Middlewares
         $middleware->append([
             \App\Http\Middleware\SecurityHeadersMiddleware::class,
             \App\Http\Middleware\SanitizeInputMiddleware::class,
+            \App\Http\Middleware\CheckMaintenanceMode::class,
         ]);
 
         $middleware->web(append: [

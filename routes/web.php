@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Route;
 | Public & Authentication Routes
 |--------------------------------------------------------------------------
 */
+Route::get('/maintenance', [LandingController::class, 'maintenance'])->name('maintenance');
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/track-public', [LandingController::class, 'trackPublic'])->middleware('throttle:30,1')->name('public.track');
 Route::get('/estimate-tariff', [LandingController::class, 'estimateTariff'])->middleware('throttle:30,1')->name('public.estimate');
