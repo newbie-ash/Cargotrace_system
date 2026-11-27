@@ -74,27 +74,27 @@ onUnmounted(() => {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Panel Asisten Fixie"
-                class="mb-3 w-[92vw] sm:w-96 rounded-3xl bg-[#02332A]/95 backdrop-blur-2xl border border-slate-200 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.55)] text-[#1D1D1F] text-xs relative overflow-hidden"
+                class="mb-3 w-[92vw] sm:w-96 rounded-3xl bg-[#02332A]/95 backdrop-blur-2xl border border-[#B8D0DE]/18 p-5 shadow-xl text-[#F0F5F7] text-xs relative overflow-hidden"
             >
                 <!-- Header with Mascot Avatar & Close -->
-                <div class="flex items-center justify-between pb-3 border-b border-slate-200 relative z-10">
+                <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/18 relative z-10">
                     <div class="flex items-center gap-3">
                         <!-- Fixie Mascot SVG Avatar -->
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#012B23] to-[#BE2388] p-1 flex items-center justify-center shadow-lg shadow-[#BE2388]/20 shrink-0">
+                        <div class="w-12 h-12 rounded-2xl bg-[#7394AC] p-1 flex items-center justify-center shadow-lg shadow-sm shrink-0">
                             <svg viewBox="0 0 48 48" class="w-10 h-10 select-none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="24" cy="24" r="18" fill="#012B23" stroke="#BE2388" stroke-width="2" />
-                                <line x1="24" y1="6" x2="24" y2="1" stroke="#FAEFDB" stroke-width="2" stroke-linecap="round" />
-                                <circle cx="24" cy="1" r="2.5" fill="#BE2388" />
-                                <rect x="14" y="18" width="20" height="9" rx="4.5" fill="#0A3D32" />
+                                <circle cx="24" cy="24" r="18" fill="#101820" stroke="#7394AC" stroke-width="2" />
+                                <line x1="24" y1="6" x2="24" y2="1" stroke="#B8D0DE" stroke-width="2" stroke-linecap="round" />
+                                <circle cx="24" cy="1" r="2.5" fill="#7394AC" />
+                                <rect x="14" y="18" width="20" height="9" rx="4.5" fill="#354B60" />
                                 <circle cx="19" cy="22.5" r="2" fill="#FFFFFF" />
                                 <circle cx="29" cy="22.5" r="2" fill="#FFFFFF" />
-                                <path d="M 20 32 Q 24 35 28 32" fill="none" stroke="#FAEFDB" stroke-width="1.8" stroke-linecap="round" />
+                                <path d="M 20 32 Q 24 35 28 32" fill="none" stroke="#B8D0DE" stroke-width="1.8" stroke-linecap="round" />
                             </svg>
                         </div>
                         <div>
                             <div class="flex items-center gap-1.5">
-                                <span class="font-bold text-sm text-[#1D1D1F]">Fixie</span>
-                                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white text-[9px] font-mono font-bold uppercase">
+                                <span class="font-bold text-sm text-[#F0F5F7]">Fixie</span>
+                                <span class="px-2 py-0.5 rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-white text-[9px] font-mono font-bold uppercase">
                                     Asisten Resi
                                 </span>
                             </div>
@@ -108,7 +108,7 @@ onUnmounted(() => {
                         @click="closeAssistant"
                         type="button"
                         aria-label="Tutup Panel Fixie"
-                        class="w-9 h-9 rounded-full bg-[#001F18] hover:bg-[#BE2388]/40 border border-slate-200 flex items-center justify-center text-[#1D1D1F]/80 hover:text-white transition cursor-pointer shrink-0"
+                        class="w-9 h-9 rounded-full bg-[#001F18] hover:bg-[#7394AC]/40 border border-[#B8D0DE]/18 flex items-center justify-center text-[#F0F5F7]/80 hover:text-white transition cursor-pointer shrink-0"
                     >
                         <i class="bi bi-x-lg text-xs" aria-hidden="true"></i>
                     </button>
@@ -116,25 +116,25 @@ onUnmounted(() => {
 
                 <!-- Fixie Interactive Body -->
                 <div class="pt-4 space-y-3 relative z-10">
-                    <p class="text-xs text-[#1D1D1F]/85 leading-relaxed">
+                    <p class="text-xs text-[#F0F5F7]/85 leading-relaxed">
                         Halo! Saya <strong>Fixie</strong>, asisten navigasi logistik kargo Delixie. Ketik nomor resi atau pilih opsi cepat berikut:
                     </p>
 
                     <div class="flex items-center gap-2">
                         <div class="relative flex-1">
-                            <i class="bi bi-search absolute left-3 top-3.5 text-[#1D1D1F]/50 text-xs" aria-hidden="true"></i>
+                            <i class="bi bi-search absolute left-3 top-3.5 text-[#F0F5F7]/50 text-xs" aria-hidden="true"></i>
                             <input
                                 v-model="quickSearchCode"
                                 type="text"
                                 placeholder="Contoh: TRK-2026-0001"
-                                class="w-full h-11 pl-8 pr-3 bg-[#01241D] border border-slate-200 rounded-xl text-xs font-mono text-[#1D1D1F] placeholder-[#FAEFDB]/40 focus:outline-none focus:border-[#BE2388] shadow-xs"
+                                class="w-full h-11 pl-8 pr-3 bg-[#01241D] border border-[#B8D0DE]/18 rounded-xl text-xs font-mono text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:border-[#7394AC] shadow-xs"
                                 @keyup.enter="handleQuickTrack(quickSearchCode)"
                             />
                         </div>
                         <button
                             type="button"
                             @click="handleQuickTrack(quickSearchCode)"
-                            class="h-11 px-4 min-w-[64px] rounded-xl bg-[#BE2388] hover:bg-[#D42B8A] text-white font-bold font-mono transition cursor-pointer flex items-center justify-center shadow-xs"
+                            class="h-11 px-4 min-w-[64px] rounded-xl bg-[#7394AC] hover:bg-[#5C7D95] text-white font-bold font-mono transition cursor-pointer flex items-center justify-center shadow-xs"
                         >
                             Cari
                         </button>
@@ -142,8 +142,8 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Quick Action Buttons -->
-                <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
-                    <div class="text-[10px] uppercase font-mono tracking-wider text-[#1D1D1F]/70 font-bold">
+                <div class="mt-3 pt-3 border-t border-[#B8D0DE]/18 space-y-2">
+                    <div class="text-[10px] uppercase font-mono tracking-wider text-[#F0F5F7]/70 font-bold">
                         Pilihan Cepat
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -152,15 +152,15 @@ onUnmounted(() => {
                             :key="sample"
                             type="button"
                             @click="handleQuickTrack(sample)"
-                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#1D1D1F] hover:text-white border border-slate-200 text-[11px] font-mono font-bold transition cursor-pointer flex items-center"
+                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#7394AC] text-[#F0F5F7] hover:text-white border border-[#B8D0DE]/18 text-[11px] font-mono font-bold transition cursor-pointer flex items-center"
                         >
-                            <i class="bi bi-box-seam mr-1.5 text-[#1D1D1F]/60" aria-hidden="true"></i>{{ sample }}
+                            <i class="bi bi-box-seam mr-1.5 text-[#F0F5F7]/60" aria-hidden="true"></i>{{ sample }}
                         </button>
 
                         <button
                             type="button"
                             @click="handleTabAction('tariff')"
-                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#1D1D1F] hover:text-white border border-slate-200 text-[11px] font-semibold transition cursor-pointer flex items-center"
+                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#7394AC] text-[#F0F5F7] hover:text-white border border-[#B8D0DE]/18 text-[11px] font-semibold transition cursor-pointer flex items-center"
                         >
                             <i class="bi bi-calculator mr-1.5" aria-hidden="true"></i>Kalkulator Tarif
                         </button>
@@ -168,7 +168,7 @@ onUnmounted(() => {
                         <button
                             type="button"
                             @click="handleTabAction('hubs')"
-                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#BE2388] text-[#1D1D1F] hover:text-white border border-slate-200 text-[11px] font-semibold transition cursor-pointer flex items-center"
+                            class="px-3 py-1.5 min-h-[36px] rounded-lg bg-[#001F18] hover:bg-[#7394AC] text-[#F0F5F7] hover:text-white border border-[#B8D0DE]/18 text-[11px] font-semibold transition cursor-pointer flex items-center"
                         >
                             <i class="bi bi-geo-alt mr-1.5" aria-hidden="true"></i>Jaringan Pelabuhan
                         </button>
@@ -190,15 +190,15 @@ onUnmounted(() => {
             >
                 <div
                     v-if="showTooltip && !isOpen"
-                    class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-[#02332A]/85 backdrop-blur-2xl border border-[#FAEFDB]/25 text-[#1D1D1F] font-medium text-xs shadow-lg shadow-black/30"
+                    class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-[#02332A]/85 backdrop-blur-2xl border border-[#B8D0DE]/20/25 text-[#F0F5F7] font-medium text-xs shadow-lg shadow-black/30"
                 >
-                    <span class="w-2 h-2 rounded-full bg-[#BE2388]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#7394AC]"></span>
                     <span>Fixie standby. Sini kubantu lacak resimu.</span>
                     <button
                         @click="showTooltip = false"
                         type="button"
                         aria-label="Tutup Tooltip"
-                        class="text-[#1D1D1F]/60 hover:text-white transition ml-1 cursor-pointer"
+                        class="text-[#F0F5F7]/60 hover:text-white transition ml-1 cursor-pointer"
                     >
                         <i class="bi bi-x" aria-hidden="true"></i>
                     </button>
@@ -210,8 +210,8 @@ onUnmounted(() => {
                 @click="toggleAssistant"
                 type="button"
                 aria-label="Buka Asisten AI Fixie"
-                class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-[#1D1D1F] to-[#2D2D2F] hover:brightness-110 border border-[#FAEFDB]/30 text-white flex items-center justify-center shadow-[0_12px_30px_rgba(190,35,136,0.45)] transition-all duration-300 hover:scale-105 cursor-pointer group"
-                :class="{ 'ring-2 ring-[#FAEFDB]': isOpen }"
+                class="relative w-14 h-14 rounded-full bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 border border-[#B8D0DE]/20/30 text-white flex items-center justify-center shadow-[0_12px_30px_rgba(190,35,136,0.45)] transition-all duration-300 hover:scale-105 cursor-pointer group"
+                :class="{ 'ring-2 ring-[#354B60]': isOpen }"
             >
                 <i v-if="isOpen" class="bi bi-chevron-down text-xl" aria-hidden="true"></i>
                 <svg v-else viewBox="0 0 24 24" class="w-7 h-7 fill-white group-hover:scale-105 transition-transform" xmlns="http://www.w3.org/2000/svg">

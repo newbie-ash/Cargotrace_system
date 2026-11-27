@@ -55,7 +55,7 @@ const normalizedMode = computed(() => {
                 decoding="async"
             />
             <!-- Subtle Runway Shadow -->
-            <div class="w-3/4 h-1.5 bg-gradient-to-r from-transparent via-[#012B23]/20 to-transparent rounded-full blur-[1px] -mt-1 pointer-events-none"></div>
+            <div class="w-3/4 h-1.5 bg-gradient-to-r from-transparent via-[#101820]/40 to-transparent rounded-full blur-[1px] -mt-1 pointer-events-none"></div>
         </div>
 
         <!-- ========================================================================= -->
@@ -70,10 +70,10 @@ const normalizedMode = computed(() => {
         >
             <defs>
                 <linearGradient id="truckShadow3D" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#012B23" stop-opacity="0" />
-                    <stop offset="25%" stop-color="#012B23" stop-opacity="0.3" />
-                    <stop offset="75%" stop-color="#012B23" stop-opacity="0.3" />
-                    <stop offset="100%" stop-color="#012B23" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#101820" stop-opacity="0" />
+                    <stop offset="25%" stop-color="#101820" stop-opacity="0.3" />
+                    <stop offset="75%" stop-color="#101820" stop-opacity="0.3" />
+                    <stop offset="100%" stop-color="#101820" stop-opacity="0" />
                 </linearGradient>
 
                 <!-- Cab Gradients -->
@@ -103,8 +103,8 @@ const normalizedMode = computed(() => {
                     <stop offset="100%" stop-color="#0E4438" />
                 </linearGradient>
                 <linearGradient id="cntSide" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#0A3D32" />
-                    <stop offset="70%" stop-color="#012B23" />
+                    <stop offset="0%" stop-color="#354B60" />
+                    <stop offset="70%" stop-color="#101820" />
                     <stop offset="100%" stop-color="#001813" />
                 </linearGradient>
                 <linearGradient id="cntRear" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -180,7 +180,7 @@ const normalizedMode = computed(() => {
             <line x1="400" y1="145" x2="375" y2="156" stroke="#0E4438" stroke-width="1.5" />
 
             <!-- 3D Container Side Flank (Corrugated Panel) -->
-            <polygon points="60,215 380,265 380,155 60,105" fill="url(#cntSide)" stroke="#012B23" stroke-width="1.5" />
+            <polygon points="60,215 380,265 380,155 60,105" fill="url(#cntSide)" stroke="#354B60" stroke-width="1.5" />
 
             <!-- Vertical Corrugation Ribs -->
             <g stroke="#001813" stroke-width="2" opacity="0.7">
@@ -199,18 +199,18 @@ const normalizedMode = computed(() => {
             </g>
 
             <!-- Container Corner Castings & Badges -->
-            <polygon points="57,104 68,102 68,114 57,116" fill="#BE2388" />
-            <polygon points="372,154 383,152 383,164 372,166" fill="#BE2388" />
-            <polygon points="57,204 68,202 68,217 57,217" fill="#BE2388" />
-            <polygon points="372,254 383,252 383,267 372,267" fill="#BE2388" />
+            <polygon points="57,104 68,102 68,114 57,116" fill="#7394AC" />
+            <polygon points="372,154 383,152 383,164 372,166" fill="#7394AC" />
+            <polygon points="57,204 68,202 68,217 57,217" fill="#7394AC" />
+            <polygon points="372,254 383,252 383,267 372,267" fill="#7394AC" />
 
             <!-- Container Identity Typography & Logo -->
-            <text x="110" y="155" fill="#FAEFDB" font-family="system-ui, sans-serif" font-size="16" font-weight="900" letter-spacing="3" transform="rotate(9, 110, 155)">DELIXIE LOGISTICS</text>
-            <text x="115" y="172" fill="#BE2388" font-family="monospace" font-size="10" font-weight="bold" letter-spacing="1" transform="rotate(9, 115, 172)">DLXU-984210-4 • 45G1 HC</text>
+            <text x="110" y="155" fill="#F0F5F7" font-family="system-ui, sans-serif" font-size="16" font-weight="900" letter-spacing="3" transform="rotate(9, 110, 155)">DELIXIE LOGISTICS</text>
+            <text x="115" y="172" fill="#7394AC" font-family="monospace" font-size="10" font-weight="bold" letter-spacing="1" transform="rotate(9, 115, 172)">DLXU-984210-4 • 45G1 HC</text>
 
             <!-- GLEC Standard Eco Badge -->
             <polygon points="325,178 355,183 355,200 325,195" fill="#165B4C" />
-            <text x="330" y="192" fill="#FAEFDB" font-family="system-ui, sans-serif" font-size="8" font-weight="bold" transform="rotate(9, 330, 192)">GLEC CO₂</text>
+            <text x="330" y="192" fill="#F0F5F7" font-family="system-ui, sans-serif" font-size="8" font-weight="bold" transform="rotate(9, 330, 192)">GLEC CO₂</text>
 
             <!-- ===================== 3. HEAVY 3D CAB-OVER PRIME MOVER ===================== -->
             <polygon points="390,230 430,236 425,242 385,236" fill="#0F172A" />
@@ -244,7 +244,7 @@ const normalizedMode = computed(() => {
             <line x1="492" y1="195" x2="544" y2="215" stroke="#94A3B8" stroke-width="2" />
             <line x1="492" y1="203" x2="544" y2="223" stroke="#94A3B8" stroke-width="2" />
             <line x1="492" y1="211" x2="544" y2="231" stroke="#94A3B8" stroke-width="2" />
-            <circle cx="518" cy="210" r="4" fill="#BE2388" />
+            <circle cx="518" cy="210" r="4" fill="#7394AC" />
 
             <polygon points="484,222 500,228 500,238 484,233" fill="#E2E8F0" stroke="#0F172A" stroke-width="1" />
             <polygon points="486,224 498,228 498,235 486,231" fill="#38BDF8" />

@@ -157,7 +157,7 @@ const initMap = () => {
                        : (condition.includes('wind') || condition.includes('angin') ? '💨' : '☀️'));
             const temp = wp.weather.temperature !== undefined ? `${wp.weather.temperature}°C` : '';
             weatherBadgeHtml = `
-                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#1D1D1F] border border-[#FAEFDB]/40 text-[#1D1D1F] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#101820] border border-[#B8D0DE]/20/40 text-[#F0F5F7] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
                     <span>${icon}</span>
                     <span>${temp}</span>
                 </div>
@@ -169,21 +169,21 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-10 h-10">
                     ${weatherBadgeHtml}
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#BE2388] opacity-75 animate-ping"></span>
-                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#1D1D1F] text-[#1D1D1F] border-2 border-[#BE2388] shadow-[0_0_18px_#BE2388]">
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#7394AC] opacity-75 animate-ping"></span>
+                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#101820] text-[#F0F5F7] border-2 border-[#7394AC] shadow-[0_0_18px_#7394AC]">
                         <i class="bi bi-broadcast text-xs font-bold text-amber-300"></i>
                     </div>
                 </div>
             `;
         } else if (wp.type === 'ORIGIN') {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white font-bold shadow-[0_0_14px_#10b981] border-2 border-[#012B23]">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white font-bold shadow-[0_0_14px_#10b981] border-2 border-[#B8D0DE]/20">
                     <i class="bi bi-geo-alt-fill text-xs"></i>
                 </div>
             `;
         } else if (wp.type === 'DESTINATION') {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-rose-600 text-white font-bold shadow-[0_0_14px_#f43f5e] border-2 border-[#012B23]">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-rose-600 text-white font-bold shadow-[0_0_14px_#f43f5e] border-2 border-[#B8D0DE]/20">
                     <i class="bi bi-flag-fill text-xs"></i>
                 </div>
             `;
@@ -191,7 +191,7 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-7 h-7">
                     ${weatherBadgeHtml}
-                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#1D1D1F] text-[#1D1D1F] font-black font-mono shadow-[0_0_12px_#012B23] border-2 border-[#FAEFDB]">
+                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#101820] text-[#F0F5F7] font-black font-mono shadow-[0_0_12px_#101820] border-2 border-[#B8D0DE]/20">
                         <span class="text-[10px]">${wp.sequence || '•'}</span>
                     </div>
                 </div>
@@ -209,12 +209,12 @@ const initMap = () => {
         let weatherHtml = '';
         if (wp.weather) {
             weatherHtml = `
-                <div class="mt-2.5 p-2 bg-[#13293D]/90 rounded-xl border border-white/15 text-[11px]">
-                    <div class="font-bold text-[#A7E4DB] flex items-center gap-1.5">
+                <div class="mt-2.5 p-2 bg-[#101820]/90 rounded-xl border border-white/15 text-[11px]">
+                    <div class="font-bold text-[#B8D0DE] flex items-center gap-1.5">
                         <i class="bi bi-cloud-sun text-amber-400"></i>
                         <span>${wp.weather.condition || 'Kondisi Cuaca'} &bull; ${wp.weather.temperature ?? 'N/A'}°C</span>
                     </div>
-                    <div class="text-[#D9F2EE] text-[10px] mt-0.5 font-mono">
+                    <div class="text-[#B8D0DE]/80 text-[10px] mt-0.5 font-mono">
                         Angin: ${wp.weather.wind_speed ?? 'N/A'} km/h &bull; Kelembapan: ${wp.weather.humidity ?? 'N/A'}%
                     </div>
                 </div>
@@ -225,16 +225,16 @@ const initMap = () => {
             <div class="font-sans text-xs min-w-[210px] p-1.5 text-[#EAF6F4]">
                 <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2 mb-2">
                     <span class="font-mono font-extrabold text-[10px] px-2 py-0.5 rounded ${
-                        wp.type === 'ORIGIN' ? 'bg-emerald-500/25 text-[#A7E4DB] border border-emerald-400/40' :
-                        wp.type === 'DESTINATION' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : 'bg-[#265D7A] text-[#A7E4DB] border border-[#67C7C6]/40'
+                        wp.type === 'ORIGIN' ? 'bg-emerald-500/25 text-[#B8D0DE] border border-emerald-400/40' :
+                        wp.type === 'DESTINATION' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : 'bg-[#354B60] text-[#B8D0DE] border border-[#7394AC]'
                     }">${isCurrentActive ? 'POSISI AKTIF' : wp.type}</span>
-                    <span class="text-[10px] text-[#D9F2EE] font-mono">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</span>
+                    <span class="text-[10px] text-[#B8D0DE]/80 font-mono">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</span>
                 </div>
                 <div class="font-extrabold text-white text-sm tracking-tight">${wp.name}</div>
-                <div class="text-[11px] text-[#D9F2EE] mt-0.5">${wp.city ? wp.city + ', ' : ''}${wp.country || ''}</div>
+                <div class="text-[11px] text-[#B8D0DE]/80 mt-0.5">${wp.city ? wp.city + ', ' : ''}${wp.country || ''}</div>
                 ${wp.description ? `<p class="mt-1.5 text-[#EAF6F4] font-light text-[11px] leading-relaxed">${wp.description}</p>` : ''}
                 ${weatherHtml}
-                <div class="mt-2.5 pt-1.5 border-t border-white/15 text-[10px] text-[#A7E4DB] font-mono">
+                <div class="mt-2.5 pt-1.5 border-t border-white/15 text-[10px] text-[#B8D0DE] font-mono">
                     ${wp.time ? new Date(wp.time).toLocaleString() : '-'}
                 </div>
             </div>
@@ -252,14 +252,14 @@ const initMap = () => {
         // Completed segment (Solid Glowing Aqua)
         if (completedSlice.length > 1) {
             L.polyline(completedSlice, {
-                color: '#265D7A',
+                color: '#354B60',
                 weight: 6,
                 opacity: 0.45,
                 smoothFactor: 1,
             }).addTo(layerGroup);
 
             L.polyline(completedSlice, {
-                color: '#67C7C6',
+                color: '#7394AC',
                 weight: 3.5,
                 opacity: 0.95,
                 smoothFactor: 1,
@@ -269,7 +269,7 @@ const initMap = () => {
         // Projected segment to destination (Dashed Light Teal)
         if (projectedSlice.length > 1 && status !== 'DELIVERED') {
             L.polyline(projectedSlice, {
-                color: '#A7E4DB',
+                color: '#B8D0DE',
                 weight: 2.5,
                 opacity: 0.85,
                 dashArray: '6, 10',
@@ -278,7 +278,7 @@ const initMap = () => {
         } else if (completedSlice.length <= 1 && projectedSlice.length <= 1) {
             // Fallback direct line
             L.polyline(latLngs, {
-                color: '#67C7C6',
+                color: '#7394AC',
                 weight: 3,
                 opacity: 0.9,
                 dashArray: '6, 12',
@@ -339,16 +339,16 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs mb-6 relative">
+    <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl overflow-hidden shadow-xs mb-6 relative">
         <!-- Map Header Toolbar -->
-        <div class="p-3.5 sm:p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-white">
+        <div class="p-3.5 sm:p-4 border-b border-[#B8D0DE]/15 flex flex-wrap items-center justify-between gap-3 bg-[#354B60]">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-[#EAF6F4] border border-[#265D7A]/20 flex items-center justify-center text-[#265D7A] shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 flex items-center justify-center text-[#B8D0DE] shrink-0">
                     <i :class="['bi text-xs', liveMode ? 'bi-broadcast-pin text-emerald-600' : 'bi-map-fill']"></i>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h3 class="text-xs font-bold text-[#13293D] uppercase tracking-wider truncate">
+                        <h3 class="text-xs font-bold text-[#F0F5F7] uppercase tracking-wider truncate">
                             {{ liveMode ? 'Pemantauan Trek Realtime' : 'Visualisasi Rute & Geospasial' }}
                         </h3>
                         <span v-if="liveMode" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-700 shrink-0">
@@ -356,7 +356,7 @@ onUnmounted(() => {
                             <span>LIVE</span>
                         </span>
                     </div>
-                    <p class="text-[11px] font-normal text-[#265D7A] truncate">
+                    <p class="text-[11px] font-normal text-[#B8D0DE] truncate">
                         {{ shipment?.shipment_number ? `${shipment.shipment_number} &bull; ${shipment.cargo_type || 'General Cargo'}` : 'Pelacakan posisi kargo intercontinental' }}
                     </p>
                 </div>
@@ -364,12 +364,12 @@ onUnmounted(() => {
 
             <!-- Legend & Reset Button -->
             <div class="flex items-center gap-2 flex-wrap">
-                <div class="hidden md:flex items-center gap-3 text-[11px] text-[#13293D] px-3.5 py-1.5 bg-[#EAF6F4] rounded-xl border border-[#265D7A]/15 font-mono">
+                <div class="hidden md:flex items-center gap-3 text-[11px] text-[#F0F5F7] px-3.5 py-1.5 bg-[#101820] rounded-xl border border-[#B8D0DE]/20 font-mono">
                     <span class="inline-flex items-center gap-1.5 font-semibold">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Asal
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-semibold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#67C7C6] inline-block"></span> Checkpoint
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#7394AC] inline-block"></span> Checkpoint
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-semibold">
                         <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Tujuan
@@ -380,7 +380,7 @@ onUnmounted(() => {
                     @click="resetBounds"
                     type="button"
                     title="Pusatkan Rute"
-                    class="px-3.5 py-1.5 text-xs font-semibold bg-[#265D7A] hover:bg-[#13293D] rounded-full text-white inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+                    class="px-3.5 py-1.5 text-xs font-semibold bg-[#7394AC] hover:bg-[#5C7D95] rounded-full text-[#F0F5F7] inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
                 >
                     <i class="bi bi-arrows-fullscreen text-xs"></i>
                     <span>Pusatkan</span>
@@ -395,21 +395,21 @@ onUnmounted(() => {
             <!-- Floating Telemetry HUD Overlay (Yellow Express & Biswas inspired) -->
             <div
                 v-if="liveMode && shipment && activeWaypoint"
-                class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-[#13293D]/85 backdrop-blur-xl border border-white/20 rounded-2xl p-3 sm:p-3.5 text-white shadow-xl flex flex-wrap items-center justify-between gap-3"
+                class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-[#354B60] border border-[#B8D0DE]/25 rounded-2xl p-3 sm:p-3.5 text-white shadow-xl flex flex-wrap items-center justify-between gap-3"
             >
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-[#67C7C6]/20 border border-[#67C7C6]/40 text-[#67C7C6] flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#7394AC] flex items-center justify-center shrink-0">
                         <i class="bi bi-geo-alt-fill text-sm"></i>
                     </div>
                     <div class="min-w-0">
-                        <div class="text-[10px] font-mono text-[#A7E4DB] uppercase tracking-wider font-bold flex items-center gap-1.5">
+                        <div class="text-[10px] font-mono text-[#B8D0DE] uppercase tracking-wider font-bold flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                             <span>Posisi Terkini &bull; {{ activeWaypoint.type }}</span>
                         </div>
                         <div class="text-xs sm:text-sm font-extrabold truncate text-white">
                             {{ activeWaypoint.name }}
                         </div>
-                        <div class="text-[10px] text-[#D9F2EE] truncate font-mono">
+                        <div class="text-[10px] text-[#B8D0DE]/80 truncate font-mono">
                             Menuju: <span class="text-white font-semibold">{{ shipment.destination_location?.name || shipment.destination_location?.city }}</span> ({{ shipment.destination_location?.code }})
                         </div>
                     </div>
@@ -417,14 +417,14 @@ onUnmounted(() => {
 
                 <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-auto">
                     <div class="text-right hidden sm:block">
-                        <div class="text-[10px] font-mono text-[#A7E4DB] uppercase font-bold">Estimasi Tiba</div>
+                        <div class="text-[10px] font-mono text-[#B8D0DE] uppercase font-bold">Estimasi Tiba</div>
                         <div class="text-xs font-bold font-mono text-white">
                             {{ (shipment.estimated_arrival || shipment.expected_arrival) ? new Date(shipment.estimated_arrival || shipment.expected_arrival).toLocaleDateString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-' }}
                         </div>
                     </div>
                     <Link
                         :href="`/shipments/${shipment.id}`"
-                        class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#265D7A] to-[#67C7C6] hover:brightness-110 text-[#13293D] font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                        class="px-3.5 py-1.5 rounded-xl bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
                     >
                         <span>Lihat Detail</span>
                         <i class="bi bi-arrow-right"></i>
@@ -434,9 +434,9 @@ onUnmounted(() => {
         </div>
 
         <!-- Fallback if coordinates missing -->
-        <div v-else class="p-8 text-center bg-white/50 text-xs text-[#265D7A]">
-            <i class="bi bi-geo-alt-slash text-2xl text-[#67C7C6] mb-2 block"></i>
-            <p class="font-bold text-[#13293D]">Koordinat Geospasial Belum Lengkap</p>
+        <div v-else class="p-8 text-center bg-[#354B60]/50 text-xs text-[#B8D0DE]">
+            <i class="bi bi-geo-alt-slash text-2xl text-[#7394AC] mb-2 block"></i>
+            <p class="font-bold text-[#F0F5F7]">Koordinat Geospasial Belum Lengkap</p>
             <p class="text-[11px] mt-1 max-w-sm mx-auto">
                 Lokasi asal atau tujuan belum memiliki titik koordinat (latitude &amp; longitude) yang valid. Perbarui data master lokasi untuk menampilkan peta rute.
             </p>
@@ -445,37 +445,37 @@ onUnmounted(() => {
 </template>
 
 <style>
-/* Leaflet Ocean Tint styling matching 3D Globe (#13293D ocean + #265D7A land) */
+/* Leaflet Ocean Tint styling matching 3D Globe (#101820 ocean + #354B60 land) */
 .ocean-map-container .leaflet-container {
-    background: linear-gradient(180deg, #1A3A54 0%, #13293D 50%, #0C1B28 100%) !important;
+    background: #101820 !important;
 }
 .ocean-map-container .leaflet-tile-pane {
-    filter: brightness(0.9) sepia(1) hue-rotate(170deg) saturate(3.2);
+    filter: grayscale(0.8) opacity(0.8);
 }
 
 /* Leaflet Dark Canvas styling overrides */
 .leaflet-popup-content-wrapper {
-    background: #13293D !important;
-    border: 1px solid rgba(167, 228, 219, 0.35) !important;
+    background: #354B60 !important;
+    border: 1px solid rgba(184, 208, 222, 0.2) !important;
     border-radius: 18px !important;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
-    color: #F8FAFC !important;
+    color: #F0F5F7 !important;
 }
 .leaflet-popup-tip {
-    background: #13293D !important;
-    border: 1px solid rgba(167, 228, 219, 0.35) !important;
+    background: #354B60 !important;
+    border: 1px solid rgba(184, 208, 222, 0.2) !important;
 }
 .custom-leaflet-pin {
     background: transparent !important;
     border: none !important;
 }
 .leaflet-bar a {
-    background-color: #13293D !important;
+    background-color: #354B60 !important;
     border-color: rgba(255, 255, 255, 0.2) !important;
-    color: #F8FAFC !important;
+    color: #F0F5F7 !important;
 }
 .leaflet-bar a:hover {
-    background-color: #265D7A !important;
+    background-color: #7394AC !important;
     color: #FFFFFF !important;
 }
 </style>

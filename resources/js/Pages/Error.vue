@@ -30,7 +30,7 @@ const errorDetails = computed(() => {
                 title: 'Halaman atau Resi Pengiriman Tidak Ditemukan',
                 desc: props.message || 'Koordinat URL atau manifest kargo yang Anda tuju tidak terdaftar dalam basis data pelacakan Delixie. Periksa kembali tautan Anda.',
                 icon: 'bi-geo-alt-fill',
-                iconColor: 'text-[#6E6E73]',
+                iconColor: 'text-[#B8D0DE]',
             };
         case 419:
             return {
@@ -38,7 +38,7 @@ const errorDetails = computed(() => {
                 title: 'Sesi Keamanan Telah Kedaluwarsa',
                 desc: props.message || 'Token keamanan CSRF Anda telah usang karena inaktivitas. Silakan muat ulang halaman untuk memperbarui sesi pengiriman.',
                 icon: 'bi-hourglass-bottom',
-                iconColor: 'text-[#BE2388]',
+                iconColor: 'text-[#7394AC]',
             };
         case 503:
             return {
@@ -68,20 +68,20 @@ const reloadPage = () => {
 <template>
     <Head :title="`${status} - ${errorDetails.title} | Delixie`" />
 
-    <div class="min-h-screen bg-transparent text-[#1D1D1F] flex flex-col justify-between p-6 relative overflow-hidden font-sans selection:bg-teal-bright selection:text-[#1D1D1F]">
+    <div class="min-h-screen bg-transparent text-[#F0F5F7] flex flex-col justify-between p-6 relative overflow-hidden font-sans selection:bg-teal-bright selection:text-[#F0F5F7]">
         <!-- Ambient Radial Gradient Background Accents -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div class="absolute top-10 right-10 w-96 h-96 rounded-full bg-gradient-to-br from-[#012B23] via-[#0A3D32] to-[#BE2388] opacity-30 blur-[90px]"></div>
+            <div class="absolute top-10 right-10 w-96 h-96 rounded-full bg-[#354B60] opacity-30 blur-[90px]"></div>
             <div class="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-white/25 blur-[100px]"></div>
         </div>
 
         <!-- Top Header Navigation -->
         <header class="relative z-10 max-w-5xl mx-auto w-full flex items-center justify-between pt-4">
             <Link href="/" class="hover:opacity-90 transition group">
-                <DelixieLogo size-class="w-8 h-8" wordmark-class="font-extrabold text-xl tracking-tight text-[#1D1D1F]" />
+                <DelixieLogo size-class="w-8 h-8" wordmark-class="font-extrabold text-xl tracking-tight text-[#F0F5F7]" />
             </Link>
             <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-white/90 text-[11px] font-mono font-bold text-[#6E6E73] shadow-xs">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-white/90 text-[11px] font-mono font-bold text-[#B8D0DE] shadow-xs">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     TELEMETRY STATUS: MONITORING
                 </span>
@@ -103,24 +103,24 @@ const reloadPage = () => {
 
                 <!-- Giant Monogram Status Indicator with Subtle Radar Ring -->
                 <div class="relative flex items-center justify-center mb-6">
-                    <span class="text-7xl sm:text-8xl font-black font-mono tracking-tighter text-[#1D1D1F] select-none opacity-90 drop-shadow-sm">
+                    <span class="text-7xl sm:text-8xl font-black font-mono tracking-tighter text-[#F0F5F7] select-none opacity-90 drop-shadow-sm">
                         {{ status }}
                     </span>
-                    <div class="absolute -top-2 -right-4 w-9 h-9 rounded-2xl bg-[#EAF6F4] border border-[#0A3D32]/20 flex items-center justify-center shadow-xs">
+                    <div class="absolute -top-2 -right-4 w-9 h-9 rounded-2xl bg-[#101820] border border-[#B8D0DE]/20 flex items-center justify-center shadow-xs">
                         <i :class="['bi text-lg', errorDetails.icon, errorDetails.iconColor]" aria-hidden="true"></i>
                     </div>
                 </div>
 
                 <!-- Status Badge -->
-                <span class="px-3.5 py-1 rounded-full bg-[#1D1D1F] text-[#1D1D1F] font-mono text-[10px] font-bold tracking-wider uppercase mb-3">
+                <span class="px-3.5 py-1 rounded-full bg-[#101820] text-[#F0F5F7] font-mono text-[10px] font-bold tracking-wider uppercase mb-3">
                     {{ errorDetails.badge }}
                 </span>
 
                 <!-- Title & Description -->
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight leading-tight mb-2">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#F0F5F7] tracking-tight leading-tight mb-2">
                     {{ errorDetails.title }}
                 </h1>
-                <p class="text-xs sm:text-sm text-[#6E6E73] max-w-md leading-relaxed mb-8">
+                <p class="text-xs sm:text-sm text-[#B8D0DE] max-w-md leading-relaxed mb-8">
                     {{ errorDetails.desc }}
                 </p>
 
@@ -130,7 +130,7 @@ const reloadPage = () => {
                         v-if="status === 419"
                         type="button"
                         @click="reloadPage"
-                        class="px-6 py-2.5 rounded-full bg-[#0A3D32] hover:bg-[#1D1D1F] text-white text-xs font-semibold transition-all duration-200 inline-flex items-center gap-2 shadow-md shadow-[#012B23]/15 cursor-pointer"
+                        class="px-6 py-2.5 rounded-full bg-[#101820] hover:bg-[#101820] text-white text-xs font-semibold transition-all duration-200 inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer"
                     >
                         <i class="bi bi-arrow-clockwise"></i>
                         <span>Muat Ulang Halaman</span>
@@ -139,7 +139,7 @@ const reloadPage = () => {
                     <Link
                         v-else
                         href="/"
-                        class="px-6 py-2.5 rounded-full bg-[#0A3D32] hover:bg-[#1D1D1F] text-white text-xs font-semibold transition-all duration-200 inline-flex items-center gap-2 shadow-md shadow-[#012B23]/15 cursor-pointer"
+                        class="px-6 py-2.5 rounded-full bg-[#101820] hover:bg-[#101820] text-white text-xs font-semibold transition-all duration-200 inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer"
                     >
                         <i class="bi bi-house-door"></i>
                         <span>Kembali ke Beranda</span>
@@ -147,7 +147,7 @@ const reloadPage = () => {
 
                     <Link
                         href="/dashboard"
-                        class="px-6 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#1D1D1F] border border-[#0A3D32]/20 text-xs font-semibold transition shadow-xs inline-flex items-center gap-2 cursor-pointer"
+                        class="px-6 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#F0F5F7] border border-[#B8D0DE]/20 text-xs font-semibold transition shadow-xs inline-flex items-center gap-2 cursor-pointer"
                     >
                         <i class="bi bi-grid-1x2"></i>
                         <span>Buka Dashboard</span>
@@ -157,7 +157,7 @@ const reloadPage = () => {
         </main>
 
         <!-- Footer -->
-        <footer class="relative z-10 max-w-5xl mx-auto w-full text-center pb-4 text-[11px] text-[#6E6E73] font-medium">
+        <footer class="relative z-10 max-w-5xl mx-auto w-full text-center pb-4 text-[11px] text-[#B8D0DE] font-medium">
             &copy; {{ new Date().getFullYear() }} Delixie Platform &bull; Global Cargo Visibility &amp; Operational Resilience.
         </footer>
     </div>

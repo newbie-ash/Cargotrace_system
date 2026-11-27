@@ -90,16 +90,16 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-transparent text-[#1D1D1F] flex flex-col font-sans selection:bg-[#BE2388] selection:text-white">
+    <div class="min-h-screen bg-transparent text-[#F0F5F7] flex flex-col font-sans selection:bg-[#7394AC] selection:text-white">
         <!-- Dynamic Island Flash Notification -->
         <DynamicIslandToast />
 
         <!-- Top Subtle Brand Accent Line / Global Progress Pulse Beam -->
         <div class="h-0.5 relative sticky top-0 z-50 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-[#1D1D1F] via-[#0071E3] to-[#F5F5F7]"></div>
+            <div class="h-full bg-gradient-to-r from-[#101820] via-[#7394AC] to-[#B8D0DE]"></div>
             <div
                 v-if="isNavigating"
-                class="absolute inset-0 bg-gradient-to-r from-transparent via-[#BE2388] to-transparent animate-pulse"
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-[#7394AC] to-transparent animate-pulse"
                 aria-hidden="true"
             ></div>
         </div>
@@ -109,12 +109,12 @@ onUnmounted(() => {
             <!-- Customer Floating Pill Top Navbar (Balanced Clearance & Minimalist User Info) -->
             <div class="sticky top-5 z-40 px-4 sm:px-6 max-w-7xl mx-auto w-full mb-8 sm:mb-10">
                 <header
-                    class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-white border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-[#1D1D1F] transition-all duration-200"
+                    class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-[#354B60] border border-[#B8D0DE]/20 shadow-md flex items-center justify-between gap-3 text-[#F0F5F7] transition-all duration-200"
                 >
                     <!-- Left: Brand Logo -->
                     <div class="flex items-center gap-2.5 shrink-0">
                         <Link href="/dashboard" class="flex items-center gap-2 hover:opacity-90 transition group">
-                            <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-lg tracking-tight text-[#1D1D1F]" />
+                            <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-lg tracking-tight text-[#F0F5F7]" />
                         </Link>
                     </div>
 
@@ -124,8 +124,8 @@ onUnmounted(() => {
                             href="/dashboard"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url === '/dashboard' || $page.url.startsWith('/dashboard?')
-                                ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                : 'text-[#1D1D1F]/75 hover:bg-slate-100 hover:text-[#1D1D1F]'"
+                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-grid-1x2-fill text-xs"></i>
                             <span>Dashboard</span>
@@ -134,8 +134,8 @@ onUnmounted(() => {
                             href="/shipments"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url.startsWith('/shipments')
-                                ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                : 'text-[#1D1D1F]/75 hover:bg-slate-100 hover:text-[#1D1D1F]'"
+                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-box-seam-fill text-xs"></i>
                             <span>Kargo Saya</span>
@@ -144,8 +144,8 @@ onUnmounted(() => {
                             href="/documents"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url.startsWith('/documents')
-                                ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                : 'text-[#1D1D1F]/75 hover:bg-slate-100 hover:text-[#1D1D1F]'"
+                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-file-earmark-text-fill text-xs"></i>
                             <span>Dokumen &amp; e-B/L</span>
@@ -154,8 +154,8 @@ onUnmounted(() => {
                             href="/calculator"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url.startsWith('/calculator')
-                                ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                : 'text-[#1D1D1F]/75 hover:bg-slate-100 hover:text-[#1D1D1F]'"
+                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-calculator-fill text-xs"></i>
                             <span>Kalkulator Tarif</span>
@@ -166,16 +166,16 @@ onUnmounted(() => {
                     <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                         <!-- Quick Search Input (Desktop) -->
                         <form @submit.prevent="submitQuickSearch" class="hidden sm:block relative w-36 md:w-44 focus-within:w-56 transition-all duration-200">
-                            <i class="bi bi-search absolute left-3 top-2 text-[#1D1D1F]/45 text-xs pointer-events-none"></i>
+                            <i class="bi bi-search absolute left-3 top-2 text-[#F0F5F7]/45 text-xs pointer-events-none"></i>
                             <input
                                 ref="quickSearchInput"
                                 v-model="quickSearch"
                                 type="text"
                                 placeholder="Lacak resi..."
                                 aria-label="Cari Nomor Resi"
-                                class="w-full h-8 pl-8 pr-11 rounded-full bg-white border border-slate-200/80 text-xs text-[#1D1D1F] placeholder-[#012B23]/45 focus:outline-none focus:ring-1 focus:ring-[#BE2388] focus:border-[#BE2388] transition shadow-2xs"
+                                class="w-full h-8 pl-8 pr-11 rounded-full bg-[#101820] border border-[#B8D0DE]/22 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#7394AC] focus:border-[#7394AC] transition shadow-2xs"
                             />
-                            <kbd class="hidden md:inline-block absolute right-2.5 top-1.5 px-1.5 py-0.5 rounded bg-white border border-slate-200/80 font-mono text-[9px] font-bold text-[#1D1D1F]/60 pointer-events-none">
+                            <kbd class="hidden md:inline-block absolute right-2.5 top-1.5 px-1.5 py-0.5 rounded bg-[#101820] border border-[#B8D0DE]/20 font-mono text-[9px] font-bold text-[#F0F5F7]/60 pointer-events-none">
                                 ⌘K
                             </kbd>
                         </form>
@@ -183,12 +183,12 @@ onUnmounted(() => {
                         <NotificationBell />
 
                         <!-- Minimalist User Avatar Icon & Logout -->
-                        <div class="flex items-center gap-2 pl-2 border-l border-slate-200/80">
+                        <div class="flex items-center gap-2 pl-2 border-l border-[#B8D0DE]/20">
                             <div
                                 class="relative cursor-pointer group"
                                 :title="`${user.name} • ${user.company_name || 'Customer'}`"
                             >
-                                <div class="w-8 h-8 rounded-full bg-[#1D1D1F] text-[#1D1D1F] flex items-center justify-center font-mono font-bold text-xs shadow-xs shrink-0">
+                                <div class="w-8 h-8 rounded-full bg-[#101820] text-[#F0F5F7] flex items-center justify-center font-mono font-bold text-xs shadow-xs shrink-0">
                                     {{ (user.name || 'C').slice(0, 2).toUpperCase() }}
                                 </div>
                                 <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-white"></span>
@@ -217,13 +217,13 @@ onUnmounted(() => {
             <!-- Mobile Floating Bottom Bar (< 1024px, Apple HIG & Material 3 Touch Standards) -->
             <nav
                 aria-label="Navigasi Mobile Customer"
-                class="lg:hidden fixed inset-x-4 z-40 rounded-full px-2 py-1.5 flex items-center justify-around shadow-xl bg-white border border-slate-200/80 text-[#1D1D1F]"
+                class="lg:hidden fixed inset-x-4 z-40 rounded-full px-2 py-1.5 flex items-center justify-around shadow-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7]"
                 style="bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));"
             >
                 <Link
                     href="/dashboard"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/dashboard') ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs' : 'text-[#1D1D1F]'"
+                    :class="$page.url.startsWith('/dashboard') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-grid-1x2-fill text-sm"></i>
                     <span>Dashboard</span>
@@ -231,7 +231,7 @@ onUnmounted(() => {
                 <Link
                     href="/shipments"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/shipments') ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs' : 'text-[#1D1D1F]'"
+                    :class="$page.url.startsWith('/shipments') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-box-seam-fill text-sm"></i>
                     <span>Kargo</span>
@@ -239,7 +239,7 @@ onUnmounted(() => {
                 <Link
                     href="/documents"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/documents') ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs' : 'text-[#1D1D1F]'"
+                    :class="$page.url.startsWith('/documents') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-file-earmark-text-fill text-sm"></i>
                     <span>e-B/L</span>
@@ -247,7 +247,7 @@ onUnmounted(() => {
                 <Link
                     href="/calculator"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/calculator') ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs' : 'text-[#1D1D1F]'"
+                    :class="$page.url.startsWith('/calculator') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-calculator-fill text-sm"></i>
                     <span>Tarif</span>
@@ -266,13 +266,13 @@ onUnmounted(() => {
         <!-- Admin & Operator Layout (Floating Pill Sidebar + Floating Header) -->
         <div v-else class="flex flex-1 min-h-screen">
             <!-- Mobile Sidebar Backdrop -->
-            <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-[#1D1D1F]/60 z-40 lg:hidden"></div>
+            <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-[#101820]/60 z-40 lg:hidden"></div>
 
             <!-- Desktop & Mobile Floating Pill Sidebar (30% Bone Secondary Surface - Clean Minimalist) -->
             <aside
                 :class="[
                     'fixed inset-y-4 left-4 z-50 w-72 lg:w-64 lg:sticky lg:inset-auto lg:top-4 lg:m-4 lg:mr-0',
-                    'bg-white border border-slate-200/80 flex flex-col justify-between transition-all duration-200 shadow-md text-[#1D1D1F]',
+                    'bg-[#354B60] border border-[#B8D0DE]/20 flex flex-col justify-between transition-all duration-200 shadow-xl text-[#F0F5F7]',
                     'rounded-[24px] overflow-hidden',
                     sidebarCollapsed ? 'lg:w-[76px]' : 'lg:w-64',
                     sidebarOpen
@@ -284,14 +284,14 @@ onUnmounted(() => {
                 <div class="flex flex-col flex-1 overflow-y-auto p-3.5 relative z-10">
                     <!-- Brand Header -->
                     <div
-                        class="flex items-center pb-3 mb-3 border-b border-slate-200/80"
+                        class="flex items-center pb-3 mb-3 border-b border-[#B8D0DE]/20"
                         :class="sidebarCollapsed ? 'lg:flex-col lg:gap-2 justify-between' : 'justify-between'"
                     >
                         <Link href="/dashboard" class="flex items-center hover:opacity-90 transition group overflow-hidden">
                             <DelixieLogo
                                 size-class="w-7 h-7"
                                 :show-wordmark="!sidebarCollapsed"
-                                wordmark-class="font-extrabold text-lg tracking-tight text-[#1D1D1F]"
+                                wordmark-class="font-extrabold text-lg tracking-tight text-[#F0F5F7]"
                             />
                         </Link>
 
@@ -303,7 +303,7 @@ onUnmounted(() => {
                             <button
                                 type="button"
                                 @click="toggleCollapse"
-                                class="hidden lg:flex w-8 h-8 rounded-xl border border-slate-200/80 bg-white hover:bg-[#1D1D1F] hover:text-[#1D1D1F] text-[#1D1D1F] items-center justify-center transition cursor-pointer shadow-2xs"
+                                class="hidden lg:flex w-8 h-8 rounded-xl border border-[#B8D0DE]/20 bg-[#101820] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] items-center justify-center transition cursor-pointer shadow-2xs"
                                 :title="sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'"
                                 :aria-label="sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'"
                             >
@@ -313,7 +313,7 @@ onUnmounted(() => {
                             <!-- Mobile Close Button -->
                             <button
                                 @click="sidebarOpen = false"
-                                class="lg:hidden p-1.5 text-[#1D1D1F]/70 hover:text-[#1D1D1F] cursor-pointer"
+                                class="lg:hidden p-1.5 text-[#F0F5F7]/70 hover:text-[#F0F5F7] cursor-pointer"
                                 aria-label="Tutup Menu"
                             >
                                 <i class="bi bi-x-lg text-sm"></i>
@@ -324,16 +324,16 @@ onUnmounted(() => {
                     <!-- Minimalist Quick Search in Sidebar -->
                     <div class="mb-3">
                         <form v-if="!sidebarCollapsed" @submit.prevent="submitQuickSearch" class="relative">
-                            <i class="bi bi-search absolute left-3 top-2.5 text-[#1D1D1F]/40 text-xs pointer-events-none"></i>
+                            <i class="bi bi-search absolute left-3 top-2.5 text-[#F0F5F7]/40 text-xs pointer-events-none"></i>
                             <input
                                 ref="quickSearchInput"
                                 v-model="quickSearch"
                                 type="text"
                                 placeholder="Cari kargo..."
                                 aria-label="Cari kargo"
-                                class="w-full h-8 pl-8 pr-9 rounded-xl bg-white border border-slate-200/80 text-xs text-[#1D1D1F] placeholder-[#012B23]/40 focus:outline-none focus:ring-1 focus:ring-[#BE2388] focus:border-[#BE2388] transition shadow-2xs"
+                                class="w-full h-8 pl-8 pr-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/22 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#7394AC] focus:border-[#7394AC] transition shadow-2xs"
                             />
-                            <kbd class="absolute right-2 top-1.5 px-1 py-0.5 rounded bg-white border border-slate-200/80 font-mono text-[8px] font-bold text-[#1D1D1F]/60 pointer-events-none">
+                            <kbd class="absolute right-2 top-1.5 px-1 py-0.5 rounded bg-[#101820] border border-[#B8D0DE]/20 font-mono text-[8px] font-bold text-[#F0F5F7]/60 pointer-events-none">
                                 ⌘K
                             </kbd>
                         </form>
@@ -341,7 +341,7 @@ onUnmounted(() => {
                             v-else
                             type="button"
                             @click="toggleCollapse"
-                            class="hidden lg:flex w-full h-8 rounded-xl bg-white border border-slate-200/80 text-[#1D1D1F] items-center justify-center hover:bg-[#1D1D1F] hover:text-[#1D1D1F] transition shadow-2xs cursor-pointer"
+                            class="hidden lg:flex w-full h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] items-center justify-center hover:bg-[#101820] hover:text-[#F0F5F7] transition shadow-2xs cursor-pointer"
                             title="Cari kargo (Ctrl+K)"
                             aria-label="Cari kargo"
                         >
@@ -353,7 +353,7 @@ onUnmounted(() => {
                     <nav class="space-y-1 text-xs font-semibold" aria-label="Navigasi Operasional">
                         <div
                             v-if="!sidebarCollapsed"
-                            class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D1D1F]/60 px-3 pt-2 pb-1"
+                            class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#F0F5F7]/60 px-3 pt-2 pb-1"
                         >
                             Operasional
                         </div>
@@ -365,8 +365,8 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url === '/dashboard' || $page.url.startsWith('/dashboard?')
-                                    ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                    : 'text-[#1D1D1F]/80 hover:bg-slate-100 hover:text-[#1D1D1F]'
+                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
                             <i class="bi bi-grid-1x2 text-sm shrink-0"></i>
@@ -380,8 +380,8 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/shipments')
-                                    ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                    : 'text-[#1D1D1F]/80 hover:bg-slate-100 hover:text-[#1D1D1F]'
+                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
                             <i class="bi bi-box-seam text-sm shrink-0"></i>
@@ -390,11 +390,11 @@ onUnmounted(() => {
 
                         <div
                             v-if="!sidebarCollapsed"
-                            class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D1D1F]/60 px-3 pt-4 pb-1"
+                            class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#F0F5F7]/60 px-3 pt-4 pb-1"
                         >
                             Master Data
                         </div>
-                        <div v-else class="hidden lg:block my-2.5 border-t border-slate-200/80"></div>
+                        <div v-else class="hidden lg:block my-2.5 border-t border-[#B8D0DE]/20"></div>
 
                         <Link
                             href="/carriers"
@@ -403,8 +403,8 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/carriers')
-                                    ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                    : 'text-[#1D1D1F]/80 hover:bg-slate-100 hover:text-[#1D1D1F]'
+                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
                             <i class="bi bi-truck text-sm shrink-0"></i>
@@ -418,8 +418,8 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/locations')
-                                    ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                    : 'text-[#1D1D1F]/80 hover:bg-slate-100 hover:text-[#1D1D1F]'
+                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
                             <i class="bi bi-geo-alt text-sm shrink-0"></i>
@@ -434,8 +434,8 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/users')
-                                    ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                    : 'text-[#1D1D1F]/80 hover:bg-slate-100 hover:text-[#1D1D1F]'
+                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
                             <i class="bi bi-people text-sm shrink-0"></i>
@@ -450,8 +450,8 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/audit-logs')
-                                    ? 'bg-gradient-to-r from-[#1D1D1F] to-[#2D2D2F] text-white font-bold shadow-xs'
-                                    : 'text-[#1D1D1F]/80 hover:bg-slate-100 hover:text-[#1D1D1F]'
+                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
                             <i class="bi bi-shield-lock text-sm shrink-0"></i>
@@ -461,9 +461,9 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Sidebar Footer (Icon User Profile & Minimalist Logout) -->
-                <div class="p-2.5 border-t border-slate-200/80 relative z-10">
+                <div class="p-2.5 border-t border-[#B8D0DE]/20 relative z-10">
                     <div
-                        class="flex items-center justify-between gap-2 p-1.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs"
+                        class="flex items-center justify-between gap-2 p-1.5 rounded-2xl bg-[#101820] border border-[#B8D0DE]/20 shadow-2xs"
                         :class="sidebarCollapsed ? 'lg:flex-col lg:p-2' : ''"
                     >
                         <!-- User Icon / Avatar with Role Indicator Dot -->
@@ -471,7 +471,7 @@ onUnmounted(() => {
                             class="relative flex items-center justify-center cursor-pointer group shrink-0"
                             :title="`${user.name} • ${isAdmin ? 'Administrator' : 'Operator'}`"
                         >
-                            <div class="w-8 h-8 rounded-xl bg-[#1D1D1F] text-[#1D1D1F] flex items-center justify-center font-mono font-bold text-xs shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-[#101820] text-[#F0F5F7] flex items-center justify-center font-mono font-bold text-xs shadow-xs">
                                 {{ (user.name || 'U').slice(0, 2).toUpperCase() }}
                             </div>
                             <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-white"></span>
@@ -479,8 +479,8 @@ onUnmounted(() => {
 
                         <!-- User Meta (Shown when Expanded) -->
                         <div v-if="!sidebarCollapsed" class="min-w-0 flex-1 px-1">
-                            <div class="font-bold text-xs text-[#1D1D1F] truncate leading-tight">{{ user.name }}</div>
-                            <div class="text-[10px] font-mono text-[#6E6E73] uppercase tracking-wider truncate">
+                            <div class="font-bold text-xs text-[#F0F5F7] truncate leading-tight">{{ user.name }}</div>
+                            <div class="text-[10px] font-mono text-[#B8D0DE] uppercase tracking-wider truncate">
                                 {{ isAdmin ? 'Admin' : 'Operator' }}
                             </div>
                         </div>
@@ -503,16 +503,16 @@ onUnmounted(() => {
                 <!-- Mobile Floating Pill Header (Clean Minimalist Solid, < 1024px) -->
                 <div class="lg:hidden sticky top-2.5 z-30 px-3 mb-2">
                     <header
-                        class="rounded-full bg-white border border-slate-200/80 shadow-sm px-3 py-1.5 flex items-center justify-between text-[#1D1D1F]"
+                        class="rounded-full bg-[#101820] border border-[#B8D0DE]/20 shadow-sm px-3 py-1.5 flex items-center justify-between text-[#F0F5F7]"
                     >
                         <button
                             @click="sidebarOpen = true"
-                            class="w-10 h-10 rounded-full border border-slate-200/80 bg-white text-[#1D1D1F] flex items-center justify-center cursor-pointer shadow-2xs hover:bg-[#1D1D1F] hover:text-[#1D1D1F] transition"
+                            class="w-10 h-10 rounded-full border border-[#B8D0DE]/20 bg-[#101820] text-[#F0F5F7] flex items-center justify-center cursor-pointer shadow-2xs hover:bg-[#101820] hover:text-[#F0F5F7] transition"
                             aria-label="Buka Menu Navigasi"
                         >
                             <i class="bi bi-list text-xl"></i>
                         </button>
-                        <DelixieLogo size-class="w-6 h-6" wordmark-class="font-extrabold text-base text-[#1D1D1F]" />
+                        <DelixieLogo size-class="w-6 h-6" wordmark-class="font-extrabold text-base text-[#F0F5F7]" />
                         <div class="flex items-center gap-1.5">
                             <NotificationBell />
                             <button

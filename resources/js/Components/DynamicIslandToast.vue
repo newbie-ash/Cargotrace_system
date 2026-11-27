@@ -19,21 +19,21 @@ const toastConfig = computed(() => {
                 icon: 'bi-x-circle-fill',
                 iconColor: 'text-[#D70015]',
                 badge: 'Error',
-                badgeBg: 'bg-rose-50 text-[#D70015] border-rose-200',
+                badgeBg: 'bg-rose-950/70 text-rose-300 border-rose-500/30',
             };
         case 'warning':
             return {
                 icon: 'bi-exclamation-triangle-fill',
                 iconColor: 'text-[#B9770E]',
                 badge: 'Peringatan',
-                badgeBg: 'bg-amber-50 text-[#B9770E] border-amber-200',
+                badgeBg: 'bg-amber-950/70 text-amber-300 border-amber-500/30',
             };
         case 'info':
             return {
                 icon: 'bi-info-circle-fill',
-                iconColor: 'text-[#0071E3]',
+                iconColor: 'text-[#7394AC]',
                 badge: 'Info',
-                badgeBg: 'bg-blue-50 text-[#0071E3] border-blue-200',
+                badgeBg: 'bg-blue-50 text-[#7394AC] border-blue-200',
             };
         case 'success':
         default:
@@ -41,7 +41,7 @@ const toastConfig = computed(() => {
                 icon: 'bi-check-circle-fill',
                 iconColor: 'text-[#1D8348]',
                 badge: 'Berhasil',
-                badgeBg: 'bg-emerald-50 text-[#1D8348] border-emerald-200',
+                badgeBg: 'bg-emerald-950/70 text-emerald-300 border-emerald-500/30',
             };
     }
 });
@@ -114,7 +114,7 @@ onUnmounted(() => {
         >
             <div
                 v-if="visible"
-                class="pointer-events-auto ml-auto w-full bg-white border border-slate-200/90 rounded-2xl shadow-lg p-3.5 flex items-center justify-between gap-3 text-[#1D1D1F]"
+                class="pointer-events-auto ml-auto w-full bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7]/90 rounded-2xl shadow-lg p-3.5 flex items-center justify-between gap-3 text-[#F0F5F7]"
             >
                 <!-- Left: Status Icon & Message -->
                 <div class="flex items-center gap-3 min-w-0">
@@ -125,7 +125,7 @@ onUnmounted(() => {
                                 {{ toastConfig.badge }}
                             </span>
                         </div>
-                        <p class="text-xs font-medium text-[#1D1D1F] line-clamp-2 leading-snug">
+                        <p class="text-xs font-medium text-[#F0F5F7] line-clamp-2 leading-snug">
                             {{ currentToast.message }}
                         </p>
                     </div>
@@ -135,7 +135,7 @@ onUnmounted(() => {
                 <button
                     type="button"
                     @click="dismiss"
-                    class="shrink-0 w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer"
+                    class="shrink-0 w-7 h-7 rounded-lg text-[#B8D0DE]/70 hover:text-[#F0F5F7] hover:bg-slate-100 flex items-center justify-center transition cursor-pointer"
                     title="Tutup Notifikasi"
                     aria-label="Tutup Notifikasi"
                 >

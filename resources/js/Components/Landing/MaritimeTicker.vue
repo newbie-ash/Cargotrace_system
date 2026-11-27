@@ -72,11 +72,11 @@ const bottlenecks = [
 const badgeClass = (type) => {
     switch (type) {
         case 'success':
-            return 'bg-emerald-50 border-emerald-300 text-emerald-800';
+            return 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300';
         case 'warning':
-            return 'bg-amber-50 border-amber-300 text-amber-800';
+            return 'bg-amber-950/70 border-amber-500/40 text-amber-300';
         default:
-            return 'bg-[#BE2388]/10 border-[#BE2388]/30 text-[#BE2388]';
+            return 'bg-[#101820] border-[#7394AC]/40 text-[#B8D0DE]';
     }
 };
 
@@ -87,7 +87,7 @@ const dotColorClass = (type) => {
         case 'warning':
             return 'bg-amber-500';
         default:
-            return 'bg-[#BE2388]';
+            return 'bg-[#7394AC]';
     }
 };
 </script>
@@ -96,18 +96,18 @@ const dotColorClass = (type) => {
     <section
         role="region"
         aria-label="Status Telemetri Jalur Maritim Global"
-        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-slate-200/80 bg-white"
+        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#B8D0DE]/18 bg-[#354B60]"
         @mouseenter="isPaused = true"
         @mouseleave="isPaused = false"
     >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-3">
             <!-- Left Static Badge Label -->
-            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-slate-200">
+            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#B8D0DE]/20">
                 <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0071E3] opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#0071E3]"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7394AC] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#7394AC]"></span>
                 </span>
-                <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#1D1D1F] uppercase flex items-center gap-1.5 whitespace-nowrap">
+                <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#F0F5F7] uppercase flex items-center gap-1.5 whitespace-nowrap">
                     <span>BOTTLENECK WATCH</span>
                 </span>
             </div>
@@ -122,10 +122,10 @@ const dotColorClass = (type) => {
                     <div
                         v-for="item in bottlenecks"
                         :key="'p1-' + item.id"
-                        class="inline-flex items-center gap-2.5 text-xs text-[#1D1D1F] shrink-0"
+                        class="inline-flex items-center gap-2.5 text-xs text-[#F0F5F7] shrink-0"
                     >
-                        <span class="font-medium text-[#1D1D1F] flex items-center gap-1.5">
-                            <i :class="['bi', item.icon, 'text-[#0071E3] text-[11px]']"></i>
+                        <span class="font-medium text-[#F0F5F7] flex items-center gap-1.5">
+                            <i :class="['bi', item.icon, 'text-[#7394AC] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>
 
@@ -139,22 +139,22 @@ const dotColorClass = (type) => {
                             <span>{{ item.status }}</span>
                         </span>
 
-                        <span class="font-mono text-[10px] sm:text-[11px] text-[#6E6E73]">
+                        <span class="font-mono text-[10px] sm:text-[11px] text-[#B8D0DE]">
                             {{ item.metrics }}
                         </span>
 
-                        <span class="text-slate-300 ml-2" aria-hidden="true">&bull;</span>
+                        <span class="text-[#7394AC] ml-2" aria-hidden="true">&bull;</span>
                     </div>
 
                     <!-- Duplicate Pass for Seamless Infinite Loop -->
                     <div
                         v-for="item in bottlenecks"
                         :key="'p2-' + item.id"
-                        class="inline-flex items-center gap-2.5 text-xs text-[#1D1D1F] shrink-0"
+                        class="inline-flex items-center gap-2.5 text-xs text-[#F0F5F7] shrink-0"
                         aria-hidden="true"
                     >
-                        <span class="font-medium text-[#1D1D1F] flex items-center gap-1.5">
-                            <i :class="['bi', item.icon, 'text-[#0071E3] text-[11px]']"></i>
+                        <span class="font-medium text-[#F0F5F7] flex items-center gap-1.5">
+                            <i :class="['bi', item.icon, 'text-[#7394AC] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>
 
@@ -168,11 +168,11 @@ const dotColorClass = (type) => {
                             <span>{{ item.status }}</span>
                         </span>
 
-                        <span class="font-mono text-[10px] sm:text-[11px] text-[#6E6E73]">
+                        <span class="font-mono text-[10px] sm:text-[11px] text-[#B8D0DE]">
                             {{ item.metrics }}
                         </span>
 
-                        <span class="text-slate-300 ml-2">&bull;</span>
+                        <span class="text-[#7394AC] ml-2">&bull;</span>
                     </div>
                 </div>
             </div>

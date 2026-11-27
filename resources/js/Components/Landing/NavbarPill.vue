@@ -54,7 +54,7 @@ onUnmounted(() => {
     >
         <nav
             aria-label="Navigasi Utama"
-            class="pointer-events-auto rounded-full flex items-center transition-all duration-300 relative overflow-hidden bg-white/95 border border-slate-200/90 shadow-sm"
+            class="pointer-events-auto rounded-full flex items-center transition-all duration-300 relative overflow-hidden bg-[#354B60] border border-[#B8D0DE]/20 shadow-lg text-[#F0F5F7]"
             :class="[
                 isScrolled
                     ? 'w-12 h-12 justify-center p-0 shadow-md hover:scale-105 cursor-pointer'
@@ -72,7 +72,7 @@ onUnmounted(() => {
                 <DelixieLogo
                     :size-class="isScrolled ? 'w-7 h-7' : 'w-6 h-6'"
                     :show-wordmark="!isScrolled"
-                    wordmark-class="font-bold tracking-tight text-[#1D1D1F] text-base"
+                    wordmark-class="font-bold tracking-tight text-[#F0F5F7] text-base"
                 />
             </Link>
 
@@ -86,31 +86,31 @@ onUnmounted(() => {
                 ]"
             >
                 <!-- Nav Links -->
-                <div class="hidden md:flex items-center text-[#6E6E73] font-medium gap-7 text-xs">
+                <div class="hidden md:flex items-center text-[#B8D0DE] font-medium gap-7 text-xs">
                     <button
                         type="button"
                         @click="emit('scrollTo', 'track')"
-                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
+                        class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
                         Cek Resi
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'tariff')"
-                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
+                        class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
                         Kalkulator Tarif
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'hubs')"
-                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
+                        class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
                         Jaringan Hub
                     </button>
                     <a
                         href="#bento"
-                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
+                        class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
                         Keunggulan
                     </a>
@@ -121,7 +121,7 @@ onUnmounted(() => {
                     <Link
                         v-if="authUser"
                         href="/dashboard"
-                        class="rounded-full bg-[#1D1D1F] hover:bg-[#2D2D2F] text-white font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
+                        class="rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
                         <span>Dashboard</span>
                         <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
@@ -129,7 +129,7 @@ onUnmounted(() => {
                     <Link
                         v-else
                         href="/login"
-                        class="rounded-full bg-[#1D1D1F] hover:bg-[#2D2D2F] text-white font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
+                        class="rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
                         <span>Masuk Akun</span>
                         <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>

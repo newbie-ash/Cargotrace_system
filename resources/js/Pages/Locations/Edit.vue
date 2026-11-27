@@ -61,32 +61,32 @@ const submit = () => {
         <Head :title="`Edit Lokasi ${location.name}`" />
 
         <div class="max-w-2xl mx-auto">
-            <div class="bg-white border border-slate-200 rounded-2xl text-[#1D1D1F] p-6 mb-6 shadow-xs flex items-center justify-between">
+            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-[#F0F5F7] p-6 mb-6 shadow-xs flex items-center justify-between">
                 <div>
-                    <h1 class="text-xl font-extrabold tracking-tight text-[#1D1D1F]">Edit Lokasi: {{ location.name }}</h1>
-                    <p class="text-xs font-normal text-[#6E6E73] mt-0.5">Perbarui koordinat geografis atau metadata hub kargo.</p>
+                    <h1 class="text-xl font-extrabold tracking-tight text-[#F0F5F7]">Edit Lokasi: {{ location.name }}</h1>
+                    <p class="text-xs font-normal text-[#B8D0DE] mt-0.5">Perbarui koordinat geografis atau metadata hub kargo.</p>
                 </div>
-                <Link href="/locations" class="px-3.5 py-1.5 border border-[#0A3D32]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#1D1D1F] transition inline-flex items-center gap-1.5">
+                <Link href="/locations" class="px-3.5 py-1.5 border border-[#B8D0DE]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#F0F5F7] transition inline-flex items-center gap-1.5">
                     <i class="bi bi-arrow-left"></i>
                     <span>Kembali</span>
                 </Link>
             </div>
 
-            <div class="bg-white border border-slate-200 rounded-2xl text-[#1D1D1F] p-6 shadow-xs">
+            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-[#F0F5F7] p-6 shadow-xs">
                 <form @submit.prevent="submit" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">UN/LOCODE <span class="text-rose-600">*</span></label>
-                            <input v-model="form.code" type="text" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs font-mono uppercase text-[#1D1D1F] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">UN/LOCODE <span class="text-rose-600">*</span></label>
+                            <input v-model="form.code" type="text" required class="w-full h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs font-mono uppercase text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20" />
                             <div v-if="form.errors.code" class="text-xs text-rose-700 font-semibold mt-1">{{ form.errors.code }}</div>
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">Nama Fasilitas / Pelabuhan <span class="text-rose-600">*</span></label>
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Nama Fasilitas / Pelabuhan <span class="text-rose-600">*</span></label>
                             <div class="flex gap-2">
-                                <input v-model="form.name" type="text" required class="flex-1 h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#1D1D1F] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
-                                <button type="button" @click="lookupCoordinates" :disabled="isSearching" class="px-3.5 h-10 bg-[#EAF6F4] hover:bg-[#1D1D1F] border border-[#0A3D32]/20 rounded-xl text-xs font-bold text-[#1D1D1F] hover:text-[#1D1D1F] transition inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60" title="Cari koordinat via OpenStreetMap Nominatim">
-                                    <span v-if="isSearching" class="inline-block w-3 h-3 border-2 border-[#0A3D32]/25 border-t-[#0A3D32] rounded-full animate-spin"></span>
+                                <input v-model="form.name" type="text" required class="flex-1 h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20" />
+                                <button type="button" @click="lookupCoordinates" :disabled="isSearching" class="px-3.5 h-10 bg-[#101820] hover:bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-xs font-bold text-[#F0F5F7] hover:text-[#F0F5F7] transition inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60" title="Cari koordinat via OpenStreetMap Nominatim">
+                                    <span v-if="isSearching" class="inline-block w-3 h-3 border-2 border-[#B8D0DE]/20 border-t-[#7394AC] rounded-full animate-spin"></span>
                                     <i v-else class="bi bi-geo-alt"></i>
                                     <span>Cari GPS</span>
                                 </button>
@@ -98,22 +98,22 @@ const submit = () => {
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">Kota (City) <span class="text-rose-600">*</span></label>
-                            <input v-model="form.city" type="text" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#1D1D1F] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Kota (City) <span class="text-rose-600">*</span></label>
+                            <input v-model="form.city" type="text" required class="w-full h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20" />
                             <div v-if="form.errors.city" class="text-xs text-rose-700 font-semibold mt-1">{{ form.errors.city }}</div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">Negara (Country) <span class="text-rose-600">*</span></label>
-                            <input v-model="form.country" type="text" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#1D1D1F] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Negara (Country) <span class="text-rose-600">*</span></label>
+                            <input v-model="form.country" type="text" required class="w-full h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20" />
                             <div v-if="form.errors.country" class="text-xs text-rose-700 font-semibold mt-1">{{ form.errors.country }}</div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">Tipe Fasilitas <span class="text-rose-600">*</span></label>
-                            <select v-model="form.type" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]">
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Tipe Fasilitas <span class="text-rose-600">*</span></label>
+                            <select v-model="form.type" required class="w-full h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20">
                                 <option value="PORT">PORT (Pelabuhan Laut)</option>
                                 <option value="AIRPORT">AIRPORT (Bandara Kargo)</option>
                                 <option value="WAREHOUSE">WAREHOUSE (Gudang)</option>
@@ -123,23 +123,23 @@ const submit = () => {
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">Latitude (-90 s/d 90) <span class="text-rose-600">*</span></label>
-                            <input v-model="form.latitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs font-mono text-[#1D1D1F] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Latitude (-90 s/d 90) <span class="text-rose-600">*</span></label>
+                            <input v-model="form.latitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs font-mono text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20" />
                             <div v-if="form.errors.latitude" class="text-xs text-rose-700 font-semibold mt-1">{{ form.errors.latitude }}</div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-[#1D1D1F] mb-1">Longitude (-180 s/d 180) <span class="text-rose-600">*</span></label>
-                            <input v-model="form.longitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-white border border-[#0A3D32]/20 rounded-xl text-xs font-mono text-[#1D1D1F] placeholder-[#0A3D32]/60 focus:outline-none focus:ring-2 focus:ring-[#BE2388]/45 focus:border-[#0A3D32]" />
+                            <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Longitude (-180 s/d 180) <span class="text-rose-600">*</span></label>
+                            <input v-model="form.longitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-white border border-[#B8D0DE]/20 rounded-xl text-xs font-mono text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC]/45 focus:border-[#B8D0DE]/20" />
                             <div v-if="form.errors.longitude" class="text-xs text-rose-700 font-semibold mt-1">{{ form.errors.longitude }}</div>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-[#0A3D32]/15 flex justify-end gap-2">
-                        <Link href="/locations" class="px-4 py-2 border border-[#0A3D32]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#1D1D1F] transition">
+                    <div class="pt-4 border-t border-[#B8D0DE]/20 flex justify-end gap-2">
+                        <Link href="/locations" class="px-4 py-2 border border-[#B8D0DE]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#F0F5F7] transition">
                             Batal
                         </Link>
-                        <button type="submit" :disabled="form.processing" class="px-5 py-2 bg-[#BE2388] hover:bg-[#A61D75] text-white shadow-xs text-xs font-semibold rounded-full transition shadow-md shadow-[#012B23]/15 disabled:opacity-60 cursor-pointer">
+                        <button type="submit" :disabled="form.processing" class="px-5 py-2 bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] shadow-xs text-xs font-semibold rounded-full transition shadow-md shadow-sm disabled:opacity-60 cursor-pointer">
                             Perbarui Lokasi
                         </button>
                     </div>

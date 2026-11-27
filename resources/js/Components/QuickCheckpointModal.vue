@@ -82,18 +82,18 @@ const submitCheckpoint = () => {
 
 <template>
     <Modal :show="show" max-width="lg" @close="emit('close')">
-        <div class="p-6 bg-white border border-white/80 rounded-3xl text-[#1D1D1F] shadow-xl">
+        <div class="p-6 bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl text-[#F0F5F7] shadow-xl">
             <!-- Modal Header -->
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-[#1D1D1F] flex items-center justify-center text-sm shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center text-sm shadow-2xs">
                         <i class="bi bi-geo-alt-fill"></i>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#F0F5F7]">
                             Quick Checkpoint Logger (Posisi Lapangan)
                         </h3>
-                        <p class="text-[11px] font-semibold text-[#6E6E73]">
+                        <p class="text-[11px] font-semibold text-[#B8D0DE]">
                             Catat telemetri pos baru secara instan tanpa berpindah halaman
                         </p>
                     </div>
@@ -101,7 +101,7 @@ const submitCheckpoint = () => {
                 <button
                     type="button"
                     @click="emit('close')"
-                    class="w-8 h-8 flex items-center justify-center rounded-xl bg-white text-[#1D1D1F] hover:bg-[#1D1D1F] hover:text-[#1D1D1F] border border-slate-200 transition cursor-pointer"
+                    class="w-8 h-8 flex items-center justify-center rounded-xl bg-white text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
                     aria-label="Tutup modal"
                 >
                     <i class="bi bi-x-lg text-xs"></i>
@@ -112,13 +112,13 @@ const submitCheckpoint = () => {
             <form @submit.prevent="submitCheckpoint" class="space-y-3.5">
                 <!-- Target Shipment Selection -->
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F] mb-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F0F5F7] mb-1">
                         Pilih Kargo (Shipment)
                     </label>
                     <select
                         v-model="form.shipment_id"
                         required
-                        class="w-full text-xs font-semibold rounded-xl border border-slate-200 bg-white p-2.5 text-[#1D1D1F] focus:ring-2 focus:ring-[#BE2388] focus:border-transparent outline-none transition"
+                        class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
                     >
                         <option value="" disabled>-- Pilih Pengiriman Kargo --</option>
                         <option v-for="s in shipmentsList" :key="s.id" :value="s.id">
@@ -130,14 +130,14 @@ const submitCheckpoint = () => {
                 <!-- Location & Status in 2-Columns -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F] mb-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F0F5F7] mb-1">
                             Titik Hub / Lokasi
                         </label>
                         <select
                             v-model="form.location_id"
                             @change="onLocationChange"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-slate-200 bg-white p-2.5 text-[#1D1D1F] focus:ring-2 focus:ring-[#BE2388] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
                         >
                             <option value="" disabled>-- Pilih Pos Pelabuhan / Transit --</option>
                             <option v-for="loc in locationsCatalog" :key="loc.id" :value="loc.id">
@@ -147,13 +147,13 @@ const submitCheckpoint = () => {
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F] mb-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F0F5F7] mb-1">
                             Status Progresi Kargo
                         </label>
                         <select
                             v-model="form.status"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-slate-200 bg-white p-2.5 text-[#1D1D1F] focus:ring-2 focus:ring-[#BE2388] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
                         >
                             <option value="CREATED">CREATED</option>
                             <option value="BOOKED">BOOKED</option>
@@ -168,13 +168,13 @@ const submitCheckpoint = () => {
                 <!-- Event Type & Timestamp -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F] mb-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F0F5F7] mb-1">
                             Klasifikasi Event
                         </label>
                         <select
                             v-model="form.event_type"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-slate-200 bg-white p-2.5 text-[#1D1D1F] focus:ring-2 focus:ring-[#BE2388] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
                         >
                             <option value="NORMAL">NORMAL (Perjalanan Rutin)</option>
                             <option value="EXCEPTION">EXCEPTION (Kendala/Deviasi)</option>
@@ -183,28 +183,28 @@ const submitCheckpoint = () => {
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F] mb-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F0F5F7] mb-1">
                             Waktu Kejadian (Occurred At)
                         </label>
                         <input
                             type="datetime-local"
                             v-model="form.occurred_at"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-slate-200 bg-white p-2.5 text-[#1D1D1F] focus:ring-2 focus:ring-[#BE2388] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
                         />
                     </div>
                 </div>
 
                 <!-- Description Notes -->
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F] mb-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F0F5F7] mb-1">
                         Deskripsi Checkpoint &amp; Observasi Lapangan
                     </label>
                     <textarea
                         v-model="form.description"
                         rows="2"
                         required
-                        class="w-full text-xs font-medium rounded-xl border border-slate-200 bg-white p-2.5 text-[#1D1D1F] focus:ring-2 focus:ring-[#BE2388] focus:border-transparent outline-none transition placeholder-[#012B23]/40"
+                        class="w-full text-xs font-medium rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition placeholder-[#B8D0DE]/50"
                         placeholder="Contoh: Kapal telah merapat di Dermaga 4, siap proses pembongkaran..."
                     ></textarea>
                     <span v-if="form.errors.description" class="text-[10px] font-bold text-rose-600 block mt-1">
@@ -213,18 +213,18 @@ const submitCheckpoint = () => {
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#B8D0DE]/18">
                     <button
                         type="button"
                         @click="emit('close')"
-                        class="min-h-[44px] px-4 py-2 text-xs font-bold text-[#1D1D1F] bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition cursor-pointer"
+                        class="min-h-[44px] px-4 py-2 text-xs font-bold text-[#F0F5F7] bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl hover:bg-[#101820]/40 transition cursor-pointer"
                     >
                         Batal
                     </button>
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="min-h-[44px] px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#012B23] to-[#0A3D32] hover:brightness-110 rounded-xl transition inline-flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
+                        class="min-h-[44px] px-5 py-2 text-xs font-bold text-white bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 rounded-xl transition inline-flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
                     >
                         <i v-if="form.processing" class="bi bi-arrow-repeat animate-spin"></i>
                         <i v-else class="bi bi-check-lg"></i>

@@ -52,14 +52,14 @@ onUnmounted(() => {
         <button
             @click.stop="toggleDropdown"
             type="button"
-            class="relative p-2 rounded-xl border border-[#0A3D32]/20 bg-white/80 hover:bg-[#EAF6F4] text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer"
+            class="relative p-2 rounded-xl border border-[#B8D0DE]/20 bg-white/80 hover:bg-[#101820] text-[#B8D0DE] hover:text-[#F0F5F7] transition cursor-pointer"
             title="Notifikasi Pengiriman"
             aria-label="Notifikasi Pengiriman"
         >
             <i class="bi bi-bell text-sm"></i>
             <span
                 v-if="notifications.unread_count > 0"
-                class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-[#1D1D1F] text-[#1D1D1F] font-mono text-[9px] font-extrabold shadow-sm"
+                class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-[#101820] text-[#F0F5F7] font-mono text-[9px] font-extrabold shadow-sm"
             >
                 {{ notifications.unread_count > 9 ? '9+' : notifications.unread_count }}
             </span>
@@ -71,10 +71,10 @@ onUnmounted(() => {
             class="absolute right-0 mt-2 w-80 sm:w-96 bg-white/95 backdrop-blur-2xl rounded-2xl border border-white shadow-[0_16px_48px_0_rgba(19,41,61,0.18)] z-50 overflow-hidden font-sans"
         >
             <!-- Dropdown Header -->
-            <div class="p-3.5 bg-[#EAF6F4] border-b border-[#0A3D32]/15 flex items-center justify-between">
+            <div class="p-3.5 bg-[#101820] border-b border-[#B8D0DE]/20 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs text-[#1D1D1F] uppercase tracking-wider">Notifikasi Kargo</span>
-                    <span v-if="notifications.unread_count > 0" class="px-2 py-0.5 rounded-full bg-[#1D1D1F] text-[#1D1D1F] text-[10px] font-bold font-mono">
+                    <span class="font-bold text-xs text-[#F0F5F7] uppercase tracking-wider">Notifikasi Kargo</span>
+                    <span v-if="notifications.unread_count > 0" class="px-2 py-0.5 rounded-full bg-[#101820] text-[#F0F5F7] text-[10px] font-bold font-mono">
                         {{ notifications.unread_count }} baru
                     </span>
                 </div>
@@ -82,43 +82,43 @@ onUnmounted(() => {
                     v-if="notifications.unread_count > 0"
                     @click="markAllRead"
                     type="button"
-                    class="text-[11px] font-bold text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
+                    class="text-[11px] font-bold text-[#B8D0DE] hover:text-[#F0F5F7] cursor-pointer"
                 >
                     Tandai Semua Dibaca
                 </button>
             </div>
 
             <!-- Notification Items List -->
-            <div class="max-h-80 overflow-y-auto divide-y divide-[#0A3D32]/10 text-xs">
+            <div class="max-h-80 overflow-y-auto divide-y divide-[#B8D0DE]/15 text-xs">
                 <div
                     v-for="item in notifications.recent"
                     :key="item.id"
                     @click="openNotification(item)"
-                    :class="['p-3.5 hover:bg-[#EAF6F4]/70 cursor-pointer transition flex items-start gap-3', !item.read ? 'bg-white/25' : 'bg-transparent']"
+                    :class="['p-3.5 hover:bg-[#101820]/70 cursor-pointer transition flex items-start gap-3', !item.read ? 'bg-white/25' : 'bg-transparent']"
                 >
                     <div class="mt-1">
-                        <span v-if="!item.read" class="w-2 h-2 rounded-full bg-[#0A3D32] block"></span>
-                        <span v-else class="w-2 h-2 rounded-full bg-[#BE2388]/50 block"></span>
+                        <span v-if="!item.read" class="w-2 h-2 rounded-full bg-[#101820] block"></span>
+                        <span v-else class="w-2 h-2 rounded-full bg-[#7394AC]/50 block"></span>
                     </div>
 
                     <div class="flex-1 min-w-0">
-                        <div class="font-bold text-[#1D1D1F] text-xs truncate">
+                        <div class="font-bold text-[#F0F5F7] text-xs truncate">
                             {{ item.data?.title || 'Pemberitahuan Pengiriman' }}
                         </div>
-                        <p class="text-[11px] font-normal text-[#6E6E73] line-clamp-2 mt-0.5 leading-relaxed">
+                        <p class="text-[11px] font-normal text-[#B8D0DE] line-clamp-2 mt-0.5 leading-relaxed">
                             {{ item.data?.message || '-' }}
                         </p>
-                        <div class="mt-1.5 flex items-center gap-2 text-[10px] text-[#6E6E73] font-mono">
+                        <div class="mt-1.5 flex items-center gap-2 text-[10px] text-[#B8D0DE] font-mono">
                             <span>{{ item.created_at }}</span>
-                            <span v-if="item.data?.shipment_number" class="text-[#1D1D1F] font-bold">
+                            <span v-if="item.data?.shipment_number" class="text-[#F0F5F7] font-bold">
                                 &bull; {{ item.data.shipment_number }}
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <div v-if="!notifications.recent?.length" class="p-8 text-center text-[#6E6E73] text-xs">
-                    <i class="bi bi-bell-slash text-2xl text-[#BE2388] mb-2 block"></i>
+                <div v-if="!notifications.recent?.length" class="p-8 text-center text-[#B8D0DE] text-xs">
+                    <i class="bi bi-bell-slash text-2xl text-[#7394AC] mb-2 block"></i>
                     Belum ada notifikasi terkini.
                 </div>
             </div>

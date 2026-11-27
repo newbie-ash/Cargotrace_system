@@ -19,16 +19,16 @@ defineProps({
     <div class="py-12 px-4 flex flex-col items-center justify-center text-center">
         <!-- Ambient Glowing Radar Halo Container -->
         <div class="relative flex items-center justify-center mb-4">
-            <span class="absolute w-14 h-14 rounded-full bg-[#BE2388]/20 animate-ping opacity-75"></span>
-            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF6F4] to-[#D9F2EE] border border-[#BE2388]/40 flex items-center justify-center text-[#6E6E73] shadow-sm">
-                <i :class="['bi text-2xl text-[#6E6E73]', icon]" aria-hidden="true"></i>
+            <span class="absolute w-14 h-14 rounded-full bg-[#7394AC]/20 animate-ping opacity-75"></span>
+            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF6F4] to-[#D9F2EE] border border-[#7394AC]/40 flex items-center justify-center text-[#B8D0DE] shadow-sm">
+                <i :class="['bi text-2xl text-[#B8D0DE]', icon]" aria-hidden="true"></i>
             </div>
         </div>
 
-        <h3 class="text-sm font-bold text-[#1D1D1F] tracking-tight">
+        <h3 class="text-sm font-bold text-[#F0F5F7] tracking-tight">
             {{ title }}
         </h3>
-        <p class="text-xs text-[#6E6E73] mt-1 max-w-sm leading-relaxed">
+        <p class="text-xs text-[#B8D0DE] mt-1 max-w-sm leading-relaxed">
             {{ description }}
         </p>
 
