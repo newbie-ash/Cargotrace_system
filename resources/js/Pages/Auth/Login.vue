@@ -31,14 +31,14 @@ const submit = () => {
                     <Link href="/" class="inline-flex items-center gap-2 hover:opacity-90 transition group">
                         <DelixieLogo
                             size-class="w-9 h-9"
-                            wordmark-class="font-extrabold text-2xl sm:text-3xl tracking-tight text-[#FAEFDB]"
+                            wordmark-class="font-extrabold text-2xl sm:text-3xl tracking-tight text-[#012B23]"
                             wordmark-text="Delixie"
                         />
                     </Link>
 
                     <Link
                         href="/"
-                        class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FAEFDB]/80 hover:text-white transition px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#FAEFDB]/20 hover:border-[#BE2388] backdrop-blur-md shadow-xs"
+                        class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#012B23]/80 hover:text-[#012B23] transition px-4 py-2 rounded-full bg-white/70 hover:bg-white border border-[#012B23]/15 hover:border-[#BE2388] backdrop-blur-md shadow-xs"
                     >
                         <i class="bi bi-arrow-left text-xs" aria-hidden="true"></i>
                         <span>Kembali ke Beranda</span>
@@ -47,20 +47,20 @@ const submit = () => {
 
                 <!-- Massive Editorial Headline & Narrative -->
                 <div class="space-y-6 max-w-xl">
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] text-[#FAEFDB] drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] text-[#012B23]">
                         Every global journey
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#FAEFDB] via-[#E2B7D6] to-[#BE2388]">starts with a single shipment.</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#012B23] via-[#BE2388] to-[#D42B8A]">starts with a single shipment.</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-[#FAEFDB]/90 font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+                    <p class="text-base sm:text-lg text-[#012B23]/80 font-normal leading-relaxed">
                         Masuk ke portal operasional untuk memantau pergerakan kontainer maritim, status armada antar-benua, dan resolusi kendala rute secara real-time.
                     </p>
                 </div>
             </div>
 
-            <!-- KOLOM KANAN: Elevated Warm Bone Card (Like Image 2 "Sprout" Login) -->
+            <!-- KOLOM KANAN: Elevated Pure Card -->
             <div class="lg:col-span-5">
-                <div class="bg-[#FAEFDB] text-[#012B23] rounded-[32px] p-7 sm:p-9 shadow-[0_28px_70px_rgba(0,0,0,0.45)] border border-white/80 relative overflow-hidden">
+                <div class="bg-white/95 text-[#012B23] rounded-[32px] p-7 sm:p-9 shadow-[0_24px_60px_rgba(1,43,35,0.08)] border border-[#012B23]/12 relative overflow-hidden backdrop-blur-md">
                     <!-- Top Card Header -->
                     <div class="mb-7">
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#012B23]">

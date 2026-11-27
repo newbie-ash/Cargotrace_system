@@ -18,33 +18,29 @@ defineEmits(['scrollToTrack']);
 <template>
     <section
         aria-label="Hero Section Delixie"
-        class="relative min-h-[85vh] lg:min-h-[92vh] overflow-hidden bg-[#012B23] text-[#FAEFDB] pt-28 sm:pt-32 pb-14 sm:pb-24 px-4 sm:px-12 lg:px-16 flex flex-col justify-center"
+        class="relative min-h-[85vh] lg:min-h-[92vh] overflow-hidden bg-[#FAEFDB] text-[#012B23] pt-28 sm:pt-32 pb-14 sm:pb-24 px-4 sm:px-12 lg:px-16 flex flex-col justify-center"
     >
         <!-- Background Layer: 4K Cargo Silhouette with Liquid Glass Diffusion -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-            <!-- 1. 4K Transport Cargo Silhouette (Airplane, Ship, Truck & Cranes) -->
+            <!-- 1. 4K Transport Cargo Silhouette (Subtle blend on Horchata Cream) -->
             <picture class="absolute inset-0 w-full h-full">
                 <source srcset="/images/landing-silhouette-bg.webp" type="image/webp" />
                 <img
                     src="/images/landing-silhouette-bg.jpg"
                     alt="Delixie Global Cargo Logistics Silhouette"
-                    class="w-full h-full object-cover object-[72%_center] sm:object-right-bottom opacity-95 brightness-110 contrast-105 scale-[1.01]"
+                    class="w-full h-full object-cover object-[72%_center] sm:object-right-bottom opacity-20 mix-blend-multiply scale-[1.01]"
                 />
             </picture>
 
-            <!-- 2. LIQUID GLASS DIFFUSION & OPTICAL REFRACTION VEIL -->
-            <!-- Soft micro-blur dissolves compression noise, rendering smooth liquid glass luminescence -->
-            <div class="absolute inset-0 backdrop-blur-[1px] bg-[#012B23]/10"></div>
+            <!-- 2. Micro-blur diffusion -->
+            <div class="absolute inset-0 backdrop-blur-[1px] bg-[#FAEFDB]/10"></div>
 
-            <!-- 3. Multi-Stop Directional Liquid Glass Gradients -->
-            <!-- Left-side deep gradient protects typography legibility (WCAG AAA) while right-side remains luminous -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#012B23] via-[#012B23]/80 via-40% to-transparent"></div>
-            <!-- Top & bottom vignette for seamless blending into navbar and Section 2 -->
-            <div class="absolute inset-0 bg-gradient-to-b from-[#012B23]/80 via-transparent to-[#012B23]"></div>
+            <!-- 3. Multi-Stop Directional Liquid Gradients for Cream Canvas -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FAEFDB] via-[#FAEFDB]/85 via-45% to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FAEFDB]/80 via-transparent to-[#FAEFDB]"></div>
 
-            <!-- 4. Liquid Glass Specular Sheen & Ambient Glows -->
-            <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(250,239,219,0.05)_0%,transparent_35%,rgba(190,35,136,0.06)_65%,transparent_100%)]"></div>
-            <div class="absolute -top-32 -right-24 w-[720px] h-[720px] rounded-full bg-gradient-to-br from-[#02332A] via-[#0A3D32]/25 to-[#BE2388]/15 blur-[120px]"></div>
+            <!-- 4. Atmospheric Brand Auras -->
+            <div class="absolute -top-32 -right-24 w-[720px] h-[720px] rounded-full bg-gradient-to-br from-[#012B23]/10 via-[#0A3D32]/5 to-[#BE2388]/12 blur-[120px]"></div>
             <div class="absolute top-1/3 right-1/4 w-[480px] h-[480px] rounded-full bg-[#BE2388]/10 blur-[130px]"></div>
 
             <!-- 5. High-Precision Geospatial SVG Logistics Grid & Animated Route Arcs -->
@@ -100,15 +96,15 @@ defineEmits(['scrollToTrack']);
             <!-- Kolom Kiri: Editorial Typography & High-Impact CTA -->
             <div class="lg:col-span-7 flex flex-col justify-center space-y-7">
                 <!-- Massive Editorial Headline -->
-                <h1 class="text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-tight leading-[1.08] text-[#FAEFDB] drop-shadow-md">
+                <h1 class="text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-tight leading-[1.08] text-[#012B23]">
                     End-to-End
-                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#FAEFDB] via-[#F0D5E7] to-[#BE2388]">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#012B23] via-[#BE2388] to-[#D42B8A]">
                         Global Shipment Visibility.
                     </span>
                 </h1>
 
                 <!-- Sub-Headline -->
-                <p class="text-base sm:text-lg text-[#FAEFDB]/85 font-normal leading-relaxed max-w-xl">
+                <p class="text-base sm:text-lg text-[#012B23]/80 font-normal leading-relaxed max-w-xl">
                     Pantau pergerakan kontainer interkontinental secara terverifikasi dengan validasi rute geospasial maritim, kalkulasi tarif transparan, dan peringatan keterlambatan real-time.
                 </p>
 
@@ -117,7 +113,7 @@ defineEmits(['scrollToTrack']);
                     <button
                         type="button"
                         @click="$emit('scrollToTrack')"
-                        class="w-full sm:w-auto px-8 py-4 min-h-[48px] rounded-full bg-gradient-to-r from-[#BE2388] via-[#C82A8F] to-[#D42B8A] hover:brightness-110 text-white font-extrabold text-sm sm:text-base transition-all duration-300 shadow-[0_12px_32px_rgba(190,35,136,0.40)] hover:-translate-y-0.5 flex items-center justify-center gap-2.5 group cursor-pointer"
+                        class="w-full sm:w-auto px-8 py-4 min-h-[48px] rounded-full bg-gradient-to-r from-[#BE2388] via-[#C82A8F] to-[#D42B8A] hover:brightness-110 text-white font-extrabold text-sm sm:text-base transition-all duration-300 shadow-[0_12px_32px_rgba(190,35,136,0.35)] hover:-translate-y-0.5 flex items-center justify-center gap-2.5 group cursor-pointer"
                     >
                         <span>Lacak Kargo Sekarang</span>
                         <i class="bi bi-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
@@ -134,11 +130,11 @@ defineEmits(['scrollToTrack']);
                     </div>
 
                     <!-- Floating Frosted Glass Telemetry Card -->
-                    <div class="relative z-20 mt-2 sm:mt-0 sm:absolute -bottom-2 right-0 sm:right-2 backdrop-blur-2xl bg-[#012B23]/90 border border-[#FAEFDB]/25 rounded-2xl p-4 sm:p-5 shadow-[0_18px_40px_rgba(0,0,0,0.50)] w-full max-w-xs mx-auto transition-transform duration-300 hover:-translate-y-1">
-                        <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[#FAEFDB]/15">
+                    <div class="relative z-20 mt-2 sm:mt-0 sm:absolute -bottom-2 right-0 sm:right-2 backdrop-blur-2xl bg-white/95 border border-[#012B23]/15 rounded-2xl p-4 sm:p-5 shadow-[0_18px_40px_rgba(1,43,35,0.12)] w-full max-w-xs mx-auto transition-transform duration-300 hover:-translate-y-1 text-[#012B23]">
+                        <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[#012B23]/10">
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
-                                <span class="text-xs font-mono font-bold text-[#FAEFDB] uppercase tracking-wider">Navigasi Aktif</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981]"></span>
+                                <span class="text-xs font-mono font-bold text-[#012B23] uppercase tracking-wider">Navigasi Aktif</span>
                             </div>
                             <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#BE2388] to-[#D42B8A] text-white shadow-xs">
                                 21.4 KTS
@@ -146,12 +142,12 @@ defineEmits(['scrollToTrack']);
                         </div>
                         <div class="mt-2.5 flex items-center justify-between text-xs">
                             <div>
-                                <span class="text-[10px] text-[#FAEFDB]/70 font-mono font-semibold block">KORIDOR MARITIM</span>
-                                <strong class="font-mono text-[#FAEFDB] text-xs">IDJKT &rarr; NLRTM</strong>
+                                <span class="text-[10px] text-[#012B23]/60 font-mono font-semibold block">KORIDOR MARITIM</span>
+                                <strong class="font-mono text-[#012B23] text-xs">IDJKT &rarr; NLRTM</strong>
                             </div>
                             <div class="text-right">
-                                <span class="text-[10px] text-[#FAEFDB]/70 font-mono font-semibold block">STATUS</span>
-                                <span class="text-xs font-mono font-bold text-emerald-400">On Schedule</span>
+                                <span class="text-[10px] text-[#012B23]/60 font-mono font-semibold block">STATUS</span>
+                                <span class="text-xs font-mono font-bold text-emerald-600">On Schedule</span>
                             </div>
                         </div>
                     </div>

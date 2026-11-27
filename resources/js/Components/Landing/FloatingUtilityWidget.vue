@@ -295,7 +295,7 @@ defineExpose({
     <!-- SECTION 2: CENTERED TRACKING COMMAND BAR & KEY STATS STRIP -->
     <section id="utility-hub" aria-label="Tracking Command Bar" class="relative z-30 max-w-6xl mx-auto px-6 py-20 sm:py-24">
         <!-- Main Tabbed Warm Bone Command Bar (30% Secondary Surface) -->
-        <div class="rounded-[32px] bg-[#FAEFDB] text-[#012B23] p-6 sm:p-10 shadow-[0_28px_70px_rgba(0,0,0,0.45)] border border-white/80 relative overflow-hidden transition-all duration-300">
+        <div class="rounded-[32px] bg-white/95 text-[#012B23] p-6 sm:p-10 shadow-[0_24px_60px_rgba(1,43,35,0.08)] border border-[#012B23]/12 relative overflow-hidden transition-all duration-300">
             <!-- Subtle Accent Glow inside card -->
             <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#BE2388]/10 blur-3xl pointer-events-none"></div>
 

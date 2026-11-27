@@ -59,7 +59,7 @@ const handleFixieTrack = (code) => {
 <template>
     <Head title="Delixie - Global Shipment Visibility & Real-Time Logistics Platform" />
 
-    <div class="min-h-screen font-sans bg-transparent text-[#FAEFDB] selection:bg-[#BE2388] selection:text-white overflow-x-hidden relative">
+    <div class="min-h-screen font-sans bg-transparent text-[#012B23] selection:bg-[#BE2388] selection:text-white overflow-x-hidden relative">
         <!-- 1. Floating Pill Navbar -->
         <NavbarPill :auth-user="authUser" @scroll-to="scrollToUtility" />
 

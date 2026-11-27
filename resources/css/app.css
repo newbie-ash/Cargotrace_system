@@ -7,97 +7,104 @@
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --color-canvas: #012B23;
+    --color-canvas: #FAEFDB;
+    --color-canvas-light: #FFFBF2;
+    --color-canvas-muted: #EFE4D0;
     --color-deep-teal: #012B23;
     --color-deep-teal-dark: #001F18;
     --color-deep-teal-light: #0A3D32;
-    --color-bone: #FAEFDB;
-    --color-bone-muted: #D9CFBD;
+    --color-loden: #012B23;
+    --color-bone: #012B23;
+    --color-bone-muted: #1B4D40;
+    --color-cream: #FAEFDB;
     --color-magenta: #BE2388;
     --color-magenta-hover: #A61D75;
     --color-magenta-bright: #D42B8A;
 }
 
 :root {
-    color-scheme: dark;
-    --colors-canvas: #012B23;
+    color-scheme: light;
+    --colors-canvas: #FAEFDB;
     --colors-deep-teal: #012B23;
-    --colors-bone: #FAEFDB;
+    --colors-loden: #012B23;
+    --colors-bone: #012B23;
+    --colors-cream: #FAEFDB;
     --colors-magenta: #BE2388;
-    --colors-body: #FAEFDB;
-    --colors-muted: #D9CFBD;
+    --colors-body: #012B23;
+    --colors-muted: #1B4D40;
 }
 
 body {
-    background-color: #012B23;
+    background-color: #FAEFDB;
     background-image:
-        radial-gradient(circle 850px at 85% 15%, rgba(190, 35, 136, 0.18) 0%, transparent 60%),
-        radial-gradient(circle 600px at 5% 95%, rgba(0, 31, 24, 0.70) 0%, transparent 65%),
-        linear-gradient(160deg, #012B23 0%, #03362C 40%, #054034 75%, #08483B 100%);
+        radial-gradient(circle 850px at 85% 15%, rgba(190, 35, 136, 0.08) 0%, transparent 60%),
+        radial-gradient(circle 600px at 5% 95%, rgba(1, 43, 35, 0.07) 0%, transparent 65%),
+        linear-gradient(160deg, #FAEFDB 0%, #F5E8D3 40%, #EFE1CB 75%, #E9DAC2 100%);
     background-attachment: fixed;
-    color: #FAEFDB;
+    color: #012B23;
     min-height: 100vh;
 }
 
 @media (max-width: 767px) {
     body {
         background-image:
-            radial-gradient(circle 380px at 90% 8%, rgba(190, 35, 136, 0.16) 0%, transparent 65%),
-            radial-gradient(circle 350px at 5% 95%, rgba(0, 31, 24, 0.65) 0%, transparent 65%),
-            linear-gradient(160deg, #012B23 0%, #03362C 50%, #054034 100%);
+            radial-gradient(circle 380px at 90% 8%, rgba(190, 35, 136, 0.06) 0%, transparent 65%),
+            radial-gradient(circle 350px at 5% 95%, rgba(1, 43, 35, 0.06) 0%, transparent 65%),
+            linear-gradient(160deg, #FAEFDB 0%, #F5E8D3 50%, #EFE1CB 100%);
     }
 }
 
-/* Frosted Glassmorphism Container: Deep Teal & Bone */
+/* Frosted Glassmorphism Container: Warm Cream with Crisp Loden Green Border */
 .glass-card {
-    background: linear-gradient(135deg, rgba(4, 43, 35, 0.75) 0%, rgba(1, 35, 28, 0.60) 100%);
+    background: linear-gradient(135deg, rgba(255, 251, 242, 0.88) 0%, rgba(250, 239, 219, 0.75) 100%);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid rgba(250, 239, 219, 0.14);
+    border: 1px solid rgba(1, 43, 35, 0.12);
     border-radius: 24px;
-    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(250, 239, 219, 0.18);
+    box-shadow: 0 16px 40px -10px rgba(1, 43, 35, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    color: #012B23;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-    border-color: rgba(190, 35, 136, 0.60);
-    box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.50), 0 0 24px rgba(190, 35, 136, 0.15);
+    border-color: rgba(190, 35, 136, 0.45);
+    box-shadow: 0 20px 48px -8px rgba(1, 43, 35, 0.12), 0 0 24px rgba(190, 35, 136, 0.10);
 }
 
 .dark-input {
-    background-color: rgba(1, 31, 24, 0.85);
-    border: 1px solid rgba(250, 239, 219, 0.20);
-    color: #FAEFDB;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(1, 43, 35, 0.20);
+    color: #012B23;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dark-input::placeholder {
-    color: rgba(250, 239, 219, 0.45);
+    color: rgba(1, 43, 35, 0.45);
 }
 
 .dark-input:focus {
     outline: none;
     border-color: #BE2388;
-    box-shadow: 0 0 0 3px rgba(190, 35, 136, 0.30);
+    box-shadow: 0 0 0 3px rgba(190, 35, 136, 0.20);
 }
 
-/* Global Leaflet Dark Canvas overrides */
+/* Global Leaflet Light Canvas overrides */
 .leaflet-container {
-    background: #012B23 !important;
+    background: #EFE4D0 !important;
     font-family: var(--font-sans) !important;
 }
 
 .leaflet-popup-content-wrapper {
-    background: #012B23 !important;
-    border: 1px solid rgba(190, 35, 136, 0.45) !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(190, 35, 136, 0.35) !important;
     border-radius: 16px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
-    color: #FAEFDB !important;
+    box-shadow: 0 16px 36px rgba(1, 43, 35, 0.15) !important;
+    color: #012B23 !important;
 }
 
 .leaflet-popup-tip {
-    background: #012B23 !important;
-    border: 1px solid rgba(190, 35, 136, 0.45) !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(190, 35, 136, 0.35) !important;
 }
 
 .custom-leaflet-pin {
@@ -106,9 +113,9 @@ body {
 }
 
 .leaflet-bar a {
-    background-color: #012B23 !important;
-    border-color: rgba(250, 239, 219, 0.20) !important;
-    color: #FAEFDB !important;
+    background-color: #FFFFFF !important;
+    border-color: rgba(1, 43, 35, 0.20) !important;
+    color: #012B23 !important;
 }
 
 .leaflet-bar a:hover {

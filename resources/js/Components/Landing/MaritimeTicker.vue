@@ -72,20 +72,20 @@ const bottlenecks = [
 const badgeClass = (type) => {
     switch (type) {
         case 'success':
-            return 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300';
+            return 'bg-emerald-50 border-emerald-300 text-emerald-800';
         case 'warning':
-            return 'bg-amber-500/15 border-amber-400/30 text-amber-300';
+            return 'bg-amber-50 border-amber-300 text-amber-800';
         default:
-            return 'bg-[#BE2388]/20 border-[#BE2388]/40 text-[#FAEFDB]';
+            return 'bg-[#BE2388]/10 border-[#BE2388]/30 text-[#BE2388]';
     }
 };
 
 const dotColorClass = (type) => {
     switch (type) {
         case 'success':
-            return 'bg-emerald-400';
+            return 'bg-emerald-500';
         case 'warning':
-            return 'bg-amber-400';
+            return 'bg-amber-500';
         default:
             return 'bg-[#BE2388]';
     }
@@ -96,9 +96,9 @@ const dotColorClass = (type) => {
     <section
         role="region"
         aria-label="Status Telemetri Jalur Maritim Global"
-        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#FAEFDB]/12"
+        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#012B23]/10"
         style="
-            background: linear-gradient(90deg, rgba(1, 35, 28, 0.85) 0%, rgba(1, 43, 35, 0.75) 50%, rgba(1, 35, 28, 0.85) 100%);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         "
@@ -107,12 +107,12 @@ const dotColorClass = (type) => {
     >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-3">
             <!-- Left Static Badge Label -->
-            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#FAEFDB]/15">
+            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#012B23]/15">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#BE2388] opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-[#BE2388]"></span>
                 </span>
-                <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#FAEFDB] uppercase flex items-center gap-1.5 whitespace-nowrap">
+                <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#012B23] uppercase flex items-center gap-1.5 whitespace-nowrap">
                     <i class="bi bi-broadcast text-[#BE2388]"></i>
                     <span>BOTTLENECK WATCH</span>
                 </span>
@@ -128,9 +128,9 @@ const dotColorClass = (type) => {
                     <div
                         v-for="item in bottlenecks"
                         :key="'p1-' + item.id"
-                        class="inline-flex items-center gap-2.5 text-xs text-[#FAEFDB]/90 shrink-0"
+                        class="inline-flex items-center gap-2.5 text-xs text-[#012B23]/80 shrink-0"
                     >
-                        <span class="font-bold text-[#FAEFDB] flex items-center gap-1.5">
+                        <span class="font-bold text-[#012B23] flex items-center gap-1.5">
                             <i :class="['bi', item.icon, 'text-[#BE2388] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>

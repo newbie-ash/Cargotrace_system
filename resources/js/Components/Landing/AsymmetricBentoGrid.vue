@@ -272,17 +272,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div id="bento" class="relative text-[#FAEFDB]">
+    <div id="bento" class="relative text-[#012B23]">
         <!-- ======================================================== -->
         <!-- SECTION 3: GLOBAL ROUTE SPOTLIGHT (2-COLUMN SPLIT 8/4)    -->
         <!-- ======================================================== -->
-        <section aria-label="Visibilitas Rute Lintas Benua" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-[#FAEFDB]/10">
+        <section aria-label="Visibilitas Rute Lintas Benua" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-[#012B23]/10">
             <!-- Section Header -->
             <div class="max-w-2xl mb-10 sm:mb-14">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#FAEFDB] leading-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#012B23] leading-tight">
                     Lintasan Maritim &amp; Koridor Intermodal.
                 </h2>
-                <p class="text-sm sm:text-base text-[#FAEFDB]/80 mt-3 leading-relaxed">
+                <p class="text-sm sm:text-base text-[#012B23]/80 mt-3 leading-relaxed">
                     Pantau pergerakan armada lintas samudera dan transfer darat yang menghubungkan pelabuhan strategis di Asia, Eropa, dan Amerika secara terverifikasi.
                 </p>
             </div>
@@ -290,61 +290,61 @@ onUnmounted(() => {
             <!-- 2-Column Split: 8 cols World Map + 4 cols Carrier Integrations -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
                 <!-- Left: Interactive World Map (col-span-8) -->
-                <div class="lg:col-span-8 bg-[#02332A]/75 backdrop-blur-2xl border border-[#FAEFDB]/18 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] relative overflow-hidden flex flex-col justify-between">
+                <div class="lg:col-span-8 bg-white/95 backdrop-blur-2xl border border-[#012B23]/12 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 shadow-[0_20px_50px_rgba(1,43,35,0.06)] relative overflow-hidden flex flex-col justify-between">
                     <!-- Map Card Header -->
-                    <div class="flex items-center justify-between pb-4 border-b border-[#FAEFDB]/15 mb-3 px-2">
+                    <div class="flex items-center justify-between pb-4 border-b border-[#012B23]/10 mb-3 px-2">
                         <div class="flex items-center gap-2.5">
                             <i class="bi bi-geo-alt-fill text-[#BE2388] text-base" aria-hidden="true"></i>
-                            <span class="text-xs sm:text-sm font-bold text-[#FAEFDB] font-mono uppercase tracking-wide">
+                            <span class="text-xs sm:text-sm font-bold text-[#012B23] font-mono uppercase tracking-wide">
                                 Peta Navigasi Interkontinental
                             </span>
                         </div>
-                        <span class="text-[11px] font-mono font-bold text-emerald-400 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-[11px] font-mono font-bold text-emerald-600 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             Live Geospatial Feed
                         </span>
                     </div>
 
                     <!-- Leaflet Map Container -->
-                    <div class="relative w-full rounded-2xl overflow-hidden bento-world-map border border-[#FAEFDB]/12 shadow-inner">
+                    <div class="relative w-full rounded-2xl overflow-hidden bento-world-map border border-[#012B23]/10 shadow-inner">
                         <div ref="worldMapRef" class="w-full h-[400px] sm:h-[480px]"></div>
                     </div>
 
                     <!-- Map Card Bottom Telemetry Legend -->
-                    <div class="mt-4 pt-3 border-t border-[#FAEFDB]/12 flex flex-wrap items-center justify-between gap-3 text-xs px-2 font-mono">
-                        <div class="flex items-center gap-4 text-[11px] text-[#FAEFDB]/70">
+                    <div class="mt-4 pt-3 border-t border-[#012B23]/10 flex flex-wrap items-center justify-between gap-3 text-xs px-2 font-mono">
+                        <div class="flex items-center gap-4 text-[11px] text-[#012B23]/70">
                             <span class="flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-[#BE2388]"></span>
                                 Koridor Aktif (IDJKT &rarr; NLRTM)
                             </span>
                             <span class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#FAEFDB]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#012B23]/30"></span>
                                 Hub Transit
                             </span>
                         </div>
-                        <span class="text-[11px] text-[#FAEFDB]/60">
+                        <span class="text-[11px] text-[#012B23]/60">
                             {{ locations.length }} Pelabuhan Terpetakan
                         </span>
                     </div>
                 </div>
 
                 <!-- Right: Clean Minimal Carrier Integrations List (col-span-4) -->
-                <div class="lg:col-span-4 bg-[#02332A]/75 backdrop-blur-2xl border border-[#FAEFDB]/18 rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col justify-between">
+                <div class="lg:col-span-4 bg-white/95 backdrop-blur-2xl border border-[#012B23]/12 rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 shadow-[0_20px_50px_rgba(1,43,35,0.06)] flex flex-col justify-between">
                     <div>
                         <!-- Header -->
-                        <div class="flex items-center justify-between pb-3.5 border-b border-[#FAEFDB]/15 mb-4">
+                        <div class="flex items-center justify-between pb-3.5 border-b border-[#012B23]/10 mb-4">
                             <div>
                                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#BE2388] block">
                                     MITRA EKSPEDISI GLOBAL
                                 </span>
-                                <h3 class="text-lg font-bold text-[#FAEFDB] mt-0.5">Integrasi Armada</h3>
+                                <h3 class="text-lg font-bold text-[#012B23] mt-0.5">Integrasi Armada</h3>
                             </div>
-                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#001F18] border border-[#FAEFDB]/15 text-[#FAEFDB]">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#FAEFDB] border border-[#012B23]/15 text-[#012B23]">
                                 {{ carriers.length }} Carrier
                             </span>
                         </div>
 
-                        <p class="text-xs font-normal text-[#FAEFDB]/75 leading-relaxed mb-4">
+                        <p class="text-xs font-normal text-[#012B23]/75 leading-relaxed mb-4">
                             Koneksi EDI &amp; REST API terverifikasi dengan operator pelayaran dan logistik kontinental terkemuka.
                         </p>
 
@@ -360,17 +360,17 @@ onUnmounted(() => {
                                         {{ (carrier.code || 'CT').slice(0, 2) }}
                                     </div>
                                     <div class="min-w-0">
-                                        <div class="font-mono font-bold text-xs text-[#FAEFDB] truncate">
+                                        <div class="font-mono font-bold text-xs text-[#012B23] truncate">
                                             {{ carrier.code }}
                                         </div>
-                                        <div class="text-[11px] text-[#FAEFDB]/65 truncate">
+                                        <div class="text-[11px] text-[#012B23]/65 truncate">
                                             {{ carrier.name }}
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="text-right shrink-0">
-                                    <span class="text-[10px] font-mono font-semibold text-[#FAEFDB]/70 px-2 py-0.5 rounded bg-[#001F18] border border-[#FAEFDB]/10">
+                                    <span class="text-[10px] font-mono font-semibold text-[#012B23]/70 px-2 py-0.5 rounded bg-[#FAEFDB] border border-[#012B23]/10">
                                         {{ carrier.transport_mode }}
                                     </span>
                                 </div>
@@ -379,12 +379,12 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Bottom Summary -->
-                    <div class="mt-4 pt-3.5 border-t border-[#FAEFDB]/15 flex items-center justify-between text-xs text-[#FAEFDB]/70 font-mono">
+                    <div class="mt-4 pt-3.5 border-t border-[#012B23]/10 flex items-center justify-between text-xs text-[#012B23]/70 font-mono">
                         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             API Telemetri Terhubung
                         </span>
-                        <span class="text-[11px] font-bold text-[#FAEFDB]">100% Uptime</span>
+                        <span class="text-[11px] font-bold text-[#012B23]">100% Uptime</span>
                     </div>
                 </div>
             </div>
@@ -393,13 +393,13 @@ onUnmounted(() => {
         <!-- ======================================================== -->
         <!-- SECTION 4: 3-COLUMN EQUAL CAPABILITY STRIP               -->
         <!-- ======================================================== -->
-        <section aria-label="Keunggulan Operasional" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-[#FAEFDB]/10">
+        <section aria-label="Keunggulan Operasional" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-[#012B23]/10">
             <!-- Section Header -->
             <div class="max-w-2xl mb-10 sm:mb-14">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#FAEFDB] leading-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#012B23] leading-tight">
                     Keunggulan Operasional &amp; Presisi SLA.
                 </h2>
-                <p class="text-sm sm:text-base text-[#FAEFDB]/80 mt-3 leading-relaxed">
+                <p class="text-sm sm:text-base text-[#012B23]/80 mt-3 leading-relaxed">
                     Sistem otomatis deterministik untuk deteksi deviasi jalur, manajemen kendala logistik, dan transparansi kepatuhan waktu kirim.
                 </p>
             </div>
