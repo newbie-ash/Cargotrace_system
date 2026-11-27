@@ -19,18 +19,18 @@ const isAdmin = computed(() => page.props.auth?.user?.role === 'admin');
         <Head :title="`Lokasi ${location.name}`" />
 
         <div class="max-w-2xl mx-auto">
-            <div class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl text-[#012B23] p-6 mb-6 shadow-xs flex items-center justify-between">
+            <div class="bg-white border border-slate-200 rounded-2xl text-[#1D1D1F] p-6 mb-6 shadow-xs flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-2.5">
-                        <h1 class="text-xl font-extrabold tracking-tight text-[#012B23]">{{ location.name }}</h1>
-                        <span class="px-2.5 py-0.5 rounded font-mono font-bold text-xs bg-[#012B23] text-[#FAEFDB]">
+                        <h1 class="text-xl font-extrabold tracking-tight text-[#1D1D1F]">{{ location.name }}</h1>
+                        <span class="px-2.5 py-0.5 rounded font-mono font-bold text-xs bg-[#1D1D1F] text-[#1D1D1F]">
                             {{ location.code }}
                         </span>
                     </div>
-                    <p class="text-xs font-normal text-[#0A3D32] mt-0.5">{{ location.city }}, {{ location.country }}</p>
+                    <p class="text-xs font-normal text-[#6E6E73] mt-0.5">{{ location.city }}, {{ location.country }}</p>
                 </div>
                 <div class="flex gap-2">
-                    <Link href="/locations" class="px-3.5 py-1.5 border border-[#0A3D32]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#012B23] transition inline-flex items-center gap-1.5">
+                    <Link href="/locations" class="px-3.5 py-1.5 border border-[#0A3D32]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#1D1D1F] transition inline-flex items-center gap-1.5">
                         <i class="bi bi-arrow-left"></i>
                         <span>Kembali</span>
                     </Link>
@@ -41,26 +41,26 @@ const isAdmin = computed(() => page.props.auth?.user?.role === 'admin');
                 </div>
             </div>
 
-            <div class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl text-[#012B23] p-6 shadow-xs space-y-4 text-xs">
+            <div class="bg-white border border-slate-200 rounded-2xl text-[#1D1D1F] p-6 shadow-xs space-y-4 text-xs">
                 <div class="flex justify-between py-2 border-b border-[#0A3D32]/10">
-                    <span class="text-[#0A3D32]">Tipe Fasilitas:</span>
-                    <span class="font-mono font-bold text-[#012B23]">{{ location.type }}</span>
+                    <span class="text-[#6E6E73]">Tipe Fasilitas:</span>
+                    <span class="font-mono font-bold text-[#1D1D1F]">{{ location.type }}</span>
                 </div>
                 <div class="flex justify-between py-2 border-b border-[#0A3D32]/10">
-                    <span class="text-[#0A3D32]">Wilayah Geografis:</span>
-                    <span class="font-semibold text-[#012B23]">{{ location.city }}, {{ location.country }}</span>
+                    <span class="text-[#6E6E73]">Wilayah Geografis:</span>
+                    <span class="font-semibold text-[#1D1D1F]">{{ location.city }}, {{ location.country }}</span>
                 </div>
                 <div class="flex justify-between py-2 border-b border-[#0A3D32]/10">
-                    <span class="text-[#0A3D32]">Koordinat GPS:</span>
-                    <span class="font-mono font-semibold text-[#012B23]">{{ location.latitude }}, {{ location.longitude }}</span>
+                    <span class="text-[#6E6E73]">Koordinat GPS:</span>
+                    <span class="font-mono font-semibold text-[#1D1D1F]">{{ location.latitude }}, {{ location.longitude }}</span>
                 </div>
                 <div class="flex justify-between py-2 border-b border-[#0A3D32]/10">
-                    <span class="text-[#0A3D32]">Shipments Asal (Origin):</span>
-                    <span class="font-mono font-bold text-[#0A3D32]">{{ location.origin_shipments_count || 0 }} kargo</span>
+                    <span class="text-[#6E6E73]">Shipments Asal (Origin):</span>
+                    <span class="font-mono font-bold text-[#6E6E73]">{{ location.origin_shipments_count || 0 }} kargo</span>
                 </div>
                 <div class="flex justify-between py-2">
-                    <span class="text-[#0A3D32]">Shipments Tujuan (Destination):</span>
-                    <span class="font-mono font-bold text-[#0A3D32]">{{ location.destination_shipments_count || 0 }} kargo</span>
+                    <span class="text-[#6E6E73]">Shipments Tujuan (Destination):</span>
+                    <span class="font-mono font-bold text-[#6E6E73]">{{ location.destination_shipments_count || 0 }} kargo</span>
                 </div>
             </div>
         </div>

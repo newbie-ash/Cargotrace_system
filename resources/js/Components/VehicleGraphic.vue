@@ -34,6 +34,7 @@ const normalizedMode = computed(() => {
                 alt="Evergreen Container Ship"
                 class="w-full max-h-24 sm:max-h-28 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
                 loading="lazy"
+                decoding="async"
             />
             <!-- Subtle Water Surface Shimmer -->
             <div class="w-4/5 h-1.5 bg-gradient-to-r from-transparent via-[#0284C7]/25 to-transparent rounded-full blur-[1px] -mt-1 pointer-events-none"></div>
@@ -51,6 +52,7 @@ const normalizedMode = computed(() => {
                 alt="Cargo Aircraft"
                 class="w-full max-h-24 sm:max-h-28 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
                 loading="lazy"
+                decoding="async"
             />
             <!-- Subtle Runway Shadow -->
             <div class="w-3/4 h-1.5 bg-gradient-to-r from-transparent via-[#012B23]/20 to-transparent rounded-full blur-[1px] -mt-1 pointer-events-none"></div>

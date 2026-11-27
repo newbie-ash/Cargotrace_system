@@ -42,7 +42,7 @@ defineProps({
                         <div class="h-3 w-24 rounded-md bg-[#0A3D32]/15"></div>
                         <div class="w-9 h-9 rounded-2xl bg-[#BE2388]/20"></div>
                     </div>
-                    <div class="h-8 w-16 rounded-xl bg-[#012B23]/15"></div>
+                    <div class="h-8 w-16 rounded-xl bg-[#1D1D1F]/15"></div>
                     <div class="h-3 w-32 rounded-md bg-[#0A3D32]/10"></div>
                 </div>
             </div>
@@ -87,7 +87,7 @@ defineProps({
                             v-for="c in columns"
                             :key="`td-${r}-${c}`"
                             class="h-4 rounded-lg"
-                            :class="c === 1 ? 'bg-[#012B23]/15 w-3/4' : 'bg-[#BE2388]/20 w-5/6'"
+                            :class="c === 1 ? 'bg-[#1D1D1F]/15 w-3/4' : 'bg-[#BE2388]/20 w-5/6'"
                         ></div>
                     </div>
                 </div>

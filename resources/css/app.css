@@ -6,105 +6,126 @@
 @source '../js/**/*.{vue,js,ts}';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --color-canvas: #FAEFDB;
-    --color-canvas-light: #FFFBF2;
-    --color-canvas-muted: #EFE4D0;
-    --color-deep-teal: #012B23;
-    --color-deep-teal-dark: #001F18;
-    --color-deep-teal-light: #0A3D32;
-    --color-loden: #012B23;
-    --color-bone: #012B23;
-    --color-bone-muted: #1B4D40;
-    --color-cream: #FAEFDB;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+    --color-canvas: #FAFAFC;
+    --color-canvas-subtle: #F5F5F7;
+    --color-surface: #FFFFFF;
+    --color-text-main: #1D1D1F;
+    --color-text-muted: #6E6E73;
+    --color-border-subtle: #E5E5EA;
+    --color-border-hairline: #D2D2D7;
+    --color-apple-blue: #0071E3;
+    --color-apple-blue-hover: #0077ED;
     --color-magenta: #BE2388;
     --color-magenta-hover: #A61D75;
-    --color-magenta-bright: #D42B8A;
 }
 
 :root {
     color-scheme: light;
-    --colors-canvas: #FAEFDB;
-    --colors-deep-teal: #012B23;
-    --colors-loden: #012B23;
-    --colors-bone: #012B23;
-    --colors-cream: #FAEFDB;
+    --colors-canvas: #FAFAFC;
+    --colors-surface: #FFFFFF;
+    --colors-text: #1D1D1F;
+    --colors-muted: #6E6E73;
+    --colors-border: #E5E5EA;
+    --colors-accent: #0071E3;
     --colors-magenta: #BE2388;
-    --colors-body: #012B23;
-    --colors-muted: #1B4D40;
 }
 
 body {
-    background-color: #FAEFDB;
+    background-color: #FAFAFC;
     background-image:
-        radial-gradient(circle 850px at 85% 15%, rgba(190, 35, 136, 0.08) 0%, transparent 60%),
-        radial-gradient(circle 600px at 5% 95%, rgba(1, 43, 35, 0.07) 0%, transparent 65%),
-        linear-gradient(160deg, #FAEFDB 0%, #F5E8D3 40%, #EFE1CB 75%, #E9DAC2 100%);
+        radial-gradient(circle 800px at 50% -100px, rgba(0, 113, 227, 0.04) 0%, transparent 60%),
+        radial-gradient(circle 600px at 90% 20%, rgba(190, 35, 136, 0.03) 0%, transparent 50%);
     background-attachment: fixed;
-    color: #012B23;
+    color: #1D1D1F;
+    font-family: var(--font-sans);
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-width: 767px) {
-    body {
-        background-image:
-            radial-gradient(circle 380px at 90% 8%, rgba(190, 35, 136, 0.06) 0%, transparent 65%),
-            radial-gradient(circle 350px at 5% 95%, rgba(1, 43, 35, 0.06) 0%, transparent 65%),
-            linear-gradient(160deg, #FAEFDB 0%, #F5E8D3 50%, #EFE1CB 100%);
-    }
-}
-
-/* Frosted Glassmorphism Container: Warm Cream with Crisp Loden Green Border */
-.glass-card {
-    background: linear-gradient(135deg, rgba(255, 251, 242, 0.88) 0%, rgba(250, 239, 219, 0.75) 100%);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid rgba(1, 43, 35, 0.12);
+/* Apple-style Bento Surface Card */
+.apple-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5EA;
     border-radius: 24px;
-    box-shadow: 0 16px 40px -10px rgba(1, 43, 35, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    color: #012B23;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease-in-out;
+}
+
+.apple-card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border-color: #D2D2D7;
+}
+
+.glass-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5EA;
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease-in-out;
 }
 
 .glass-card:hover {
-    border-color: rgba(190, 35, 136, 0.45);
-    box-shadow: 0 20px 48px -8px rgba(1, 43, 35, 0.12), 0 0 24px rgba(190, 35, 136, 0.10);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border-color: #D2D2D7;
 }
 
-.dark-input {
+/* Minimalist Clean Input */
+.dark-input,
+.apple-input {
     background-color: #FFFFFF;
-    border: 1px solid rgba(1, 43, 35, 0.20);
-    color: #012B23;
+    border: 1px solid #E5E5EA;
+    color: #1D1D1F;
+    border-radius: 14px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.dark-input::placeholder {
-    color: rgba(1, 43, 35, 0.45);
+.dark-input::placeholder,
+.apple-input::placeholder {
+    color: #86868B;
 }
 
-.dark-input:focus {
+.dark-input:focus,
+.apple-input:focus {
     outline: none;
-    border-color: #BE2388;
-    box-shadow: 0 0 0 3px rgba(190, 35, 136, 0.20);
+    border-color: #0071E3;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
 }
 
-/* Global Leaflet Light Canvas overrides */
+/* Custom Scrollbar */
+.delixie-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+.delixie-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.delixie-scrollbar::-webkit-scrollbar-thumb {
+    background: #D2D2D7;
+    border-radius: 10px;
+}
+.delixie-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #86868B;
+}
+
+/* Global Leaflet Minimal Canvas */
 .leaflet-container {
-    background: #EFE4D0 !important;
+    background: #F5F5F7 !important;
     font-family: var(--font-sans) !important;
 }
 
 .leaflet-popup-content-wrapper {
     background: #FFFFFF !important;
-    border: 1px solid rgba(190, 35, 136, 0.35) !important;
+    border: 1px solid #E5E5EA !important;
     border-radius: 16px !important;
-    box-shadow: 0 16px 36px rgba(1, 43, 35, 0.15) !important;
-    color: #012B23 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+    color: #1D1D1F !important;
 }
 
 .leaflet-popup-tip {
     background: #FFFFFF !important;
-    border: 1px solid rgba(190, 35, 136, 0.35) !important;
+    border: 1px solid #E5E5EA !important;
 }
 
 .custom-leaflet-pin {
@@ -114,11 +135,11 @@ body {
 
 .leaflet-bar a {
     background-color: #FFFFFF !important;
-    border-color: rgba(1, 43, 35, 0.20) !important;
-    color: #012B23 !important;
+    border-color: #E5E5EA !important;
+    color: #1D1D1F !important;
 }
 
 .leaflet-bar a:hover {
-    background-color: #BE2388 !important;
-    color: #FFFFFF !important;
+    background-color: #F5F5F7 !important;
+    color: #0071E3 !important;
 }

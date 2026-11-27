@@ -19,7 +19,6 @@ const onScroll = () => {
     if (!ticking) {
         window.requestAnimationFrame(() => {
             const currentScroll = window.scrollY || document.documentElement.scrollTop;
-            // Hysteresis threshold to prevent jitter when scrolling near boundary
             if (currentScroll > 75 && !isScrolled.value) {
                 isScrolled.value = true;
             } else if (currentScroll < 35 && isScrolled.value) {
@@ -50,33 +49,19 @@ onUnmounted(() => {
 
 <template>
     <header
-        class="fixed inset-x-0 top-3.5 z-50 flex justify-center px-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
+        class="fixed inset-x-0 top-4 z-50 flex justify-center px-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
         :class="isScrolled ? 'translate-y-[-2px]' : 'translate-y-0'"
     >
         <nav
             aria-label="Navigasi Utama"
-            class="pointer-events-auto rounded-full flex items-center transition-all duration-400 relative overflow-hidden backdrop-blur-2xl will-change-[width,max-width,transform]"
+            class="pointer-events-auto rounded-full flex items-center transition-all duration-300 relative overflow-hidden bg-white/95 border border-slate-200/90 shadow-sm"
             :class="[
                 isScrolled
-                    ? 'w-14 h-14 justify-center p-0 shadow-[0_16px_36px_rgba(0,0,0,0.50)] hover:scale-105 hover:shadow-[0_0_24px_rgba(190,35,136,0.60)] cursor-pointer'
-                    : 'w-full max-w-4xl h-14 justify-between py-2 px-5 sm:px-6 gap-3 sm:gap-6 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.50)]'
+                    ? 'w-12 h-12 justify-center p-0 shadow-md hover:scale-105 cursor-pointer'
+                    : 'w-full max-w-4xl h-14 justify-between py-2 px-6 gap-6'
             ]"
-            style="
-                background: rgba(255, 255, 255, 0.88);
-                backdrop-filter: blur(28px) saturate(190%);
-                -webkit-backdrop-filter: blur(28px) saturate(190%);
-                border: 1.2px solid rgba(1, 43, 35, 0.12);
-                box-shadow: inset 0 2px 3px 0 rgba(255, 255, 255, 0.80), 0 16px 40px -10px rgba(1, 43, 35, 0.12);
-                transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-            "
         >
-            <!-- Specular Top Highlight Beam (Frosted Glass Edge) -->
-            <div
-                class="absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/90 to-transparent pointer-events-none"
-                aria-hidden="true"
-            ></div>
-
-            <!-- Logo Delixie (When Scrolled: Centered icon only, clicks to top) -->
+            <!-- Logo Delixie -->
             <Link
                 href="/"
                 @click="scrollToTop"
@@ -85,15 +70,15 @@ onUnmounted(() => {
                 :class="isScrolled ? 'w-full h-full' : ''"
             >
                 <DelixieLogo
-                    :size-class="isScrolled ? 'w-8 h-8' : 'w-7 h-7'"
+                    :size-class="isScrolled ? 'w-7 h-7' : 'w-6 h-6'"
                     :show-wordmark="!isScrolled"
-                    wordmark-class="font-extrabold tracking-tight text-[#012B23] text-base sm:text-lg drop-shadow-xs"
+                    wordmark-class="font-bold tracking-tight text-[#1D1D1F] text-base"
                 />
             </Link>
 
-            <!-- Nav Links & Auth CTA (Smoothly faded without layout break) -->
+            <!-- Nav Links & Auth CTA (Brickwise & BloomFi Style) -->
             <div
-                class="flex items-center justify-between flex-1 gap-3 sm:gap-6 transition-all duration-300 overflow-hidden whitespace-nowrap"
+                class="flex items-center justify-between flex-1 gap-6 transition-all duration-200 overflow-hidden whitespace-nowrap"
                 :class="[
                     isScrolled
                         ? 'opacity-0 max-w-0 pointer-events-none'
@@ -101,53 +86,53 @@ onUnmounted(() => {
                 ]"
             >
                 <!-- Nav Links -->
-                <div class="hidden md:flex items-center font-bold text-[#012B23]/80 gap-6 text-xs">
+                <div class="hidden md:flex items-center text-[#6E6E73] font-medium gap-7 text-xs">
                     <button
                         type="button"
                         @click="emit('scrollTo', 'track')"
-                        class="hover:text-[#BE2388] transition-colors duration-200 cursor-pointer"
+                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
                     >
                         Cek Resi
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'tariff')"
-                        class="hover:text-[#BE2388] transition-colors duration-200 cursor-pointer"
+                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
                     >
-                        Cek Tarif
+                        Kalkulator Tarif
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'hubs')"
-                        class="hover:text-[#BE2388] transition-colors duration-200 cursor-pointer"
+                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
                     >
                         Jaringan Hub
                     </button>
                     <a
                         href="#bento"
-                        class="hover:text-[#BE2388] transition-colors duration-200 cursor-pointer"
+                        class="hover:text-[#1D1D1F] transition-colors duration-150 cursor-pointer"
                     >
-                        Arsitektur
+                        Keunggulan
                     </a>
                 </div>
 
-                <!-- Auth CTA: Magenta Pill -->
-                <div class="flex items-center gap-2 shrink-0">
+                <!-- Auth CTA: Black Pill Button (Apple / BloomFi / Brickwise) -->
+                <div class="flex items-center gap-3 shrink-0">
                     <Link
                         v-if="authUser"
                         href="/dashboard"
-                        class="rounded-full bg-gradient-to-r from-[#BE2388] to-[#D42B8A] hover:brightness-110 text-white font-bold transition-all duration-200 inline-flex items-center gap-2 px-5 py-2 text-xs shadow-md shadow-[#BE2388]/30 cursor-pointer"
+                        class="rounded-full bg-[#1D1D1F] hover:bg-[#2D2D2F] text-white font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
                         <span>Dashboard</span>
-                        <i class="bi bi-arrow-up-right text-[10px]" aria-hidden="true"></i>
+                        <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
                     </Link>
                     <Link
                         v-else
                         href="/login"
-                        class="rounded-full bg-gradient-to-r from-[#BE2388] to-[#D42B8A] hover:brightness-110 text-white font-bold transition-all duration-200 inline-flex items-center gap-2 px-5 py-2 text-xs shadow-md shadow-[#BE2388]/30 cursor-pointer"
+                        class="rounded-full bg-[#1D1D1F] hover:bg-[#2D2D2F] text-white font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
-                        <span>Join Member</span>
-                        <i class="bi bi-arrow-up-right text-[10px]" aria-hidden="true"></i>
+                        <span>Masuk Akun</span>
+                        <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
                     </Link>
                 </div>
             </div>

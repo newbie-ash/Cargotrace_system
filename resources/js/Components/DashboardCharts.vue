@@ -226,23 +226,23 @@ onUnmounted(() => {
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
         <!-- Status Doughnut Chart Card in Warm Bone (30% Secondary Surface) -->
-        <article class="bg-[#FAEFDB] border border-white/80 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-md text-[#012B23] flex flex-col justify-between">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#012B23]/15">
+        <article class="bg-white border border-white/80 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-md text-[#1D1D1F] flex flex-col justify-between">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-white border border-[#012B23]/15 text-[#012B23] flex items-center justify-center text-xs shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-[#1D1D1F] flex items-center justify-center text-xs shadow-2xs">
                         <i class="bi bi-pie-chart-fill text-[#BE2388]"></i>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold text-[#012B23] uppercase tracking-wider">Distribusi Status Kargo</h3>
-                        <p class="text-[11px] font-semibold text-[#0A3D32]">Proporsi pengiriman menurut fase siklus hidup</p>
+                        <h3 class="text-xs font-bold text-[#1D1D1F] uppercase tracking-wider">Distribusi Status Kargo</h3>
+                        <p class="text-[11px] font-semibold text-[#6E6E73]">Proporsi pengiriman menurut fase siklus hidup</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#012B23] text-[#FAEFDB] text-[10px] font-mono font-bold">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1D1D1F] text-[#1D1D1F] text-[10px] font-mono font-bold">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>LIVE FEED</span>
                     </span>
-                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white border border-[#012B23]/15 text-[#012B23] shadow-2xs">
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[#1D1D1F] shadow-2xs">
                         {{ totalShipments }} Total
                     </span>
                 </div>
@@ -256,10 +256,10 @@ onUnmounted(() => {
             >
                 <!-- Centered Live Metric Inside Doughnut Ring -->
                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pb-10 sm:pb-12">
-                    <span class="text-3xl sm:text-4xl font-extrabold font-mono text-[#012B23] tracking-tight">
+                    <span class="text-3xl sm:text-4xl font-extrabold font-mono text-[#1D1D1F] tracking-tight">
                         {{ totalShipments }}
                     </span>
-                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0A3D32]">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6E6E73]">
                         Total Kargo
                     </span>
                 </div>
@@ -285,23 +285,23 @@ onUnmounted(() => {
         </article>
 
         <!-- Carrier Horizontal Bar Chart Card in Warm Bone (30% Secondary Surface) -->
-        <article class="bg-[#FAEFDB] border border-white/80 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-md text-[#012B23] flex flex-col justify-between">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#012B23]/15">
+        <article class="bg-white border border-white/80 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-md text-[#1D1D1F] flex flex-col justify-between">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-white border border-[#012B23]/15 text-[#012B23] flex items-center justify-center text-xs shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-[#1D1D1F] flex items-center justify-center text-xs shadow-2xs">
                         <i class="bi bi-bar-chart-fill text-[#BE2388]"></i>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold text-[#012B23] uppercase tracking-wider">Volume Muatan per Carrier</h3>
-                        <p class="text-[11px] font-semibold text-[#0A3D32]">Peringkat volume kargo aktif yang diangkut per armada</p>
+                        <h3 class="text-xs font-bold text-[#1D1D1F] uppercase tracking-wider">Volume Muatan per Carrier</h3>
+                        <p class="text-[11px] font-semibold text-[#6E6E73]">Peringkat volume kargo aktif yang diangkut per armada</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#012B23] text-[#FAEFDB] text-[10px] font-mono font-bold">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1D1D1F] text-[#1D1D1F] text-[10px] font-mono font-bold">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>LIVE FEED</span>
                     </span>
-                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white border border-[#012B23]/15 text-[#012B23] shadow-2xs">
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[#1D1D1F] shadow-2xs">
                         {{ totalCarrierCargo }} Aktif
                     </span>
                 </div>

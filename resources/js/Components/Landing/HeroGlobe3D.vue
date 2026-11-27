@@ -12,6 +12,7 @@ const props = defineProps({
 });
 
 const globeContainer = ref(null);
+const isDesktop = ref(typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
 const isWebglSupported = ref(true);
 const isReady = ref(false);
 
@@ -194,10 +195,11 @@ const initGlobe = () => {
 };
 
 onMounted(() => {
-    isWebglSupported.value = checkWebGL();
+    isDesktop.value = typeof window !== 'undefined' && window.innerWidth >= 768;
+    isWebglSupported.value = isDesktop.value && checkWebGL();
 
     nextTick(() => {
-        if (isWebglSupported.value) {
+        if (isWebglSupported.value && isDesktop.value) {
             initGlobe();
 
             if (window.ResizeObserver && globeContainer.value) {
@@ -246,18 +248,18 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="relative w-full aspect-square max-w-[430px] mx-auto flex items-center justify-center select-none">
-        <!-- True 3D Three.js Globe Container -->
+        <!-- True 3D Three.js Globe Container (Desktop >= 768px only) -->
         <div
-            v-if="isWebglSupported"
+            v-if="isWebglSupported && isDesktop"
             ref="globeContainer"
             class="w-full h-full cursor-grab active:cursor-grabbing flex items-center justify-center drop-shadow-[0_28px_60px_rgba(19,41,61,0.28)]"
             aria-label="Globe 3D Interaktif Delixie"
         ></div>
 
-        <!-- Graceful SVG Fallback if WebGL is disabled or during initial mount -->
+        <!-- Graceful SVG Fallback on Mobile (< 768px), unsupported WebGL, or during initial mount -->
         <svg
-            v-if="!isWebglSupported || !isReady"
-            :class="['w-full h-full drop-shadow-[0_28px_60px_rgba(19,41,61,0.22)]', isReady ? 'hidden' : 'absolute inset-0 pointer-events-none']"
+            v-if="!isWebglSupported || !isDesktop || !isReady"
+            :class="['w-full h-full drop-shadow-[0_28px_60px_rgba(19,41,61,0.22)]', isReady && isDesktop ? 'hidden' : '']"
             viewBox="0 0 420 420"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"

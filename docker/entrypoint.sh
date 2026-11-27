@@ -22,10 +22,9 @@ if [ -z "$APP_KEY" ]; then
     php artisan key:generate --force
 fi
 
-# Cache configuration, routes, and views for production performance
-echo "[CargoTrace] Caching configuration, routes, and views..."
-php artisan config:cache || true
-php artisan route:cache || true
+# Optimize configuration, routes, and views for production performance
+echo "[CargoTrace] Optimizing Laravel cache for production..."
+php artisan optimize || true
 php artisan view:cache || true
 
 # Run database migrations if AUTO_MIGRATE is set to true

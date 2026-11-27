@@ -30,4 +30,27 @@ export default defineConfig({
             ignored: ['**/storage/framework/views/**'],
         },
     },
+    build: {
+        chunkSizeWarningLimit: 1200,
+        rollupOptions: {
+            output: {
+                manualChunks(id) {
+                    if (id.includes('node_modules')) {
+                        if (id.includes('chart.js')) {
+                            return 'vendor-charts';
+                        }
+                        if (id.includes('leaflet') || id.includes('world-atlas') || id.includes('topojson-client')) {
+                            return 'vendor-maps';
+                        }
+                        if (id.includes('lucide-vue-next')) {
+                            return 'vendor-icons';
+                        }
+                        if (id.includes('vue') || id.includes('@inertiajs')) {
+                            return 'vendor-vue-core';
+                        }
+                    }
+                },
+            },
+        },
+    },
 });

@@ -167,9 +167,9 @@ const initWorldMap = () => {
 
     L.geoJSON(cleanCountries, {
         style: () => ({
-            fillColor: '#0A3D32',
+            fillColor: '#E2E5EB',
             fillOpacity: 0.85,
-            color: '#012B23',
+            color: '#CBD5E1',
             weight: 1,
             opacity: 0.95,
         }),
@@ -182,19 +182,19 @@ const initWorldMap = () => {
     // Primary Intercontinental Routes
     drawRouteCorridor(
         ['IDJKT', 'SGSIN', 'AEDXB', 'NLRTM'],
-        { color: '#BE2388', glow: '#D42B8A', weight: 2.5, dashArray: '6, 8' },
+        { color: '#0071E3', glow: '#60A5FA', weight: 2.5, dashArray: '6, 8' },
         0.08
     );
 
     drawRouteCorridor(
         ['KRPUS', 'CNSHA', 'SGSIN'],
-        { color: '#FAEFDB', weight: 1.8, opacity: 0.75, dashArray: '4, 8' },
+        { color: '#1D1D1F', weight: 1.8, opacity: 0.75, dashArray: '4, 8' },
         -0.06
     );
 
     drawRouteCorridor(
         ['NLRTM', 'USNYC'],
-        { color: '#BE2388', glow: '#D42B8A', weight: 2.2, dashArray: '6, 8' },
+        { color: '#0071E3', glow: '#60A5FA', weight: 2.2, dashArray: '6, 8' },
         0.09
     );
 
@@ -209,14 +209,14 @@ const initWorldMap = () => {
         const isDest = loc.code === 'NLRTM' || loc.code === 'USNYC';
 
         const dotClass = isOrigin
-            ? 'bg-[#BE2388] shadow-[0_0_12px_#BE2388] ring-4 ring-[#BE2388]/30'
+            ? 'bg-[#0071E3] ring-4 ring-[#0071E3]/25'
             : isDest
-              ? 'bg-[#FAEFDB] shadow-[0_0_12px_#FAEFDB] ring-4 ring-[#FAEFDB]/30'
-              : 'bg-[#D42B8A] shadow-[0_0_10px_#D42B8A] ring-4 ring-[#D42B8A]/25';
+              ? 'bg-[#1D1D1F] ring-4 ring-slate-300'
+              : 'bg-slate-400 ring-4 ring-slate-200';
 
         const icon = L.divIcon({
             html: `<div class="relative flex items-center justify-center w-6 h-6">
-                <span class="w-3 h-3 rounded-full ${dotClass} border border-[#001F18]"></span>
+                <span class="w-3 h-3 rounded-full ${dotClass} border border-white shadow-xs"></span>
             </div>`,
             className: 'custom-leaflet-pin',
             iconSize: [24, 24],
@@ -226,14 +226,14 @@ const initWorldMap = () => {
 
         const marker = L.marker([lat, lng], { icon });
         marker.bindPopup(`
-            <div class="p-3 text-xs font-sans text-[#FAEFDB] min-w-[170px] bg-[#012B23] rounded-xl">
-                <div class="flex items-center justify-between pb-1.5 border-b border-[#FAEFDB]/15 mb-2">
-                    <strong class="font-mono text-sm text-[#BE2388] font-bold">${escapeHtml(loc.code)}</strong>
-                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#0A3D32] text-[#FAEFDB] font-semibold">${escapeHtml(loc.type)}</span>
+            <div class="p-3 text-xs font-sans text-[#1D1D1F] min-w-[170px] bg-white rounded-xl border border-slate-200 shadow-md">
+                <div class="flex items-center justify-between pb-1.5 border-b border-slate-200 mb-2">
+                    <strong class="font-mono text-sm text-[#0071E3] font-bold">${escapeHtml(loc.code)}</strong>
+                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-[#1D1D1F] font-semibold">${escapeHtml(loc.type)}</span>
                 </div>
-                <div class="font-bold text-xs text-[#FAEFDB] mb-0.5">${escapeHtml(loc.name)}</div>
-                <div class="text-[11px] text-[#FAEFDB]/70 mb-2">${escapeHtml(loc.city)}, ${escapeHtml(loc.country)}</div>
-                <div class="text-[10px] font-mono text-[#FAEFDB]/60 flex justify-between">
+                <div class="font-bold text-xs text-[#1D1D1F] mb-0.5">${escapeHtml(loc.name)}</div>
+                <div class="text-[11px] text-[#6E6E73] mb-2">${escapeHtml(loc.city)}, ${escapeHtml(loc.country)}</div>
+                <div class="text-[10px] font-mono text-slate-400 flex justify-between">
                     <span>${parseFloat(lat).toFixed(2)}°, ${parseFloat(lng).toFixed(2)}°</span>
                     <span class="text-emerald-400 font-bold">Aktif</span>
                 </div>
@@ -272,17 +272,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div id="bento" class="relative text-[#012B23]">
+    <div id="bento" class="relative text-[#1D1D1F]">
         <!-- ======================================================== -->
         <!-- SECTION 3: GLOBAL ROUTE SPOTLIGHT (2-COLUMN SPLIT 8/4)    -->
         <!-- ======================================================== -->
-        <section aria-label="Visibilitas Rute Lintas Benua" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-[#012B23]/10">
+        <section aria-label="Visibilitas Rute Lintas Benua" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-slate-200">
             <!-- Section Header -->
             <div class="max-w-2xl mb-10 sm:mb-14">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#012B23] leading-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1D1D1F] leading-tight">
                     Lintasan Maritim &amp; Koridor Intermodal.
                 </h2>
-                <p class="text-sm sm:text-base text-[#012B23]/80 mt-3 leading-relaxed">
+                <p class="text-sm sm:text-base text-[#1D1D1F]/80 mt-3 leading-relaxed">
                     Pantau pergerakan armada lintas samudera dan transfer darat yang menghubungkan pelabuhan strategis di Asia, Eropa, dan Amerika secara terverifikasi.
                 </p>
             </div>
@@ -290,12 +290,12 @@ onUnmounted(() => {
             <!-- 2-Column Split: 8 cols World Map + 4 cols Carrier Integrations -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
                 <!-- Left: Interactive World Map (col-span-8) -->
-                <div class="lg:col-span-8 bg-white/95 backdrop-blur-2xl border border-[#012B23]/12 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 shadow-[0_20px_50px_rgba(1,43,35,0.06)] relative overflow-hidden flex flex-col justify-between">
+                <div class="lg:col-span-8 bg-white shadow-xs border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-xs relative overflow-hidden flex flex-col justify-between">
                     <!-- Map Card Header -->
-                    <div class="flex items-center justify-between pb-4 border-b border-[#012B23]/10 mb-3 px-2">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-3 px-2">
                         <div class="flex items-center gap-2.5">
-                            <i class="bi bi-geo-alt-fill text-[#BE2388] text-base" aria-hidden="true"></i>
-                            <span class="text-xs sm:text-sm font-bold text-[#012B23] font-mono uppercase tracking-wide">
+                            <i class="bi bi-geo-alt-fill text-[#0071E3] text-base" aria-hidden="true"></i>
+                            <span class="text-xs sm:text-sm font-bold text-[#1D1D1F] font-mono uppercase tracking-wide">
                                 Peta Navigasi Interkontinental
                             </span>
                         </div>
@@ -306,71 +306,71 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Leaflet Map Container -->
-                    <div class="relative w-full rounded-2xl overflow-hidden bento-world-map border border-[#012B23]/10 shadow-inner">
+                    <div class="relative w-full rounded-2xl overflow-hidden bento-world-map border border-slate-200 shadow-inner">
                         <div ref="worldMapRef" class="w-full h-[400px] sm:h-[480px]"></div>
                     </div>
 
                     <!-- Map Card Bottom Telemetry Legend -->
-                    <div class="mt-4 pt-3 border-t border-[#012B23]/10 flex flex-wrap items-center justify-between gap-3 text-xs px-2 font-mono">
-                        <div class="flex items-center gap-4 text-[11px] text-[#012B23]/70">
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs px-2 font-mono">
+                        <div class="flex items-center gap-4 text-[11px] text-[#1D1D1F]/70">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#BE2388]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#0071E3]"></span>
                                 Koridor Aktif (IDJKT &rarr; NLRTM)
                             </span>
                             <span class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#012B23]/30"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
                                 Hub Transit
                             </span>
                         </div>
-                        <span class="text-[11px] text-[#012B23]/60">
+                        <span class="text-[11px] text-[#1D1D1F]/60">
                             {{ locations.length }} Pelabuhan Terpetakan
                         </span>
                     </div>
                 </div>
 
                 <!-- Right: Clean Minimal Carrier Integrations List (col-span-4) -->
-                <div class="lg:col-span-4 bg-white/95 backdrop-blur-2xl border border-[#012B23]/12 rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 shadow-[0_20px_50px_rgba(1,43,35,0.06)] flex flex-col justify-between">
+                <div class="lg:col-span-4 bg-white shadow-xs border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-xs flex flex-col justify-between">
                     <div>
                         <!-- Header -->
-                        <div class="flex items-center justify-between pb-3.5 border-b border-[#012B23]/10 mb-4">
+                        <div class="flex items-center justify-between pb-3.5 border-b border-slate-200 mb-4">
                             <div>
-                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#BE2388] block">
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0071E3] block">
                                     MITRA EKSPEDISI GLOBAL
                                 </span>
-                                <h3 class="text-lg font-bold text-[#012B23] mt-0.5">Integrasi Armada</h3>
+                                <h3 class="text-lg font-bold text-[#1D1D1F] mt-0.5">Integrasi Armada</h3>
                             </div>
-                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#FAEFDB] border border-[#012B23]/15 text-[#012B23]">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[#1D1D1F]">
                                 {{ carriers.length }} Carrier
                             </span>
                         </div>
 
-                        <p class="text-xs font-normal text-[#012B23]/75 leading-relaxed mb-4">
+                        <p class="text-xs font-normal text-[#1D1D1F]/75 leading-relaxed mb-4">
                             Koneksi EDI &amp; REST API terverifikasi dengan operator pelayaran dan logistik kontinental terkemuka.
                         </p>
 
                         <!-- Minimal Carrier List without Heavy Borders -->
-                        <div class="divide-y divide-[#FAEFDB]/10">
+                        <div class="divide-y divide-slate-200">
                             <div
                                 v-for="carrier in carriers.slice(0, 6)"
                                 :key="carrier.id"
                                 class="py-3 flex items-center justify-between gap-3 hover:bg-white/5 px-2 rounded-xl transition group"
                             >
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-8 h-8 rounded-lg bg-[#001F18] border border-[#FAEFDB]/15 flex items-center justify-center font-mono font-extrabold text-xs text-[#FAEFDB] shrink-0 group-hover:border-[#BE2388] transition-colors">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center font-mono font-extrabold text-xs text-[#1D1D1F] shrink-0 group-hover:border-slate-300 transition-colors">
                                         {{ (carrier.code || 'CT').slice(0, 2) }}
                                     </div>
                                     <div class="min-w-0">
-                                        <div class="font-mono font-bold text-xs text-[#012B23] truncate">
+                                        <div class="font-mono font-bold text-xs text-[#1D1D1F] truncate">
                                             {{ carrier.code }}
                                         </div>
-                                        <div class="text-[11px] text-[#012B23]/65 truncate">
+                                        <div class="text-[11px] text-[#1D1D1F]/65 truncate">
                                             {{ carrier.name }}
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="text-right shrink-0">
-                                    <span class="text-[10px] font-mono font-semibold text-[#012B23]/70 px-2 py-0.5 rounded bg-[#FAEFDB] border border-[#012B23]/10">
+                                    <span class="text-[10px] font-mono font-semibold text-[#1D1D1F]/70 px-2 py-0.5 rounded bg-white border border-slate-200">
                                         {{ carrier.transport_mode }}
                                     </span>
                                 </div>
@@ -379,12 +379,12 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Bottom Summary -->
-                    <div class="mt-4 pt-3.5 border-t border-[#012B23]/10 flex items-center justify-between text-xs text-[#012B23]/70 font-mono">
+                    <div class="mt-4 pt-3.5 border-t border-slate-200 flex items-center justify-between text-xs text-[#1D1D1F]/70 font-mono">
                         <span class="flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             API Telemetri Terhubung
                         </span>
-                        <span class="text-[11px] font-bold text-[#012B23]">100% Uptime</span>
+                        <span class="text-[11px] font-bold text-[#1D1D1F]">100% Uptime</span>
                     </div>
                 </div>
             </div>
@@ -393,13 +393,13 @@ onUnmounted(() => {
         <!-- ======================================================== -->
         <!-- SECTION 4: 3-COLUMN EQUAL CAPABILITY STRIP               -->
         <!-- ======================================================== -->
-        <section aria-label="Keunggulan Operasional" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-[#012B23]/10">
+        <section aria-label="Keunggulan Operasional" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-t border-slate-200">
             <!-- Section Header -->
             <div class="max-w-2xl mb-10 sm:mb-14">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#012B23] leading-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1D1D1F] leading-tight">
                     Keunggulan Operasional &amp; Presisi SLA.
                 </h2>
-                <p class="text-sm sm:text-base text-[#012B23]/80 mt-3 leading-relaxed">
+                <p class="text-sm sm:text-base text-[#1D1D1F]/80 mt-3 leading-relaxed">
                     Sistem otomatis deterministik untuk deteksi deviasi jalur, manajemen kendala logistik, dan transparansi kepatuhan waktu kirim.
                 </p>
             </div>
@@ -407,19 +407,19 @@ onUnmounted(() => {
             <!-- 3 Equal-Height Minimalist Solid Bone Cards (30% Secondary Surface) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                 <!-- CARD 1: Deteksi Keterlambatan ETA -->
-                <article class="bg-[#FAEFDB] text-[#012B23] border border-white/80 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.30)] flex flex-col justify-between hover:border-[#BE2388] transition-all duration-300 hover:-translate-y-1">
+                <article class="bg-white text-[#1D1D1F] border border-white/80 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-white border border-[#012B23]/15 flex items-center justify-center text-amber-600 mb-5 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-amber-600 mb-5 shadow-xs">
                             <i class="bi bi-hourglass-split text-xl" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-extrabold text-[#012B23]">Deteksi Keterlambatan ETA</h3>
-                        <p class="text-xs sm:text-sm font-semibold text-[#0A3D32] mt-2.5 leading-relaxed">
+                        <h3 class="text-xl font-extrabold text-[#1D1D1F]">Deteksi Keterlambatan ETA</h3>
+                        <p class="text-xs sm:text-sm font-semibold text-[#6E6E73] mt-2.5 leading-relaxed">
                             Algoritma prediktif menganalisis cuaca maritim dan deviasi rute untuk mendeteksi potensi keterlambatan sebelum kapal merapat.
                         </p>
                     </div>
 
-                    <div class="mt-8 pt-5 border-t border-[#012B23]/15 flex items-center justify-between text-xs font-mono">
-                        <span class="text-[#012B23] font-bold">Deviasi Ambang</span>
+                    <div class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
+                        <span class="text-[#1D1D1F] font-bold">Deviasi Ambang</span>
                         <span class="font-extrabold text-amber-950 bg-amber-400/30 px-2.5 py-1 rounded-lg border border-amber-600/40">
                             &gt; 6 Jam (Auto Alert)
                         </span>
@@ -427,63 +427,63 @@ onUnmounted(() => {
                 </article>
 
                 <!-- CARD 2: Penanganan Insiden Proaktif -->
-                <article class="bg-[#FAEFDB] text-[#012B23] border border-white/80 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.30)] flex flex-col justify-between hover:border-[#BE2388] transition-all duration-300 hover:-translate-y-1">
+                <article class="bg-white text-[#1D1D1F] border border-white/80 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-white border border-[#012B23]/15 flex items-center justify-center text-rose-600 mb-5 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-rose-600 mb-5 shadow-xs">
                             <i class="bi bi-shield-exclamation text-xl" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-extrabold text-[#012B23]">Penanganan Insiden Proaktif</h3>
-                        <p class="text-xs sm:text-sm font-semibold text-[#0A3D32] mt-2.5 leading-relaxed">
+                        <h3 class="text-xl font-extrabold text-[#1D1D1F]">Penanganan Insiden Proaktif</h3>
+                        <p class="text-xs sm:text-sm font-semibold text-[#6E6E73] mt-2.5 leading-relaxed">
                             Pencatatan insiden Customs Hold, Weather Alert, dan Port Congestion dengan siklus resolusi yang teraudit transparan.
                         </p>
                     </div>
 
                     <!-- Clean 3-Step Lifecycle Flow -->
-                    <div class="mt-8 pt-5 border-t border-[#012B23]/15 flex items-center justify-between text-[11px] font-mono font-bold text-[#012B23]">
+                    <div class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono font-bold text-[#1D1D1F]">
                         <span class="text-rose-900 bg-rose-200/90 px-2.5 py-1 rounded-md border border-rose-400">OPEN</span>
-                        <i class="bi bi-arrow-right text-[#012B23]/70" aria-hidden="true"></i>
+                        <i class="bi bi-arrow-right text-[#1D1D1F]/70" aria-hidden="true"></i>
                         <span class="text-amber-950 bg-amber-200/90 px-2.5 py-1 rounded-md border border-amber-400">INVESTIGATE</span>
-                        <i class="bi bi-arrow-right text-[#012B23]/70" aria-hidden="true"></i>
+                        <i class="bi bi-arrow-right text-[#1D1D1F]/70" aria-hidden="true"></i>
                         <span class="text-emerald-950 bg-emerald-200/90 px-2.5 py-1 rounded-md border border-emerald-400">RESOLVED</span>
                     </div>
                 </article>
 
                 <!-- CARD 3: Ketepatan Jadwal Armada (SLA Rate) -->
-                <article class="bg-[#FAEFDB] text-[#012B23] border border-white/80 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.30)] flex flex-col justify-between hover:border-[#BE2388] transition-all duration-300 hover:-translate-y-1">
+                <article class="bg-white text-[#1D1D1F] border border-white/80 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-white border border-[#012B23]/15 flex items-center justify-center text-[#BE2388] mb-5 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#0071E3] mb-5 shadow-xs">
                             <i class="bi bi-shield-check text-xl" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-extrabold text-[#012B23]">Ketepatan Jadwal Armada</h3>
-                        <p class="text-xs sm:text-sm font-semibold text-[#0A3D32] mt-2.5 leading-relaxed">
+                        <h3 class="text-xl font-extrabold text-[#1D1D1F]">Ketepatan Jadwal Armada</h3>
+                        <p class="text-xs sm:text-sm font-semibold text-[#6E6E73] mt-2.5 leading-relaxed">
                             Persentase pengantaran kargo tepat waktu dihitung langsung dari histori database pengiriman aktual.
                         </p>
                     </div>
 
                     <!-- Minimalist Circular Metric Gauge -->
-                    <div class="mt-6 flex items-center justify-between pt-4 border-t border-[#012B23]/15">
+                    <div class="mt-6 flex items-center justify-between pt-4 border-t border-slate-200">
                         <div class="flex items-center gap-3.5">
                             <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
                                 <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(1,43,35,0.18)" stroke-width="8" />
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="#E5E5EA" stroke-width="8" />
                                     <circle
                                         cx="50"
                                         cy="50"
                                         r="40"
                                         fill="none"
-                                        stroke="#BE2388"
+                                        stroke="#0071E3"
                                         stroke-width="8"
                                         stroke-linecap="round"
                                         :stroke-dasharray="gaugeCircumference"
                                         :stroke-dashoffset="gaugeOffset"
                                     />
                                 </svg>
-                                <span class="absolute font-mono text-xs font-extrabold text-[#012B23]">
+                                <span class="absolute font-mono text-xs font-extrabold text-[#1D1D1F]">
                                     {{ stats.on_time_rate }}%
                                 </span>
                             </div>
                             <div>
-                                <span class="text-xs font-extrabold text-[#012B23] block">SLA On-Time</span>
+                                <span class="text-xs font-extrabold text-[#1D1D1F] block">SLA On-Time</span>
                                 <span class="text-[11px] font-mono text-emerald-950 font-extrabold">Memenuhi Standar</span>
                             </div>
                         </div>
@@ -497,15 +497,15 @@ onUnmounted(() => {
 <style>
 /* Leaflet Ocean styling matching 3D Globe (#001F18 ocean + #0A3D32 land) */
 .bento-world-map .leaflet-container {
-    background: linear-gradient(180deg, #02332A 0%, #001F18 100%) !important;
+    background: #F5F5F7 !important;
 }
 .bento-world-map .leaflet-tile-pane {
-    filter: brightness(0.8) sepia(1) hue-rotate(120deg) saturate(2.5);
+    filter: grayscale(1) opacity(0.85);
 }
 .bento-world-map .leaflet-bar a {
-    background-color: #001F18 !important;
-    border-color: rgba(250, 239, 219, 0.2) !important;
-    color: #FAEFDB !important;
+    background-color: #FFFFFF !important;
+    border-color: #E5E5EA !important;
+    color: #1D1D1F !important;
     width: 40px !important;
     height: 40px !important;
     line-height: 40px !important;
@@ -515,11 +515,11 @@ onUnmounted(() => {
     justify-content: center !important;
 }
 .bento-world-map .leaflet-bar a:hover {
-    background-color: #BE2388 !important;
+    background-color: #1D1D1F !important;
     color: #FFFFFF !important;
 }
 .bento-world-map .leaflet-control-zoom {
-    border: 1px solid rgba(250, 239, 219, 0.2) !important;
+    border: 1px solid #E5E5EA !important;
     border-radius: 12px !important;
     overflow: hidden !important;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;

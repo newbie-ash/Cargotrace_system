@@ -95,7 +95,7 @@ onUnmounted(() => {
         role="region"
         aria-roledescription="carousel"
         aria-label="Delixie Maritime Presentation Banners"
-        class="relative w-full rounded-2xl overflow-hidden border border-white/80 shadow-xs bg-[#012B23] group select-none transition-all duration-300"
+        class="relative w-full rounded-2xl overflow-hidden border border-white/80 shadow-xs bg-[#1D1D1F] group select-none transition-all duration-300"
         @mouseenter="isPaused = true"
         @mouseleave="isPaused = false"
     >
@@ -117,7 +117,8 @@ onUnmounted(() => {
                         :src="slide.image"
                         :alt="slide.alt"
                         class="w-full h-full object-cover object-center select-none block"
-                        loading="eager"
+                        :loading="idx === 0 ? 'eager' : 'lazy'"
+                        decoding="async"
                     />
                 </div>
             </transition-group>
@@ -126,7 +127,7 @@ onUnmounted(() => {
             <button
                 type="button"
                 @click.stop="prevSlide"
-                class="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#012B23]/60 hover:bg-[#012B23]/90 text-white/80 hover:text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition opacity-80 group-hover:opacity-100 shadow-md cursor-pointer hover:scale-105"
+                class="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1D1D1F]/60 hover:bg-[#1D1D1F]/90 text-white/80 hover:text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition opacity-80 group-hover:opacity-100 shadow-md cursor-pointer hover:scale-105"
                 title="Slide Sebelumnya"
                 aria-label="Slide Sebelumnya"
             >
@@ -136,7 +137,7 @@ onUnmounted(() => {
             <button
                 type="button"
                 @click.stop="nextSlide"
-                class="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#012B23]/60 hover:bg-[#012B23]/90 text-white/80 hover:text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition opacity-80 group-hover:opacity-100 shadow-md cursor-pointer hover:scale-105"
+                class="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1D1D1F]/60 hover:bg-[#1D1D1F]/90 text-white/80 hover:text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition opacity-80 group-hover:opacity-100 shadow-md cursor-pointer hover:scale-105"
                 title="Slide Berikutnya"
                 aria-label="Slide Berikutnya"
             >
@@ -145,7 +146,7 @@ onUnmounted(() => {
 
             <!-- Bottom Slide Indicators (Dots & Expanding Bar) -->
             <div
-                class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#012B23]/75 backdrop-blur-md border border-white/15 shadow-xs"
+                class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1D1D1F]/75 backdrop-blur-md border border-white/15 shadow-xs"
                 @click.stop
             >
                 <button

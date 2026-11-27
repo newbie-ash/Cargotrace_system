@@ -8,17 +8,15 @@ const props = defineProps({
     },
 });
 
+const emit = defineEmits(['triggerTrack']);
+
 const isOpen = ref(false);
-const isDragging = ref(false);
-const pos = ref({ x: 0, y: 0 });
-let startPos = { x: 0, y: 0 };
-let startPointer = { x: 0, y: 0 };
-let hasMoved = false;
+const quickSearchCode = ref('');
 
 const messages = ref([
     {
         sender: 'ai',
-        text: 'Halo! Saya **Fixie**, asisten AI logistik Delixie & CargoTrace. Tanyakan status kontainer, rute pengiriman, estimasi tiba (ETA), atau analisis risiko cuaca.',
+        text: 'Halo! Saya **Fixie**, asisten AI logistik Delixie & CargoTrace. Tanyakan status kontainer, estimasi tiba (ETA), atau analisis risiko rute pengiriman.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
 ]);
@@ -33,78 +31,15 @@ const userInput = ref('');
 const isThinking = ref(false);
 const chatScrollRef = ref(null);
 
-const clampPos = (x, y) => {
-    if (typeof window === 'undefined') return { x, y };
-    const maxX = window.innerWidth - 64;
-    const maxY = window.innerHeight - 64;
-    return {
-        x: Math.max(16, Math.min(x, maxX)),
-        y: Math.max(16, Math.min(y, maxY)),
-    };
-};
-
-const initPosition = () => {
-    if (typeof window === 'undefined') return;
-    try {
-        const saved = localStorage.getItem('cargotrace_copilot_pos');
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            pos.value = clampPos(parsed.x, parsed.y);
-            return;
-        }
-    } catch {
-        // fallback
-    }
-    // Default: Bottom Right
-    pos.value = clampPos(window.innerWidth - 76, window.innerHeight - 100);
-};
-
-const onPointerDown = (e) => {
-    // Only drag with primary pointer button
-    if (e.button !== 0) return;
-    hasMoved = false;
-    isDragging.value = true;
-    startPointer = { x: e.clientX, y: e.clientY };
-    startPos = { x: pos.value.x, y: pos.value.y };
-
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp, { once: true });
-};
-
-const onPointerMove = (e) => {
-    if (!isDragging.value) return;
-    const dx = e.clientX - startPointer.x;
-    const dy = e.clientY - startPointer.y;
-    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        hasMoved = true;
-    }
-    pos.value = clampPos(startPos.x + dx, startPos.y + dy);
-};
-
-const onPointerUp = () => {
-    isDragging.value = false;
-    window.removeEventListener('pointermove', onPointerMove);
-
-    try {
-        localStorage.setItem('cargotrace_copilot_pos', JSON.stringify(pos.value));
-    } catch {
-        // ignore
-    }
-};
-
-const onClick = () => {
-    // Only toggle if user clicked without dragging
-    if (!hasMoved) {
-        toggleChat();
-    }
-    hasMoved = false;
-};
-
 const toggleChat = () => {
     isOpen.value = !isOpen.value;
     if (isOpen.value) {
         scrollToBottom();
     }
+};
+
+const closeChat = () => {
+    isOpen.value = false;
 };
 
 const scrollToBottom = () => {
@@ -113,6 +48,13 @@ const scrollToBottom = () => {
             chatScrollRef.value.scrollTop = chatScrollRef.value.scrollHeight;
         }
     });
+};
+
+const handleQuickTrack = (code) => {
+    const trackingCode = (code || quickSearchCode.value).trim();
+    if (!trackingCode) return;
+    emit('triggerTrack', trackingCode);
+    sendQuery(`Lacak kargo ${trackingCode}`);
 };
 
 const sendQuery = async (queryText = null) => {
@@ -180,46 +122,17 @@ const formatMarkdown = (txt) => {
     return escapeHtml(txt)
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/`(.*?)`/g, '<code class="bg-[#012B23]/10 text-[#012B23] px-1 py-0.2 rounded font-mono text-[10px]">$1</code>')
+        .replace(/`(.*?)`/g, '<code class="bg-slate-100 text-[#1D1D1F] px-1 py-0.5 rounded font-mono text-[10px]">$1</code>')
         .replace(/\n/g, '<br/>');
 };
 
-const handleResize = () => {
-    pos.value = clampPos(pos.value.x, pos.value.y);
+const handleKeydown = (e) => {
+    if (e.key === 'Escape' && isOpen.value) {
+        closeChat();
+    }
 };
 
-const popupPos = computed(() => {
-    if (typeof window === 'undefined') return { left: '16px', top: '16px' };
-    const popupWidth = Math.min(380, window.innerWidth - 32);
-    const popupHeight = 480;
-
-    // Place horizontally near button, ensuring it stays fully in viewport
-    let left = pos.value.x - popupWidth + 56;
-    if (left < 16) {
-        left = 16;
-    }
-    if (left + popupWidth > window.innerWidth - 16) {
-        left = window.innerWidth - popupWidth - 16;
-    }
-
-    // Place vertically above button if room, else below or clamped
-    let top = pos.value.y - popupHeight - 12;
-    if (top < 16) {
-        top = Math.max(16, pos.value.y - popupHeight + 40);
-    }
-    if (top + popupHeight > window.innerHeight - 16) {
-        top = window.innerHeight - popupHeight - 16;
-    }
-
-    return {
-        left: `${Math.round(left)}px`,
-        top: `${Math.round(top)}px`,
-        width: `${popupWidth}px`,
-    };
-});
-
 onMounted(() => {
-    initPosition();
     if (props.sampleShipments && props.sampleShipments.length > 0) {
         suggestions.value = [
             `⚡ Lacak ${props.sampleShipments[0]}`,
@@ -227,38 +140,37 @@ onMounted(() => {
             '🌊 Analisis Risiko Cuaca',
         ];
     }
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeydown);
 });
 
 onUnmounted(() => {
-    window.removeEventListener('resize', handleResize);
+    window.removeEventListener('keydown', handleKeydown);
 });
 </script>
 
 <template>
-    <div class="fixed z-50 select-none">
-        <!-- Floating Draggable Icon Button -->
+    <div class="fixed bottom-6 right-6 z-50 select-none">
+        <!-- Static Floating Button (Clean Apple Pill / Circle - Bottom Right) -->
         <button
             type="button"
-            :style="{ left: `${pos.x}px`, top: `${pos.y}px` }"
-            @pointerdown="onPointerDown"
-            @click="onClick"
-            class="fixed w-13 h-13 rounded-full bg-[#BE2388] hover:bg-[#A61D75] text-white shadow-xl flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform active:scale-95 group touch-none border-2 border-[#FAEFDB]"
-            title="Klik untuk membuka Asisten AI Fixie, atau drag untuk memindahkan posisi"
+            @click="toggleChat"
+            class="w-13 h-13 rounded-full bg-[#1D1D1F] hover:bg-[#2D2D2F] text-white shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 group cursor-pointer border border-white/20"
+            title="Asisten AI Fixie"
             aria-label="Asisten AI Fixie"
+            :class="{ 'ring-2 ring-[#0071E3]': isOpen }"
         >
             <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border border-white"></span>
             </span>
 
-            <!-- Fixie SVG Icon matching Landing Page Mascot -->
-            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white transition-transform group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
+            <i v-if="isOpen" class="bi bi-chevron-down text-lg text-white" aria-hidden="true"></i>
+            <svg v-else viewBox="0 0 24 24" class="w-6 h-6 fill-white transition-transform group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
             </svg>
         </button>
 
-        <!-- Floating Chat Popup Window -->
+        <!-- Static Bottom-Right Chat Window -->
         <transition
             enter-active-class="transition duration-200 ease-out"
             enter-from-class="opacity-0 scale-95 translate-y-3"
@@ -269,30 +181,29 @@ onUnmounted(() => {
         >
             <div
                 v-if="isOpen"
-                :style="popupPos"
-                class="fixed h-[480px] bg-[#FAEFDB] border border-[#012B23]/20 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-[#012B23] z-50"
+                class="absolute bottom-16 right-0 w-88 sm:w-96 max-w-[calc(100vw-2.5rem)] h-[480px] max-h-[calc(100vh-6rem)] bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col overflow-hidden text-[#1D1D1F] z-50"
             >
                 <!-- Chat Window Header -->
-                <div class="px-4 py-3 bg-[#012B23] text-[#FAEFDB] flex items-center justify-between border-b border-[#012B23]/20">
+                <div class="px-4 py-3 bg-[#1D1D1F] text-white flex items-center justify-between border-b border-slate-200/20">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#BE2388] text-white flex items-center justify-center text-sm shadow-2xs">
+                        <div class="w-8 h-8 rounded-xl bg-[#0071E3] text-white flex items-center justify-center text-sm shadow-xs">
                             <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
+                                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
                             </svg>
                         </div>
                         <div>
-                            <div class="font-extrabold text-xs tracking-tight text-[#FAEFDB] flex items-center gap-1.5">
+                            <div class="font-bold text-xs tracking-tight text-white flex items-center gap-1.5">
                                 <span>Fixie &bull; Asisten AI Delixie</span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             </div>
-                            <span class="text-[9px] font-mono text-[#FAEFDB]/70 block">Logistics Intelligence &bull; Active</span>
+                            <span class="text-[9px] font-mono text-slate-300 block">Logistics Intelligence &bull; Standby</span>
                         </div>
                     </div>
 
                     <button
                         type="button"
-                        @click="isOpen = false"
-                        class="w-7 h-7 rounded-lg hover:bg-white/10 text-[#FAEFDB]/80 hover:text-white flex items-center justify-center transition cursor-pointer"
+                        @click="closeChat"
+                        class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"
                         title="Tutup Chat Fixie"
                     >
                         <i class="bi bi-x-lg text-xs"></i>
@@ -300,7 +211,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Chat Messages Scroll Container -->
-                <div ref="chatScrollRef" class="flex-1 p-3.5 overflow-y-auto space-y-3 delixie-scrollbar text-xs">
+                <div ref="chatScrollRef" class="flex-1 p-3.5 overflow-y-auto space-y-3 delixie-scrollbar text-xs bg-[#F5F5F7]">
                     <div
                         v-for="(msg, idx) in messages"
                         :key="idx"
@@ -310,15 +221,15 @@ onUnmounted(() => {
                             :class="[
                                 'max-w-[85%] rounded-2xl p-3 shadow-2xs leading-relaxed text-[11px]',
                                 msg.sender === 'user'
-                                    ? 'bg-[#012B23] text-[#FAEFDB] rounded-tr-none'
-                                    : 'bg-white text-[#012B23] border border-[#012B23]/10 rounded-tl-none'
+                                    ? 'bg-[#0071E3] text-white rounded-tr-none'
+                                    : 'bg-white text-[#1D1D1F] border border-slate-200/80 rounded-tl-none'
                             ]"
                         >
                             <div v-html="formatMarkdown(msg.text)"></div>
                             <span
                                 :class="[
                                     'text-[8px] font-mono block mt-1',
-                                    msg.sender === 'user' ? 'text-[#FAEFDB]/60 text-right' : 'text-[#0A3D32]/50'
+                                    msg.sender === 'user' ? 'text-white/70 text-right' : 'text-slate-400'
                                 ]"
                             >
                                 {{ msg.timestamp }}
@@ -327,41 +238,41 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Typing indicator -->
-                    <div v-if="isThinking" class="flex items-center gap-1.5 bg-white border border-[#012B23]/10 px-3 py-2 rounded-2xl w-fit shadow-2xs">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#BE2388] animate-bounce"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#BE2388] animate-bounce [animation-delay:0.2s]"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#BE2388] animate-bounce [animation-delay:0.4s]"></span>
-                        <span class="text-[10px] text-[#0A3D32] font-mono ml-1">Menganalisis kargo...</span>
+                    <div v-if="isThinking" class="flex items-center gap-1.5 bg-white border border-slate-200/80 px-3 py-2 rounded-2xl w-fit shadow-2xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] animate-bounce [animation-delay:0.4s]"></span>
+                        <span class="text-[10px] text-slate-500 font-mono ml-1">Menganalisis data...</span>
                     </div>
                 </div>
 
                 <!-- Quick Suggestion Chips -->
-                <div class="px-3 py-2 border-t border-[#012B23]/10 bg-white/50 flex items-center gap-1.5 overflow-x-auto delixie-scrollbar shrink-0">
+                <div class="px-3 py-2 border-t border-slate-200/80 bg-white flex items-center gap-1.5 overflow-x-auto delixie-scrollbar shrink-0">
                     <button
                         v-for="(sug, sIdx) in suggestions"
                         :key="sIdx"
                         type="button"
                         @click="sendQuery(sug)"
-                        class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-[#012B23] hover:text-[#FAEFDB] border border-[#012B23]/15 text-[10px] font-semibold text-[#012B23] transition cursor-pointer shadow-2xs shrink-0"
+                        class="whitespace-nowrap px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white border border-slate-200 text-[10px] font-medium text-[#1D1D1F] transition cursor-pointer shadow-2xs shrink-0"
                     >
                         {{ sug }}
                     </button>
                 </div>
 
                 <!-- Input Field & Send Action -->
-                <div class="p-2.5 bg-white border-t border-[#012B23]/10 flex items-center gap-2 shrink-0">
+                <div class="p-2.5 bg-white border-t border-slate-200/80 flex items-center gap-2 shrink-0">
                     <input
                         v-model="userInput"
                         @keyup.enter="sendQuery()"
                         type="text"
-                        placeholder="Tanya resi, cuaca, atau delay..."
-                        class="flex-1 h-9 px-3 bg-[#FAEFDB]/60 border border-[#012B23]/15 rounded-xl text-xs text-[#012B23] placeholder-[#0A3D32]/50 focus:outline-none focus:ring-1 focus:ring-[#BE2388]"
+                        placeholder="Tanya resi, rute, atau delay..."
+                        class="flex-1 h-9 px-3 bg-[#F5F5F7] border border-slate-200 rounded-xl text-xs text-[#1D1D1F] placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0071E3]"
                     />
                     <button
                         type="button"
                         @click="sendQuery()"
                         :disabled="!userInput.trim() || isThinking"
-                        class="h-9 px-3 rounded-xl bg-[#012B23] hover:bg-[#0A3D32] text-[#FAEFDB] text-xs font-bold transition disabled:opacity-40 cursor-pointer shadow-xs inline-flex items-center justify-center"
+                        class="h-9 px-3 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold transition disabled:opacity-40 cursor-pointer shadow-xs inline-flex items-center justify-center"
                     >
                         <i class="bi bi-send-fill text-xs"></i>
                     </button>

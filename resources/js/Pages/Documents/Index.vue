@@ -1,10 +1,11 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, defineAsyncComponent } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import EmptyState from '@/Components/EmptyState.vue';
-import BillOfLadingModal from '@/Components/BillOfLadingModal.vue';
 import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
+
+const BillOfLadingModal = defineAsyncComponent(() => import('@/Components/BillOfLadingModal.vue'));
 
 const props = defineProps({
     documents: {
@@ -52,17 +53,17 @@ const openDocument = (shipment) => {
         <Head title="Arsip Dokumen & e-Bill of Lading" />
 
         <!-- Top Header Card (Clean Minimalist Solid Warm Bone 30%) -->
-        <div class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#012B23]">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#1D1D1F]">
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#012B23]">
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#1D1D1F]">
                         Arsip Dokumen &amp; e-Bill of Lading
                     </h1>
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#012B23] text-[#FAEFDB] text-xs font-mono font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#1D1D1F] text-[#1D1D1F] text-xs font-mono font-bold">
                         {{ documents.total || 0 }} Dokumen
                     </span>
                 </div>
-                <p class="text-xs text-[#0A3D32]">
+                <p class="text-xs text-[#6E6E73]">
                     Pusat arsip sertifikat legal pengapalan, packing list, dan Electronic Sea/Air Waybill berstempel digital resmi.
                 </p>
             </div>
@@ -70,19 +71,19 @@ const openDocument = (shipment) => {
             <!-- Search Input -->
             <div class="flex items-center gap-2 w-full sm:w-auto">
                 <div class="relative w-full sm:w-72">
-                    <i class="bi bi-search absolute left-3 top-2.5 text-[#0A3D32]/50 text-xs"></i>
+                    <i class="bi bi-search absolute left-3 top-2.5 text-[#6E6E73]/50 text-xs"></i>
                     <input
                         v-model="search"
                         @keyup.enter="filter"
                         type="text"
                         placeholder="Cari No. B/L, Ref, atau Muatan..."
-                        class="w-full h-9 pl-8 pr-3 bg-white border border-[#012B23]/15 rounded-xl text-xs text-[#012B23] placeholder-[#0A3D32]/50 focus:outline-none focus:ring-1 focus:ring-[#BE2388] focus:border-[#BE2388] shadow-2xs"
+                        class="w-full h-9 pl-8 pr-3 bg-white border border-slate-200 rounded-xl text-xs text-[#1D1D1F] placeholder-[#0A3D32]/50 focus:outline-none focus:ring-1 focus:ring-[#BE2388] focus:border-[#BE2388] shadow-2xs"
                     />
                 </div>
                 <button
                     type="button"
                     @click="filter"
-                    class="h-9 px-4 bg-[#012B23] hover:bg-[#0A3D32] text-[#FAEFDB] rounded-xl text-xs font-semibold transition cursor-pointer shadow-xs"
+                    class="h-9 px-4 bg-[#1D1D1F] hover:bg-[#0A3D32] text-[#1D1D1F] rounded-xl text-xs font-semibold transition cursor-pointer shadow-xs"
                 >
                     Cari
                 </button>
@@ -94,15 +95,15 @@ const openDocument = (shipment) => {
             <div
                 v-for="s in documents.data"
                 :key="s.id"
-                class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl p-5 shadow-xs hover:border-[#BE2388] transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#012B23]"
+                class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs hover:border-[#BE2388] transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#1D1D1F]"
             >
                 <!-- Left: B/L Meta & Shipper/Consignee -->
                 <div class="space-y-2 min-w-0 max-w-xl">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-white border border-[#012B23]/15 text-[#012B23] text-[10px] font-mono font-bold uppercase shadow-2xs">
+                        <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[#1D1D1F] text-[10px] font-mono font-bold uppercase shadow-2xs">
                             OFFICIAL e-B/L
                         </span>
-                        <span class="px-2 py-0.5 rounded-full bg-[#012B23] text-[#FAEFDB] text-[10px] font-mono font-bold uppercase">
+                        <span class="px-2 py-0.5 rounded-full bg-[#1D1D1F] text-[#1D1D1F] text-[10px] font-mono font-bold uppercase">
                             {{ s.carrier?.transport_mode }} FREIGHT
                         </span>
                         <span class="inline-flex items-center gap-1 text-[10px] text-emerald-800 font-semibold font-mono">
@@ -112,21 +113,21 @@ const openDocument = (shipment) => {
                     </div>
 
                     <div>
-                        <div class="text-lg font-black font-mono text-[#012B23]">
+                        <div class="text-lg font-black font-mono text-[#1D1D1F]">
                             {{ s.shipment_number }}
                         </div>
-                        <div class="text-[11px] text-[#0A3D32] font-mono">
+                        <div class="text-[11px] text-[#6E6E73] font-mono">
                             Ref PO: {{ s.reference_number || '-' }} &bull; Diterbitkan: {{ new Date(s.created_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) }}
                         </div>
                     </div>
 
                     <!-- Shipper -> Consignee Route Strip -->
                     <div class="flex items-center gap-2 text-xs font-mono pt-1">
-                        <div class="flex items-center gap-1 font-bold text-[#012B23]">
+                        <div class="flex items-center gap-1 font-bold text-[#1D1D1F]">
                             <i class="bi bi-geo-alt-fill text-emerald-700 text-xs"></i>
                             <span>{{ s.origin_location?.code }} ({{ s.origin_location?.city }})</span>
                         </div>
-                        <i class="bi bi-arrow-right text-[#0A3D32]"></i>
+                        <i class="bi bi-arrow-right text-[#6E6E73]"></i>
                         <div class="flex items-center gap-1 font-bold text-emerald-900">
                             <i class="bi bi-flag-fill text-rose-600 text-xs"></i>
                             <span>{{ s.destination_location?.code }} ({{ s.destination_location?.city }})</span>
@@ -135,14 +136,14 @@ const openDocument = (shipment) => {
                 </div>
 
                 <!-- Center: Cargo Summary Spec (Solid White Inner Container) -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono p-3 bg-white rounded-xl border border-[#012B23]/10 shadow-2xs shrink-0">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono p-3 bg-white rounded-xl border border-slate-200 shadow-2xs shrink-0">
                     <div>
-                        <span class="text-[9px] uppercase text-[#0A3D32]/70 block font-bold">Armada</span>
-                        <strong class="text-[#012B23] truncate block">{{ s.carrier?.name || '-' }}</strong>
+                        <span class="text-[9px] uppercase text-[#6E6E73]/70 block font-bold">Armada</span>
+                        <strong class="text-[#1D1D1F] truncate block">{{ s.carrier?.name || '-' }}</strong>
                     </div>
                     <div>
-                        <span class="text-[9px] uppercase text-[#0A3D32]/70 block font-bold">Berat &amp; Vol</span>
-                        <strong class="text-[#012B23]">{{ Number(s.total_weight_kg).toFixed(0) }} kg &bull; {{ Number(s.total_volume_cbm).toFixed(1) }} CBM</strong>
+                        <span class="text-[9px] uppercase text-[#6E6E73]/70 block font-bold">Berat &amp; Vol</span>
+                        <strong class="text-[#1D1D1F]">{{ Number(s.total_weight_kg).toFixed(0) }} kg &bull; {{ Number(s.total_volume_cbm).toFixed(1) }} CBM</strong>
                     </div>
                     <div>
                         <span class="text-[9px] uppercase text-emerald-800 block font-bold">Emisi Karbon</span>
@@ -163,7 +164,7 @@ const openDocument = (shipment) => {
 
                     <Link
                         :href="`/shipments/${s.id}`"
-                        class="px-3.5 py-2 rounded-xl border border-[#012B23]/15 hover:bg-[#012B23] hover:text-[#FAEFDB] bg-white text-xs font-semibold text-[#012B23] inline-flex items-center gap-1 transition shadow-2xs"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-[#1D1D1F] hover:text-[#1D1D1F] bg-white text-xs font-semibold text-[#1D1D1F] inline-flex items-center gap-1 transition shadow-2xs"
                     >
                         <span>Lacak Kargo</span>
                         <i class="bi bi-arrow-right text-[10px]"></i>
@@ -172,27 +173,27 @@ const openDocument = (shipment) => {
             </div>
 
             <!-- Pagination Bar -->
-            <div v-if="documents.links?.length > 3" class="mt-4 bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#0A3D32]">
+            <div v-if="documents.links?.length > 3" class="mt-4 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E6E73]">
                 <div>
-                    Menampilkan <strong class="text-[#012B23]">{{ documents.from || 0 }}</strong> - <strong class="text-[#012B23]">{{ documents.to || 0 }}</strong> dari <strong class="text-[#012B23]">{{ documents.total }}</strong> dokumen
+                    Menampilkan <strong class="text-[#1D1D1F]">{{ documents.from || 0 }}</strong> - <strong class="text-[#1D1D1F]">{{ documents.to || 0 }}</strong> dari <strong class="text-[#1D1D1F]">{{ documents.total }}</strong> dokumen
                 </div>
                 <div class="flex gap-1 flex-wrap">
                     <template v-for="(link, i) in documents.links" :key="i">
                         <Link
                             v-if="link.url"
                             :href="link.url"
-                            :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#BE2388] text-white font-bold border-[#BE2388] shadow-xs' : 'border-[#012B23]/15 bg-white hover:bg-[#FAEFDB] text-[#012B23]']"
+                            :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#BE2388] text-white font-bold border-[#BE2388] shadow-xs' : 'border-slate-200 bg-white hover:bg-white text-[#1D1D1F]']"
                             v-html="link.label"
                             preserve-state
                         />
-                        <span v-else class="px-3 py-1 rounded-lg border border-transparent text-[#0A3D32]/50 font-mono text-xs" v-html="link.label" />
+                        <span v-else class="px-3 py-1 rounded-lg border border-transparent text-[#6E6E73]/50 font-mono text-xs" v-html="link.label" />
                     </template>
                 </div>
             </div>
         </div>
 
         <!-- Empty State -->
-        <div v-else class="bg-[#FAEFDB] border border-[#012B23]/15 rounded-2xl p-8 shadow-xs text-[#012B23]">
+        <div v-else class="bg-white border border-slate-200 rounded-2xl p-8 shadow-xs text-[#1D1D1F]">
             <EmptyState
                 icon="bi-file-earmark-text"
                 title="Tidak Ada Dokumen Ditemukan"
@@ -202,7 +203,7 @@ const openDocument = (shipment) => {
                     <button
                         type="button"
                         @click="resetFilter"
-                        class="px-4 py-1.5 bg-[#012B23] hover:bg-[#0A3D32] text-[#FAEFDB] text-xs font-semibold rounded-full transition cursor-pointer shadow-xs"
+                        class="px-4 py-1.5 bg-[#1D1D1F] hover:bg-[#0A3D32] text-[#1D1D1F] text-xs font-semibold rounded-full transition cursor-pointer shadow-xs"
                     >
                         Reset Pencarian
                     </button>

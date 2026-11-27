@@ -96,24 +96,18 @@ const dotColorClass = (type) => {
     <section
         role="region"
         aria-label="Status Telemetri Jalur Maritim Global"
-        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#012B23]/10"
-        style="
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        "
+        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-slate-200/80 bg-white"
         @mouseenter="isPaused = true"
         @mouseleave="isPaused = false"
     >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-3">
             <!-- Left Static Badge Label -->
-            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#012B23]/15">
+            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-slate-200">
                 <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#BE2388] opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#BE2388]"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0071E3] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#0071E3]"></span>
                 </span>
-                <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#012B23] uppercase flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="bi bi-broadcast text-[#BE2388]"></i>
+                <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#1D1D1F] uppercase flex items-center gap-1.5 whitespace-nowrap">
                     <span>BOTTLENECK WATCH</span>
                 </span>
             </div>
@@ -128,10 +122,10 @@ const dotColorClass = (type) => {
                     <div
                         v-for="item in bottlenecks"
                         :key="'p1-' + item.id"
-                        class="inline-flex items-center gap-2.5 text-xs text-[#012B23]/80 shrink-0"
+                        class="inline-flex items-center gap-2.5 text-xs text-[#1D1D1F] shrink-0"
                     >
-                        <span class="font-bold text-[#012B23] flex items-center gap-1.5">
-                            <i :class="['bi', item.icon, 'text-[#BE2388] text-[11px]']"></i>
+                        <span class="font-medium text-[#1D1D1F] flex items-center gap-1.5">
+                            <i :class="['bi', item.icon, 'text-[#0071E3] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>
 
@@ -141,26 +135,26 @@ const dotColorClass = (type) => {
                                 badgeClass(item.statusType)
                             ]"
                         >
-                            <span :class="['w-1.5 h-1.5 rounded-full animate-pulse', dotColorClass(item.statusType)]"></span>
+                            <span :class="['w-1.5 h-1.5 rounded-full', dotColorClass(item.statusType)]"></span>
                             <span>{{ item.status }}</span>
                         </span>
 
-                        <span class="font-mono text-[10px] sm:text-[11px] text-[#FAEFDB]/70">
+                        <span class="font-mono text-[10px] sm:text-[11px] text-[#6E6E73]">
                             {{ item.metrics }}
                         </span>
 
-                        <span class="text-[#FAEFDB]/20 ml-2" aria-hidden="true">&bull;</span>
+                        <span class="text-slate-300 ml-2" aria-hidden="true">&bull;</span>
                     </div>
 
                     <!-- Duplicate Pass for Seamless Infinite Loop -->
                     <div
                         v-for="item in bottlenecks"
                         :key="'p2-' + item.id"
-                        class="inline-flex items-center gap-2.5 text-xs text-[#FAEFDB]/90 shrink-0"
+                        class="inline-flex items-center gap-2.5 text-xs text-[#1D1D1F] shrink-0"
                         aria-hidden="true"
                     >
-                        <span class="font-bold text-[#FAEFDB] flex items-center gap-1.5">
-                            <i :class="['bi', item.icon, 'text-[#BE2388] text-[11px]']"></i>
+                        <span class="font-medium text-[#1D1D1F] flex items-center gap-1.5">
+                            <i :class="['bi', item.icon, 'text-[#0071E3] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>
 
@@ -170,15 +164,15 @@ const dotColorClass = (type) => {
                                 badgeClass(item.statusType)
                             ]"
                         >
-                            <span :class="['w-1.5 h-1.5 rounded-full animate-pulse', dotColorClass(item.statusType)]"></span>
+                            <span :class="['w-1.5 h-1.5 rounded-full', dotColorClass(item.statusType)]"></span>
                             <span>{{ item.status }}</span>
                         </span>
 
-                        <span class="font-mono text-[10px] sm:text-[11px] text-[#FAEFDB]/70">
+                        <span class="font-mono text-[10px] sm:text-[11px] text-[#6E6E73]">
                             {{ item.metrics }}
                         </span>
 
-                        <span class="text-[#FAEFDB]/20 ml-2">&bull;</span>
+                        <span class="text-slate-300 ml-2">&bull;</span>
                     </div>
                 </div>
             </div>

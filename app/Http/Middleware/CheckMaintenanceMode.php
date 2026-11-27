@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SystemSetting;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,11 +11,12 @@ class CheckMaintenanceMode
 {
     /**
      * Handle an incoming request.
-     * Redirects visitors to /maintenance if APP_MAINTENANCE is set to true.
+     * Redirects visitors to /maintenance if APP_MAINTENANCE is set to true or DB setting is active.
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $isMaintenance = filter_var(config('app.maintenance_enabled', env('APP_MAINTENANCE', false)), FILTER_VALIDATE_BOOLEAN);
+        $isMaintenance = filter_var(config('app.maintenance_enabled', env('APP_MAINTENANCE', false)), FILTER_VALIDATE_BOOLEAN)
+            || filter_var(SystemSetting::get('maintenance_mode', false), FILTER_VALIDATE_BOOLEAN);
 
         if ($isMaintenance) {
             // Bypass maintenance page itself, health check, build assets, and favicon

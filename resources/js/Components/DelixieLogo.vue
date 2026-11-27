@@ -12,7 +12,7 @@ defineProps({
     },
     wordmarkClass: {
         type: String,
-        default: 'text-lg font-extrabold tracking-tight text-[#FAEFDB]',
+        default: 'text-lg font-extrabold tracking-tight text-[#1D1D1F]',
     },
     wordmarkText: {
         type: String,

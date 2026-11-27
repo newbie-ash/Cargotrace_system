@@ -157,7 +157,7 @@ const initMap = () => {
                        : (condition.includes('wind') || condition.includes('angin') ? '💨' : '☀️'));
             const temp = wp.weather.temperature !== undefined ? `${wp.weather.temperature}°C` : '';
             weatherBadgeHtml = `
-                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#012B23] border border-[#FAEFDB]/40 text-[#FAEFDB] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#1D1D1F] border border-[#FAEFDB]/40 text-[#1D1D1F] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
                     <span>${icon}</span>
                     <span>${temp}</span>
                 </div>
@@ -170,7 +170,7 @@ const initMap = () => {
                 <div class="relative flex items-center justify-center w-10 h-10">
                     ${weatherBadgeHtml}
                     <span class="absolute inline-flex h-full w-full rounded-full bg-[#BE2388] opacity-75 animate-ping"></span>
-                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#012B23] text-[#FAEFDB] border-2 border-[#BE2388] shadow-[0_0_18px_#BE2388]">
+                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#1D1D1F] text-[#1D1D1F] border-2 border-[#BE2388] shadow-[0_0_18px_#BE2388]">
                         <i class="bi bi-broadcast text-xs font-bold text-amber-300"></i>
                     </div>
                 </div>
@@ -191,7 +191,7 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-7 h-7">
                     ${weatherBadgeHtml}
-                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#012B23] text-[#FAEFDB] font-black font-mono shadow-[0_0_12px_#012B23] border-2 border-[#FAEFDB]">
+                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#1D1D1F] text-[#1D1D1F] font-black font-mono shadow-[0_0_12px_#012B23] border-2 border-[#FAEFDB]">
                         <span class="text-[10px]">${wp.sequence || '•'}</span>
                     </div>
                 </div>

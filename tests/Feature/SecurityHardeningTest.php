@@ -200,4 +200,41 @@ class SecurityHardeningTest extends TestCase
         $this->assertStringContainsString("'+SUM(A1:A10)", $manifestContent);
         $this->assertStringContainsString("'@cmd|", $manifestContent);
     }
+
+    public function test_system_settings_are_cached_and_invalidated_on_change(): void
+    {
+        \Illuminate\Support\Facades\Cache::flush();
+
+        // 1. Set initial setting
+        \App\Models\SystemSetting::set('platform_alert', 'System operational', 'string');
+        $this->assertEquals('System operational', \App\Models\SystemSetting::get('platform_alert'));
+
+        // 2. Direct DB update without set() does not alter cache until invalidated
+        \Illuminate\Support\Facades\DB::table('system_settings')
+            ->where('key', 'platform_alert')
+            ->update(['value' => 'Sneaky DB Update']);
+
+        // Cache must still return the cached value
+        $this->assertEquals('System operational', \App\Models\SystemSetting::get('platform_alert'));
+
+        // 3. Official set() invalidates cache immediately
+        \App\Models\SystemSetting::set('platform_alert', 'Maintenance upcoming', 'string');
+        $this->assertEquals('Maintenance upcoming', \App\Models\SystemSetting::get('platform_alert'));
+    }
+
+    public function test_maintenance_mode_triggers_from_cached_system_setting(): void
+    {
+        \Illuminate\Support\Facades\Cache::flush();
+
+        \App\Models\SystemSetting::set('maintenance_mode', true, 'boolean');
+
+        $response = $this->get('/');
+        $response->assertRedirect('/maintenance');
+
+        // Turn off
+        \App\Models\SystemSetting::set('maintenance_mode', false, 'boolean');
+
+        $responseLive = $this->get('/');
+        $responseLive->assertStatus(200);
+    }
 }

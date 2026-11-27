@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, defineAsyncComponent } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
 import NavbarPill from '@/Components/Landing/NavbarPill.vue';
 import HeroSection from '@/Components/Landing/HeroSection.vue';
@@ -7,7 +7,8 @@ import MaritimeTicker from '@/Components/Landing/MaritimeTicker.vue';
 import FloatingUtilityWidget from '@/Components/Landing/FloatingUtilityWidget.vue';
 import AsymmetricBentoGrid from '@/Components/Landing/AsymmetricBentoGrid.vue';
 import FooterSection from '@/Components/Landing/FooterSection.vue';
-import DraggableAiCopilot from '@/Components/DraggableAiCopilot.vue';
+
+const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/DraggableAiCopilot.vue'));
 
 const props = defineProps({
     stats: {
@@ -59,7 +60,7 @@ const handleFixieTrack = (code) => {
 <template>
     <Head title="Delixie - Global Shipment Visibility & Real-Time Logistics Platform" />
 
-    <div class="min-h-screen font-sans bg-transparent text-[#012B23] selection:bg-[#BE2388] selection:text-white overflow-x-hidden relative">
+    <div class="min-h-screen font-sans bg-transparent text-[#1D1D1F] selection:bg-[#BE2388] selection:text-white overflow-x-hidden relative">
         <!-- 1. Floating Pill Navbar -->
         <NavbarPill :auth-user="authUser" @scroll-to="scrollToUtility" />
 
