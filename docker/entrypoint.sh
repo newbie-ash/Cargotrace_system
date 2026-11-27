@@ -4,7 +4,7 @@ set -e
 # Substitute dynamic PORT from Render (defaults to 80 if not set)
 PORT=${PORT:-80}
 echo "[CargoTrace] Configuring Nginx to listen on port ${PORT}..."
-sed -i "s/listen 80;/listen ${PORT};/g" /etc/nginx/conf.d/default.conf
+sed -i "s/listen 80;/listen ${PORT};/g" /etc/nginx/nginx.conf
 
 # Ensure storage directories exist with correct permissions
 mkdir -p /var/www/html/storage/framework/cache/data
