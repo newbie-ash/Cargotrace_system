@@ -96,8 +96,8 @@
                     <i class="bi bi-arrow-clockwise"></i>
                     <span>Cek Status Sistem</span>
                 </button>
-                <a href="mailto:support@cargotrace.app" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-[#FAEFDB] font-bold text-sm transition-all duration-200 backdrop-blur-md flex items-center gap-2">
-                    <i class="bi bi-headset"></i>
+                <a href="https://wa.me/62895601322323?text=Halo%20Tim%20Support%20Delixie%2C%20saya%20ingin%20menanyakan%20status%20pemeliharaan%20sistem." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-emerald-500/20 border border-white/20 hover:border-emerald-500/40 text-[#FAEFDB] font-bold text-sm transition-all duration-200 backdrop-blur-md flex items-center gap-2">
+                    <i class="bi bi-whatsapp text-emerald-400 text-base"></i>
                     <span>Hubungi Tim Support</span>
                 </a>
             </div>
@@ -171,7 +171,7 @@
         <div class="flex items-center gap-4 text-xs font-semibold text-[#FAEFDB]/80">
             <span>Status: Maintenance Window</span>
             <span>•</span>
-            <a href="mailto:support@cargotrace.app" class="hover:text-white transition">Bantuan</a>
+            <a href="https://wa.me/62895601322323?text=Halo%20Tim%20Support%20Delixie%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">Bantuan (WhatsApp)</a>
         </div>
     </footer>
 
