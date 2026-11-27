@@ -306,7 +306,7 @@ class ShipmentController extends Controller
 
             $query->chunk(200, function ($shipments) use ($handle) {
                 foreach ($shipments as $s) {
-                    fputcsv($handle, [
+                    fputcsv($handle, $this->sanitizeCsvRow([
                         $s->shipment_number,
                         $s->customer?->name ?? 'N/A',
                         $s->carrier?->name ?? 'N/A',
@@ -325,7 +325,7 @@ class ShipmentController extends Controller
                         $s->estimated_arrival ?? $s->expected_arrival,
                         $s->actual_arrival ?? '',
                         $s->created_at,
-                    ]);
+                    ]));
                 }
             });
 
@@ -368,7 +368,7 @@ class ShipmentController extends Controller
             ]);
 
             foreach ($shipment->items as $item) {
-                fputcsv($handle, [
+                fputcsv($handle, $this->sanitizeCsvRow([
                     $shipment->shipment_number,
                     $item->sku ?? '-',
                     $item->description,
@@ -376,11 +376,25 @@ class ShipmentController extends Controller
                     $item->weight_kg,
                     $item->volume_cbm,
                     $item->declared_value,
-                ]);
+                ]));
             }
 
             fclose($handle);
         }, 200, $headers);
+    }
+
+    /**
+     * Sanitize a CSV row to prevent CSV Formula Injection (CWE-1236).
+     * Prepends a single quote to cells beginning with formula trigger characters (=, +, -, @, \t, \r).
+     */
+    protected function sanitizeCsvRow(array $row): array
+    {
+        return array_map(function ($value) {
+            if (is_string($value) && $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                return "'" . $value;
+            }
+            return $value;
+        }, $row);
     }
 
     protected function authorizeAdminOrOperator(): void

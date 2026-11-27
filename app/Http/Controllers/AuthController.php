@@ -27,7 +27,11 @@ class AuthController extends Controller
         }
 
         if ($request->filled('intended')) {
-            session()->put('url.intended', $request->query('intended'));
+            $intended = $request->query('intended');
+            // Prevent open redirect: only allow safe internal relative URLs
+            if (is_string($intended) && str_starts_with($intended, '/') && !str_starts_with($intended, '//') && !str_contains($intended, '\\')) {
+                session()->put('url.intended', $intended);
+            }
         }
 
         return Inertia::render('Auth/Login');
@@ -207,6 +211,11 @@ class AuthController extends Controller
      */
     public function socialLogin(string $provider): RedirectResponse
     {
+        // Enforce OWASP security: Mock SSO simulation is restricted to local development
+        if (!app()->environment('local')) {
+            abort(404, 'Single Sign-On mock endpoint is disabled in production.');
+        }
+
         $providerName = ucfirst($provider);
         $email = strtolower($provider) === 'apple' ? 'buyer.apple@example.com' : 'buyer.google@example.com';
         $userName = strtolower($provider) === 'apple' ? 'Apple Verified Buyer' : 'Google Verified Buyer';

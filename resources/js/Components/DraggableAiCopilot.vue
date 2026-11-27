@@ -165,9 +165,19 @@ const sendQuery = async (queryText = null) => {
     }
 };
 
+const escapeHtml = (unsafe) => {
+    if (typeof unsafe !== 'string') return '';
+    return unsafe
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+};
+
 const formatMarkdown = (txt) => {
     if (!txt) return '';
-    return txt
+    return escapeHtml(txt)
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/`(.*?)`/g, '<code class="bg-[#012B23]/10 text-[#012B23] px-1 py-0.2 rounded font-mono text-[10px]">$1</code>')

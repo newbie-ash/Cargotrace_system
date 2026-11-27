@@ -104,4 +104,100 @@ class SecurityHardeningTest extends TestCase
         $response->assertStatus(429)
             ->assertJsonPath('status', 'error');
     }
+
+    public function test_mock_sso_endpoint_is_blocked_in_non_local_environments(): void
+    {
+        // Testing environment is 'testing', not 'local'
+        $response = $this->get('/auth/google');
+        $response->assertStatus(404);
+    }
+
+    public function test_open_redirect_is_rejected_on_login(): void
+    {
+        // Attempt external open redirect via ?intended=https://evil.com
+        $this->get('/login?intended=https://evil.com');
+        $this->assertNull(session('url.intended'));
+
+        // Protocol-relative URL //evil.com must also be rejected
+        $this->get('/login?intended=//evil.com');
+        $this->assertNull(session('url.intended'));
+
+        // Valid internal relative path is allowed
+        $this->get('/login?intended=/shipments');
+        $this->assertEquals('/shipments', session('url.intended'));
+    }
+
+    public function test_csv_formula_injection_is_sanitized_with_single_quote(): void
+    {
+        $this->actingAs($this->admin);
+
+        $origin = \App\Models\Location::create([
+            'code' => 'SEC-ORG',
+            'name' => 'Origin Port',
+            'city' => 'Jakarta',
+            'country' => 'Indonesia',
+            'type' => 'PORT',
+            'latitude' => -6.1,
+            'longitude' => 106.8,
+        ]);
+
+        $destination = \App\Models\Location::create([
+            'code' => 'SEC-DST',
+            'name' => 'Dest Port',
+            'city' => 'Singapore',
+            'country' => 'Singapore',
+            'type' => 'PORT',
+            'latitude' => 1.2,
+            'longitude' => 103.8,
+        ]);
+
+        $carrier = Carrier::create([
+            'code' => 'SEC-CAR',
+            'name' => 'Carrier Sec',
+            'transport_mode' => 'SEA',
+            'contact_email' => 'sec@carrier.com',
+        ]);
+
+        $shipment = \App\Models\Shipment::create([
+            'shipment_number' => 'SHP-SEC-001',
+            'customer_id' => $this->admin->id,
+            'carrier_id' => $carrier->id,
+            'origin_location_id' => $origin->id,
+            'destination_location_id' => $destination->id,
+            'current_status' => 'BOOKED',
+            'cargo_type' => '=CMD|"/C calc"!A0', // Dangerous formula in cargo_type
+            'total_weight_kg' => 100,
+            'total_volume_cbm' => 2,
+            'expected_departure' => now()->toDateString(),
+            'expected_arrival' => now()->addDays(5)->toDateString(),
+            'estimated_arrival' => now()->addDays(5)->toDateString(),
+            'created_by' => $this->admin->id,
+        ]);
+
+        \App\Models\ShipmentItem::create([
+            'shipment_id' => $shipment->id,
+            'sku' => '+SUM(A1:A10)', // Dangerous formula in SKU
+            'description' => '@cmd|\'/C calc\'!A0', // Dangerous formula in description
+            'quantity' => 10,
+            'weight_kg' => 100,
+            'volume_cbm' => 2,
+            'declared_value' => 500,
+        ]);
+
+        // Test main export
+        $exportResponse = $this->get('/shipments/export');
+        $exportResponse->assertStatus(200);
+        $exportContent = $exportResponse->streamedContent();
+
+        // Formula indicator must be prefixed with single quote
+        $this->assertStringContainsString("'=CMD|", $exportContent);
+
+        // Test manifest export
+        $manifestResponse = $this->get("/shipments/{$shipment->id}/export-manifest");
+        $manifestResponse->assertStatus(200);
+        $manifestContent = $manifestResponse->streamedContent();
+
+        $this->assertStringContainsString("'+SUM(A1:A10)", $manifestContent);
+        $this->assertStringContainsString("'@cmd|", $manifestContent);
+    }
 }
