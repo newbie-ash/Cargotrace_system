@@ -24,3 +24,5 @@ services:
         value: sync
       - key: AUTO_MIGRATE
         value: "true"
+      - key: MYSQL_ATTR_SSL_CA
+        value: "/etc/ssl/certs/ca-certificates.crt"

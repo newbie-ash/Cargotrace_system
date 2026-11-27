@@ -20,6 +20,7 @@ RUN apk update && apk add --no-cache \
     nginx \
     curl \
     git \
+    ca-certificates \
     libpng-dev \
     libjpeg-turbo-dev \
     freetype-dev \
