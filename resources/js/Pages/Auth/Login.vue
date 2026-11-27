@@ -163,12 +163,6 @@ const submit = () => {
                             </button>
                         </div>
                     </form>
-
-                    <!-- Bottom Signup / Documentation Prompt -->
-                    <div class="mt-8 pt-6 border-t border-[#012B23]/15 text-center text-xs text-[#012B23] font-semibold space-y-1">
-                        <p>Kredensial akun uji coba dapat dilihat pada dokumen resmi <a href="https://github.com/newbie-ash/inventory_system_elektronik#8-default-demonstration-credentials" target="_blank" class="font-bold text-[#BE2388] hover:underline">README.md</a>.</p>
-                        <p class="text-[11px] text-[#0A3D32]">Membutuhkan bantuan akses? <a href="mailto:support@cargotrace.app" class="font-bold text-[#012B23] hover:underline">Hubungi Admin</a></p>
-                    </div>
                 </div>
             </div>
         </div>
