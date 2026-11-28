@@ -27,11 +27,11 @@ const printDocument = () => {
 
 <template>
     <Modal :show="show" max-width="3xl" @close="emit('close')">
-        <div v-if="shipment" class="p-5 sm:p-6 bg-white text-[#F0F5F7] rounded-3xl border border-white/80 shadow-2xl print:p-0 print:bg-white print:border-none">
+        <div v-if="shipment" class="p-5 sm:p-6 bg-[#354B60] text-[#F0F5F7] rounded-3xl border border-[#B8D0DE]/20 shadow-2xl print:p-0 print:bg-white print:border-none">
             <!-- Modal Header (Screen Only) -->
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#B8D0DE]/18 print:hidden">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#7394AC] flex items-center justify-center text-sm shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-sm shadow-2xs">
                         <i class="bi bi-file-earmark-text-fill"></i>
                     </div>
                     <div>
@@ -47,7 +47,7 @@ const printDocument = () => {
                     <button
                         type="button"
                         @click="printDocument"
-                        class="min-h-[44px] px-4 sm:px-5 py-2 rounded-xl bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-sm"
+                        class="min-h-[44px] px-4 sm:px-5 py-2 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] hover:brightness-110 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-sm"
                     >
                         <i class="bi bi-printer-fill"></i>
                         <span>Cetak / PDF</span>
@@ -56,7 +56,7 @@ const printDocument = () => {
                         type="button"
                         @click="emit('close')"
                         aria-label="Tutup"
-                        class="w-8 h-8 flex items-center justify-center rounded-xl bg-white text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
+                        class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#354B60] text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
                     >
                         <i class="bi bi-x-lg text-xs"></i>
                     </button>
@@ -64,7 +64,7 @@ const printDocument = () => {
             </div>
 
             <!-- Printable Bill of Lading Document Container -->
-            <div id="printable-bill-of-lading" class="border border-[#B8D0DE]/18 rounded-2xl p-5 sm:p-6 bg-white space-y-5 text-xs font-sans shadow-xs">
+            <div id="printable-bill-of-lading" class="border border-[#B8D0DE]/18 rounded-2xl p-5 sm:p-6 bg-[#354B60] space-y-5 text-xs font-sans shadow-xs">
                 <!-- Top Brand & Header -->
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b-2 border-[#B8D0DE]/20">
                     <div>
@@ -95,7 +95,7 @@ const printDocument = () => {
                 </div>
 
                 <!-- Parties Box (Shipper, Consignee, Carrier) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border border-[#B8D0DE]/18 rounded-lg p-4 bg-white/40">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border border-[#B8D0DE]/18 rounded-lg p-4 bg-[#101820]/40">
                     <div>
                         <div class="text-[10px] font-mono font-bold uppercase text-[#B8D0DE] mb-0.5">Pengirim (Shipper / Consignor)</div>
                         <div class="font-extrabold text-[#F0F5F7] text-sm">{{ shipment.customer?.name || 'Customer' }}</div>
@@ -148,7 +148,7 @@ const printDocument = () => {
 
                     <table class="w-full border-collapse border border-[#B8D0DE]/18 text-xs">
                         <thead>
-                            <tr class="bg-white/50 border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono uppercase text-[10px]">
+                            <tr class="bg-[#354B60] border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono uppercase text-[10px]">
                                 <th class="p-2 text-left">SKU / Kode</th>
                                 <th class="p-2 text-left">Deskripsi Muatan</th>
                                 <th class="p-2 text-center">Jumlah</th>
@@ -176,7 +176,7 @@ const printDocument = () => {
                             </tr>
                         </tbody>
                         <tfoot>
-                            <tr class="bg-white/30 font-bold border-t-2 border-[#B8D0DE]/18">
+                            <tr class="bg-[#101820]/30 font-bold border-t-2 border-[#B8D0DE]/18">
                                 <td colspan="3" class="p-2 text-right uppercase text-[10px] font-mono text-[#B8D0DE]">Total Akumulasi:</td>
                                 <td class="p-2 text-right font-mono text-[#F0F5F7]">{{ Number(shipment.total_weight_kg || shipment.weight_kg || 2500).toFixed(1) }} kg</td>
                                 <td class="p-2 text-right font-mono text-[#F0F5F7]">{{ Number(shipment.total_volume_cbm || 12.5).toFixed(2) }} CBM</td>

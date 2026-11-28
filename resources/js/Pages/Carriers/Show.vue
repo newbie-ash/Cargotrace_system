@@ -30,11 +30,11 @@ const isAdmin = computed(() => page.props.auth?.user?.role === 'admin');
                     <p class="text-xs font-normal text-[#B8D0DE] mt-0.5">Detail profil operator logistik.</p>
                 </div>
                 <div class="flex gap-2">
-                    <Link href="/carriers" class="px-3.5 py-1.5 border border-[#B8D0DE]/20 bg-white hover:bg-white text-xs font-semibold rounded-full text-[#F0F5F7] transition inline-flex items-center gap-1.5">
+                    <Link href="/carriers" class="px-3.5 py-1.5 border border-[#B8D0DE]/20 bg-[#101820] hover:bg-[#354B60] text-xs font-semibold rounded-full text-[#F0F5F7] transition inline-flex items-center gap-1.5">
                         <i class="bi bi-arrow-left"></i>
                         <span>Kembali</span>
                     </Link>
-                    <Link v-if="isAdmin" :href="`/carriers/${carrier.id}/edit`" class="px-4 py-1.5 bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] shadow-xs text-xs font-semibold rounded-full transition inline-flex items-center gap-1.5 shadow-md shadow-sm">
+                    <Link v-if="isAdmin" :href="`/carriers/${carrier.id}/edit`" class="px-4 py-1.5 bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] shadow-xs text-xs font-semibold rounded-full transition inline-flex items-center gap-1.5 shadow-md shadow-sm">
                         <i class="bi bi-pencil"></i>
                         <span>Edit</span>
                     </Link>

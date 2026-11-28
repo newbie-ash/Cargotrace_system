@@ -127,7 +127,7 @@ calculate();
                     <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#F0F5F7]">
                         Kalkulator Tarif &amp; Jejak Karbon
                     </h1>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-mono font-bold border border-emerald-300">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-mono font-bold border border-emerald-500/30">
                         GLEC &bull; Live Estimator
                     </span>
                 </div>
@@ -138,7 +138,7 @@ calculate();
 
             <Link
                 href="/shipments"
-                class="px-3.5 py-1.5 border border-[#B8D0DE]/18 hover:bg-[#101820] hover:text-[#F0F5F7] bg-white text-xs font-semibold rounded-xl text-[#F0F5F7] transition inline-flex items-center gap-1.5 shadow-2xs self-start sm:self-auto"
+                class="px-3.5 py-1.5 border border-[#B8D0DE]/18 hover:bg-[#101820] hover:text-[#F0F5F7] bg-[#101820] text-xs font-semibold rounded-xl text-[#F0F5F7] transition inline-flex items-center gap-1.5 shadow-2xs self-start sm:self-auto"
             >
                 <i class="bi bi-box-seam"></i>
                 <span>Lihat Kargo Aktif</span>
@@ -157,7 +157,7 @@ calculate();
                 </div>
 
                 <!-- Error Alert -->
-                <div v-if="errorMessage" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+                <div v-if="errorMessage" class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
                     <i class="bi bi-exclamation-triangle-fill text-rose-600"></i>
                     <span>{{ errorMessage }}</span>
                 </div>
@@ -174,7 +174,7 @@ calculate();
                                     'p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1',
                                     form.transport_mode === 'SEA'
                                         ? 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20 font-bold shadow-xs'
-                                        : 'bg-white hover:bg-white/90 border-[#B8D0DE]/18 text-[#F0F5F7]'
+                                        : 'bg-[#101820] hover:bg-[#354B60] border-[#B8D0DE]/18 text-[#F0F5F7]'
                                 ]"
                             >
                                 <i class="bi bi-water text-lg"></i>
@@ -188,7 +188,7 @@ calculate();
                                     'p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1',
                                     form.transport_mode === 'AIR'
                                         ? 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20 font-bold shadow-xs'
-                                        : 'bg-white hover:bg-white/90 border-[#B8D0DE]/18 text-[#F0F5F7]'
+                                        : 'bg-[#101820] hover:bg-[#354B60] border-[#B8D0DE]/18 text-[#F0F5F7]'
                                 ]"
                             >
                                 <i class="bi bi-airplane text-lg"></i>
@@ -202,7 +202,7 @@ calculate();
                                     'p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1',
                                     form.transport_mode === 'LAND'
                                         ? 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20 font-bold shadow-xs'
-                                        : 'bg-white hover:bg-white/90 border-[#B8D0DE]/18 text-[#F0F5F7]'
+                                        : 'bg-[#101820] hover:bg-[#354B60] border-[#B8D0DE]/18 text-[#F0F5F7]'
                                 ]"
                             >
                                 <i class="bi bi-truck text-lg"></i>
@@ -218,7 +218,7 @@ calculate();
                             v-model="form.origin_id"
                             @change="calculate"
                             required
-                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#7394AC] shadow-2xs"
+                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         >
                             <option v-for="l in locations" :key="l.id" :value="l.id">
                                 {{ l.code }} &bull; {{ l.name }} ({{ l.city }}, {{ l.country }})
@@ -233,7 +233,7 @@ calculate();
                             v-model="form.destination_id"
                             @change="calculate"
                             required
-                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#7394AC] shadow-2xs"
+                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         >
                             <option v-for="l in locations" :key="l.id" :value="l.id">
                                 {{ l.code }} &bull; {{ l.name }} ({{ l.city }}, {{ l.country }})
@@ -255,7 +255,7 @@ calculate();
                             max="500000"
                             step="50"
                             required
-                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl font-mono text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#7394AC] shadow-2xs"
+                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl font-mono text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         />
                         <div class="flex gap-2 mt-2">
                             <button
@@ -263,7 +263,7 @@ calculate();
                                 :key="w"
                                 type="button"
                                 @click="form.weight_kg = w; calculate();"
-                                class="flex-1 py-1 rounded-lg bg-white hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] text-[10px] font-mono font-bold transition shadow-2xs"
+                                class="flex-1 py-1 rounded-lg bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] text-[10px] font-mono font-bold transition shadow-2xs"
                             >
                                 {{ w >= 1000 ? `${w/1000}t` : `${w}kg` }}
                             </button>
@@ -274,7 +274,7 @@ calculate();
                     <button
                         type="submit"
                         :disabled="isCalculating"
-                        class="w-full h-11 bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-bold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                        class="w-full h-11 bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-bold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
                     >
                         <i :class="['bi', isCalculating ? 'bi-arrow-clockwise animate-spin' : 'bi-calculator']"></i>
                         <span>{{ isCalculating ? 'Menghitung Simulasi...' : 'Hitung Ulang Estimasi' }}</span>
@@ -298,7 +298,7 @@ calculate();
                         </span>
                     </div>
 
-                    <div class="bg-white/80 rounded-xl p-4 border border-[#B8D0DE]/18 flex items-center justify-center my-2 shadow-2xs">
+                    <div class="bg-[#101820] rounded-xl p-4 border border-[#B8D0DE]/18 flex items-center justify-center my-2 shadow-2xs">
                         <VehicleGraphic
                             :mode="form.transport_mode"
                             class-name="w-full max-w-sm h-36 sm:h-44"
@@ -310,7 +310,7 @@ calculate();
                         <!-- Top 3 Metric Pills -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
                             <!-- Metric 1: Distance -->
-                            <div class="bg-white p-3 rounded-xl border border-[#B8D0DE]/18 shadow-2xs">
+                            <div class="bg-[#101820] p-3 rounded-xl border border-[#B8D0DE]/18 shadow-2xs">
                                 <span class="text-[10px] uppercase text-[#B8D0DE]/70 font-bold block">Jarak Rute (Haversine)</span>
                                 <div class="text-lg font-black text-[#F0F5F7] mt-0.5">
                                     {{ Number(result.distance_km).toLocaleString() }} <span class="text-xs font-normal">km</span>
@@ -321,7 +321,7 @@ calculate();
                             </div>
 
                             <!-- Metric 2: Transit Duration -->
-                            <div class="bg-white p-3 rounded-xl border border-[#B8D0DE]/18 shadow-2xs">
+                            <div class="bg-[#101820] p-3 rounded-xl border border-[#B8D0DE]/18 shadow-2xs">
                                 <span class="text-[10px] uppercase text-[#B8D0DE]/70 font-bold block">Estimasi Transit</span>
                                 <div class="text-lg font-black text-[#F0F5F7] mt-0.5">
                                     ~{{ result.estimated_transit_days }} <span class="text-xs font-normal">Hari</span>
@@ -332,19 +332,19 @@ calculate();
                             </div>
 
                             <!-- Metric 3: Carbon Footprint -->
-                            <div class="bg-white p-3 rounded-xl border border-[#B8D0DE]/18 shadow-2xs">
-                                <span class="text-[10px] uppercase text-emerald-800 font-bold block">Jejak Karbon (CO₂)</span>
-                                <div class="text-lg font-black text-emerald-950 mt-0.5">
+                            <div class="bg-[#101820] p-3 rounded-xl border border-[#B8D0DE]/18 shadow-2xs">
+                                <span class="text-[10px] uppercase text-emerald-400 font-bold block">Jejak Karbon (CO₂)</span>
+                                <div class="text-lg font-black text-emerald-400 mt-0.5">
                                     {{ result.carbon_kg }} <span class="text-xs font-normal">kg</span>
                                 </div>
-                                <div class="text-[10px] text-emerald-800 font-sans font-medium">
+                                <div class="text-[10px] text-emerald-300 font-sans font-medium">
                                     {{ result.carbon_rating }}
                                 </div>
                             </div>
                         </div>
 
                         <!-- Price Estimation Hero (Clean Minimalist Deep Teal) -->
-                        <div class="bg-[#7394AC] hover:bg-[#5C7D95] rounded-xl p-5 text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                        <div class="bg-[#F43F5E] hover:bg-[#E11D48] rounded-xl p-5 text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                             <div>
                                 <span class="text-[10px] font-mono uppercase text-[#F0F5F7]/70 tracking-wider font-bold block">
                                     Total Estimasi Biaya Muatan (All-in Tariff)
@@ -360,7 +360,7 @@ calculate();
                             <button
                                 type="button"
                                 @click="copyEstimate"
-                                class="px-4 py-2 bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-bold rounded-xl text-xs transition inline-flex items-center gap-1.5 cursor-pointer shadow-xs self-start sm:self-auto"
+                                class="px-4 py-2 bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-bold rounded-xl text-xs transition inline-flex items-center gap-1.5 cursor-pointer shadow-xs self-start sm:self-auto"
                             >
                                 <i :class="['bi', copiedEstimate ? 'bi-check2' : 'bi-share']"></i>
                                 <span>{{ copiedEstimate ? 'Estimasi Tersalin!' : 'Salin Estimasi' }}</span>
@@ -368,7 +368,7 @@ calculate();
                         </div>
 
                         <!-- Price Breakdown (Solid White Box) -->
-                        <div class="p-3.5 bg-white rounded-xl border border-[#B8D0DE]/18 text-xs space-y-1.5 shadow-2xs">
+                        <div class="p-3.5 bg-[#354B60] rounded-xl border border-[#B8D0DE]/18 text-xs space-y-1.5 shadow-2xs">
                             <div class="flex justify-between text-[#B8D0DE] font-mono">
                                 <span>Biaya Dasar Dokumen &amp; Terminal (Base Fee):</span>
                                 <span class="font-bold text-[#F0F5F7]">${{ result.breakdown?.base_fee_usd }}</span>

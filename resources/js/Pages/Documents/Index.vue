@@ -77,7 +77,7 @@ const openDocument = (shipment) => {
                         @keyup.enter="filter"
                         type="text"
                         placeholder="Cari No. B/L, Ref, atau Muatan..."
-                        class="w-full h-9 pl-8 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#7394AC] focus:border-[#7394AC] shadow-2xs"
+                        class="w-full h-9 pl-8 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] shadow-2xs"
                     />
                 </div>
                 <button
@@ -95,7 +95,7 @@ const openDocument = (shipment) => {
             <div
                 v-for="s in documents.data"
                 :key="s.id"
-                class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 shadow-xs hover:border-[#7394AC] transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#F0F5F7]"
+                class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 shadow-xs hover:border-[#F43F5E] transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#F0F5F7]"
             >
                 <!-- Left: B/L Meta & Shipper/Consignee -->
                 <div class="space-y-2 min-w-0 max-w-xl">
@@ -136,7 +136,7 @@ const openDocument = (shipment) => {
                 </div>
 
                 <!-- Center: Cargo Summary Spec (Solid White Inner Container) -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono p-3 bg-white rounded-xl border border-[#B8D0DE]/18 shadow-2xs shrink-0">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono p-3 bg-[#354B60] rounded-xl border border-[#B8D0DE]/18 shadow-2xs shrink-0">
                     <div>
                         <span class="text-[9px] uppercase text-[#B8D0DE]/70 block font-bold">Armada</span>
                         <strong class="text-[#F0F5F7] truncate block">{{ s.carrier?.name || '-' }}</strong>
@@ -156,7 +156,7 @@ const openDocument = (shipment) => {
                     <button
                         type="button"
                         @click="openDocument(s)"
-                        class="px-4 py-2 rounded-xl bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] text-xs font-semibold inline-flex items-center gap-2 transition cursor-pointer shadow-xs"
+                        class="px-4 py-2 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] text-xs font-semibold inline-flex items-center gap-2 transition cursor-pointer shadow-xs"
                     >
                         <i class="bi bi-printer"></i>
                         <span>Cetak / e-B/L</span>
@@ -164,7 +164,7 @@ const openDocument = (shipment) => {
 
                     <Link
                         :href="`/shipments/${s.id}`"
-                        class="px-3.5 py-2 rounded-xl border border-[#B8D0DE]/18 hover:bg-[#101820] hover:text-[#F0F5F7] bg-white text-xs font-semibold text-[#F0F5F7] inline-flex items-center gap-1 transition shadow-2xs"
+                        class="px-3.5 py-2 rounded-xl border border-[#B8D0DE]/18 hover:bg-[#354B60] hover:text-[#F0F5F7] bg-[#101820] text-xs font-semibold text-[#F0F5F7] inline-flex items-center gap-1 transition shadow-2xs"
                     >
                         <span>Lacak Kargo</span>
                         <i class="bi bi-arrow-right text-[10px]"></i>
@@ -182,7 +182,7 @@ const openDocument = (shipment) => {
                         <Link
                             v-if="link.url"
                             :href="link.url"
-                            :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#7394AC] text-[#F0F5F7] font-bold border-[#7394AC] shadow-xs' : 'border-[#B8D0DE]/18 bg-white hover:bg-white text-[#F0F5F7]']"
+                            :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#F43F5E] text-[#F0F5F7] font-bold border-[#F43F5E] shadow-xs' : 'border-[#B8D0DE]/18 bg-[#101820] hover:bg-[#354B60] text-[#F0F5F7]']"
                             v-html="link.label"
                             preserve-state
                         />

@@ -69,7 +69,7 @@ const buildPointsAndArcs = () => {
             name: loc.name,
             lat: parseFloat(loc.latitude),
             lng: parseFloat(loc.longitude),
-            color: isOrigin ? '#7394AC' : isDest ? '#F0F5F7' : '#B8D0DE',
+            color: isOrigin ? '#F43F5E' : isDest ? '#F0F5F7' : '#B8D0DE',
         };
     });
 
@@ -87,7 +87,7 @@ const buildPointsAndArcs = () => {
             startLng: parseFloat(corridor1[i].longitude),
             endLat: parseFloat(corridor1[i + 1].latitude),
             endLng: parseFloat(corridor1[i + 1].longitude),
-            color: ['#7394AC', '#B8D0DE', '#F0F5F7'],
+            color: ['#F43F5E', '#B8D0DE', '#F0F5F7'],
         });
     }
 
@@ -101,7 +101,7 @@ const buildPointsAndArcs = () => {
             startLng: parseFloat(corridor2[i].longitude),
             endLat: parseFloat(corridor2[i + 1].latitude),
             endLng: parseFloat(corridor2[i + 1].longitude),
-            color: ['#B8D0DE', '#7394AC'],
+            color: ['#B8D0DE', '#F43F5E'],
         });
     }
 
@@ -113,7 +113,7 @@ const buildPointsAndArcs = () => {
                 startLng: parseFloat(validLocs[i].longitude),
                 endLat: parseFloat(validLocs[i + 1].latitude),
                 endLng: parseFloat(validLocs[i + 1].longitude),
-                color: ['#7394AC', '#F0F5F7', '#B8D0DE'],
+                color: ['#F43F5E', '#F0F5F7', '#B8D0DE'],
             });
         }
     }
@@ -122,7 +122,7 @@ const buildPointsAndArcs = () => {
     const rings = [];
     const jkt = findLoc('IDJKT');
     const rtm = findLoc('NLRTM');
-    if (jkt) rings.push({ lat: parseFloat(jkt.latitude), lng: parseFloat(jkt.longitude), color: '#7394AC' });
+    if (jkt) rings.push({ lat: parseFloat(jkt.latitude), lng: parseFloat(jkt.longitude), color: '#F43F5E' });
     if (rtm) rings.push({ lat: parseFloat(rtm.latitude), lng: parseFloat(rtm.longitude), color: '#F0F5F7' });
 
     return { points, arcs, rings };
@@ -151,7 +151,7 @@ const initGlobe = () => {
         .backgroundColor('rgba(0,0,0,0)')
         .globeImageUrl(oceanTexture)
         .showAtmosphere(true)
-        .atmosphereColor('#7394AC')
+        .atmosphereColor('#F43F5E')
         .atmosphereAltitude(0.18)
         .polygonsData(countries.features)
         .polygonCapColor(() => 'rgba(10, 61, 50, 0.94)')
@@ -268,10 +268,10 @@ onBeforeUnmount(() => {
                 <radialGradient id="fallbackSphere" cx="35%" cy="30%" r="70%">
                     <stop offset="0%" stop-color="#354B60" />
                     <stop offset="55%" stop-color="#182430" />
-                    <stop offset="100%" stop-color="#001F18" />
+                    <stop offset="100%" stop-color="#101820" />
                 </radialGradient>
             </defs>
-            <circle cx="210" cy="210" r="178" fill="url(#fallbackSphere)" stroke="#7394AC" stroke-width="2" />
+            <circle cx="210" cy="210" r="178" fill="url(#fallbackSphere)" stroke="#F43F5E" stroke-width="2" />
             <path d="M105,140 Q145,105 190,128 T235,165 Q215,215 170,225 T110,195 Z" fill="#354B60" fill-opacity="0.9" stroke="#B8D0DE" stroke-width="1" />
             <path d="M245,105 Q295,95 330,138 T315,205 Q270,215 245,175 Z" fill="#354B60" fill-opacity="0.9" stroke="#B8D0DE" stroke-width="1" />
             <ellipse cx="210" cy="210" rx="95" ry="178" fill="none" stroke="rgba(190,35,136,0.30)" stroke-width="1.2" />

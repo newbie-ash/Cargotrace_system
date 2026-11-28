@@ -27,7 +27,7 @@ const gradId = `delixie-wing-${uid}`;
 <template>
     <span class="inline-flex items-center gap-2.5 select-none">
         <!-- The Aero-Maritime Monogram (Letter D + Air Wing + Cargo Jet + Sea Hull + Wake) -->
-        <!-- Harmonized with Brand Palette: Deep Teal (#101820), Bone (#F0F5F7), Magenta (#7394AC) -->
+        <!-- Harmonized with Brand Palette: Deep Teal (#101820), Bone (#F0F5F7), Magenta (#F43F5E) -->
         <svg
             :class="[sizeClass, 'shrink-0 drop-shadow-[0_2px_8px_rgba(115,148,172,0.25)] transition-transform duration-200 group-hover:scale-105']"
             viewBox="0 0 100 100"
@@ -38,7 +38,7 @@ const gradId = `delixie-wing-${uid}`;
             <defs>
                 <!-- Magenta Brand Accent Gradient for Upper Aero Wing -->
                 <linearGradient :id="gradId" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#7394AC" />
+                    <stop offset="0%" stop-color="#F43F5E" />
                     <stop offset="100%" stop-color="#B8D0DE" />
                 </linearGradient>
             </defs>
@@ -64,7 +64,7 @@ const gradId = `delixie-wing-${uid}`;
             <!-- Sea Wake Accent Line (Magenta Flow Line) -->
             <path
                 d="M 24 76 H 52 C 62 76 69 72 73 66"
-                stroke="#7394AC"
+                stroke="#F43F5E"
                 stroke-width="3.5"
                 stroke-linecap="round"
             />

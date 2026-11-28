@@ -169,8 +169,8 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-10 h-10">
                     ${weatherBadgeHtml}
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#7394AC] opacity-75 animate-ping"></span>
-                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#101820] text-[#F0F5F7] border-2 border-[#7394AC] shadow-[0_0_18px_#7394AC]">
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75 animate-ping"></span>
+                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#101820] text-[#F0F5F7] border-2 border-[#F43F5E] shadow-[0_0_18px_#F43F5E]">
                         <i class="bi bi-broadcast text-xs font-bold text-amber-300"></i>
                     </div>
                 </div>
@@ -226,7 +226,7 @@ const initMap = () => {
                 <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2 mb-2">
                     <span class="font-mono font-extrabold text-[10px] px-2 py-0.5 rounded ${
                         wp.type === 'ORIGIN' ? 'bg-emerald-500/25 text-[#B8D0DE] border border-emerald-400/40' :
-                        wp.type === 'DESTINATION' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : 'bg-[#354B60] text-[#B8D0DE] border border-[#7394AC]'
+                        wp.type === 'DESTINATION' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : 'bg-[#354B60] text-[#B8D0DE] border border-[#F43F5E]'
                     }">${isCurrentActive ? 'POSISI AKTIF' : wp.type}</span>
                     <span class="text-[10px] text-[#B8D0DE]/80 font-mono">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</span>
                 </div>
@@ -259,7 +259,7 @@ const initMap = () => {
             }).addTo(layerGroup);
 
             L.polyline(completedSlice, {
-                color: '#7394AC',
+                color: '#F43F5E',
                 weight: 3.5,
                 opacity: 0.95,
                 smoothFactor: 1,
@@ -278,7 +278,7 @@ const initMap = () => {
         } else if (completedSlice.length <= 1 && projectedSlice.length <= 1) {
             // Fallback direct line
             L.polyline(latLngs, {
-                color: '#7394AC',
+                color: '#F43F5E',
                 weight: 3,
                 opacity: 0.9,
                 dashArray: '6, 12',
@@ -369,7 +369,7 @@ onUnmounted(() => {
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Asal
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-semibold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#7394AC] inline-block"></span> Checkpoint
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E] inline-block"></span> Checkpoint
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-semibold">
                         <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Tujuan
@@ -380,7 +380,7 @@ onUnmounted(() => {
                     @click="resetBounds"
                     type="button"
                     title="Pusatkan Rute"
-                    class="px-3.5 py-1.5 text-xs font-semibold bg-[#7394AC] hover:bg-[#5C7D95] rounded-full text-[#F0F5F7] inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+                    class="px-3.5 py-1.5 text-xs font-semibold bg-[#F43F5E] hover:bg-[#E11D48] rounded-full text-[#F0F5F7] inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
                 >
                     <i class="bi bi-arrows-fullscreen text-xs"></i>
                     <span>Pusatkan</span>
@@ -398,7 +398,7 @@ onUnmounted(() => {
                 class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-[#354B60] border border-[#B8D0DE]/25 rounded-2xl p-3 sm:p-3.5 text-white shadow-xl flex flex-wrap items-center justify-between gap-3"
             >
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#7394AC] flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center shrink-0">
                         <i class="bi bi-geo-alt-fill text-sm"></i>
                     </div>
                     <div class="min-w-0">
@@ -424,7 +424,7 @@ onUnmounted(() => {
                     </div>
                     <Link
                         :href="`/shipments/${shipment.id}`"
-                        class="px-3.5 py-1.5 rounded-xl bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                        class="px-3.5 py-1.5 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
                     >
                         <span>Lihat Detail</span>
                         <i class="bi bi-arrow-right"></i>
@@ -435,7 +435,7 @@ onUnmounted(() => {
 
         <!-- Fallback if coordinates missing -->
         <div v-else class="p-8 text-center bg-[#354B60]/50 text-xs text-[#B8D0DE]">
-            <i class="bi bi-geo-alt-slash text-2xl text-[#7394AC] mb-2 block"></i>
+            <i class="bi bi-geo-alt-slash text-2xl text-[#F43F5E] mb-2 block"></i>
             <p class="font-bold text-[#F0F5F7]">Koordinat Geospasial Belum Lengkap</p>
             <p class="text-[11px] mt-1 max-w-sm mx-auto">
                 Lokasi asal atau tujuan belum memiliki titik koordinat (latitude &amp; longitude) yang valid. Perbarui data master lokasi untuk menampilkan peta rute.
@@ -475,7 +475,7 @@ onUnmounted(() => {
     color: #F0F5F7 !important;
 }
 .leaflet-bar a:hover {
-    background-color: #7394AC !important;
+    background-color: #F43F5E !important;
     color: #FFFFFF !important;
 }
 </style>

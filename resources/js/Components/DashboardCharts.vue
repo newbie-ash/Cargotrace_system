@@ -22,8 +22,8 @@ let carrierChartInstance = null;
 // Semantic Status Color Map (Apple 50-25-15-5-5 Dark Palette)
 const statusColorMap = {
     CREATED: '#B8D0DE',    // Subtle Highlight / Secondary
-    BOOKED: '#7394AC',     // Primary Accent
-    PICKED_UP: '#5C7D95',  // Mid Slate Accent
+    BOOKED: '#F43F5E',     // Primary Accent
+    PICKED_UP: '#E11D48',  // Mid Slate Accent
     IN_TRANSIT: '#354B60', // Structural Surface
     DELIVERED: '#10B981',  // Soft Emerald
     CANCELLED: '#F43F5E',  // Soft Rose
@@ -55,7 +55,7 @@ const renderCharts = () => {
     if (statusCanvas.value) {
         const labels = Object.keys(props.statusDistribution);
         const data = Object.values(props.statusDistribution);
-        const colors = labels.map(st => statusColorMap[st] || '#7394AC');
+        const colors = labels.map(st => statusColorMap[st] || '#F43F5E');
 
         statusChartInstance = new Chart(statusCanvas.value, {
             type: 'doughnut',
@@ -128,7 +128,7 @@ const renderCharts = () => {
         const labels = rawLabels.length ? rawLabels : ['Belum Ada Kargo'];
 
         const maxVal = Math.max(...data, 0);
-        const backgroundColors = data.map(v => v === maxVal && v > 0 ? '#7394AC' : '#3E576F');
+        const backgroundColors = data.map(v => v === maxVal && v > 0 ? '#F43F5E' : '#3E576F');
         const hoverColors = data.map(v => v === maxVal && v > 0 ? '#85A6BE' : '#4D6B88');
 
         carrierChartInstance = new Chart(carrierCanvas.value, {
@@ -228,7 +228,7 @@ onUnmounted(() => {
         <article class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 sm:p-6 shadow-xl text-[#F0F5F7] flex flex-col justify-between">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#7394AC] flex items-center justify-center text-xs shadow-sm">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center text-xs shadow-sm">
                         <i class="bi bi-pie-chart-fill"></i>
                     </div>
                     <div>
@@ -287,7 +287,7 @@ onUnmounted(() => {
         <article class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 sm:p-6 shadow-xl text-[#F0F5F7] flex flex-col justify-between">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#7394AC] flex items-center justify-center text-xs shadow-sm">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center text-xs shadow-sm">
                         <i class="bi bi-bar-chart-fill"></i>
                     </div>
                     <div>

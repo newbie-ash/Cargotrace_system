@@ -38,7 +38,7 @@ const submit = () => {
 
                     <Link
                         href="/"
-                        class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#F0F5F7]/80 hover:text-[#F0F5F7] transition px-4 py-2 rounded-full bg-white/70 hover:bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] hover:border-[#7394AC] backdrop-blur-md shadow-xs"
+                        class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#F0F5F7]/80 hover:text-[#F0F5F7] transition px-4 py-2 rounded-full bg-[#101820] hover:bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] hover:border-[#F43F5E] backdrop-blur-md shadow-xs"
                     >
                         <i class="bi bi-arrow-left text-xs" aria-hidden="true"></i>
                         <span>Kembali ke Beranda</span>
@@ -49,7 +49,7 @@ const submit = () => {
                 <div class="space-y-6 max-w-xl">
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] text-[#F0F5F7]">
                         Every global journey
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#F0F5F7] via-[#B8D0DE] to-[#7394AC]">starts with a single shipment.</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#F0F5F7] via-[#B8D0DE] to-[#F43F5E]">starts with a single shipment.</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-[#F0F5F7]/80 font-normal leading-relaxed">
@@ -87,7 +87,7 @@ const submit = () => {
                                     required
                                     autofocus
                                     autocomplete="username"
-                                    class="w-full h-12 pl-11 pr-4 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-sm font-semibold text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent transition shadow-xs"
+                                    class="w-full h-12 pl-11 pr-4 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-sm font-semibold text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-xs"
                                     placeholder="Enter your email"
                                 />
                             </div>
@@ -110,7 +110,7 @@ const submit = () => {
                                     :type="showPassword ? 'text' : 'password'"
                                     required
                                     autocomplete="current-password"
-                                    class="w-full h-12 pl-11 pr-11 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-sm font-semibold text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent transition shadow-xs"
+                                    class="w-full h-12 pl-11 pr-11 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-sm font-semibold text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-xs"
                                     placeholder="Enter your password"
                                 />
                                 <button
@@ -135,14 +135,14 @@ const submit = () => {
                                 <input
                                     v-model="form.remember"
                                     type="checkbox"
-                                    class="w-4 h-4 rounded-md border-[#B8D0DE]/20/35 bg-white text-[#7394AC] focus:ring-[#7394AC]"
+                                    class="w-4 h-4 rounded-md border-[#B8D0DE]/20/35 bg-[#101820] text-[#F43F5E] focus:ring-[#F43F5E]"
                                 />
                                 <span>Remember me</span>
                             </label>
 
                             <Link
                                 href="/forgot-password"
-                                class="text-xs font-bold text-[#7394AC] hover:underline"
+                                class="text-xs font-bold text-[#F43F5E] hover:underline"
                             >
                                 Forgot password?
                             </Link>
@@ -153,7 +153,7 @@ const submit = () => {
                             <button
                                 type="submit"
                                 :disabled="form.processing"
-                                class="w-full h-12 bg-gradient-to-r from-[#7394AC] to-[#5C7D95] hover:brightness-110 text-white font-bold text-sm rounded-2xl transition-all duration-300 shadow-lg shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                                class="w-full h-12 bg-gradient-to-r from-[#F43F5E] to-[#E11D48] hover:brightness-110 text-white font-bold text-sm rounded-2xl transition-all duration-300 shadow-lg shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                             >
                                 <span v-if="form.processing" class="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                                 <span v-else class="flex items-center gap-2">

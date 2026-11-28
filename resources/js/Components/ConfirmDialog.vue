@@ -53,7 +53,7 @@ const config = computed(() => {
             return {
                 icon: 'bi-info-circle-fill',
                 iconColor: 'text-[#B8D0DE]',
-                haloBg: 'bg-[#7394AC]/25',
+                haloBg: 'bg-[#F43F5E]/25',
                 btnBg: 'bg-[#101820] hover:bg-[#101820] text-white shadow-sm',
                 badgeBg: 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20',
             };
@@ -76,7 +76,7 @@ const config = computed(() => {
             <!-- Pulsing Halo Icon Bubble -->
             <div class="relative flex items-center justify-center mb-4">
                 <span :class="['absolute w-14 h-14 rounded-full animate-ping opacity-60 pointer-events-none', config.haloBg]"></span>
-                <div class="relative w-12 h-12 rounded-2xl bg-white/95 border border-white flex items-center justify-center shadow-sm">
+                <div class="relative w-12 h-12 rounded-2xl bg-[#354B60] border border-white flex items-center justify-center shadow-sm">
                     <i :class="['bi text-xl', config.icon, config.iconColor]" aria-hidden="true"></i>
                 </div>
             </div>
@@ -101,7 +101,7 @@ const config = computed(() => {
                     type="button"
                     @click="emit('close')"
                     :disabled="loading"
-                    class="px-5 py-2 rounded-full border border-[#B8D0DE]/20 bg-white/85 hover:bg-white text-xs font-semibold text-[#F0F5F7] transition cursor-pointer disabled:opacity-60"
+                    class="px-5 py-2 rounded-full border border-[#B8D0DE]/20 bg-[#354B60] hover:bg-[#3E576F] text-xs font-semibold text-[#F0F5F7] transition cursor-pointer disabled:opacity-60"
                 >
                     {{ cancelText }}
                 </button>

@@ -95,7 +95,7 @@ onUnmounted(() => {
         role="region"
         aria-roledescription="carousel"
         aria-label="Delixie Maritime Presentation Banners"
-        class="relative w-full rounded-2xl overflow-hidden border border-white/80 shadow-xs bg-[#101820] group select-none transition-all duration-300"
+        class="relative w-full rounded-2xl overflow-hidden border border-[#B8D0DE]/20 shadow-xs bg-[#101820] group select-none transition-all duration-300"
         @mouseenter="isPaused = true"
         @mouseleave="isPaused = false"
     >
@@ -157,7 +157,7 @@ onUnmounted(() => {
                     :class="[
                         'h-1.5 rounded-full transition-all duration-300 cursor-pointer',
                         activeSlide === idx
-                            ? 'w-6 bg-[#7394AC] shadow-xs'
+                            ? 'w-6 bg-[#F43F5E] shadow-xs'
                             : 'w-2 bg-white/40 hover:bg-white/70'
                     ]"
                     :title="`Slide ${idx + 1}: ${slide.title}`"

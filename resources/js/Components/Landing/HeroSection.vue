@@ -18,31 +18,15 @@ defineEmits(['scrollToTrack']);
 <template>
     <section
         aria-label="Hero Section Delixie"
-        class="relative min-h-[85vh] lg:min-h-[90vh] overflow-hidden bg-[#101820] text-[#F0F5F7] pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-16 flex flex-col justify-center"
+        class="relative min-h-[85vh] lg:min-h-[90vh] overflow-hidden bg-transparent text-[#F0F5F7] pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-16 flex flex-col justify-center"
     >
-        <!-- Subtle Background Glow -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-gradient-to-b from-[#7394AC]/10 to-transparent blur-[100px]"></div>
-            <div class="absolute top-1/3 right-10 w-[450px] h-[450px] rounded-full bg-[#354B60]/20 blur-[120px]"></div>
-
-            <!-- Crisp Hairline Grid -->
-            <svg class="absolute inset-0 w-full h-full opacity-40" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <pattern id="hero-dot-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <circle cx="20" cy="20" r="0.75" fill="rgba(184, 208, 222, 0.12)" />
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#hero-dot-grid)" />
-            </svg>
-        </div>
-
         <!-- Main Content Grid -->
         <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
             <!-- Left Column: Typography & CTAs (Apple / Brickwise style) -->
             <div class="lg:col-span-7 flex flex-col justify-center space-y-6">
                 <!-- Top Badge Pill -->
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 shadow-sm w-fit">
-                    <span class="w-2 h-2 rounded-full bg-[#7394AC] animate-pulse"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse"></span>
                     <span class="text-xs font-semibold text-[#F0F5F7] tracking-tight">CargoTrace 2.0 &bull; Global Shipment Visibility</span>
                 </div>
 
@@ -64,7 +48,7 @@ defineEmits(['scrollToTrack']);
                     <button
                         type="button"
                         @click="$emit('scrollToTrack')"
-                        class="px-8 py-3.5 rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-medium text-sm transition-all duration-200 shadow-sm hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
+                        class="px-8 py-3.5 rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-medium text-sm transition-all duration-200 shadow-sm hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
                     >
                         <span>Lacak Pengiriman Sekarang</span>
                         <i class="bi bi-arrow-right text-xs" aria-hidden="true"></i>
@@ -72,7 +56,7 @@ defineEmits(['scrollToTrack']);
 
                     <a
                         href="#bento"
-                        class="px-6 py-3.5 rounded-full bg-white hover:bg-[#101820]/40 border border-[#B8D0DE]/20/90 text-[#F0F5F7] font-medium text-sm transition-all duration-200 shadow-2xs hover:border-[#B8D0DE]/35 flex items-center gap-2"
+                        class="px-6 py-3.5 rounded-full bg-[#354B60] hover:bg-[#101820]/40 border border-[#B8D0DE]/20/90 text-[#F0F5F7] font-medium text-sm transition-all duration-200 shadow-2xs hover:border-[#B8D0DE]/35 flex items-center gap-2"
                     >
                         <span>Pelajari Fitur</span>
                     </a>
@@ -88,7 +72,7 @@ defineEmits(['scrollToTrack']);
                     </div>
 
                     <!-- Clean Floating Telemetry Badge (Brickwise style) -->
-                    <div class="relative z-20 mt-3 sm:mt-0 sm:absolute -bottom-2 right-2 bg-white border border-[#B8D0DE]/20/90 rounded-2xl p-4 shadow-md w-full max-w-xs mx-auto text-[#F0F5F7]">
+                    <div class="relative z-20 mt-3 sm:mt-0 sm:absolute -bottom-2 right-2 bg-[#354B60] border border-[#B8D0DE]/20/90 rounded-2xl p-4 shadow-md w-full max-w-xs mx-auto text-[#F0F5F7]">
                         <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[#B8D0DE]/15">
                             <div class="flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>

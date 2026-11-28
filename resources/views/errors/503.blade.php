@@ -51,7 +51,7 @@
             </div>
 
             <!-- Countdown Timer -->
-            <div class="bg-white/95 border border-[#012B23]/15 rounded-3xl p-5 sm:p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(1,43,35,0.06)]">
+            <div class="bg-[#354B60] border border-[#012B23]/15 rounded-3xl p-5 sm:p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(1,43,35,0.06)]">
                 <div class="flex items-center justify-between text-xs font-mono font-bold text-[#012B23]/70 mb-4">
                     <span class="flex items-center gap-2">
                         <i class="bi bi-clock-history text-amber-600"></i>
@@ -105,7 +105,7 @@
 
         <!-- Kolom Kanan -->
         <div class="lg:col-span-6 flex justify-center">
-            <div class="w-full max-w-lg bg-white/95 border border-[#012B23]/15 rounded-[36px] p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_60px_rgba(1,43,35,0.08)] relative overflow-hidden">
+            <div class="w-full max-w-lg bg-[#354B60] border border-[#012B23]/15 rounded-[36px] p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_60px_rgba(1,43,35,0.08)] relative overflow-hidden">
                 <div class="absolute -right-12 top-7 rotate-45 bg-amber-400 text-[#012B23] font-black text-[10px] tracking-widest py-1 px-14 shadow-md uppercase select-none pointer-events-none">
                     MAINTENANCE
                 </div>

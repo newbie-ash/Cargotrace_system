@@ -7,6 +7,7 @@ import MaritimeTicker from '@/Components/Landing/MaritimeTicker.vue';
 import FloatingUtilityWidget from '@/Components/Landing/FloatingUtilityWidget.vue';
 import AsymmetricBentoGrid from '@/Components/Landing/AsymmetricBentoGrid.vue';
 import FooterSection from '@/Components/Landing/FooterSection.vue';
+import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 
 const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/DraggableAiCopilot.vue'));
 
@@ -60,7 +61,8 @@ const handleFixieTrack = (code) => {
 <template>
     <Head title="Delixie - Global Shipment Visibility & Real-Time Logistics Platform" />
 
-    <div class="min-h-screen font-sans bg-transparent text-[#F0F5F7] selection:bg-[#7394AC] selection:text-white overflow-x-hidden relative">
+    <div class="min-h-screen font-sans bg-[#101820] text-[#F0F5F7] selection:bg-[#F43F5E] selection:text-white overflow-x-hidden relative">
+        <TelemetryWaveBg variant="landing" :fixed="true" />
         <!-- 1. Floating Pill Navbar -->
         <NavbarPill :auth-user="authUser" @scroll-to="scrollToUtility" />
 

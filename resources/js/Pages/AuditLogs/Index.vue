@@ -65,20 +65,20 @@ const openDiff = (log) => {
 };
 
 const actionBadgeClass = (act) => {
-    if (!act) return 'bg-slate-100 text-[#F0F5F7] border-[#B8D0DE]/25';
+    if (!act) return 'bg-slate-500/15 text-[#F0F5F7] border-[#B8D0DE]/25';
     if (act.includes('create') || act.includes('CREATED')) {
-        return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+        return 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
     }
     if (act.includes('delete') || act.includes('DESTROY') || act.includes('CANCEL')) {
-        return 'bg-rose-100 text-rose-900 border-rose-300';
+        return 'bg-rose-500/15 text-rose-300 border border-rose-500/30';
     }
     if (act.includes('transition') || act.includes('STATUS')) {
         return 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20';
     }
     if (act.includes('exception') || act.includes('EXCEPTION')) {
-        return 'bg-amber-100 text-amber-900 border-amber-300';
+        return 'bg-amber-500/15 text-amber-300 border border-amber-500/30';
     }
-    return 'bg-white text-[#F0F5F7] border-[#B8D0DE]/18';
+    return 'bg-[#354B60] text-[#F0F5F7] border-[#B8D0DE]/18';
 };
 </script>
 
@@ -115,7 +115,7 @@ const actionBadgeClass = (act) => {
             <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Total Rekaman</span>
-                    <div class="w-8 h-8 rounded-xl bg-white text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
                         <i class="bi bi-journal-text"></i>
                     </div>
                 </div>
@@ -126,18 +126,18 @@ const actionBadgeClass = (act) => {
             <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Mutasi Hari Ini</span>
-                    <div class="w-8 h-8 rounded-xl bg-white text-emerald-700 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820] text-emerald-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
                         <i class="bi bi-calendar-check"></i>
                     </div>
                 </div>
-                <div class="text-2xl font-extrabold text-emerald-900 font-mono">{{ stats.total_mutations_today }}</div>
+                <div class="text-2xl font-extrabold text-emerald-400 font-mono">{{ stats.total_mutations_today }}</div>
                 <div class="text-[11px] text-[#B8D0DE] mt-0.5 font-medium">Aktivitas 24 jam terakhir</div>
             </div>
 
             <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Aktor Pengguna</span>
-                    <div class="w-8 h-8 rounded-xl bg-white text-[#7394AC] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820] text-[#F43F5E] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
                         <i class="bi bi-people"></i>
                     </div>
                 </div>
@@ -148,11 +148,11 @@ const actionBadgeClass = (act) => {
             <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Insiden &amp; Exception</span>
-                    <div class="w-8 h-8 rounded-xl bg-white text-amber-700 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820] text-amber-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
                         <i class="bi bi-exclamation-triangle"></i>
                     </div>
                 </div>
-                <div class="text-2xl font-extrabold text-amber-900 font-mono">{{ stats.critical_exceptions_count }}</div>
+                <div class="text-2xl font-extrabold text-amber-400 font-mono">{{ stats.critical_exceptions_count }}</div>
                 <div class="text-[11px] text-[#B8D0DE] mt-0.5 font-medium">Audit resolusi operasional</div>
             </div>
         </div>
@@ -168,7 +168,7 @@ const actionBadgeClass = (act) => {
                             v-model="search"
                             type="text"
                             placeholder="Nama, email, IP address, atau ID..."
-                            class="w-full h-9 pl-8 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#7394AC] shadow-2xs"
+                            class="w-full h-9 pl-8 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         />
                     </div>
                 </div>
@@ -215,7 +215,7 @@ const actionBadgeClass = (act) => {
                     <button
                         type="button"
                         @click="resetFilter"
-                        class="px-3 h-9 bg-white hover:bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] font-semibold rounded-xl transition cursor-pointer shadow-2xs"
+                        class="px-3 h-9 bg-[#101820] hover:bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] font-semibold rounded-xl transition cursor-pointer shadow-2xs"
                         title="Reset Filter"
                     >
                         <i class="bi bi-arrow-counterclockwise"></i>
@@ -229,7 +229,7 @@ const actionBadgeClass = (act) => {
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-white/80 border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono font-bold uppercase tracking-wider text-[10px]">
+                        <tr class="bg-[#354B60] border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono font-bold uppercase tracking-wider text-[10px]">
                             <th class="py-3 px-4">Waktu (WIB)</th>
                             <th class="py-3 px-4">Aktor / Pengguna</th>
                             <th class="py-3 px-4">Aksi Audit</th>
@@ -239,7 +239,7 @@ const actionBadgeClass = (act) => {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#B8D0DE]/15">
-                        <tr v-for="log in logs.data" :key="log.id" class="hover:bg-white/50 transition">
+                        <tr v-for="log in logs.data" :key="log.id" class="hover:bg-[#101820]/50 transition">
                             <td class="py-3 px-4 font-mono text-[11px] text-[#B8D0DE] whitespace-nowrap">
                                 <div class="font-bold text-[#F0F5F7]">{{ new Date(log.created_at).toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' }) }}</div>
                                 <div class="text-[10px] text-[#B8D0DE]/70">{{ new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }}</div>
@@ -253,7 +253,7 @@ const actionBadgeClass = (act) => {
                                     <div>
                                         <div class="font-bold text-[#F0F5F7] leading-tight">{{ log.user?.name || 'System Engine' }}</div>
                                         <div class="text-[10px] font-mono text-[#B8D0DE] leading-tight">
-                                            <span class="uppercase font-bold text-[#7394AC]">{{ log.user?.role || 'AUTO' }}</span> &bull; {{ log.user?.email || 'internal@cargotrace' }}
+                                            <span class="uppercase font-bold text-[#F43F5E]">{{ log.user?.role || 'AUTO' }}</span> &bull; {{ log.user?.email || 'internal@cargotrace' }}
                                         </div>
                                     </div>
                                 </div>
@@ -285,7 +285,7 @@ const actionBadgeClass = (act) => {
                                 <button
                                     type="button"
                                     @click="openDiff(log)"
-                                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] font-semibold text-xs transition cursor-pointer shadow-2xs inline-flex items-center gap-1.5"
+                                    class="px-3 py-1.5 rounded-xl bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] font-semibold text-xs transition cursor-pointer shadow-2xs inline-flex items-center gap-1.5"
                                 >
                                     <i class="bi bi-braces"></i>
                                     <span>Diff JSON</span>
@@ -307,7 +307,7 @@ const actionBadgeClass = (act) => {
             </div>
 
             <!-- Pagination Bar -->
-            <div v-if="logs.links?.length > 3" class="p-4 border-t border-[#B8D0DE]/18 bg-white/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
+            <div v-if="logs.links?.length > 3" class="p-4 border-t border-[#B8D0DE]/18 bg-[#101820]/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
                 <div>
                     Menampilkan <strong class="text-[#F0F5F7]">{{ logs.from || 0 }}</strong> - <strong class="text-[#F0F5F7]">{{ logs.to || 0 }}</strong> dari <strong class="text-[#F0F5F7]">{{ logs.total }}</strong> rekaman
                 </div>
@@ -316,7 +316,7 @@ const actionBadgeClass = (act) => {
                         <Link
                             v-if="link.url"
                             :href="link.url"
-                            :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#7394AC] text-[#F0F5F7] font-bold border-[#7394AC] shadow-xs' : 'border-[#B8D0DE]/18 bg-white hover:bg-white text-[#F0F5F7]']"
+                            :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#F43F5E] text-[#F0F5F7] font-bold border-[#F43F5E] shadow-xs' : 'border-[#B8D0DE]/18 bg-[#101820] hover:bg-[#354B60] text-[#F0F5F7]']"
                             v-html="link.label"
                             preserve-state
                         />
@@ -328,10 +328,10 @@ const actionBadgeClass = (act) => {
 
         <!-- JSON Diff Inspector Modal -->
         <Modal :show="showDiffModal" max-width="2xl" @close="showDiffModal = false">
-            <div v-if="selectedLog" class="p-5 sm:p-6 bg-white text-[#F0F5F7] rounded-3xl border border-[#B8D0DE]/18 shadow-xl">
+            <div v-if="selectedLog" class="p-5 sm:p-6 bg-[#354B60] text-[#F0F5F7] rounded-3xl border border-[#B8D0DE]/18 shadow-xl">
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#7394AC]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]"></span>
                         <h3 class="text-sm font-bold text-[#F0F5F7]">
                             Inspeksi Payload Audit: {{ selectedLog.action }}
                         </h3>
@@ -343,7 +343,7 @@ const actionBadgeClass = (act) => {
 
                 <div class="space-y-4 text-xs font-mono">
                     <!-- Meta Header -->
-                    <div class="p-3 bg-white rounded-xl border border-[#B8D0DE]/18 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] shadow-2xs">
+                    <div class="p-3 bg-[#354B60] rounded-xl border border-[#B8D0DE]/18 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] shadow-2xs">
                         <div>
                             <span class="text-[9px] text-[#B8D0DE]/70 uppercase block font-bold">Log ID</span>
                             <strong class="text-[#F0F5F7]">#{{ selectedLog.id }}</strong>
@@ -366,18 +366,18 @@ const actionBadgeClass = (act) => {
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <!-- Old Values -->
                         <div>
-                            <div class="flex items-center justify-between mb-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                            <div class="flex items-center justify-between mb-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-400">
                                 <span>Nilai Sebelum (Old Payload)</span>
-                                <span class="px-1.5 py-0.2 rounded bg-rose-100 border border-rose-300">PRE-MUTATION</span>
+                                <span class="px-1.5 py-0.2 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300">PRE-MUTATION</span>
                             </div>
                             <pre class="p-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[10px] text-[#F0F5F7] overflow-x-auto max-h-64 shadow-2xs">{{ selectedLog.old_values ? JSON.stringify(selectedLog.old_values, null, 2) : 'null (Penciptaan Data Baru)' }}</pre>
                         </div>
 
                         <!-- New Values -->
                         <div>
-                            <div class="flex items-center justify-between mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                            <div class="flex items-center justify-between mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                                 <span>Nilai Sesudah (New Payload)</span>
-                                <span class="px-1.5 py-0.2 rounded bg-emerald-100 border border-emerald-300">POST-MUTATION</span>
+                                <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">POST-MUTATION</span>
                             </div>
                             <pre class="p-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[10px] text-[#F0F5F7] overflow-x-auto max-h-64 shadow-2xs">{{ selectedLog.new_values ? JSON.stringify(selectedLog.new_values, null, 2) : 'null (Data Dihapus)' }}</pre>
                         </div>

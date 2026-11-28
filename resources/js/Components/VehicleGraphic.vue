@@ -199,14 +199,14 @@ const normalizedMode = computed(() => {
             </g>
 
             <!-- Container Corner Castings & Badges -->
-            <polygon points="57,104 68,102 68,114 57,116" fill="#7394AC" />
-            <polygon points="372,154 383,152 383,164 372,166" fill="#7394AC" />
-            <polygon points="57,204 68,202 68,217 57,217" fill="#7394AC" />
-            <polygon points="372,254 383,252 383,267 372,267" fill="#7394AC" />
+            <polygon points="57,104 68,102 68,114 57,116" fill="#F43F5E" />
+            <polygon points="372,154 383,152 383,164 372,166" fill="#F43F5E" />
+            <polygon points="57,204 68,202 68,217 57,217" fill="#F43F5E" />
+            <polygon points="372,254 383,252 383,267 372,267" fill="#F43F5E" />
 
             <!-- Container Identity Typography & Logo -->
             <text x="110" y="155" fill="#F0F5F7" font-family="system-ui, sans-serif" font-size="16" font-weight="900" letter-spacing="3" transform="rotate(9, 110, 155)">DELIXIE LOGISTICS</text>
-            <text x="115" y="172" fill="#7394AC" font-family="monospace" font-size="10" font-weight="bold" letter-spacing="1" transform="rotate(9, 115, 172)">DLXU-984210-4 • 45G1 HC</text>
+            <text x="115" y="172" fill="#F43F5E" font-family="monospace" font-size="10" font-weight="bold" letter-spacing="1" transform="rotate(9, 115, 172)">DLXU-984210-4 • 45G1 HC</text>
 
             <!-- GLEC Standard Eco Badge -->
             <polygon points="325,178 355,183 355,200 325,195" fill="#165B4C" />
@@ -244,7 +244,7 @@ const normalizedMode = computed(() => {
             <line x1="492" y1="195" x2="544" y2="215" stroke="#94A3B8" stroke-width="2" />
             <line x1="492" y1="203" x2="544" y2="223" stroke="#94A3B8" stroke-width="2" />
             <line x1="492" y1="211" x2="544" y2="231" stroke="#94A3B8" stroke-width="2" />
-            <circle cx="518" cy="210" r="4" fill="#7394AC" />
+            <circle cx="518" cy="210" r="4" fill="#F43F5E" />
 
             <polygon points="484,222 500,228 500,238 484,233" fill="#E2E8F0" stroke="#0F172A" stroke-width="1" />
             <polygon points="486,224 498,228 498,235 486,231" fill="#38BDF8" />

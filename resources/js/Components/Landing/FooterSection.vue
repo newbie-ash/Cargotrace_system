@@ -13,7 +13,7 @@ import DelixieLogo from '@/Components/DelixieLogo.vue';
                     wordmark-class="font-extrabold text-sm text-[#F0F5F7]"
                     wordmark-text="CargoTrace Platform"
                 />
-                <span class="text-[#7394AC] font-mono hidden sm:inline">&bull;</span>
+                <span class="text-[#F43F5E] font-mono hidden sm:inline">&bull;</span>
                 <span class="text-[#B8D0DE] text-xs">
                     &copy; {{ new Date().getFullYear() }} CargoTrace (Delixie) Platform. All rights reserved.
                 </span>

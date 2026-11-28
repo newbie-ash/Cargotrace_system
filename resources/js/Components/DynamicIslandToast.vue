@@ -31,9 +31,9 @@ const toastConfig = computed(() => {
         case 'info':
             return {
                 icon: 'bi-info-circle-fill',
-                iconColor: 'text-[#7394AC]',
+                iconColor: 'text-[#F43F5E]',
                 badge: 'Info',
-                badgeBg: 'bg-blue-50 text-[#7394AC] border-blue-200',
+                badgeBg: 'bg-blue-50 text-[#F43F5E] border-blue-200',
             };
         case 'success':
         default:
@@ -135,7 +135,7 @@ onUnmounted(() => {
                 <button
                     type="button"
                     @click="dismiss"
-                    class="shrink-0 w-7 h-7 rounded-lg text-[#B8D0DE]/70 hover:text-[#F0F5F7] hover:bg-slate-100 flex items-center justify-center transition cursor-pointer"
+                    class="shrink-0 w-7 h-7 rounded-lg text-[#B8D0DE]/70 hover:text-[#F0F5F7] hover:bg-[#101820] flex items-center justify-center transition cursor-pointer"
                     title="Tutup Notifikasi"
                     aria-label="Tutup Notifikasi"
                 >

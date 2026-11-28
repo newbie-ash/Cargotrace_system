@@ -182,7 +182,7 @@ const initWorldMap = () => {
     // Primary Intercontinental Routes
     drawRouteCorridor(
         ['IDJKT', 'SGSIN', 'AEDXB', 'NLRTM'],
-        { color: '#7394AC', glow: '#B8D0DE', weight: 2.5, dashArray: '6, 8' },
+        { color: '#F43F5E', glow: '#B8D0DE', weight: 2.5, dashArray: '6, 8' },
         0.08
     );
 
@@ -194,7 +194,7 @@ const initWorldMap = () => {
 
     drawRouteCorridor(
         ['NLRTM', 'USNYC'],
-        { color: '#7394AC', glow: '#60A5FA', weight: 2.2, dashArray: '6, 8' },
+        { color: '#F43F5E', glow: '#60A5FA', weight: 2.2, dashArray: '6, 8' },
         0.09
     );
 
@@ -209,7 +209,7 @@ const initWorldMap = () => {
         const isDest = loc.code === 'NLRTM' || loc.code === 'USNYC';
 
         const dotClass = isOrigin
-            ? 'bg-[#7394AC] ring-4 ring-[#7394AC]/25'
+            ? 'bg-[#F43F5E] ring-4 ring-[#F43F5E]/25'
             : isDest
               ? 'bg-[#F0F5F7] ring-4 ring-slate-400'
               : 'bg-[#354B60] ring-4 ring-[#354B60]/40';
@@ -228,7 +228,7 @@ const initWorldMap = () => {
         marker.bindPopup(`
             <div class="p-3 text-xs font-sans text-[#F0F5F7] min-w-[170px] bg-[#354B60] rounded-xl border border-[#B8D0DE]/20 shadow-xl">
                 <div class="flex items-center justify-between pb-1.5 border-b border-[#B8D0DE]/20 mb-2">
-                    <strong class="font-mono text-sm text-[#7394AC] font-bold">${escapeHtml(loc.code)}</strong>
+                    <strong class="font-mono text-sm text-[#F43F5E] font-bold">${escapeHtml(loc.code)}</strong>
                     <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#101820] text-[#B8D0DE] font-semibold">${escapeHtml(loc.type)}</span>
                 </div>
                 <div class="font-bold text-xs text-[#F0F5F7] mb-0.5">${escapeHtml(loc.name)}</div>
@@ -294,7 +294,7 @@ onUnmounted(() => {
                     <!-- Map Card Header -->
                     <div class="flex items-center justify-between pb-4 border-b border-[#B8D0DE]/20 mb-3 px-2">
                         <div class="flex items-center gap-2.5">
-                            <i class="bi bi-geo-alt-fill text-[#7394AC] text-base" aria-hidden="true"></i>
+                            <i class="bi bi-geo-alt-fill text-[#F43F5E] text-base" aria-hidden="true"></i>
                             <span class="text-xs sm:text-sm font-bold text-[#F0F5F7] font-mono uppercase tracking-wide">
                                 Peta Navigasi Interkontinental
                             </span>
@@ -314,11 +314,11 @@ onUnmounted(() => {
                     <div class="mt-4 pt-3 border-t border-[#B8D0DE]/18 flex flex-wrap items-center justify-between gap-3 text-xs px-2 font-mono">
                         <div class="flex items-center gap-4 text-[11px] text-[#F0F5F7]/70">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#7394AC]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]"></span>
                                 Koridor Aktif (IDJKT &rarr; NLRTM)
                             </span>
                             <span class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#7394AC]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]"></span>
                                 Hub Transit
                             </span>
                         </div>
@@ -334,7 +334,7 @@ onUnmounted(() => {
                         <!-- Header -->
                         <div class="flex items-center justify-between pb-3.5 border-b border-[#B8D0DE]/20 mb-4">
                             <div>
-                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#7394AC] block">
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#F43F5E] block">
                                     MITRA EKSPEDISI GLOBAL
                                 </span>
                                 <h3 class="text-lg font-bold text-[#F0F5F7] mt-0.5">Integrasi Armada</h3>
@@ -407,7 +407,7 @@ onUnmounted(() => {
             <!-- 3 Equal-Height Minimalist Solid Bone Cards (30% Secondary Surface) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                 <!-- CARD 1: Deteksi Keterlambatan ETA -->
-                <article class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] border border-white/80 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#B8D0DE]/25 transition-all duration-300 hover:-translate-y-1">
+                <article class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] border border-[#B8D0DE]/20 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#B8D0DE]/25 transition-all duration-300 hover:-translate-y-1">
                     <div>
                         <div class="w-12 h-12 rounded-2xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-amber-600 mb-5 shadow-xs">
                             <i class="bi bi-hourglass-split text-xl" aria-hidden="true"></i>
@@ -427,7 +427,7 @@ onUnmounted(() => {
                 </article>
 
                 <!-- CARD 2: Penanganan Insiden Proaktif -->
-                <article class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] border border-white/80 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#B8D0DE]/25 transition-all duration-300 hover:-translate-y-1">
+                <article class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] border border-[#B8D0DE]/20 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#B8D0DE]/25 transition-all duration-300 hover:-translate-y-1">
                     <div>
                         <div class="w-12 h-12 rounded-2xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-rose-600 mb-5 shadow-xs">
                             <i class="bi bi-shield-exclamation text-xl" aria-hidden="true"></i>
@@ -449,9 +449,9 @@ onUnmounted(() => {
                 </article>
 
                 <!-- CARD 3: Ketepatan Jadwal Armada (SLA Rate) -->
-                <article class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] border border-white/80 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#B8D0DE]/25 transition-all duration-300 hover:-translate-y-1">
+                <article class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] border border-[#B8D0DE]/20 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#B8D0DE]/25 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-[#7394AC] mb-5 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-[#F43F5E] mb-5 shadow-xs">
                             <i class="bi bi-shield-check text-xl" aria-hidden="true"></i>
                         </div>
                         <h3 class="text-xl font-extrabold text-[#F0F5F7]">Ketepatan Jadwal Armada</h3>
@@ -471,7 +471,7 @@ onUnmounted(() => {
                                         cy="50"
                                         r="40"
                                         fill="none"
-                                        stroke="#7394AC"
+                                        stroke="#F43F5E"
                                         stroke-width="8"
                                         stroke-linecap="round"
                                         :stroke-dasharray="gaugeCircumference"

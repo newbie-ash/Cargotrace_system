@@ -44,7 +44,7 @@ const submitResolve = () => {
             <!-- Modal Header -->
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#7394AC] flex items-center justify-center text-sm shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-sm shadow-2xs">
                         <i class="bi bi-shield-check"></i>
                     </div>
                     <div>
@@ -59,7 +59,7 @@ const submitResolve = () => {
                 <button
                     type="button"
                     @click="emit('close')"
-                    class="w-8 h-8 flex items-center justify-center rounded-xl bg-white text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
+                    class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#354B60] text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
                     aria-label="Tutup modal"
                 >
                     <i class="bi bi-x-lg text-xs"></i>
@@ -67,7 +67,7 @@ const submitResolve = () => {
             </div>
 
             <!-- Exception Context Overview -->
-            <div class="p-3 bg-white/70 rounded-2xl border border-[#B8D0DE]/18 mb-4 text-xs">
+            <div class="p-3 bg-[#101820]/70 rounded-2xl border border-[#B8D0DE]/18 mb-4 text-xs">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300">
                         {{ exception.severity }} SEVERITY
@@ -91,7 +91,7 @@ const submitResolve = () => {
                         v-model="form.resolution_notes"
                         rows="3"
                         required
-                        class="w-full text-xs font-medium rounded-xl border border-[#B8D0DE]/18 bg-white p-3 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition placeholder-[#B8D0DE]/50"
+                        class="w-full text-xs font-medium rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-3 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition placeholder-[#B8D0DE]/50"
                         placeholder="Tuliskan catatan otorisasi pelepasan kargo atau solusi teknis..."
                     ></textarea>
                     <span v-if="form.errors.resolution_notes" class="text-[10px] font-bold text-rose-600 block mt-1">
@@ -110,7 +110,7 @@ const submitResolve = () => {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="min-h-[44px] px-5 py-2 text-xs font-bold text-white bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 rounded-xl transition inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer disabled:opacity-50"
+                        class="min-h-[44px] px-5 py-2 text-xs font-bold text-white bg-[#F43F5E] hover:bg-[#E11D48] hover:brightness-110 rounded-xl transition inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer disabled:opacity-50"
                     >
                         <i v-if="form.processing" class="bi bi-arrow-repeat animate-spin"></i>
                         <i v-else class="bi bi-check2-circle"></i>

@@ -101,7 +101,7 @@ const submitCheckpoint = () => {
                 <button
                     type="button"
                     @click="emit('close')"
-                    class="w-8 h-8 flex items-center justify-center rounded-xl bg-white text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
+                    class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#354B60] text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
                     aria-label="Tutup modal"
                 >
                     <i class="bi bi-x-lg text-xs"></i>
@@ -118,7 +118,7 @@ const submitCheckpoint = () => {
                     <select
                         v-model="form.shipment_id"
                         required
-                        class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
+                        class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition"
                     >
                         <option value="" disabled>-- Pilih Pengiriman Kargo --</option>
                         <option v-for="s in shipmentsList" :key="s.id" :value="s.id">
@@ -137,7 +137,7 @@ const submitCheckpoint = () => {
                             v-model="form.location_id"
                             @change="onLocationChange"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition"
                         >
                             <option value="" disabled>-- Pilih Pos Pelabuhan / Transit --</option>
                             <option v-for="loc in locationsCatalog" :key="loc.id" :value="loc.id">
@@ -153,7 +153,7 @@ const submitCheckpoint = () => {
                         <select
                             v-model="form.status"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition"
                         >
                             <option value="CREATED">CREATED</option>
                             <option value="BOOKED">BOOKED</option>
@@ -174,7 +174,7 @@ const submitCheckpoint = () => {
                         <select
                             v-model="form.event_type"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition"
                         >
                             <option value="NORMAL">NORMAL (Perjalanan Rutin)</option>
                             <option value="EXCEPTION">EXCEPTION (Kendala/Deviasi)</option>
@@ -190,7 +190,7 @@ const submitCheckpoint = () => {
                             type="datetime-local"
                             v-model="form.occurred_at"
                             required
-                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition"
+                            class="w-full text-xs font-semibold rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition"
                         />
                     </div>
                 </div>
@@ -204,7 +204,7 @@ const submitCheckpoint = () => {
                         v-model="form.description"
                         rows="2"
                         required
-                        class="w-full text-xs font-medium rounded-xl border border-[#B8D0DE]/18 bg-white p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#7394AC] focus:border-transparent outline-none transition placeholder-[#B8D0DE]/50"
+                        class="w-full text-xs font-medium rounded-xl border border-[#B8D0DE]/18 bg-[#101820] p-2.5 text-[#F0F5F7] focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent outline-none transition placeholder-[#B8D0DE]/50"
                         placeholder="Contoh: Kapal telah merapat di Dermaga 4, siap proses pembongkaran..."
                     ></textarea>
                     <span v-if="form.errors.description" class="text-[10px] font-bold text-rose-600 block mt-1">
@@ -224,7 +224,7 @@ const submitCheckpoint = () => {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="min-h-[44px] px-5 py-2 text-xs font-bold text-white bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 rounded-xl transition inline-flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
+                        class="min-h-[44px] px-5 py-2 text-xs font-bold text-white bg-[#F43F5E] hover:bg-[#E11D48] hover:brightness-110 rounded-xl transition inline-flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
                     >
                         <i v-if="form.processing" class="bi bi-arrow-repeat animate-spin"></i>
                         <i v-else class="bi bi-check-lg"></i>

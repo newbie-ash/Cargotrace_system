@@ -304,7 +304,7 @@ defineExpose({
                     :class="[
                         'flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'track'
-                            ? 'bg-[#7394AC] text-[#F0F5F7] shadow-sm'
+                            ? 'bg-[#F43F5E] text-[#F0F5F7] shadow-sm'
                             : 'text-[#B8D0DE] hover:text-[#F0F5F7] hover:bg-[#354B60]/40'
                     ]"
                 >
@@ -318,7 +318,7 @@ defineExpose({
                     :class="[
                         'flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'tariff'
-                            ? 'bg-[#7394AC] text-[#F0F5F7] shadow-sm'
+                            ? 'bg-[#F43F5E] text-[#F0F5F7] shadow-sm'
                             : 'text-[#B8D0DE] hover:text-[#F0F5F7] hover:bg-[#354B60]/40'
                     ]"
                 >
@@ -332,7 +332,7 @@ defineExpose({
                     :class="[
                         'flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'hubs'
-                            ? 'bg-[#7394AC] text-[#F0F5F7] shadow-sm'
+                            ? 'bg-[#F43F5E] text-[#F0F5F7] shadow-sm'
                             : 'text-[#B8D0DE] hover:text-[#F0F5F7] hover:bg-[#354B60]/40'
                     ]"
                 >
@@ -355,7 +355,7 @@ defineExpose({
                                 v-model="trackingInput"
                                 type="text"
                                 placeholder="Contoh: TRK-2026-0001 atau PO-2026-SEA-001"
-                                class="w-full h-12 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-2xl text-sm font-medium text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent font-mono shadow-xs"
+                                class="w-full h-12 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-2xl text-sm font-medium text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent font-mono shadow-xs"
                                 @keyup.enter="runPublicTrack()"
                             />
                         </div>
@@ -363,7 +363,7 @@ defineExpose({
                             type="button"
                             @click="runPublicTrack()"
                             :disabled="trackingLoading"
-                            class="h-12 px-8 rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-semibold text-sm transition-all duration-200 shadow-xs flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer shrink-0"
+                            class="h-12 px-8 rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-semibold text-sm transition-all duration-200 shadow-xs flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer shrink-0"
                         >
                             <span v-if="trackingLoading" class="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                             <span v-else class="flex items-center gap-2">
@@ -410,7 +410,7 @@ defineExpose({
                                         @click="togglePublicPolling"
                                         :class="[
                                             'px-2 py-0.5 rounded text-[9px] font-mono font-bold inline-flex items-center gap-1 transition cursor-pointer',
-                                            isPublicPolling ? 'bg-[#7394AC] text-[#F0F5F7]' : 'bg-slate-200 text-[#B8D0DE]'
+                                            isPublicPolling ? 'bg-[#F43F5E] text-[#F0F5F7]' : 'bg-slate-200 text-[#B8D0DE]'
                                         ]"
                                         :title="isPublicPolling ? 'Klik untuk jeda auto-sync' : 'Klik untuk aktifkan auto-sync'"
                                     >
@@ -425,14 +425,14 @@ defineExpose({
                                         class="p-1 rounded hover:bg-slate-200 text-[#B8D0DE] transition cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
                                         title="Sinkronisasi sekarang"
                                     >
-                                        <i :class="['bi bi-arrow-clockwise text-xs', publicSyncing ? 'animate-spin text-[#7394AC]' : 'text-[#B8D0DE]']"></i>
+                                        <i :class="['bi bi-arrow-clockwise text-xs', publicSyncing ? 'animate-spin text-[#F43F5E]' : 'text-[#B8D0DE]']"></i>
                                     </button>
                                 </div>
                                 <div class="text-base font-extrabold font-mono text-[#F0F5F7]">
                                     {{ trackingResult.tracking_number }}
                                 </div>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#7394AC] text-[#F0F5F7]">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F43F5E] text-[#F0F5F7]">
                                 {{ trackingResult.status?.replace('_', ' ') }}
                             </span>
                         </div>
@@ -445,7 +445,7 @@ defineExpose({
                             </div>
                             <div class="w-full h-2 rounded-full bg-[#101820] overflow-hidden mb-4">
                                 <div
-                                    class="h-full bg-[#7394AC] rounded-full transition-all duration-500"
+                                    class="h-full bg-[#F43F5E] rounded-full transition-all duration-500"
                                     :style="{ width: `${trackingProgressPercent}%` }"
                                 ></div>
                             </div>
@@ -460,7 +460,7 @@ defineExpose({
                                         :class="[
                                             'w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all',
                                             isStepReached(step, trackingResult.status)
-                                                ? 'bg-[#7394AC] text-[#F0F5F7]'
+                                                ? 'bg-[#F43F5E] text-[#F0F5F7]'
                                                 : 'bg-[#354B60] text-[#B8D0DE]/40 border border-[#B8D0DE]/20'
                                         ]"
                                     >
@@ -487,7 +487,7 @@ defineExpose({
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
                         <label for="origin-select" class="block font-semibold text-[#F0F5F7] mb-1.5">Pelabuhan / Hub Asal</label>
-                        <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#7394AC] shadow-xs">
+                        <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs">
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
                             </option>
@@ -496,7 +496,7 @@ defineExpose({
 
                     <div>
                         <label for="dest-select" class="block font-semibold text-[#F0F5F7] mb-1.5">Pelabuhan / Hub Tujuan</label>
-                        <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#7394AC] shadow-xs">
+                        <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs">
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
                             </option>
@@ -505,7 +505,7 @@ defineExpose({
 
                     <div>
                         <label for="mode-select" class="block font-semibold text-[#F0F5F7] mb-1.5">Moda Transportasi</label>
-                        <select id="mode-select" v-model="calcMode" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#7394AC] shadow-xs">
+                        <select id="mode-select" v-model="calcMode" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs">
                             <option value="SEA">Laut (Sea Freight Container)</option>
                             <option value="AIR">Udara (Air Freight Cargo)</option>
                             <option value="LAND">Darat (Intermodal Road / Rail)</option>
@@ -519,7 +519,7 @@ defineExpose({
                             v-model.number="calcWeight"
                             type="number"
                             min="1"
-                            class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#7394AC] shadow-xs"
+                            class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs"
                             placeholder="Contoh: 250"
                         />
                     </div>
@@ -530,7 +530,7 @@ defineExpose({
                         type="button"
                         @click="runTariffEstimate()"
                         :disabled="calcLoading"
-                        class="h-11 px-6 rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-semibold text-xs transition-all shadow-xs flex items-center gap-2 disabled:opacity-60 cursor-pointer"
+                        class="h-11 px-6 rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-semibold text-xs transition-all shadow-xs flex items-center gap-2 disabled:opacity-60 cursor-pointer"
                     >
                         <span v-if="calcLoading" class="inline-block w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                         <span v-else>Hitung Estimasi Biaya &amp; ETA</span>
@@ -599,7 +599,7 @@ defineExpose({
                                 <div>
                                     <div class="flex items-center justify-between">
                                         <span class="text-[10px] text-[#B8D0DE] font-mono font-semibold">JEJAK KARBON (GLEC)</span>
-                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-white text-[#F0F5F7] border border-[#B8D0DE]/20">
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/20">
                                             {{ calcCarbon?.tier }}
                                         </span>
                                     </div>
@@ -630,7 +630,7 @@ defineExpose({
                         v-model="hubQuery"
                         type="text"
                         placeholder="Cari kode pelabuhan, nama kota, atau negara..."
-                        class="w-full h-11 pl-10 pr-4 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC] shadow-xs"
+                        class="w-full h-11 pl-10 pr-4 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs"
                     />
                 </div>
 
@@ -638,7 +638,7 @@ defineExpose({
                     <div
                         v-for="hub in filteredHubs"
                         :key="hub.id"
-                        class="p-3.5 rounded-xl bg-white hover:bg-[#101820]/80 border border-[#B8D0DE]/20/80 transition flex items-start justify-between gap-2 shadow-xs"
+                        class="p-3.5 rounded-xl bg-[#354B60] hover:bg-[#101820]/80 border border-[#B8D0DE]/20/80 transition flex items-start justify-between gap-2 shadow-xs"
                     >
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
@@ -660,7 +660,7 @@ defineExpose({
         <div class="mt-12 pt-8 border-t border-[#B8D0DE]/20 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div class="sm:border-r border-[#B8D0DE]/20 sm:pr-4">
                 <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    {{ displayShipments }}<span class="text-[#7394AC]">+</span>
+                    {{ displayShipments }}<span class="text-[#F43F5E]">+</span>
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
                     Pengiriman Aktif

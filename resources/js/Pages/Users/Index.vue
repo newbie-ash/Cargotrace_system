@@ -58,7 +58,7 @@ const executeDeleteUser = () => {
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F0F5F7]">Manajemen Pengguna &amp; Akses RBAC</h1>
                 <p class="text-xs font-semibold text-[#B8D0DE] mt-0.5">Kelola akun administrator, operator logistik, dan customer terdaftar.</p>
             </div>
-            <Link href="/users/create" class="px-5 py-2.5 bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 text-white text-xs font-bold rounded-full transition inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer">
+            <Link href="/users/create" class="px-5 py-2.5 bg-[#F43F5E] hover:bg-[#E11D48] hover:brightness-110 text-white text-xs font-bold rounded-full transition inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer">
                 <i class="bi bi-plus-lg"></i>
                 <span>Tambah Pengguna</span>
             </Link>
@@ -73,10 +73,10 @@ const executeDeleteUser = () => {
                     @keyup.enter="filter"
                     type="text"
                     placeholder="Cari nama, email, atau perusahaan..."
-                    class="w-full h-10 pl-9 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent transition shadow-2xs"
+                    class="w-full h-10 pl-9 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs"
                 />
             </div>
-            <select v-model="role" @change="filter" class="h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent transition shadow-2xs sm:w-48">
+            <select v-model="role" @change="filter" class="h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs sm:w-48">
                 <option value="">Semua Peran (Role)</option>
                 <option value="admin">Administrator</option>
                 <option value="operator">Logistics Operator</option>
@@ -92,7 +92,7 @@ const executeDeleteUser = () => {
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-white/70 border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono font-bold uppercase tracking-wider text-[10px]">
+                        <tr class="bg-[#354B60] border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono font-bold uppercase tracking-wider text-[10px]">
                             <th class="py-3.5 px-4">Nama Lengkap</th>
                             <th class="py-3.5 px-4">Email</th>
                             <th class="py-3.5 px-4">Peran (Role)</th>
@@ -102,7 +102,7 @@ const executeDeleteUser = () => {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#B8D0DE]/15">
-                        <tr v-for="user in users.data" :key="user.id" class="hover:bg-white/50 transition">
+                        <tr v-for="user in users.data" :key="user.id" class="hover:bg-[#101820]/50 transition">
                             <td class="py-3.5 px-4 font-bold text-[#F0F5F7]">{{ user.name }}</td>
                             <td class="py-3.5 px-4 font-mono text-[#B8D0DE] text-[11px] font-semibold">{{ user.email }}</td>
                             <td class="py-3.5 px-4">
@@ -123,10 +123,10 @@ const executeDeleteUser = () => {
                             <td class="py-3.5 px-4 font-mono font-semibold text-[#F0F5F7]">{{ user.shipments_count }} items</td>
                             <td class="py-3.5 px-4 text-right">
                                 <div class="inline-flex items-center gap-1.5">
-                                    <Link :href="`/users/${user.id}`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-white hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Detail" aria-label="Detail Pengguna">
+                                    <Link :href="`/users/${user.id}`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Detail" aria-label="Detail Pengguna">
                                         <i class="bi bi-eye"></i>
                                     </Link>
-                                    <Link :href="`/users/${user.id}/edit`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-white hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Edit" aria-label="Edit Pengguna">
+                                    <Link :href="`/users/${user.id}/edit`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Edit" aria-label="Edit Pengguna">
                                         <i class="bi bi-pencil"></i>
                                     </Link>
                                     <button @click="deleteUser(user)" class="p-1.5 rounded-lg border border-rose-600/25 bg-rose-500/15 hover:bg-rose-500/25 text-rose-800 transition cursor-pointer shadow-2xs" title="Hapus" aria-label="Hapus Pengguna">
@@ -156,7 +156,7 @@ const executeDeleteUser = () => {
                         v-for="(link, i) in users.links"
                         :key="i"
                         :href="link.url || '#'"
-                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#101820] text-[#B8D0DE] font-bold border-[#101820] shadow-sm' : 'border-[#B8D0DE]/20 bg-white/80 hover:bg-white text-[#F0F5F7]', !link.url ? 'opacity-30 pointer-events-none' : '']"
+                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#101820] text-[#B8D0DE] font-bold border-[#101820] shadow-sm' : 'border-[#B8D0DE]/20 bg-[#354B60] hover:bg-[#3E576F] text-[#F0F5F7]', !link.url ? 'opacity-30 pointer-events-none' : '']"
                         v-html="link.label"
                     />
                 </div>

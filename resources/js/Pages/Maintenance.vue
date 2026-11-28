@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
+import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 
 // Live Countdown Timer (Configured for 2 hours estimated maintenance window)
 const hours = ref(1);
@@ -43,13 +44,9 @@ const checkStatus = () => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white text-[#F0F5F7] font-sans selection:bg-[#7394AC] selection:text-white relative overflow-hidden flex flex-col justify-between">
+    <div class="min-h-screen bg-[#101820] text-[#F0F5F7] font-sans selection:bg-[#F43F5E] selection:text-white relative overflow-hidden flex flex-col justify-between">
+        <TelemetryWaveBg variant="auth" :fixed="true" />
         <Head title="System Update Underway — Delixie CargoTrace" />
-
-        <!-- Ambient Background Glows & Geometric Waves -->
-        <div class="absolute -top-48 -left-48 w-96 h-96 bg-[#7394AC]/10 rounded-full blur-[130px] pointer-events-none"></div>
-        <div class="absolute -bottom-48 -right-48 w-[500px] h-[500px] bg-[#101820]/8 rounded-full blur-[150px] pointer-events-none"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-white/40 rounded-full blur-[160px] pointer-events-none"></div>
 
         <!-- Top Navigation Header -->
         <header class="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 sm:py-8 flex items-center justify-between">
@@ -75,14 +72,14 @@ const checkStatus = () => {
             <div class="lg:col-span-6 space-y-6 sm:space-y-8">
                 <!-- Badge & Headline -->
                 <div class="space-y-3">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#7394AC] tracking-widest uppercase">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#F43F5E] tracking-widest uppercase">
                         <i class="bi bi-tools" aria-hidden="true"></i>
                         <span>Scheduled Platform Maintenance</span>
                     </div>
 
                     <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#F0F5F7]">
                         System Update
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#F0F5F7] via-[#B8D0DE] to-[#7394AC]">Under Construction.</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#F0F5F7] via-[#B8D0DE] to-[#F43F5E]">Under Construction.</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-[#F0F5F7]/80 font-normal leading-relaxed max-w-xl">
@@ -91,13 +88,13 @@ const checkStatus = () => {
                 </div>
 
                 <!-- LIVE COUNTDOWN TIMER (Ref 2) -->
-                <div class="bg-white/95 border border-[#B8D0DE]/18 rounded-3xl p-5 sm:p-6 backdrop-blur-xl shadow-xl">
+                <div class="bg-[#354B60] border border-[#B8D0DE]/18 rounded-3xl p-5 sm:p-6 backdrop-blur-xl shadow-xl">
                     <div class="flex items-center justify-between text-xs font-mono font-bold text-[#F0F5F7]/70 mb-4">
                         <span class="flex items-center gap-2">
                             <i class="bi bi-clock-history text-amber-600" aria-hidden="true"></i>
                             <span>ESTIMATED RETURN IN</span>
                         </span>
-                        <span class="text-[#7394AC] font-bold">~ 2 Hours Window</span>
+                        <span class="text-[#F43F5E] font-bold">~ 2 Hours Window</span>
                     </div>
 
                     <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
@@ -119,7 +116,7 @@ const checkStatus = () => {
 
                         <!-- Seconds -->
                         <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl py-3 px-2 shadow-inner">
-                            <span class="block text-3xl sm:text-5xl font-black font-mono text-[#7394AC] tracking-tight animate-pulse">
+                            <span class="block text-3xl sm:text-5xl font-black font-mono text-[#F43F5E] tracking-tight animate-pulse">
                                 {{ String(seconds).padStart(2, '0') }}
                             </span>
                             <span class="text-[10px] sm:text-xs font-bold text-[#F0F5F7]/60 uppercase tracking-widest mt-1 block">SECONDS</span>
@@ -131,7 +128,7 @@ const checkStatus = () => {
                 <div class="space-y-2">
                     <div class="flex items-center justify-between text-xs font-mono font-bold">
                         <span class="text-[#F0F5F7]/80 flex items-center gap-2">
-                            <i class="bi bi-arrow-repeat animate-spin text-[#7394AC]" aria-hidden="true"></i>
+                            <i class="bi bi-arrow-repeat animate-spin text-[#F43F5E]" aria-hidden="true"></i>
                             <span>UPDATING VESSEL ROUTE CACHE...</span>
                         </span>
                         <span class="text-amber-600 font-extrabold">{{ progressPercent }}%</span>
@@ -139,7 +136,7 @@ const checkStatus = () => {
 
                     <div class="w-full h-3.5 bg-[#101820]/10 rounded-full overflow-hidden p-0.5 border border-[#B8D0DE]/18">
                         <div
-                            class="h-full rounded-full bg-[#7394AC] bg-[length:200%_100%] animate-pulse transition-all duration-500"
+                            class="h-full rounded-full bg-[#F43F5E] bg-[length:200%_100%] animate-pulse transition-all duration-500"
                             :style="{ width: progressPercent + '%' }"
                         ></div>
                     </div>
@@ -151,7 +148,7 @@ const checkStatus = () => {
                         type="button"
                         @click="checkStatus"
                         :disabled="isChecking"
-                        class="px-6 py-3.5 rounded-2xl bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 text-white font-bold text-sm transition-all duration-200 shadow-lg shadow-sm flex items-center gap-2.5 cursor-pointer disabled:opacity-60"
+                        class="px-6 py-3.5 rounded-2xl bg-[#F43F5E] hover:bg-[#E11D48] hover:brightness-110 text-white font-bold text-sm transition-all duration-200 shadow-lg shadow-sm flex items-center gap-2.5 cursor-pointer disabled:opacity-60"
                     >
                         <i :class="isChecking ? 'bi bi-arrow-clockwise animate-spin' : 'bi bi-arrow-clockwise'" aria-hidden="true"></i>
                         <span>{{ isChecking ? 'Memeriksa Server...' : 'Cek Status Sistem' }}</span>
@@ -161,7 +158,7 @@ const checkStatus = () => {
                         href="https://wa.me/62895601322323?text=Halo%20Tim%20Support%20Delixie%2C%20saya%20ingin%20menanyakan%20status%20pemeliharaan%20sistem."
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="px-6 py-3.5 rounded-2xl bg-white hover:bg-emerald-50 border border-[#B8D0DE]/18 hover:border-emerald-500 text-[#F0F5F7] font-bold text-sm transition-all duration-200 shadow-sm flex items-center gap-2 group"
+                        class="px-6 py-3.5 rounded-2xl bg-[#354B60] hover:bg-[#3E576F] border border-[#B8D0DE]/18 hover:border-emerald-500 text-[#F0F5F7] font-bold text-sm transition-all duration-200 shadow-sm flex items-center gap-2 group"
                     >
                         <i class="bi bi-whatsapp text-emerald-600 text-base group-hover:scale-110 transition-transform" aria-hidden="true"></i>
                         <span>Hubungi Tim Support</span>
@@ -171,7 +168,7 @@ const checkStatus = () => {
 
             <!-- KOLOM KANAN: Modern Illustrated Construction & Gear Frame (Ref 1, 2 & 3) -->
             <div class="lg:col-span-6 flex justify-center">
-                <div class="w-full max-w-lg bg-white/95 border border-[#B8D0DE]/18 rounded-[36px] p-6 sm:p-8 backdrop-blur-2xl shadow-xl relative overflow-hidden">
+                <div class="w-full max-w-lg bg-[#354B60] border border-[#B8D0DE]/18 rounded-[36px] p-6 sm:p-8 shadow-xl relative overflow-hidden">
                     
                     <!-- Decorative Hazard Tape on Corner (Ref 2) -->
                     <div class="absolute -right-12 top-7 rotate-45 bg-amber-400 text-[#F0F5F7] font-black text-[10px] tracking-widest py-1 px-14 shadow-md uppercase select-none pointer-events-none">
@@ -198,7 +195,7 @@ const checkStatus = () => {
                         <div class="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
                             
                             <!-- Main Large Gear (Rotates Clockwise) -->
-                            <div class="absolute w-36 h-36 sm:w-44 sm:h-44 border-[6px] border-dashed border-[#7394AC] rounded-full animate-[spin_18s_linear_infinite] flex items-center justify-center shadow-[0_0_30px_rgba(190,35,136,0.25)]">
+                            <div class="absolute w-36 h-36 sm:w-44 sm:h-44 border-[6px] border-dashed border-[#F43F5E] rounded-full animate-[spin_18s_linear_infinite] flex items-center justify-center shadow-[0_0_30px_rgba(190,35,136,0.25)]">
                                 <div class="w-24 h-24 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] flex items-center justify-center">
                                     <i class="bi bi-gear-wide-connected text-3xl sm:text-4xl text-[#F0F5F7]" aria-hidden="true"></i>
                                 </div>
@@ -206,21 +203,21 @@ const checkStatus = () => {
 
                             <!-- Small Top-Right Interlocking Gear (Rotates Counter-Clockwise) -->
                             <div class="absolute -top-1 -right-1 w-20 h-20 border-[4px] border-dashed border-amber-500 rounded-full animate-[spin_10s_linear_infinite_reverse] flex items-center justify-center">
-                                <div class="w-10 h-10 rounded-full bg-white border border-amber-500/40 flex items-center justify-center">
+                                <div class="w-10 h-10 rounded-full bg-[#101820] border border-amber-500/40 flex items-center justify-center">
                                     <i class="bi bi-gear-fill text-lg text-amber-500" aria-hidden="true"></i>
                                 </div>
                             </div>
 
                             <!-- Floating Cloud Upload Icon (Ref 1) -->
-                            <div class="absolute -top-3 -left-3 px-3 py-1.5 rounded-2xl bg-sky-50 border border-sky-200 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+                            <div class="absolute -top-3 -left-3 px-3 py-1.5 rounded-2xl bg-[#101820] border border-sky-400/40 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
                                 <i class="bi bi-cloud-arrow-up-fill text-sky-600 text-sm" aria-hidden="true"></i>
-                                <span class="text-[10px] font-mono font-bold text-sky-700">CLOUD SYNC</span>
+                                <span class="text-[10px] font-mono font-bold text-sky-300">CLOUD SYNC</span>
                             </div>
 
                             <!-- Floating Warning Triangle (Ref 2) -->
-                            <div class="absolute -bottom-2 -left-2 px-3 py-1.5 rounded-2xl bg-amber-50 border border-amber-300 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+                            <div class="absolute -bottom-2 -left-2 px-3 py-1.5 rounded-2xl bg-[#101820] border border-amber-400/40 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
                                 <i class="bi bi-exclamation-triangle-fill text-amber-600 text-sm" aria-hidden="true"></i>
-                                <span class="text-[10px] font-mono font-bold text-amber-700">UNDER CONSTRUCTION</span>
+                                <span class="text-[10px] font-mono font-bold text-amber-300">UNDER CONSTRUCTION</span>
                             </div>
                         </div>
 
@@ -238,22 +235,22 @@ const checkStatus = () => {
                     </div>
 
                     <!-- Live Tasks Checklist -->
-                    <div class="mt-4 p-4 rounded-2xl bg-white/70 border border-[#B8D0DE]/18 space-y-2 text-xs">
-                        <div class="flex items-center justify-between text-emerald-700 font-semibold">
+                    <div class="mt-4 p-4 rounded-2xl bg-[#101820]/60 border border-[#B8D0DE]/18 space-y-2 text-xs">
+                        <div class="flex items-center justify-between text-emerald-300 font-semibold">
                             <span class="flex items-center gap-2">
                                 <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
                                 <span>Database Migration & Table Sharding</span>
                             </span>
                             <span class="font-mono text-[10px] font-bold">DONE</span>
                         </div>
-                        <div class="flex items-center justify-between text-emerald-700 font-semibold">
+                        <div class="flex items-center justify-between text-emerald-300 font-semibold">
                             <span class="flex items-center gap-2">
                                 <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
                                 <span>Global Container Route Cache</span>
                             </span>
                             <span class="font-mono text-[10px] font-bold">DONE</span>
                         </div>
-                        <div class="flex items-center justify-between text-amber-700 font-semibold animate-pulse">
+                        <div class="flex items-center justify-between text-amber-300 font-semibold animate-pulse">
                             <span class="flex items-center gap-2">
                                 <i class="bi bi-arrow-repeat animate-spin" aria-hidden="true"></i>
                                 <span>Vessel GPS Telemetry & Weather API</span>
@@ -273,9 +270,9 @@ const checkStatus = () => {
             <div class="flex items-center gap-4 text-xs font-semibold text-[#F0F5F7]/80">
                 <span>Status: Maintenance Window</span>
                 <span>•</span>
-                <a href="https://github.com/newbie-ash/Cargotrace_system" target="_blank" class="hover:text-[#7394AC] transition">GitHub Repo</a>
+                <a href="https://github.com/newbie-ash/Cargotrace_system" target="_blank" class="hover:text-[#F43F5E] transition">GitHub Repo</a>
                 <span>•</span>
-                <a href="https://wa.me/62895601322323?text=Halo%20Tim%20Support%20Delixie%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 transition flex items-center gap-1">
+                <a href="https://wa.me/62895601322323?text=Halo%20Tim%20Support%20Delixie%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition flex items-center gap-1">
                     <i class="bi bi-whatsapp text-emerald-600" aria-hidden="true"></i>
                     <span>Bantuan (WhatsApp)</span>
                 </a>

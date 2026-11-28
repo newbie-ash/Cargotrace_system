@@ -5,6 +5,7 @@ import NotificationBell from '@/Components/NotificationBell.vue';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
 import SkeletonLoader from '@/Components/SkeletonLoader.vue';
+import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 
 const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/DraggableAiCopilot.vue'));
 
@@ -90,22 +91,23 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-transparent text-[#F0F5F7] flex flex-col font-sans selection:bg-[#7394AC] selection:text-white">
+    <div class="min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col font-sans selection:bg-[#F43F5E] selection:text-white relative">
+        <TelemetryWaveBg variant="dashboard" :fixed="true" />
         <!-- Dynamic Island Flash Notification -->
         <DynamicIslandToast />
 
         <!-- Top Subtle Brand Accent Line / Global Progress Pulse Beam -->
         <div class="h-0.5 relative sticky top-0 z-50 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-[#101820] via-[#7394AC] to-[#B8D0DE]"></div>
+            <div class="h-full bg-gradient-to-r from-[#101820] via-[#F43F5E] to-[#B8D0DE]"></div>
             <div
                 v-if="isNavigating"
-                class="absolute inset-0 bg-gradient-to-r from-transparent via-[#7394AC] to-transparent animate-pulse"
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-[#F43F5E] to-transparent animate-pulse"
                 aria-hidden="true"
             ></div>
         </div>
 
         <!-- Customer Layout (Full-Width with Floating Pill Top Navbar) -->
-        <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen">
+        <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen relative z-10">
             <!-- Customer Floating Pill Top Navbar (Balanced Clearance & Minimalist User Info) -->
             <div class="sticky top-5 z-40 px-4 sm:px-6 max-w-7xl mx-auto w-full mb-8 sm:mb-10">
                 <header
@@ -124,7 +126,7 @@ onUnmounted(() => {
                             href="/dashboard"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url === '/dashboard' || $page.url.startsWith('/dashboard?')
-                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                 : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-grid-1x2-fill text-xs"></i>
@@ -134,7 +136,7 @@ onUnmounted(() => {
                             href="/shipments"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url.startsWith('/shipments')
-                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                 : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-box-seam-fill text-xs"></i>
@@ -144,7 +146,7 @@ onUnmounted(() => {
                             href="/documents"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url.startsWith('/documents')
-                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                 : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-file-earmark-text-fill text-xs"></i>
@@ -154,7 +156,7 @@ onUnmounted(() => {
                             href="/calculator"
                             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition"
                             :class="$page.url.startsWith('/calculator')
-                                ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                 : 'text-[#F0F5F7]/75 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'"
                         >
                             <i class="bi bi-calculator-fill text-xs"></i>
@@ -173,7 +175,7 @@ onUnmounted(() => {
                                 type="text"
                                 placeholder="Lacak resi..."
                                 aria-label="Cari Nomor Resi"
-                                class="w-full h-8 pl-8 pr-11 rounded-full bg-[#101820] border border-[#B8D0DE]/22 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#7394AC] focus:border-[#7394AC] transition shadow-2xs"
+                                class="w-full h-8 pl-8 pr-11 rounded-full bg-[#101820] border border-[#B8D0DE]/22 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] transition shadow-2xs"
                             />
                             <kbd class="hidden md:inline-block absolute right-2.5 top-1.5 px-1.5 py-0.5 rounded bg-[#101820] border border-[#B8D0DE]/20 font-mono text-[9px] font-bold text-[#F0F5F7]/60 pointer-events-none">
                                 ⌘K
@@ -223,7 +225,7 @@ onUnmounted(() => {
                 <Link
                     href="/dashboard"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/dashboard') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
+                    :class="$page.url.startsWith('/dashboard') ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-grid-1x2-fill text-sm"></i>
                     <span>Dashboard</span>
@@ -231,7 +233,7 @@ onUnmounted(() => {
                 <Link
                     href="/shipments"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/shipments') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
+                    :class="$page.url.startsWith('/shipments') ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-box-seam-fill text-sm"></i>
                     <span>Kargo</span>
@@ -239,7 +241,7 @@ onUnmounted(() => {
                 <Link
                     href="/documents"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/documents') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
+                    :class="$page.url.startsWith('/documents') ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-file-earmark-text-fill text-sm"></i>
                     <span>e-B/L</span>
@@ -247,7 +249,7 @@ onUnmounted(() => {
                 <Link
                     href="/calculator"
                     class="min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-full transition text-[10px] font-semibold"
-                    :class="$page.url.startsWith('/calculator') ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
+                    :class="$page.url.startsWith('/calculator') ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs' : 'text-[#F0F5F7]'"
                 >
                     <i class="bi bi-calculator-fill text-sm"></i>
                     <span>Tarif</span>
@@ -264,7 +266,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Admin & Operator Layout (Floating Pill Sidebar + Floating Header) -->
-        <div v-else class="flex flex-1 min-h-screen">
+        <div v-else class="flex flex-1 min-h-screen relative z-10">
             <!-- Mobile Sidebar Backdrop -->
             <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-[#101820]/60 z-40 lg:hidden"></div>
 
@@ -331,7 +333,7 @@ onUnmounted(() => {
                                 type="text"
                                 placeholder="Cari kargo..."
                                 aria-label="Cari kargo"
-                                class="w-full h-8 pl-8 pr-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/22 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#7394AC] focus:border-[#7394AC] transition shadow-2xs"
+                                class="w-full h-8 pl-8 pr-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/22 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] transition shadow-2xs"
                             />
                             <kbd class="absolute right-2 top-1.5 px-1 py-0.5 rounded bg-[#101820] border border-[#B8D0DE]/20 font-mono text-[8px] font-bold text-[#F0F5F7]/60 pointer-events-none">
                                 ⌘K
@@ -365,7 +367,7 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url === '/dashboard' || $page.url.startsWith('/dashboard?')
-                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                     : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
@@ -380,7 +382,7 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/shipments')
-                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                     : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
@@ -403,7 +405,7 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/carriers')
-                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                     : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
@@ -418,7 +420,7 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/locations')
-                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                     : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
@@ -434,7 +436,7 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/users')
-                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                     : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
@@ -450,7 +452,7 @@ onUnmounted(() => {
                                 'flex items-center gap-2.5 py-2.5 rounded-2xl transition',
                                 sidebarCollapsed ? 'lg:justify-center lg:px-0 px-3.5' : 'px-3.5',
                                 $page.url.startsWith('/audit-logs')
-                                    ? 'bg-[#7394AC] text-[#F0F5F7] font-medium shadow-xs'
+                                    ? 'bg-[#F43F5E] text-[#F0F5F7] font-medium shadow-xs'
                                     : 'text-[#F0F5F7]/80 hover:bg-[#101820]/40 hover:text-[#F0F5F7]'
                             ]"
                         >
@@ -499,7 +501,7 @@ onUnmounted(() => {
             </aside>
 
             <!-- Main Content Area -->
-            <div class="flex-1 flex flex-col min-w-0">
+            <div class="flex-1 flex flex-col min-w-0 relative z-10">
                 <!-- Mobile Floating Pill Header (Clean Minimalist Solid, < 1024px) -->
                 <div class="lg:hidden sticky top-2.5 z-30 px-3 mb-2">
                     <header
@@ -527,7 +529,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Page Content Body -->
-                <main class="flex-1 p-4 lg:p-6 max-w-7xl mx-auto w-full">
+                <main class="flex-1 p-4 lg:p-6 max-w-7xl mx-auto w-full relative z-10">
                     <SkeletonLoader v-if="isNavigating" :variant="navSkeletonVariant" />
                     <slot v-else />
                 </main>

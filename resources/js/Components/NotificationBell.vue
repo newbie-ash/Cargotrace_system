@@ -52,7 +52,7 @@ onUnmounted(() => {
         <button
             @click.stop="toggleDropdown"
             type="button"
-            class="relative p-2 rounded-xl border border-[#B8D0DE]/20 bg-white/80 hover:bg-[#101820] text-[#B8D0DE] hover:text-[#F0F5F7] transition cursor-pointer"
+            class="relative p-2 rounded-xl border border-[#B8D0DE]/20 bg-[#354B60] hover:bg-[#101820] text-[#B8D0DE] hover:text-[#F0F5F7] transition cursor-pointer"
             title="Notifikasi Pengiriman"
             aria-label="Notifikasi Pengiriman"
         >
@@ -68,7 +68,7 @@ onUnmounted(() => {
         <!-- Dropdown Card -->
         <div
             v-if="isOpen"
-            class="absolute right-0 mt-2 w-80 sm:w-96 bg-white/95 backdrop-blur-2xl rounded-2xl border border-white shadow-[0_16px_48px_0_rgba(19,41,61,0.18)] z-50 overflow-hidden font-sans"
+            class="absolute right-0 mt-2 w-80 sm:w-96 bg-[#354B60] backdrop-blur-2xl rounded-2xl border border-white shadow-[0_16px_48px_0_rgba(19,41,61,0.18)] z-50 overflow-hidden font-sans"
         >
             <!-- Dropdown Header -->
             <div class="p-3.5 bg-[#101820] border-b border-[#B8D0DE]/20 flex items-center justify-between">
@@ -98,7 +98,7 @@ onUnmounted(() => {
                 >
                     <div class="mt-1">
                         <span v-if="!item.read" class="w-2 h-2 rounded-full bg-[#101820] block"></span>
-                        <span v-else class="w-2 h-2 rounded-full bg-[#7394AC]/50 block"></span>
+                        <span v-else class="w-2 h-2 rounded-full bg-[#F43F5E]/50 block"></span>
                     </div>
 
                     <div class="flex-1 min-w-0">
@@ -118,7 +118,7 @@ onUnmounted(() => {
                 </div>
 
                 <div v-if="!notifications.recent?.length" class="p-8 text-center text-[#B8D0DE] text-xs">
-                    <i class="bi bi-bell-slash text-2xl text-[#7394AC] mb-2 block"></i>
+                    <i class="bi bi-bell-slash text-2xl text-[#F43F5E] mb-2 block"></i>
                     Belum ada notifikasi terkini.
                 </div>
             </div>

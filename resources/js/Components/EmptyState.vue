@@ -19,8 +19,8 @@ defineProps({
     <div class="py-12 px-4 flex flex-col items-center justify-center text-center">
         <!-- Ambient Glowing Radar Halo Container -->
         <div class="relative flex items-center justify-center mb-4">
-            <span class="absolute w-14 h-14 rounded-full bg-[#7394AC]/20 animate-ping opacity-75"></span>
-            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF6F4] to-[#D9F2EE] border border-[#7394AC]/40 flex items-center justify-center text-[#B8D0DE] shadow-sm">
+            <span class="absolute w-14 h-14 rounded-full bg-[#F43F5E]/20 animate-ping opacity-75"></span>
+            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF6F4] to-[#D9F2EE] border border-[#F43F5E]/40 flex items-center justify-center text-[#B8D0DE] shadow-sm">
                 <i :class="['bi text-2xl text-[#B8D0DE]', icon]" aria-hidden="true"></i>
             </div>
         </div>

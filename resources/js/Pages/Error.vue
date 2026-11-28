@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
+import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 
 const props = defineProps({
     status: {
@@ -38,7 +39,7 @@ const errorDetails = computed(() => {
                 title: 'Sesi Keamanan Telah Kedaluwarsa',
                 desc: props.message || 'Token keamanan CSRF Anda telah usang karena inaktivitas. Silakan muat ulang halaman untuk memperbarui sesi pengiriman.',
                 icon: 'bi-hourglass-bottom',
-                iconColor: 'text-[#7394AC]',
+                iconColor: 'text-[#F43F5E]',
             };
         case 503:
             return {
@@ -68,35 +69,25 @@ const reloadPage = () => {
 <template>
     <Head :title="`${status} - ${errorDetails.title} | Delixie`" />
 
-    <div class="min-h-screen bg-transparent text-[#F0F5F7] flex flex-col justify-between p-6 relative overflow-hidden font-sans selection:bg-teal-bright selection:text-[#F0F5F7]">
-        <!-- Ambient Radial Gradient Background Accents -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div class="absolute top-10 right-10 w-96 h-96 rounded-full bg-[#354B60] opacity-30 blur-[90px]"></div>
-            <div class="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-white/25 blur-[100px]"></div>
-        </div>
-
+    <div class="min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col justify-between p-6 relative overflow-hidden font-sans selection:bg-[#F43F5E] selection:text-[#F0F5F7]">
+        <TelemetryWaveBg variant="auth" :fixed="true" />
         <!-- Top Header Navigation -->
         <header class="relative z-10 max-w-5xl mx-auto w-full flex items-center justify-between pt-4">
             <Link href="/" class="hover:opacity-90 transition group">
                 <DelixieLogo size-class="w-8 h-8" wordmark-class="font-extrabold text-xl tracking-tight text-[#F0F5F7]" />
             </Link>
             <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-white/90 text-[11px] font-mono font-bold text-[#B8D0DE] shadow-xs">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 text-[11px] font-mono font-bold text-[#F0F5F7] shadow-xs">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     TELEMETRY STATUS: MONITORING
                 </span>
             </div>
         </header>
 
-        <!-- Main Center Error Liquid Glass Card -->
+        <!-- Main Center Error Card -->
         <main class="relative z-10 max-w-xl mx-auto w-full my-auto py-8">
             <div
-                class="rounded-3xl p-8 sm:p-10 backdrop-blur-2xl relative overflow-hidden shadow-[0_24px_60px_rgba(19,41,61,0.12)] text-center flex flex-col items-center"
-                style="
-                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(217, 242, 238, 0.45) 50%, rgba(255, 255, 255, 0.78) 100%);
-                    box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 6px 0 rgba(103, 199, 198, 0.20), 0 24px 60px -12px rgba(19, 41, 61, 0.14);
-                    border: 1px solid rgba(255, 255, 255, 0.95);
-                "
+                class="delixie-card rounded-3xl p-8 sm:p-10 relative overflow-hidden text-center flex flex-col items-center"
             >
                 <!-- Liquid Glass Specular Top Highlight Beam -->
                 <div class="absolute inset-x-12 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 to-transparent pointer-events-none" aria-hidden="true"></div>
@@ -147,7 +138,7 @@ const reloadPage = () => {
 
                     <Link
                         href="/dashboard"
-                        class="px-6 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#F0F5F7] border border-[#B8D0DE]/20 text-xs font-semibold transition shadow-xs inline-flex items-center gap-2 cursor-pointer"
+                        class="px-6 py-2.5 rounded-full bg-[#354B60] hover:bg-[#3E576F] text-[#F0F5F7] border border-[#B8D0DE]/20 text-xs font-semibold transition shadow-xs inline-flex items-center gap-2 cursor-pointer"
                     >
                         <i class="bi bi-grid-1x2"></i>
                         <span>Buka Dashboard</span>

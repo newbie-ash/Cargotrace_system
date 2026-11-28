@@ -76,7 +76,7 @@ const badgeClass = (type) => {
         case 'warning':
             return 'bg-amber-950/70 border-amber-500/40 text-amber-300';
         default:
-            return 'bg-[#101820] border-[#7394AC]/40 text-[#B8D0DE]';
+            return 'bg-[#101820] border-[#F43F5E]/40 text-[#B8D0DE]';
     }
 };
 
@@ -87,7 +87,7 @@ const dotColorClass = (type) => {
         case 'warning':
             return 'bg-amber-500';
         default:
-            return 'bg-[#7394AC]';
+            return 'bg-[#F43F5E]';
     }
 };
 </script>
@@ -104,8 +104,8 @@ const dotColorClass = (type) => {
             <!-- Left Static Badge Label -->
             <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#B8D0DE]/20">
                 <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7394AC] opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#7394AC]"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F43F5E]"></span>
                 </span>
                 <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#F0F5F7] uppercase flex items-center gap-1.5 whitespace-nowrap">
                     <span>BOTTLENECK WATCH</span>
@@ -125,7 +125,7 @@ const dotColorClass = (type) => {
                         class="inline-flex items-center gap-2.5 text-xs text-[#F0F5F7] shrink-0"
                     >
                         <span class="font-medium text-[#F0F5F7] flex items-center gap-1.5">
-                            <i :class="['bi', item.icon, 'text-[#7394AC] text-[11px]']"></i>
+                            <i :class="['bi', item.icon, 'text-[#F43F5E] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>
 
@@ -143,7 +143,7 @@ const dotColorClass = (type) => {
                             {{ item.metrics }}
                         </span>
 
-                        <span class="text-[#7394AC] ml-2" aria-hidden="true">&bull;</span>
+                        <span class="text-[#F43F5E] ml-2" aria-hidden="true">&bull;</span>
                     </div>
 
                     <!-- Duplicate Pass for Seamless Infinite Loop -->
@@ -154,7 +154,7 @@ const dotColorClass = (type) => {
                         aria-hidden="true"
                     >
                         <span class="font-medium text-[#F0F5F7] flex items-center gap-1.5">
-                            <i :class="['bi', item.icon, 'text-[#7394AC] text-[11px]']"></i>
+                            <i :class="['bi', item.icon, 'text-[#F43F5E] text-[11px]']"></i>
                             <span>{{ item.location }}</span>
                         </span>
 
@@ -172,7 +172,7 @@ const dotColorClass = (type) => {
                             {{ item.metrics }}
                         </span>
 
-                        <span class="text-[#7394AC] ml-2">&bull;</span>
+                        <span class="text-[#F43F5E] ml-2">&bull;</span>
                     </div>
                 </div>
             </div>

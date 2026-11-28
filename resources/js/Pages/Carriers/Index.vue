@@ -61,7 +61,7 @@ const executeDeleteCarrier = () => {
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F0F5F7]">Daftar Carrier &amp; Armada Logistik</h1>
                 <p class="text-xs font-semibold text-[#B8D0DE] mt-0.5">Penyedia jasa transportasi kargo laut, udara, darat, dan multimodal.</p>
             </div>
-            <Link v-if="isAdmin" href="/carriers/create" class="px-5 py-2.5 bg-[#7394AC] hover:bg-[#5C7D95] hover:brightness-110 text-white text-xs font-bold rounded-full transition inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer">
+            <Link v-if="isAdmin" href="/carriers/create" class="px-5 py-2.5 bg-[#F43F5E] hover:bg-[#E11D48] hover:brightness-110 text-white text-xs font-bold rounded-full transition inline-flex items-center gap-2 shadow-md shadow-sm cursor-pointer">
                 <i class="bi bi-plus-lg"></i>
                 <span>Tambah Carrier</span>
             </Link>
@@ -76,10 +76,10 @@ const executeDeleteCarrier = () => {
                     @keyup.enter="filter"
                     type="text"
                     placeholder="Cari kode atau nama carrier..."
-                    class="w-full h-10 pl-9 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent transition shadow-2xs"
+                    class="w-full h-10 pl-9 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs"
                 />
             </div>
-            <select v-model="mode" @change="filter" class="h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#7394AC] focus:border-transparent transition shadow-2xs sm:w-48">
+            <select v-model="mode" @change="filter" class="h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs sm:w-48">
                 <option value="">Semua Moda</option>
                 <option value="SEA">SEA (Laut)</option>
                 <option value="AIR">AIR (Udara)</option>
@@ -96,7 +96,7 @@ const executeDeleteCarrier = () => {
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-white/70 border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono font-bold uppercase tracking-wider text-[10px]">
+                        <tr class="bg-[#354B60] border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono font-bold uppercase tracking-wider text-[10px]">
                             <th class="py-3.5 px-4">Kode</th>
                             <th class="py-3.5 px-4">Nama Carrier</th>
                             <th class="py-3.5 px-4">Moda</th>
@@ -107,8 +107,8 @@ const executeDeleteCarrier = () => {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#B8D0DE]/15">
-                        <tr v-for="carrier in carriers.data" :key="carrier.id" class="hover:bg-white/50 transition">
-                            <td class="py-3.5 px-4 font-mono font-bold text-[#7394AC]">{{ carrier.code }}</td>
+                        <tr v-for="carrier in carriers.data" :key="carrier.id" class="hover:bg-[#101820]/50 transition">
+                            <td class="py-3.5 px-4 font-mono font-bold text-[#F43F5E]">{{ carrier.code }}</td>
                             <td class="py-3.5 px-4 font-bold text-[#F0F5F7]">{{ carrier.name }}</td>
                             <td class="py-3.5 px-4">
                                 <span class="px-2.5 py-0.5 rounded-md bg-[#101820] text-[#F0F5F7] font-mono text-[10px] font-bold">
@@ -123,17 +123,17 @@ const executeDeleteCarrier = () => {
                                 <span v-if="carrier.is_active" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-900 border border-emerald-600/30 font-bold text-[10px]">
                                     Aktif
                                 </span>
-                                <span v-else class="px-2.5 py-0.5 rounded-full bg-white text-[#B8D0DE] border border-[#B8D0DE]/18 font-bold text-[10px]">
+                                <span v-else class="px-2.5 py-0.5 rounded-full bg-[#354B60] text-[#B8D0DE] border border-[#B8D0DE]/18 font-bold text-[10px]">
                                     Nonaktif
                                 </span>
                             </td>
                             <td class="py-3.5 px-4 font-mono font-semibold text-[#F0F5F7]">{{ carrier.shipments_count }} items</td>
                             <td class="py-3.5 px-4 text-right">
                                 <div class="inline-flex items-center gap-1.5">
-                                    <Link :href="`/carriers/${carrier.id}`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-white hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Detail" aria-label="Detail Carrier">
+                                    <Link :href="`/carriers/${carrier.id}`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Detail" aria-label="Detail Carrier">
                                         <i class="bi bi-eye"></i>
                                     </Link>
-                                    <Link v-if="isAdmin" :href="`/carriers/${carrier.id}/edit`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-white hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Edit" aria-label="Edit Carrier">
+                                    <Link v-if="isAdmin" :href="`/carriers/${carrier.id}/edit`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Edit" aria-label="Edit Carrier">
                                         <i class="bi bi-pencil"></i>
                                     </Link>
                                     <button v-if="isAdmin" @click="deleteCarrier(carrier)" class="p-1.5 rounded-lg border border-rose-600/25 bg-rose-500/15 hover:bg-rose-500/25 text-rose-800 transition cursor-pointer shadow-2xs" title="Hapus" aria-label="Hapus Carrier">
@@ -163,7 +163,7 @@ const executeDeleteCarrier = () => {
                         v-for="(link, i) in carriers.links"
                         :key="i"
                         :href="link.url || '#'"
-                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#101820] text-[#F0F5F7] font-bold border-[#B8D0DE]/20 shadow-xs' : 'border-[#B8D0DE]/18 bg-white hover:bg-[#101820]/40 text-[#F0F5F7]', !link.url ? 'opacity-30 pointer-events-none' : '']"
+                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#101820] text-[#F0F5F7] font-bold border-[#B8D0DE]/20 shadow-xs' : 'border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820]/40 text-[#F0F5F7]', !link.url ? 'opacity-30 pointer-events-none' : '']"
                         v-html="link.label"
                     />
                 </div>

@@ -121,7 +121,7 @@ onUnmounted(() => {
                     <Link
                         v-if="authUser"
                         href="/dashboard"
-                        class="rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
+                        class="rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
                         <span>Dashboard</span>
                         <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
@@ -129,7 +129,7 @@ onUnmounted(() => {
                     <Link
                         v-else
                         href="/login"
-                        class="rounded-full bg-[#7394AC] hover:bg-[#5C7D95] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
+                        class="rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
                         <span>Masuk Akun</span>
                         <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
