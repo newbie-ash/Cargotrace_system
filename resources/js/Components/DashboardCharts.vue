@@ -225,7 +225,7 @@ onUnmounted(() => {
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
         <!-- Status Doughnut Chart Card (25% Surface #354B60) -->
-        <article class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 sm:p-6 shadow-xl text-[#F0F5F7] flex flex-col justify-between">
+        <article class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 sm:p-6 shadow-xl text-[#F0F5F7] flex flex-col justify-between">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center text-xs shadow-sm">
@@ -284,7 +284,7 @@ onUnmounted(() => {
         </article>
 
         <!-- Carrier Horizontal Bar Chart Card (25% Surface #354B60) -->
-        <article class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 sm:p-6 shadow-xl text-[#F0F5F7] flex flex-col justify-between">
+        <article class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 sm:p-6 shadow-xl text-[#F0F5F7] flex flex-col justify-between">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center text-xs shadow-sm">

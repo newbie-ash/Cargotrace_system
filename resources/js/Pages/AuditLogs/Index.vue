@@ -87,7 +87,7 @@ const actionBadgeClass = (act) => {
         <Head title="Audit Trail & Rekam Jejak Sistem" />
 
         <!-- Header Banner (Clean Minimalist Solid Warm Bone 30%) -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 sm:p-6 mb-5 shadow-xs text-[#F0F5F7] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 sm:p-6 mb-5 shadow-xs text-[#F0F5F7] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2.5 mb-1">
                     <h1 class="text-xl sm:text-2xl font-black text-[#F0F5F7] tracking-tight">
@@ -112,7 +112,7 @@ const actionBadgeClass = (act) => {
 
         <!-- 4 KPI Metrics in Warm Bone Solid -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Total Rekaman</span>
                     <div class="w-8 h-8 rounded-xl bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -123,7 +123,7 @@ const actionBadgeClass = (act) => {
                 <div class="text-[11px] text-[#B8D0DE] mt-0.5 font-medium">Rekam jejak mutasi</div>
             </div>
 
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Mutasi Hari Ini</span>
                     <div class="w-8 h-8 rounded-xl bg-[#101820] text-emerald-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -134,7 +134,7 @@ const actionBadgeClass = (act) => {
                 <div class="text-[11px] text-[#B8D0DE] mt-0.5 font-medium">Aktivitas 24 jam terakhir</div>
             </div>
 
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Aktor Pengguna</span>
                     <div class="w-8 h-8 rounded-xl bg-[#101820] text-[#F43F5E] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -145,7 +145,7 @@ const actionBadgeClass = (act) => {
                 <div class="text-[11px] text-[#B8D0DE] mt-0.5 font-medium">Admin &amp; operator aktif</div>
             </div>
 
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-4 shadow-xs text-[#F0F5F7]">
                 <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
                     <span>Insiden &amp; Exception</span>
                     <div class="w-8 h-8 rounded-xl bg-[#101820] text-amber-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -158,7 +158,7 @@ const actionBadgeClass = (act) => {
         </div>
 
         <!-- Filter & Search Panel -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 mb-5 shadow-xs text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-4 mb-5 shadow-xs text-[#F0F5F7]">
             <form @submit.prevent="applyFilter" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs items-end">
                 <div class="lg:col-span-2">
                     <label class="block font-bold text-[#F0F5F7] mb-1">Cari Aktor / IP / ID</label>
@@ -168,14 +168,14 @@ const actionBadgeClass = (act) => {
                             v-model="search"
                             type="text"
                             placeholder="Nama, email, IP address, atau ID..."
-                            class="w-full h-9 pl-8 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
+                            class="w-full h-9 pl-8 pr-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         />
                     </div>
                 </div>
 
                 <div>
                     <label class="block font-bold text-[#F0F5F7] mb-1">Tipe Aksi</label>
-                    <select v-model="action" class="w-full h-9 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] shadow-2xs">
+                    <select v-model="action" class="w-full h-9 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] shadow-2xs">
                         <option value="">Semua Aksi</option>
                         <option value="create">Penciptaan (CREATE)</option>
                         <option value="transition">Transisi Status (TRANSITION)</option>
@@ -188,7 +188,7 @@ const actionBadgeClass = (act) => {
 
                 <div>
                     <label class="block font-bold text-[#F0F5F7] mb-1">Entitas Target</label>
-                    <select v-model="entity" class="w-full h-9 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] shadow-2xs">
+                    <select v-model="entity" class="w-full h-9 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] shadow-2xs">
                         <option value="">Semua Entitas</option>
                         <option value="Shipment">Shipment (Kargo)</option>
                         <option value="TrackingEvent">Tracking Event</option>
@@ -201,7 +201,7 @@ const actionBadgeClass = (act) => {
 
                 <div>
                     <label class="block font-bold text-[#F0F5F7] mb-1">Dari Tanggal</label>
-                    <input v-model="fromDate" type="date" class="w-full h-9 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] shadow-2xs" />
+                    <input v-model="fromDate" type="date" class="w-full h-9 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] shadow-2xs" />
                 </div>
 
                 <div class="flex gap-2">
@@ -215,7 +215,7 @@ const actionBadgeClass = (act) => {
                     <button
                         type="button"
                         @click="resetFilter"
-                        class="px-3 h-9 bg-[#101820] hover:bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] font-semibold rounded-xl transition cursor-pointer shadow-2xs"
+                        class="px-3 h-9 bg-[#101820] hover:bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] font-semibold rounded-xl transition cursor-pointer shadow-2xs"
                         title="Reset Filter"
                     >
                         <i class="bi bi-arrow-counterclockwise"></i>
@@ -225,7 +225,7 @@ const actionBadgeClass = (act) => {
         </div>
 
         <!-- Audit Logs Table -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl shadow-xs overflow-hidden text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl shadow-xs overflow-hidden text-[#F0F5F7]">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -285,7 +285,7 @@ const actionBadgeClass = (act) => {
                                 <button
                                     type="button"
                                     @click="openDiff(log)"
-                                    class="px-3 py-1.5 rounded-xl bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] font-semibold text-xs transition cursor-pointer shadow-2xs inline-flex items-center gap-1.5"
+                                    class="px-3 py-1.5 rounded-xl bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] font-semibold text-xs transition cursor-pointer shadow-2xs inline-flex items-center gap-1.5"
                                 >
                                     <i class="bi bi-braces"></i>
                                     <span>Diff JSON</span>
@@ -370,7 +370,7 @@ const actionBadgeClass = (act) => {
                                 <span>Nilai Sebelum (Old Payload)</span>
                                 <span class="px-1.5 py-0.2 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300">PRE-MUTATION</span>
                             </div>
-                            <pre class="p-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[10px] text-[#F0F5F7] overflow-x-auto max-h-64 shadow-2xs">{{ selectedLog.old_values ? JSON.stringify(selectedLog.old_values, null, 2) : 'null (Penciptaan Data Baru)' }}</pre>
+                            <pre class="p-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[10px] text-[#F0F5F7] overflow-x-auto max-h-64 shadow-2xs">{{ selectedLog.old_values ? JSON.stringify(selectedLog.old_values, null, 2) : 'null (Penciptaan Data Baru)' }}</pre>
                         </div>
 
                         <!-- New Values -->
@@ -379,7 +379,7 @@ const actionBadgeClass = (act) => {
                                 <span>Nilai Sesudah (New Payload)</span>
                                 <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">POST-MUTATION</span>
                             </div>
-                            <pre class="p-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[10px] text-[#F0F5F7] overflow-x-auto max-h-64 shadow-2xs">{{ selectedLog.new_values ? JSON.stringify(selectedLog.new_values, null, 2) : 'null (Data Dihapus)' }}</pre>
+                            <pre class="p-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[10px] text-[#F0F5F7] overflow-x-auto max-h-64 shadow-2xs">{{ selectedLog.new_values ? JSON.stringify(selectedLog.new_values, null, 2) : 'null (Data Dihapus)' }}</pre>
                         </div>
                     </div>
 

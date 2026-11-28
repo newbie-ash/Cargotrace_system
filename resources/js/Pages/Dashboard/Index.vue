@@ -252,7 +252,7 @@ const statusBadgeClass = (st) => {
             <CustomerSlideBanner />
 
             <!-- Header Banner (Welcome & Sync Controls in Warm Bone - Clean Minimalist) -->
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 shadow-xs text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 shadow-xs text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
                         <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#F0F5F7]">
@@ -270,7 +270,7 @@ const statusBadgeClass = (st) => {
 
                 <!-- Sync Controls -->
                 <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] text-[10px] font-mono font-bold shadow-2xs">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] text-[10px] font-mono font-bold shadow-2xs">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Auto-Sync 30s</span>
                     </span>
@@ -291,7 +291,7 @@ const statusBadgeClass = (st) => {
             <!-- 4 Clean Customer KPI Cards in Warm Bone (30% Surface) -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <!-- Card 1: Total Kargo -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
                     <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
                         <span>Total Kargo</span>
                         <div class="w-7 h-7 rounded-xl bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -303,7 +303,7 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- Card 2: Dalam Perjalanan (In Transit) -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
                     <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
                         <span>Dalam Pelayaran</span>
                         <div class="w-7 h-7 rounded-xl bg-[#101820] text-amber-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -315,7 +315,7 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- Card 3: Tiba di Tujuan (Delivered) -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
                     <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
                         <span>Tuntas Terkirim</span>
                         <div class="w-7 h-7 rounded-xl bg-[#101820] text-emerald-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -327,7 +327,7 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- Card 4: Terlambat / Delay -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition">
                     <div class="flex items-center justify-between text-[#B8D0DE] text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
                         <span>Keterlambatan</span>
                         <div class="w-7 h-7 rounded-xl bg-[#101820] text-rose-400 border border-[#B8D0DE]/18 flex items-center justify-center text-xs shadow-2xs">
@@ -344,7 +344,7 @@ const statusBadgeClass = (st) => {
                 <!-- Left Column: Shipment Selector & Route Checkpoints Timeline -->
                 <div class="w-full lg:w-80 xl:w-96 shrink-0 flex flex-col gap-4">
                     <!-- Shipment Selector Card in Warm Bone (30% Surface) -->
-                    <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs w-full text-[#F0F5F7]">
+                    <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs w-full text-[#F0F5F7]">
                         <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#B8D0DE]/18">
                             <div>
                                 <h2 class="text-xs font-bold text-[#F0F5F7] uppercase tracking-wider">Kargo Aktif</h2>
@@ -363,7 +363,7 @@ const statusBadgeClass = (st) => {
                                     v-model="shipmentSearch"
                                     type="text"
                                     placeholder="Cari resi / jenis kargo..."
-                                    class="w-full h-8 pl-8 pr-3 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E]"
+                                    class="w-full h-8 pl-8 pr-3 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E]"
                                 />
                             </div>
 
@@ -410,8 +410,8 @@ const statusBadgeClass = (st) => {
                                 :class="[
                                     'w-full text-left p-3 rounded-xl border transition cursor-pointer relative group block',
                                     selectedShipmentId === s.id
-                                        ? 'bg-[#354B60] border-2 border-[#F43F5E] shadow-xs ring-1 ring-[#F43F5E]/30'
-                                        : 'bg-[#354B60] hover:bg-[#354B60]/85 hover:border-[#F43F5E]/60 border-[#B8D0DE]/20 shadow-2xs'
+                                        ? 'bg-[#101820]/75 border-2 border-[#F43F5E] backdrop-blur-[12px] shadow-xs ring-1 ring-[#F43F5E]/30'
+                                        : 'bg-[#101820]/65 hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 border-[#B8D0DE]/15 backdrop-blur-[12px] shadow-2xs'
                                 ]"
                             >
                                 <div class="flex items-center justify-between gap-2 mb-1">
@@ -452,7 +452,7 @@ const statusBadgeClass = (st) => {
                     </div>
 
                     <!-- Route Checkpoints Timeline Card in Warm Bone -->
-                    <div v-if="selectedShipment" class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs w-full text-[#F0F5F7]">
+                    <div v-if="selectedShipment" class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs w-full text-[#F0F5F7]">
                         <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#B8D0DE]/18">
                             <h2 class="text-xs font-bold text-[#F0F5F7] uppercase tracking-wider flex items-center gap-1.5">
                                 <i class="bi bi-signpost-split text-[#F0F5F7]"></i>
@@ -491,7 +491,7 @@ const statusBadgeClass = (st) => {
                                     </span>
                                 </div>
                                 <div class="text-xs text-[#F0F5F7] font-semibold">{{ evt.status }}</div>
-                                <div v-if="evt.weather_snapshot" class="mt-1 text-[10px] text-amber-900 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] px-2 py-0.5 rounded-md inline-flex items-center gap-1 font-mono shadow-2xs">
+                                <div v-if="evt.weather_snapshot" class="mt-1 text-[10px] text-amber-400 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] px-2 py-0.5 rounded-md inline-flex items-center gap-1 font-mono shadow-2xs">
                                     <i class="bi bi-cloud-sun text-amber-600"></i>
                                     <span>{{ evt.weather_snapshot.condition }} &bull; {{ evt.weather_snapshot.temperature }}°C</span>
                                 </div>
@@ -513,7 +513,7 @@ const statusBadgeClass = (st) => {
                 <!-- Right Column: Cargo Spec Overview & Real-Time Track Monitoring Map -->
                 <div class="flex-1 min-w-0 w-full flex flex-col gap-4">
                     <!-- Tracking Header & Live Telemetry Cockpit (Clean High Density) -->
-                    <div v-if="selectedShipment" class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 sm:p-5 shadow-xs text-[#F0F5F7]">
+                    <div v-if="selectedShipment" class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 sm:p-5 shadow-xs text-[#F0F5F7]">
                         <!-- Top Header & Action Buttons -->
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-3 border-b border-[#B8D0DE]/18">
                             <div>
@@ -522,10 +522,10 @@ const statusBadgeClass = (st) => {
                                     <span :class="['px-2 py-0.5 rounded border text-[10px] font-mono font-bold', statusBadgeClass(selectedShipment.current_status)]">
                                         {{ selectedShipment.current_status }}
                                     </span>
-                                    <span v-if="selectedShipment.is_delayed" class="px-2 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900 text-[10px] font-mono font-bold">
+                                    <span v-if="selectedShipment.is_delayed" class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-300 text-rose-400 text-[10px] font-mono font-bold">
                                         TERLAMBAT (+{{ selectedShipment.delay_duration_hours }}j)
                                     </span>
-                                    <span v-else class="px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-mono font-bold">
+                                    <span v-else class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-300 text-emerald-400 text-[10px] font-mono font-bold">
                                         SESUAI JADWAL
                                     </span>
                                     <span class="px-2.5 py-0.5 rounded-full bg-[#101820] text-[#F0F5F7] text-[10px] font-mono font-bold uppercase">
@@ -638,7 +638,7 @@ const statusBadgeClass = (st) => {
                             :live-mode="true"
                         />
                     </div>
-                    <div v-else class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-12 text-center text-[#B8D0DE] shadow-xs">
+                    <div v-else class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-12 text-center text-[#B8D0DE] shadow-xs">
                         <i class="bi bi-box-seam text-3xl mb-2 block text-[#F0F5F7]"></i>
                         <p class="font-bold text-[#F0F5F7]">Belum Ada Pengiriman Terdaftar</p>
                         <p class="text-xs text-[#B8D0DE] mt-1">Akun Anda belum memiliki data pengiriman yang aktif.</p>
@@ -651,7 +651,7 @@ const statusBadgeClass = (st) => {
         <!-- ADMIN & OPERATOR VIEW (Existing Operational Dashboard) -->
         <div v-else>
             <!-- Header Banner in Warm Bone (30% Secondary Surface - Minimalist Solid) -->
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 mb-4 shadow-sm text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 mb-4 shadow-sm text-[#F0F5F7]">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
@@ -675,7 +675,7 @@ const statusBadgeClass = (st) => {
                             type="button"
                             @click="syncLive"
                             :disabled="isSyncing"
-                            class="px-3 py-1.5 text-xs font-semibold bg-[#354B60] hover:bg-[#101820]/40 border border-[#B8D0DE]/18 text-[#F0F5F7] rounded-full transition shadow-2xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                            class="px-3 py-1.5 text-xs font-semibold bg-[#101820]/70 hover:bg-[#354B60]/50/40 border border-[#B8D0DE]/18 text-[#F0F5F7] rounded-full transition shadow-2xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                             title="Perbarui data sekarang"
                             aria-label="Perbarui data"
                         >
@@ -696,10 +696,10 @@ const statusBadgeClass = (st) => {
             <!-- 4 Primary Operational Metric Cards (High Density Minimalist) -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-3">
                 <!-- 1. Total Shipments -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#F0F5F7]">Total Kargo</span>
-                        <div class="w-7 h-7 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center shadow-2xs text-xs">
+                        <div class="w-7 h-7 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center shadow-2xs text-xs">
                             <i class="bi bi-box-seam"></i>
                         </div>
                     </div>
@@ -708,38 +708,38 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- 2. In Transit -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-amber-900">Dalam Pelayaran</span>
-                        <div class="w-7 h-7 rounded-xl bg-amber-500/15 border border-amber-600/25 text-amber-800 flex items-center justify-center shadow-2xs text-xs">
+                        <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">Dalam Pelayaran</span>
+                        <div class="w-7 h-7 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shadow-2xs text-xs">
                             <i class="bi bi-water"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-extrabold text-amber-900 font-mono">{{ stats.in_transit }}</div>
+                    <div class="text-2xl font-extrabold text-amber-400 font-mono">{{ stats.in_transit }}</div>
                     <div class="text-[10px] text-[#B8D0DE] font-medium mt-0.5">Sedang menuju destinasi</div>
                 </div>
 
                 <!-- 3. Delivered -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-900">Tuntas Terkirim</span>
-                        <div class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-600/25 text-emerald-800 flex items-center justify-center shadow-2xs text-xs">
+                        <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400">Tuntas Terkirim</span>
+                        <div class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-2xs text-xs">
                             <i class="bi bi-check2-circle"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-extrabold text-emerald-900 font-mono">{{ stats.delivered }}</div>
+                    <div class="text-2xl font-extrabold text-emerald-400 font-mono">{{ stats.delivered }}</div>
                     <div class="text-[10px] text-[#B8D0DE] font-medium mt-0.5">Tiba di pelabuhan akhir</div>
                 </div>
 
                 <!-- 4. Exceptions & Delayed Combined -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs text-[#F0F5F7] hover:border-[#F43F5E] transition flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-rose-900">Kendala &amp; Delay</span>
-                        <div class="w-7 h-7 rounded-xl bg-rose-500/15 border border-rose-600/25 text-rose-800 flex items-center justify-center shadow-2xs text-xs">
+                        <span class="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-rose-400">Kendala &amp; Delay</span>
+                        <div class="w-7 h-7 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shadow-2xs text-xs">
                             <i class="bi bi-exclamation-triangle"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-extrabold text-rose-900 font-mono">{{ (stats.delayed || 0) + (stats.open_exceptions || 0) }}</div>
+                    <div class="text-2xl font-extrabold text-rose-400 font-mono">{{ (stats.delayed || 0) + (stats.open_exceptions || 0) }}</div>
                     <div class="text-[10px] text-[#B8D0DE] font-medium mt-0.5">
                         {{ stats.delayed || 0 }} delay &bull; {{ stats.open_exceptions || 0 }} kendala aktif
                     </div>
@@ -747,7 +747,7 @@ const statusBadgeClass = (st) => {
             </div>
 
             <!-- Compact Secondary Metadata Strip -->
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-xl px-4 py-2.5 shadow-2xs mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-xl px-4 py-2.5 shadow-2xs mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F0F5F7]">
                 <div class="flex items-center gap-4 sm:gap-6 flex-wrap">
                     <div class="flex items-center gap-1.5">
                         <i class="bi bi-truck text-[#F43F5E] text-xs"></i>
@@ -774,10 +774,10 @@ const statusBadgeClass = (st) => {
             </div>
 
             <!-- Mission Control & Action Queue (Operator & Admin Priority Console) -->
-            <div v-if="!isCustomer" class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
+            <div v-if="!isCustomer" class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18 gap-3">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-xs shadow-2xs">
+                        <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-xs shadow-2xs">
                             <i class="bi bi-lightning-charge-fill text-[#F43F5E]"></i>
                         </div>
                         <div>
@@ -797,7 +797,7 @@ const statusBadgeClass = (st) => {
                     <button
                         type="button"
                         @click="openQuickCheckpoint(null)"
-                        class="min-h-[38px] px-3.5 py-1.5 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] text-xs font-bold rounded-xl border border-[#B8D0DE]/18 transition inline-flex items-center gap-1.5 shadow-2xs cursor-pointer self-start sm:self-auto"
+                        class="min-h-[38px] px-3.5 py-1.5 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] text-xs font-bold rounded-xl border border-[#B8D0DE]/18 transition inline-flex items-center gap-1.5 shadow-2xs cursor-pointer self-start sm:self-auto"
                     >
                         <i class="bi bi-plus-circle text-[#F43F5E]"></i>
                         <span>Catat Checkpoint</span>
@@ -887,7 +887,7 @@ const statusBadgeClass = (st) => {
                     <button
                         type="button"
                         @click="openQuickCheckpoint(null)"
-                        class="px-3.5 py-1.5 text-xs font-bold text-[#F0F5F7] bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl hover:bg-[#101820]/40 transition shrink-0 cursor-pointer shadow-2xs"
+                        class="px-3.5 py-1.5 text-xs font-bold text-[#F0F5F7] bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl hover:bg-[#101820]/40 transition shrink-0 cursor-pointer shadow-2xs"
                     >
                         + Checkpoint Rutin
                     </button>
@@ -901,10 +901,10 @@ const statusBadgeClass = (st) => {
             />
 
             <!-- Carrier Reliability Scorecard (Admin & Operator Visibility) -->
-            <div v-if="!isCustomer && stats.carrier_scorecard?.length" class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
+            <div v-if="!isCustomer && stats.carrier_scorecard?.length" class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18 gap-2">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-xs shadow-2xs">
+                        <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-xs shadow-2xs">
                             <i class="bi bi-award-fill text-[#F43F5E]"></i>
                         </div>
                         <div>
@@ -915,7 +915,7 @@ const statusBadgeClass = (st) => {
                             <p class="text-[11px] text-[#B8D0DE]">Tingkat kepatuhan jadwal dan performa ketepatan waktu armada.</p>
                         </div>
                     </div>
-                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] shadow-2xs self-start sm:self-auto">
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] shadow-2xs self-start sm:self-auto">
                         {{ stats.carrier_scorecard.length }} Mitra Armada
                     </span>
                 </div>
@@ -940,7 +940,7 @@ const statusBadgeClass = (st) => {
                                 <td class="py-3 px-3">
                                     <div class="font-bold text-[#F0F5F7] flex items-center gap-1.5">
                                         <span>{{ c.name }}</span>
-                                        <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7]">{{ c.code }}</span>
+                                        <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7]">{{ c.code }}</span>
                                     </div>
                                 </td>
                                 <td class="py-3 px-3 font-mono text-[11px] text-[#B8D0DE] font-semibold">
@@ -994,10 +994,10 @@ const statusBadgeClass = (st) => {
             </div>
 
             <!-- Recent Shipments Overview Table in Warm Bone Card -->
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
+            <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center text-xs shadow-2xs">
+                        <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center text-xs shadow-2xs">
                             <i class="bi bi-clock-history"></i>
                         </div>
                         <div>
@@ -1052,7 +1052,7 @@ const statusBadgeClass = (st) => {
                                     </span>
                                 </td>
                                 <td class="py-2.5 px-3 text-right">
-                                    <Link :href="`/shipments/${s.id}`" class="px-2.5 py-1 text-xs border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] rounded-lg transition inline-flex items-center gap-1 font-bold shadow-2xs">
+                                    <Link :href="`/shipments/${s.id}`" class="px-2.5 py-1 text-xs border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] rounded-lg transition inline-flex items-center gap-1 font-bold shadow-2xs">
                                         <span>Detail</span>
                                         <i class="bi bi-chevron-right text-[10px]"></i>
                                     </Link>
@@ -1068,10 +1068,10 @@ const statusBadgeClass = (st) => {
             </div>
 
             <!-- Recent Audit Trail Feed (For Admin & Operator) in Warm Bone Card -->
-            <div v-if="!isCustomer && stats.recent_audits?.length" class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
+            <div v-if="!isCustomer && stats.recent_audits?.length" class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-5 shadow-xs mb-5 text-[#F0F5F7]">
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#059669] flex items-center justify-center text-xs shadow-2xs">
+                        <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#059669] flex items-center justify-center text-xs shadow-2xs">
                             <i class="bi bi-shield-check text-[#059669]"></i>
                         </div>
                         <div>
@@ -1082,7 +1082,7 @@ const statusBadgeClass = (st) => {
                             <p class="text-[11px] text-[#B8D0DE]">Catatan mutasi data terverifikasi dan transisi status kargo.</p>
                         </div>
                     </div>
-                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] shadow-2xs">
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] shadow-2xs">
                         {{ stats.recent_audits.length }} Log Terkini
                     </span>
                 </div>
@@ -1090,7 +1090,7 @@ const statusBadgeClass = (st) => {
                 <div class="divide-y divide-[#B8D0DE]/15 text-xs">
                     <div v-for="log in stats.recent_audits" :key="log.id" class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#101820]/40 px-2 rounded-xl transition">
                         <div class="flex items-center gap-3">
-                            <span class="font-mono text-[#F0F5F7] font-bold text-[11px] px-2 py-0.5 rounded bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7]">
+                            <span class="font-mono text-[#F0F5F7] font-bold text-[11px] px-2 py-0.5 rounded bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7]">
                                 {{ new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }}
                             </span>
                             <div class="flex items-center gap-1.5 flex-wrap">
@@ -1101,7 +1101,7 @@ const statusBadgeClass = (st) => {
                                 <span class="text-[#F0F5F7]/30">&bull;</span>
                                 <span :class="[
                                     'font-mono text-[10px] px-2 py-0.5 rounded font-bold border',
-                                    log.action?.includes('CREATE') ? 'bg-emerald-100 text-emerald-900 border-emerald-300' :
+                                    log.action?.includes('CREATE') ? 'bg-emerald-500/15 text-emerald-400 border-emerald-300' :
                                     log.action?.includes('TRANSITION') ? 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20' :
                                     'bg-[#354B60] text-[#F0F5F7] border-[#B8D0DE]/18'
                                 ]">
@@ -1111,7 +1111,7 @@ const statusBadgeClass = (st) => {
                         </div>
                         <div class="font-mono text-[11px] text-[#B8D0DE] font-semibold flex items-center gap-1.5 self-end sm:self-auto">
                             <span>{{ log.auditable_type?.split('\\').pop() }}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] font-bold text-[#F0F5F7]">#{{ log.auditable_id }}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] font-bold text-[#F0F5F7]">#{{ log.auditable_id }}</span>
                         </div>
                     </div>
                 </div>

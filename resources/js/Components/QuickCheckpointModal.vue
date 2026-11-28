@@ -82,11 +82,11 @@ const submitCheckpoint = () => {
 
 <template>
     <Modal :show="show" max-width="lg" @close="emit('close')">
-        <div class="p-6 bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl text-[#F0F5F7] shadow-xl">
+        <div class="p-6 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl text-[#F0F5F7] shadow-xl">
             <!-- Modal Header -->
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center text-sm shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] flex items-center justify-center text-sm shadow-2xs">
                         <i class="bi bi-geo-alt-fill"></i>
                     </div>
                     <div>
@@ -217,7 +217,7 @@ const submitCheckpoint = () => {
                     <button
                         type="button"
                         @click="emit('close')"
-                        class="min-h-[44px] px-4 py-2 text-xs font-bold text-[#F0F5F7] bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl hover:bg-[#101820]/40 transition cursor-pointer"
+                        class="min-h-[44px] px-4 py-2 text-xs font-bold text-[#F0F5F7] bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl hover:bg-[#101820]/40 transition cursor-pointer"
                     >
                         Batal
                     </button>

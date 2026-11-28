@@ -202,7 +202,7 @@ const statusBadgeClass = (st) => {
         <Head :title="isCustomer ? 'Kargo Saya (My Shipments)' : 'Daftar Pengiriman Global'" />
 
         <!-- Top Header Card -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 sm:mb-6 shadow-md text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 sm:mb-6 shadow-md text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-1">
                     <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F0F5F7]">
@@ -222,7 +222,7 @@ const statusBadgeClass = (st) => {
                 <a
                     :href="exportCsvUrl"
                     download="cargotrace_shipments.csv"
-                    class="h-9 px-3.5 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                    class="h-9 px-3.5 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
                     title="Ekspor seluruh daftar kargo sesuai filter saat ini ke file CSV"
                 >
                     <i class="bi bi-file-earmark-spreadsheet text-emerald-700"></i>
@@ -230,7 +230,7 @@ const statusBadgeClass = (st) => {
                 </a>
 
                 <!-- Multi-View Mode Toggle (Split Master-Detail, Table, Cards) -->
-                <div class="flex items-center bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] p-1 rounded-xl text-xs font-semibold shadow-2xs">
+                <div class="flex items-center bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] p-1 rounded-xl text-xs font-semibold shadow-2xs">
                     <button
                         type="button"
                         @click="setViewMode('split')"
@@ -281,7 +281,7 @@ const statusBadgeClass = (st) => {
         </div>
 
         <!-- Multi-Parameter Search & Filter Panel (Warm Bone 30% Surface) -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 mb-5 sm:mb-6 shadow-xs space-y-3 text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 mb-5 sm:mb-6 shadow-xs space-y-3 text-[#F0F5F7]">
             <!-- Tier 1: Search & Quick Status Pills -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <!-- Quick Filter Tabs (TransGlobal style) -->
@@ -411,8 +411,8 @@ const statusBadgeClass = (st) => {
                         :class="[
                             'w-full text-left p-4 rounded-2xl border transition cursor-pointer relative group block text-[#F0F5F7]',
                             selectedSplitShipment?.id === s.id
-                                ? 'bg-[#354B60] border-2 border-[#F43F5E] shadow-md ring-1 ring-[#F43F5E]/30'
-                                : 'bg-[#354B60] hover:bg-[#354B60]/85 hover:border-[#F43F5E]/60 border-[#B8D0DE]/20 shadow-2xs'
+                                ? 'bg-[#101820]/75 border-2 border-[#F43F5E] backdrop-blur-[12px] shadow-md ring-1 ring-[#F43F5E]/30'
+                                : 'bg-[#101820]/65 hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 border-[#B8D0DE]/15 backdrop-blur-[12px] shadow-2xs'
                         ]"
                     >
                         <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -447,7 +447,7 @@ const statusBadgeClass = (st) => {
                     </div>
                 </div>
 
-                <div v-else class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-8 text-center text-xs text-[#B8D0DE]">
+                <div v-else class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-8 text-center text-xs text-[#B8D0DE]">
                     Tidak ada kargo yang sesuai kriteria pencarian.
                 </div>
             </div>
@@ -465,7 +465,7 @@ const statusBadgeClass = (st) => {
                     </div>
 
                     <!-- Quick Telemetry & Cockpit Overview in Warm Bone -->
-                    <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 shadow-xs text-[#F0F5F7] space-y-4">
+                    <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 shadow-xs text-[#F0F5F7] space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#B8D0DE]/18">
                             <div>
                                 <div class="flex items-center gap-2 mb-1">
@@ -485,7 +485,7 @@ const statusBadgeClass = (st) => {
                                 <button
                                     type="button"
                                     @click="openBol(selectedSplitShipment)"
-                                    class="px-3 py-1.5 rounded-xl border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-xs font-semibold transition cursor-pointer shadow-2xs"
+                                    class="px-3 py-1.5 rounded-xl border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-xs font-semibold transition cursor-pointer shadow-2xs"
                                     title="Lihat e-Bill of Lading"
                                 >
                                     <i class="bi bi-file-earmark-text text-[#F43F5E]"></i>
@@ -527,7 +527,7 @@ const statusBadgeClass = (st) => {
                     </div>
                 </div>
 
-                <div v-else class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-10 text-center text-xs text-[#B8D0DE]">
+                <div v-else class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-10 text-center text-xs text-[#B8D0DE]">
                     Pilih salah satu kargo di kolom kiri untuk melihat preview peta spasial dan detail telemetri.
                 </div>
             </div>
@@ -539,7 +539,7 @@ const statusBadgeClass = (st) => {
                 <div
                     v-for="s in shipments.data"
                     :key="s.id"
-                    class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 shadow-xs hover:border-[#F43F5E] transition flex flex-col justify-between"
+                    class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 shadow-xs hover:border-[#F43F5E] transition flex flex-col justify-between"
                 >
                     <!-- Card Header -->
                     <div>
@@ -645,7 +645,7 @@ const statusBadgeClass = (st) => {
             </div>
 
             <!-- Empty State for Grid -->
-            <div v-else class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-8 shadow-xs">
+            <div v-else class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-8 shadow-xs">
                 <EmptyState
                     icon="bi-box-seam"
                     title="Tidak Ada Kargo Ditemukan"
@@ -665,7 +665,7 @@ const statusBadgeClass = (st) => {
         </div>
 
         <!-- 2. TABLE VIEW (Executive High-Density) -->
-        <div v-else class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl sm:rounded-3xl overflow-hidden shadow-md text-[#F0F5F7]">
+        <div v-else class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl sm:rounded-3xl overflow-hidden shadow-md text-[#F0F5F7]">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -775,11 +775,11 @@ const statusBadgeClass = (st) => {
                                     >
                                         <i class="bi bi-file-earmark-text text-[#B8D0DE]"></i>
                                     </button>
-                                    <Link :href="`/shipments/${s.id}`" class="px-2.5 py-1 text-xs border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] rounded-lg transition inline-flex items-center gap-1 font-semibold">
+                                    <Link :href="`/shipments/${s.id}`" class="px-2.5 py-1 text-xs border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] rounded-lg transition inline-flex items-center gap-1 font-semibold">
                                         <i class="bi bi-eye"></i>
                                         <span>Detail</span>
                                     </Link>
-                                    <Link v-if="isAdmin || isOperator" :href="`/shipments/${s.id}/edit`" class="px-2.5 py-1 text-xs border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] rounded-lg transition font-semibold">
+                                    <Link v-if="isAdmin || isOperator" :href="`/shipments/${s.id}/edit`" class="px-2.5 py-1 text-xs border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] rounded-lg transition font-semibold">
                                         Edit
                                     </Link>
                                     <button v-if="isAdmin" @click="deleteShipment(s)" aria-label="Hapus Shipment" class="px-2 py-1 text-xs text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition cursor-pointer">
@@ -813,7 +813,7 @@ const statusBadgeClass = (st) => {
         </div>
 
         <!-- Pagination Bar -->
-        <div v-if="shipments.links?.length > 3" class="mt-4 bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
+        <div v-if="shipments.links?.length > 3" class="mt-4 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
             <div>
                 Menampilkan <strong class="text-[#F0F5F7]">{{ shipments.from || 0 }}</strong> - <strong class="text-[#F0F5F7]">{{ shipments.to || 0 }}</strong> dari <strong class="text-[#F0F5F7]">{{ shipments.total }}</strong> kargo
             </div>
@@ -822,7 +822,7 @@ const statusBadgeClass = (st) => {
                     <Link
                         v-if="link.url"
                         :href="link.url"
-                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#101820] text-[#F0F5F7] font-bold border-[#B8D0DE]/20 shadow-2xs' : 'border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820]/40 text-[#F0F5F7]']"
+                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition', link.active ? 'bg-[#101820] text-[#F0F5F7] font-bold border-[#B8D0DE]/20 shadow-2xs' : 'border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50/40 text-[#F0F5F7]']"
                         v-html="link.label"
                         preserve-state
                     />

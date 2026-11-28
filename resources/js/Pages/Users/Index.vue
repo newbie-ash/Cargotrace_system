@@ -53,7 +53,7 @@ const executeDeleteUser = () => {
         <Head title="Users & RBAC Management" />
 
         <!-- Header -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 sm:mb-6 shadow-md text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 sm:mb-6 shadow-md text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F0F5F7]">Manajemen Pengguna &amp; Akses RBAC</h1>
                 <p class="text-xs font-semibold text-[#B8D0DE] mt-0.5">Kelola akun administrator, operator logistik, dan customer terdaftar.</p>
@@ -65,7 +65,7 @@ const executeDeleteUser = () => {
         </div>
 
         <!-- Filter Bar -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl p-4 mb-5 sm:mb-6 shadow-xs text-[#F0F5F7] flex flex-col sm:flex-row gap-3">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-4 mb-5 sm:mb-6 shadow-xs text-[#F0F5F7] flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
                 <i class="bi bi-search absolute left-3.5 top-3 text-[#B8D0DE]/60"></i>
                 <input
@@ -73,10 +73,10 @@ const executeDeleteUser = () => {
                     @keyup.enter="filter"
                     type="text"
                     placeholder="Cari nama, email, atau perusahaan..."
-                    class="w-full h-10 pl-9 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs"
+                    class="w-full h-10 pl-9 pr-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs"
                 />
             </div>
-            <select v-model="role" @change="filter" class="h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs sm:w-48">
+            <select v-model="role" @change="filter" class="h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent transition shadow-2xs sm:w-48">
                 <option value="">Semua Peran (Role)</option>
                 <option value="admin">Administrator</option>
                 <option value="operator">Logistics Operator</option>
@@ -88,7 +88,7 @@ const executeDeleteUser = () => {
         </div>
 
         <!-- Users Table -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 rounded-2xl sm:rounded-3xl overflow-hidden shadow-md text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl sm:rounded-3xl overflow-hidden shadow-md text-[#F0F5F7]">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -109,10 +109,10 @@ const executeDeleteUser = () => {
                                 <span v-if="user.role === 'admin'" class="px-2.5 py-0.5 rounded-md bg-[#101820] text-[#F0F5F7] font-mono font-bold text-[10px] uppercase">
                                     Admin
                                 </span>
-                                <span v-else-if="user.role === 'operator'" class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-900 border border-amber-600/25 font-mono font-bold text-[10px] uppercase">
+                                <span v-else-if="user.role === 'operator'" class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-600/25 font-mono font-bold text-[10px] uppercase">
                                     Operator
                                 </span>
-                                <span v-else class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-900 border border-emerald-600/30 font-mono font-bold text-[10px] uppercase">
+                                <span v-else class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-600/30 font-mono font-bold text-[10px] uppercase">
                                     Customer
                                 </span>
                             </td>
@@ -123,10 +123,10 @@ const executeDeleteUser = () => {
                             <td class="py-3.5 px-4 font-mono font-semibold text-[#F0F5F7]">{{ user.shipments_count }} items</td>
                             <td class="py-3.5 px-4 text-right">
                                 <div class="inline-flex items-center gap-1.5">
-                                    <Link :href="`/users/${user.id}`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Detail" aria-label="Detail Pengguna">
+                                    <Link :href="`/users/${user.id}`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Detail" aria-label="Detail Pengguna">
                                         <i class="bi bi-eye"></i>
                                     </Link>
-                                    <Link :href="`/users/${user.id}/edit`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Edit" aria-label="Edit Pengguna">
+                                    <Link :href="`/users/${user.id}/edit`" class="p-1.5 rounded-lg border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] transition shadow-2xs" title="Edit" aria-label="Edit Pengguna">
                                         <i class="bi bi-pencil"></i>
                                     </Link>
                                     <button @click="deleteUser(user)" class="p-1.5 rounded-lg border border-rose-600/25 bg-rose-500/15 hover:bg-rose-500/25 text-rose-800 transition cursor-pointer shadow-2xs" title="Hapus" aria-label="Hapus Pengguna">

@@ -56,7 +56,7 @@ const isAdmin = computed(() => page.props.auth?.user?.role === 'admin');
                 </div>
                 <div class="flex justify-between py-2 border-b border-[#B8D0DE]/20">
                     <span class="text-[#B8D0DE]">Status Operasional:</span>
-                    <span v-if="carrier.is_active" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-900 border border-emerald-600/30 font-bold text-[10px]">
+                    <span v-if="carrier.is_active" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-600/30 font-bold text-[10px]">
                         Aktif
                     </span>
                     <span v-else class="px-2.5 py-0.5 rounded-full bg-[#101820] text-[#B8D0DE] border border-[#B8D0DE]/20 font-bold text-[10px]">

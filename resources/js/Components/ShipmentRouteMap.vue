@@ -339,7 +339,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl overflow-hidden shadow-xs mb-6 relative">
+    <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl overflow-hidden shadow-xs mb-6 relative">
         <!-- Map Header Toolbar -->
         <div class="p-3.5 sm:p-4 border-b border-[#B8D0DE]/15 flex flex-wrap items-center justify-between gap-3 bg-[#354B60]">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">

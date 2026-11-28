@@ -31,7 +31,7 @@ const printDocument = () => {
             <!-- Modal Header (Screen Only) -->
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#B8D0DE]/18 print:hidden">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-sm shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-sm shadow-2xs">
                         <i class="bi bi-file-earmark-text-fill"></i>
                     </div>
                     <div>

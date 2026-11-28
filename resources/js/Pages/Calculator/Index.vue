@@ -121,7 +121,7 @@ calculate();
         <Head title="Kalkulator Tarif & Emisi Karbon Kargo" />
 
         <!-- Top Header Card (Clean Minimalist Solid Warm Bone 30%) -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#F0F5F7]">
             <div>
                 <div class="flex items-center gap-2 mb-1">
                     <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#F0F5F7]">
@@ -147,7 +147,7 @@ calculate();
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <!-- Form Card (Left Column - Solid Warm Bone) -->
-            <div class="lg:col-span-5 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-6 shadow-xs space-y-5 text-[#F0F5F7]">
+            <div class="lg:col-span-5 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-6 shadow-xs space-y-5 text-[#F0F5F7]">
                 <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/18">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-[#F0F5F7] flex items-center gap-2">
                         <i class="bi bi-sliders text-[#F0F5F7]"></i>
@@ -218,7 +218,7 @@ calculate();
                             v-model="form.origin_id"
                             @change="calculate"
                             required
-                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
+                            class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         >
                             <option v-for="l in locations" :key="l.id" :value="l.id">
                                 {{ l.code }} &bull; {{ l.name }} ({{ l.city }}, {{ l.country }})
@@ -233,7 +233,7 @@ calculate();
                             v-model="form.destination_id"
                             @change="calculate"
                             required
-                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
+                            class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         >
                             <option v-for="l in locations" :key="l.id" :value="l.id">
                                 {{ l.code }} &bull; {{ l.name }} ({{ l.city }}, {{ l.country }})
@@ -255,7 +255,7 @@ calculate();
                             max="500000"
                             step="50"
                             required
-                            class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl font-mono text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
+                            class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl font-mono text-xs text-[#F0F5F7] focus:outline-none focus:ring-1 focus:ring-[#F43F5E] shadow-2xs"
                         />
                         <div class="flex gap-2 mt-2">
                             <button
@@ -263,7 +263,7 @@ calculate();
                                 :key="w"
                                 type="button"
                                 @click="form.weight_kg = w; calculate();"
-                                class="flex-1 py-1 rounded-lg bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] text-[10px] font-mono font-bold transition shadow-2xs"
+                                class="flex-1 py-1 rounded-lg bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-[#F0F5F7] text-[10px] font-mono font-bold transition shadow-2xs"
                             >
                                 {{ w >= 1000 ? `${w/1000}t` : `${w}kg` }}
                             </button>
@@ -285,7 +285,7 @@ calculate();
             <!-- Results Card (Right Column - Solid Warm Bone) -->
             <div class="lg:col-span-7 space-y-5">
                 <!-- Vehicle Graphic Card -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-6 shadow-xs overflow-hidden text-[#F0F5F7]">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-6 shadow-xs overflow-hidden text-[#F0F5F7]">
                     <div class="flex items-center justify-between pb-3 mb-2 border-b border-[#B8D0DE]/18">
                         <div>
                             <span class="text-[10px] font-mono uppercase text-[#B8D0DE] font-bold">Armada Moda Terpilih</span>

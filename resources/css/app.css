@@ -89,22 +89,33 @@ body {
     background-attachment: scroll;
 }
 
-/* 4. Card Surface Minimalis (Tanpa Backdrop Blur Berat) */
+/* 4. Liquid Glass Surface (Opsi 1: 65% Obsidian Tint + 12px Backdrop Blur) */
+.liquid-glass,
 .delixie-card,
 .apple-card,
 .glass-card {
-    background-color: #354B60;
-    border: 1px solid rgba(184, 208, 222, 0.20);
+    background-color: rgba(16, 24, 32, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 208, 222, 0.15);
     border-radius: 1rem; /* rounded-2xl */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     color: #F0F5F7;
     transition: all 0.2s ease-in-out;
 }
 
+.liquid-glass:hover,
 .delixie-card:hover,
 .apple-card:hover,
 .glass-card:hover {
-    border-color: rgba(184, 208, 222, 0.35);
+    border-color: rgba(184, 208, 222, 0.30);
+}
+
+.liquid-glass-subtle {
+    background-color: rgba(16, 24, 32, 0.40);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(184, 208, 222, 0.12);
 }
 
 /* 5. Optimasi Mobile: Kurangi radius glow agar tetap ringan di layar kecil */

@@ -232,7 +232,7 @@ const statusBadgeClass = (st) => {
         <Head :title="`Shipment ${shipment.shipment_number}`" />
 
         <!-- Top Header Card (Clean Minimalist Solid Warm Bone 30%) -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#F0F5F7]">
             <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                     <h1 class="text-xl sm:text-2xl font-black font-mono tracking-tight text-[#F0F5F7]">
@@ -254,7 +254,7 @@ const statusBadgeClass = (st) => {
                     </span>
 
                     <!-- Live Telemetry Auto-Sync Widget -->
-                    <div class="inline-flex items-center gap-1.5 py-0.5 px-2 rounded-lg bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] shadow-2xs">
+                    <div class="inline-flex items-center gap-1.5 py-0.5 px-2 rounded-lg bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] shadow-2xs">
                         <button
                             type="button"
                             @click="toggleAutoSync"
@@ -340,14 +340,14 @@ const statusBadgeClass = (st) => {
                     <button
                         type="button"
                         @click="showTransitionModal = true"
-                        class="px-3.5 py-1.5 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-xs font-semibold rounded-xl text-[#F0F5F7] transition inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                        class="px-3.5 py-1.5 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] border border-[#B8D0DE]/18 text-xs font-semibold rounded-xl text-[#F0F5F7] transition inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
                     >
                         <i class="bi bi-arrow-left-right"></i>
                         <span>Ubah Status</span>
                     </button>
                     <Link
                         :href="`/shipments/${shipment.id}/edit`"
-                        class="p-2 border border-[#B8D0DE]/18 bg-[#354B60] hover:bg-[#101820] hover:text-[#F0F5F7] text-[#F0F5F7] rounded-xl text-xs transition shadow-2xs"
+                        class="p-2 border border-[#B8D0DE]/18 bg-[#101820]/70 hover:bg-[#354B60]/50 hover:text-[#F0F5F7] text-[#F0F5F7] rounded-xl text-xs transition shadow-2xs"
                         title="Edit Metadata"
                         aria-label="Edit Metadata"
                     >
@@ -358,7 +358,7 @@ const statusBadgeClass = (st) => {
         </div>
 
         <!-- Hero Vehicle & Cockpit Overview Card (Solid Warm Bone) -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs overflow-hidden text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs overflow-hidden text-[#F0F5F7]">
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-center bg-[#101820] p-4 rounded-xl border border-[#B8D0DE]/18">
                 <!-- Left Telemetry Column -->
                 <div class="space-y-3">
@@ -378,7 +378,7 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- Center: Vehicle Graphic (3D Render) -->
-                <div class="lg:col-span-2 flex flex-col items-center justify-center p-3 rounded-xl bg-[#354B60] border border-[#B8D0DE]/18 relative">
+                <div class="lg:col-span-2 flex flex-col items-center justify-center p-3 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg relative">
                     <VehicleGraphic
                         :mode="shipment.carrier?.transport_mode"
                         class-name="w-full max-w-md h-40 sm:h-48"
@@ -448,7 +448,7 @@ const statusBadgeClass = (st) => {
 
                     <div class="text-right">
                         <span class="text-[10px] text-[#B8D0DE]/70 uppercase font-bold block">Pelabuhan Bongkar (Dest)</span>
-                        <strong class="text-emerald-900 font-bold text-sm">{{ shipment.destination_location?.code }}</strong>
+                        <strong class="text-emerald-400 font-bold text-sm">{{ shipment.destination_location?.code }}</strong>
                         <span class="text-[11px] text-[#B8D0DE] block truncate max-w-[160px]">{{ shipment.destination_location?.name }}</span>
                         <span class="text-[10px] text-[#B8D0DE]/70 font-semibold">
                             ETA: {{ new Date(shipment.actual_arrival || shipment.estimated_arrival || shipment.expected_arrival).toLocaleDateString() }}
@@ -467,7 +467,7 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- Chronological Tracking Timeline -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-6 shadow-xs text-[#F0F5F7]">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-6 shadow-xs text-[#F0F5F7]">
                     <div class="flex items-center justify-between pb-3 mb-6 border-b border-[#B8D0DE]/18">
                         <div>
                             <h2 class="text-sm font-bold text-[#F0F5F7] uppercase tracking-wider">
@@ -504,8 +504,8 @@ const statusBadgeClass = (st) => {
                                 :class="[
                                     'border rounded-xl p-4 transition-all duration-200',
                                     activeEventId === event.id
-                                        ? 'bg-[#354B60] border-2 border-[#F43F5E] shadow-xs ring-1 ring-[#F43F5E]/30'
-                                        : 'bg-[#354B60] hover:bg-[#354B60]/85 hover:border-[#F43F5E]/60 border-[#B8D0DE]/20 shadow-2xs'
+                                        ? 'bg-[#101820]/75 border-2 border-[#F43F5E] backdrop-blur-[12px] shadow-xs ring-1 ring-[#F43F5E]/30'
+                                        : 'bg-[#101820]/65 hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 border-[#B8D0DE]/15 backdrop-blur-[12px] shadow-2xs'
                                 ]"
                             >
                                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -530,7 +530,7 @@ const statusBadgeClass = (st) => {
                                 <p class="text-xs text-[#B8D0DE] mb-2 leading-relaxed">{{ event.description }}</p>
 
                                 <!-- Weather Telemetry Snapshot Chip -->
-                                <div v-if="event.weather_snapshot" class="my-2 px-3 py-1.5 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] inline-flex items-center gap-2 text-xs shadow-2xs">
+                                <div v-if="event.weather_snapshot" class="my-2 px-3 py-1.5 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] inline-flex items-center gap-2 text-xs shadow-2xs">
                                     <i class="bi bi-cloud-sun text-amber-500"></i>
                                     <span class="font-bold text-[#F0F5F7]">{{ event.weather_snapshot.condition }}</span>
                                     <span class="text-[#F0F5F7]/30">&bull;</span>
@@ -556,7 +556,7 @@ const statusBadgeClass = (st) => {
                 </div>
 
                 <!-- Manifest Items Table (Line Items) -->
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-6 shadow-xs text-[#F0F5F7]">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-6 shadow-xs text-[#F0F5F7]">
                     <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#B8D0DE]/18">
                         <h2 class="text-sm font-bold text-[#F0F5F7] uppercase tracking-wider">
                             Manifest Muatan Kargo (Line Items)
@@ -616,7 +616,7 @@ const statusBadgeClass = (st) => {
 
             <!-- Right Column: Specs & Operational Notes -->
             <div class="space-y-5">
-                <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-6 shadow-xs space-y-4 text-xs text-[#F0F5F7]">
+                <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-6 shadow-xs space-y-4 text-xs text-[#F0F5F7]">
                     <h2 class="text-sm font-bold text-[#F0F5F7] pb-2 border-b border-[#B8D0DE]/18 uppercase tracking-wider">
                         Spesifikasi Teknis Muatan
                     </h2>
@@ -645,7 +645,7 @@ const statusBadgeClass = (st) => {
                     </div>
                     <div class="flex justify-between py-1.5 border-b border-[#B8D0DE]/18">
                         <span class="text-[#B8D0DE]">Emisi Karbon:</span>
-                        <span class="font-mono font-bold text-emerald-900">{{ carbon.emissionsKg }} kg CO₂e</span>
+                        <span class="font-mono font-bold text-emerald-400">{{ carbon.emissionsKg }} kg CO₂e</span>
                     </div>
                     <div class="flex justify-between py-1.5">
                         <span class="text-[#B8D0DE]">Didaftarkan Oleh:</span>
@@ -654,7 +654,7 @@ const statusBadgeClass = (st) => {
 
                     <div v-if="shipment.notes" class="pt-3 border-t border-[#B8D0DE]/18">
                         <span class="text-[11px] font-bold text-[#B8D0DE] block mb-1.5">Catatan Operasional:</span>
-                        <div class="p-3 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-xs text-[#F0F5F7] whitespace-pre-line leading-relaxed shadow-2xs">
+                        <div class="p-3 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-xs text-[#F0F5F7] whitespace-pre-line leading-relaxed shadow-2xs">
                             {{ shipment.notes }}
                         </div>
                     </div>
@@ -662,14 +662,14 @@ const statusBadgeClass = (st) => {
 
                 <!-- Green Logistics GLEC Badge -->
                 <div class="bg-[#101820] border border-emerald-600/30 rounded-2xl p-5 shadow-xs text-xs space-y-2 text-[#F0F5F7]">
-                    <div class="flex items-center gap-2 text-emerald-900 font-bold">
+                    <div class="flex items-center gap-2 text-emerald-400 font-bold">
                         <i class="bi bi-shield-check text-base text-emerald-700"></i>
                         <span>Green Logistics Certified</span>
                     </div>
                     <p class="text-[#B8D0DE] leading-relaxed text-[11px]">
                         Rute pengiriman ini diperhitungkan menggunakan protokol GLEC framework dengan faktor emisi moda {{ shipment.carrier?.transport_mode }}.
                     </p>
-                    <div class="pt-2 flex items-center justify-between text-[10px] font-mono text-emerald-900 border-t border-[#B8D0DE]/18 font-bold">
+                    <div class="pt-2 flex items-center justify-between text-[10px] font-mono text-emerald-400 border-t border-[#B8D0DE]/18 font-bold">
                         <span>Efisiensi: {{ carbon.ecoRating }}</span>
                         <span>{{ carbon.factorLabel }}</span>
                     </div>
@@ -693,7 +693,7 @@ const statusBadgeClass = (st) => {
                 <form @submit.prevent="submitCheckpoint" class="space-y-4 text-xs">
                     <div>
                         <label class="block font-bold text-[#F0F5F7] mb-1">Lokasi Checkpoint</label>
-                        <select v-model="checkpointForm.location_id" @change="onLocationSelect" class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
+                        <select v-model="checkpointForm.location_id" @change="onLocationSelect" class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
                             <option value="">Titik Lepas Pantai / Koordinat Langsung</option>
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} &bull; {{ loc.name }} ({{ loc.country }})
@@ -704,7 +704,7 @@ const statusBadgeClass = (st) => {
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block font-bold text-[#F0F5F7] mb-1">Status Progresi <span class="text-rose-600">*</span></label>
-                            <select v-model="checkpointForm.status" required class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
+                            <select v-model="checkpointForm.status" required class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
                                 <option value="CREATED">CREATED</option>
                                 <option value="BOOKED">BOOKED</option>
                                 <option value="PICKED_UP">PICKED_UP</option>
@@ -715,7 +715,7 @@ const statusBadgeClass = (st) => {
                         </div>
                         <div>
                             <label class="block font-bold text-[#F0F5F7] mb-1">Tipe Event <span class="text-rose-600">*</span></label>
-                            <select v-model="checkpointForm.event_type" required class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
+                            <select v-model="checkpointForm.event_type" required class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
                                 <option value="NORMAL">NORMAL</option>
                                 <option value="EXCEPTION">EXCEPTION</option>
                                 <option value="SYSTEM">SYSTEM</option>
@@ -726,23 +726,23 @@ const statusBadgeClass = (st) => {
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block font-bold text-[#F0F5F7] mb-1">Latitude</label>
-                            <input v-model="checkpointForm.latitude" type="number" step="0.0000001" placeholder="Contoh: 1.290270" class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl font-mono text-[#F0F5F7] shadow-2xs" />
+                            <input v-model="checkpointForm.latitude" type="number" step="0.0000001" placeholder="Contoh: 1.290270" class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl font-mono text-[#F0F5F7] shadow-2xs" />
                         </div>
                         <div>
                             <label class="block font-bold text-[#F0F5F7] mb-1">Longitude</label>
-                            <input v-model="checkpointForm.longitude" type="number" step="0.0000001" placeholder="Contoh: 103.851959" class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl font-mono text-[#F0F5F7] shadow-2xs" />
+                            <input v-model="checkpointForm.longitude" type="number" step="0.0000001" placeholder="Contoh: 103.851959" class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl font-mono text-[#F0F5F7] shadow-2xs" />
                         </div>
                     </div>
 
                     <div>
                         <label class="block font-bold text-[#F0F5F7] mb-1">Waktu Kejadian (Timestamp) <span class="text-rose-600">*</span></label>
-                        <input v-model="checkpointForm.occurred_at" type="datetime-local" required class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs" />
+                        <input v-model="checkpointForm.occurred_at" type="datetime-local" required class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs" />
                         <span class="text-[10px] text-[#B8D0DE]">Waktu tidak boleh lebih lampau dari checkpoint terakhir.</span>
                     </div>
 
                     <div>
                         <label class="block font-bold text-[#F0F5F7] mb-1">Deskripsi Checkpoint <span class="text-rose-600">*</span></label>
-                        <textarea v-model="checkpointForm.description" rows="2" placeholder="Catatan aktivitas kargo di pelabuhan / lepas pantai..." required class="w-full p-2.5 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] placeholder-[#B8D0DE]/50 shadow-2xs"></textarea>
+                        <textarea v-model="checkpointForm.description" rows="2" placeholder="Catatan aktivitas kargo di pelabuhan / lepas pantai..." required class="w-full p-2.5 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] placeholder-[#B8D0DE]/50 shadow-2xs"></textarea>
                     </div>
 
                     <div class="pt-3 border-t border-[#B8D0DE]/18 flex justify-end gap-2">
@@ -775,7 +775,7 @@ const statusBadgeClass = (st) => {
 
                     <div>
                         <label class="block font-bold text-[#F0F5F7] mb-1">Status Baru <span class="text-rose-600">*</span></label>
-                        <select v-model="transitionForm.status" required class="w-full h-10 px-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
+                        <select v-model="transitionForm.status" required class="w-full h-10 px-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] shadow-2xs">
                             <option value="">Pilih Status Baru...</option>
                             <option v-for="st in ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED']" :key="st" :value="st">
                                 {{ st }}
@@ -785,7 +785,7 @@ const statusBadgeClass = (st) => {
 
                     <div>
                         <label class="block font-bold text-[#F0F5F7] mb-1">Alasan Perubahan Status</label>
-                        <textarea v-model="transitionForm.reason" rows="2" placeholder="Catatan log audit transisi status..." class="w-full p-2.5 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-[#F0F5F7] placeholder-[#B8D0DE]/50 shadow-2xs"></textarea>
+                        <textarea v-model="transitionForm.reason" rows="2" placeholder="Catatan log audit transisi status..." class="w-full p-2.5 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-[#F0F5F7] placeholder-[#B8D0DE]/50 shadow-2xs"></textarea>
                     </div>
 
                     <div class="pt-3 border-t border-[#B8D0DE]/18 flex justify-end gap-2">

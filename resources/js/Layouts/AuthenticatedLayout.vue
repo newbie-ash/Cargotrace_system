@@ -111,7 +111,7 @@ onUnmounted(() => {
             <!-- Customer Floating Pill Top Navbar (Balanced Clearance & Minimalist User Info) -->
             <div class="sticky top-5 z-40 px-4 sm:px-6 max-w-7xl mx-auto w-full mb-8 sm:mb-10">
                 <header
-                    class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-[#354B60] border border-[#B8D0DE]/20 shadow-md flex items-center justify-between gap-3 text-[#F0F5F7] transition-all duration-200"
+                    class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg flex items-center justify-between gap-3 text-[#F0F5F7] transition-all duration-200"
                 >
                     <!-- Left: Brand Logo -->
                     <div class="flex items-center gap-2.5 shrink-0">
@@ -219,7 +219,7 @@ onUnmounted(() => {
             <!-- Mobile Floating Bottom Bar (< 1024px, Apple HIG & Material 3 Touch Standards) -->
             <nav
                 aria-label="Navigasi Mobile Customer"
-                class="lg:hidden fixed inset-x-4 z-40 rounded-full px-2 py-1.5 flex items-center justify-around shadow-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7]"
+                class="lg:hidden fixed inset-x-4 z-40 rounded-full px-2 py-1.5 flex items-center justify-around shadow-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7]"
                 style="bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));"
             >
                 <Link
@@ -270,11 +270,11 @@ onUnmounted(() => {
             <!-- Mobile Sidebar Backdrop -->
             <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-[#101820]/60 z-40 lg:hidden"></div>
 
-            <!-- Desktop & Mobile Floating Pill Sidebar (30% Bone Secondary Surface - Clean Minimalist) -->
+            <!-- Desktop & Mobile Floating Pill Sidebar (Liquid Glass Opsi 1) -->
             <aside
                 :class="[
                     'fixed inset-y-4 left-4 z-50 w-72 lg:w-64 lg:sticky lg:inset-auto lg:top-4 lg:m-4 lg:mr-0',
-                    'bg-[#354B60] border border-[#B8D0DE]/20 flex flex-col justify-between transition-all duration-200 shadow-xl text-[#F0F5F7]',
+                    'bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between transition-all duration-200 shadow-lg text-[#F0F5F7]',
                     'rounded-[24px] overflow-hidden',
                     sidebarCollapsed ? 'lg:w-[76px]' : 'lg:w-64',
                     sidebarOpen
@@ -502,10 +502,10 @@ onUnmounted(() => {
 
             <!-- Main Content Area -->
             <div class="flex-1 flex flex-col min-w-0 relative z-10">
-                <!-- Mobile Floating Pill Header (Clean Minimalist Solid, < 1024px) -->
+                <!-- Mobile Floating Pill Header (Liquid Glass Opsi 1, < 1024px) -->
                 <div class="lg:hidden sticky top-2.5 z-30 px-3 mb-2">
                     <header
-                        class="rounded-full bg-[#101820] border border-[#B8D0DE]/20 shadow-sm px-3 py-1.5 flex items-center justify-between text-[#F0F5F7]"
+                        class="rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg px-3 py-1.5 flex items-center justify-between text-[#F0F5F7]"
                     >
                         <button
                             @click="sidebarOpen = true"

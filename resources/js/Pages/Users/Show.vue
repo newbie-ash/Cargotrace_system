@@ -26,7 +26,7 @@ const props = defineProps({
                                     ? 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20'
                                     : user.role === 'operator'
                                       ? 'bg-[#F43F5E]/25 text-[#F0F5F7] border-[#B8D0DE]/20'
-                                      : 'bg-emerald-500/15 text-emerald-900 border-emerald-600/30',
+                                      : 'bg-emerald-500/15 text-emerald-400 border-emerald-600/30',
                             ]"
                         >
                             {{ user.role }}

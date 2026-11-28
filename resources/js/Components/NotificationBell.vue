@@ -52,7 +52,7 @@ onUnmounted(() => {
         <button
             @click.stop="toggleDropdown"
             type="button"
-            class="relative p-2 rounded-xl border border-[#B8D0DE]/20 bg-[#354B60] hover:bg-[#101820] text-[#B8D0DE] hover:text-[#F0F5F7] transition cursor-pointer"
+            class="relative p-2 rounded-xl border border-[#B8D0DE]/15 bg-[#101820]/60 hover:bg-[#354B60]/50 text-[#B8D0DE] hover:text-[#F0F5F7] transition cursor-pointer"
             title="Notifikasi Pengiriman"
             aria-label="Notifikasi Pengiriman"
         >
@@ -65,10 +65,10 @@ onUnmounted(() => {
             </span>
         </button>
 
-        <!-- Dropdown Card -->
+        <!-- Dropdown Card (Liquid Glass Opsi 1) -->
         <div
             v-if="isOpen"
-            class="absolute right-0 mt-2 w-80 sm:w-96 bg-[#354B60] backdrop-blur-2xl rounded-2xl border border-white shadow-[0_16px_48px_0_rgba(19,41,61,0.18)] z-50 overflow-hidden font-sans"
+            class="absolute right-0 mt-2 w-80 sm:w-96 bg-[#101820]/85 backdrop-blur-[16px] rounded-2xl border border-[#B8D0DE]/20 shadow-2xl z-50 overflow-hidden font-sans"
         >
             <!-- Dropdown Header -->
             <div class="p-3.5 bg-[#101820] border-b border-[#B8D0DE]/20 flex items-center justify-between">

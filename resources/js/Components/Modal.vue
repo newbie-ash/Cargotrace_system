@@ -99,14 +99,16 @@ const maxWidthClass = computed(() => {
                         class="relative w-full rounded-3xl p-6 sm:p-7 backdrop-blur-2xl transition-all transform overflow-hidden select-text"
                         :class="maxWidthClass"
                         style="
-                            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(217, 242, 238, 0.50) 50%, rgba(255, 255, 255, 0.88) 100%);
-                            box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 6px 0 rgba(103, 199, 198, 0.20), 0 24px 60px -12px rgba(19, 41, 61, 0.20);
-                            border: 1px solid rgba(255, 255, 255, 0.95);
+                            background: rgba(16, 24, 32, 0.85);
+                            backdrop-filter: blur(16px);
+                            -webkit-backdrop-filter: blur(16px);
+                            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -12px rgba(0, 0, 0, 0.60);
+                            border: 1px solid rgba(184, 208, 222, 0.20);
                         "
                     >
                         <!-- Specular Top Highlight Beam -->
                         <div
-                            class="absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 to-transparent pointer-events-none"
+                            class="absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B8D0DE]/40 to-transparent pointer-events-none"
                             aria-hidden="true"
                         ></div>
 

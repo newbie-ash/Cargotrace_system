@@ -53,7 +53,7 @@ const openDocument = (shipment) => {
         <Head title="Arsip Dokumen & e-Bill of Lading" />
 
         <!-- Top Header Card (Clean Minimalist Solid Warm Bone 30%) -->
-        <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#F0F5F7]">
+        <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 mb-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[#F0F5F7]">
             <div>
                 <div class="flex items-center gap-2 mb-1">
                     <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#F0F5F7]">
@@ -77,7 +77,7 @@ const openDocument = (shipment) => {
                         @keyup.enter="filter"
                         type="text"
                         placeholder="Cari No. B/L, Ref, atau Muatan..."
-                        class="w-full h-9 pl-8 pr-3 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] shadow-2xs"
+                        class="w-full h-9 pl-8 pr-3 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] shadow-2xs"
                     />
                 </div>
                 <button
@@ -95,12 +95,12 @@ const openDocument = (shipment) => {
             <div
                 v-for="s in documents.data"
                 :key="s.id"
-                class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-5 shadow-xs hover:border-[#F43F5E] transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#F0F5F7]"
+                class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-5 shadow-xs hover:border-[#F43F5E] transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#F0F5F7]"
             >
                 <!-- Left: B/L Meta & Shipper/Consignee -->
                 <div class="space-y-2 min-w-0 max-w-xl">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] text-[#F0F5F7] text-[10px] font-mono font-bold uppercase shadow-2xs">
+                        <span class="px-2 py-0.5 rounded bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F0F5F7] text-[10px] font-mono font-bold uppercase shadow-2xs">
                             OFFICIAL e-B/L
                         </span>
                         <span class="px-2 py-0.5 rounded-full bg-[#101820] text-[#F0F5F7] text-[10px] font-mono font-bold uppercase">
@@ -128,7 +128,7 @@ const openDocument = (shipment) => {
                             <span>{{ s.origin_location?.code }} ({{ s.origin_location?.city }})</span>
                         </div>
                         <i class="bi bi-arrow-right text-[#B8D0DE]"></i>
-                        <div class="flex items-center gap-1 font-bold text-emerald-900">
+                        <div class="flex items-center gap-1 font-bold text-emerald-400">
                             <i class="bi bi-flag-fill text-rose-600 text-xs"></i>
                             <span>{{ s.destination_location?.code }} ({{ s.destination_location?.city }})</span>
                         </div>
@@ -173,7 +173,7 @@ const openDocument = (shipment) => {
             </div>
 
             <!-- Pagination Bar -->
-            <div v-if="documents.links?.length > 3" class="mt-4 bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
+            <div v-if="documents.links?.length > 3" class="mt-4 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
                 <div>
                     Menampilkan <strong class="text-[#F0F5F7]">{{ documents.from || 0 }}</strong> - <strong class="text-[#F0F5F7]">{{ documents.to || 0 }}</strong> dari <strong class="text-[#F0F5F7]">{{ documents.total }}</strong> dokumen
                 </div>
@@ -193,7 +193,7 @@ const openDocument = (shipment) => {
         </div>
 
         <!-- Empty State -->
-        <div v-else class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl p-8 shadow-xs text-[#F0F5F7]">
+        <div v-else class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl p-8 shadow-xs text-[#F0F5F7]">
             <EmptyState
                 icon="bi-file-earmark-text"
                 title="Tidak Ada Dokumen Ditemukan"

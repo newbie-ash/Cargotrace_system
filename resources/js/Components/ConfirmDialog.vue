@@ -76,7 +76,7 @@ const config = computed(() => {
             <!-- Pulsing Halo Icon Bubble -->
             <div class="relative flex items-center justify-center mb-4">
                 <span :class="['absolute w-14 h-14 rounded-full animate-ping opacity-60 pointer-events-none', config.haloBg]"></span>
-                <div class="relative w-12 h-12 rounded-2xl bg-[#354B60] border border-white flex items-center justify-center shadow-sm">
+                <div class="relative w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/20 flex items-center justify-center shadow-sm">
                     <i :class="['bi text-xl', config.icon, config.iconColor]" aria-hidden="true"></i>
                 </div>
             </div>
