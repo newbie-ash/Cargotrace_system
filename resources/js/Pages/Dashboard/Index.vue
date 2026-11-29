@@ -468,7 +468,7 @@ const statusBadgeClass = (st) => {
                             <!-- Origin Node -->
                             <div class="relative">
                                 <span class="absolute -left-4 top-1 w-2.5 h-2.5 rounded-full bg-emerald-600 ring-4 ring-[#354B60]"></span>
-                                <div class="text-[10px] font-mono uppercase font-bold text-emerald-800">Asal (Origin)</div>
+                                <div class="text-[10px] font-mono uppercase font-bold text-emerald-800">Pelabuhan Asal</div>
                                 <div class="text-xs font-bold text-[#F0F5F7]">{{ selectedShipment.origin_location?.name }}</div>
                                 <div class="text-[10px] text-[#B8D0DE] font-mono">
                                     {{ selectedShipment.expected_departure ? new Date(selectedShipment.expected_departure).toLocaleDateString([], { day: 'numeric', month: 'short' }) : '-' }}
@@ -500,7 +500,7 @@ const statusBadgeClass = (st) => {
                             <!-- Destination Node -->
                             <div class="relative">
                                 <span class="absolute -left-4 top-1 w-2.5 h-2.5 rounded-full bg-rose-600 ring-4 ring-[#354B60]"></span>
-                                <div class="text-[10px] font-mono uppercase font-bold text-rose-800">Tujuan (Destination)</div>
+                                <div class="text-[10px] font-mono uppercase font-bold text-rose-800">Pelabuhan Tujuan</div>
                                 <div class="text-xs font-bold text-[#F0F5F7]">{{ selectedShipment.destination_location?.name }}</div>
                                 <div class="text-[10px] text-[#B8D0DE] font-mono font-semibold">
                                     ETA: {{ (selectedShipment.estimated_arrival || selectedShipment.expected_arrival) ? new Date(selectedShipment.estimated_arrival || selectedShipment.expected_arrival).toLocaleDateString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-' }}

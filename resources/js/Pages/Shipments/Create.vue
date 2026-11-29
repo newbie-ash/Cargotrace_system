@@ -129,7 +129,7 @@ const submit = () => {
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Pelabuhan Asal (Origin) <span class="text-rose-600">*</span></label>
+                                <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Pelabuhan Asal <span class="text-rose-600">*</span></label>
                                 <select v-model="form.origin_location_id" required class="w-full h-10 px-3 bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/45 focus:border-[#B8D0DE]/20">
                                     <option value="">Pilih Lokasi Asal...</option>
                                     <option v-for="loc in locations" :key="loc.id" :value="loc.id">
@@ -140,7 +140,7 @@ const submit = () => {
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Pelabuhan Tujuan (Dest) <span class="text-rose-600">*</span></label>
+                                <label class="block text-xs font-bold text-[#F0F5F7] mb-1">Pelabuhan Tujuan <span class="text-rose-600">*</span></label>
                                 <select v-model="form.destination_location_id" required class="w-full h-10 px-3 bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-xs text-[#F0F5F7] focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/45 focus:border-[#B8D0DE]/20">
                                     <option value="">Pilih Lokasi Tujuan...</option>
                                     <option v-for="loc in locations" :key="loc.id" :value="loc.id">

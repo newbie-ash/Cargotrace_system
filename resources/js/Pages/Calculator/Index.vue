@@ -178,7 +178,7 @@ calculate();
                                 ]"
                             >
                                 <i class="bi bi-water text-lg"></i>
-                                <span>Laut (SEA)</span>
+                                <span>Laut</span>
                             </button>
 
                             <button
@@ -192,7 +192,7 @@ calculate();
                                 ]"
                             >
                                 <i class="bi bi-airplane text-lg"></i>
-                                <span>Udara (AIR)</span>
+                                <span>Udara</span>
                             </button>
 
                             <button
@@ -206,14 +206,14 @@ calculate();
                                 ]"
                             >
                                 <i class="bi bi-truck text-lg"></i>
-                                <span>Darat (LAND)</span>
+                                <span>Darat</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Origin Location -->
                     <div>
-                        <label class="block font-bold text-[#F0F5F7] mb-1">Pelabuhan / Hub Asal (Origin)</label>
+                        <label class="block font-bold text-[#F0F5F7] mb-1">Pelabuhan / Hub Asal</label>
                         <select
                             v-model="form.origin_id"
                             @change="calculate"
@@ -228,7 +228,7 @@ calculate();
 
                     <!-- Destination Location -->
                     <div>
-                        <label class="block font-bold text-[#F0F5F7] mb-1">Pelabuhan / Hub Tujuan (Destination)</label>
+                        <label class="block font-bold text-[#F0F5F7] mb-1">Pelabuhan / Hub Tujuan</label>
                         <select
                             v-model="form.destination_id"
                             @change="calculate"
@@ -290,11 +290,11 @@ calculate();
                         <div>
                             <span class="text-[10px] font-mono uppercase text-[#B8D0DE] font-bold">Armada Moda Terpilih</span>
                             <div class="font-extrabold text-[#F0F5F7] text-sm">
-                                {{ form.transport_mode === 'AIR' ? 'Pesawat Kargo Freighter (Express Air)' : (form.transport_mode === 'LAND' ? 'Truk Kontainer Logistik (Road Transport)' : 'Kapal Kontainer Samudera (Ocean Freight)') }}
+                                {{ form.transport_mode === 'AIR' ? 'Pesawat Kargo Freighter' : (form.transport_mode === 'LAND' ? 'Truk Kontainer Logistik' : 'Kapal Kontainer Samudera') }}
                             </div>
                         </div>
                         <span class="px-2.5 py-1 rounded-full bg-[#101820] text-[#F0F5F7] text-[10px] font-mono font-bold uppercase">
-                            {{ form.transport_mode }} FREIGHT
+                            MODA {{ form.transport_mode }}
                         </span>
                     </div>
 

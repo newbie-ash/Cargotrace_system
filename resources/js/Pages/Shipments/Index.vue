@@ -324,7 +324,7 @@ const statusBadgeClass = (st) => {
                             delay === 'delayed' ? 'bg-rose-700 text-white border-rose-700 shadow-2xs' : 'bg-[#101820]/60 border-[#B8D0DE]/18 text-rose-400 hover:bg-[#101820]'
                         ]"
                     >
-                        Terlambat (Delayed)
+                        Terlambat
                     </button>
                 </div>
 

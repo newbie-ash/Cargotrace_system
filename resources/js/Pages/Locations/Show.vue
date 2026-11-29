@@ -55,11 +55,11 @@ const isAdmin = computed(() => page.props.auth?.user?.role === 'admin');
                     <span class="font-mono font-semibold text-[#F0F5F7]">{{ location.latitude }}, {{ location.longitude }}</span>
                 </div>
                 <div class="flex justify-between py-2 border-b border-[#B8D0DE]/20">
-                    <span class="text-[#B8D0DE]">Shipments Asal (Origin):</span>
+                    <span class="text-[#B8D0DE]">Pengiriman Asal:</span>
                     <span class="font-mono font-bold text-[#B8D0DE]">{{ location.origin_shipments_count || 0 }} kargo</span>
                 </div>
                 <div class="flex justify-between py-2">
-                    <span class="text-[#B8D0DE]">Shipments Tujuan (Destination):</span>
+                    <span class="text-[#B8D0DE]">Pengiriman Tujuan:</span>
                     <span class="font-mono font-bold text-[#B8D0DE]">{{ location.destination_shipments_count || 0 }} kargo</span>
                 </div>
             </div>

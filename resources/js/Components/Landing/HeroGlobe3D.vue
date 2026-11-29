@@ -12,7 +12,6 @@ const props = defineProps({
 });
 
 const globeContainer = ref(null);
-const isDesktop = ref(typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
 const isWebglSupported = ref(true);
 const isReady = ref(false);
 
@@ -138,8 +137,8 @@ const initGlobe = () => {
         globeInstance = null;
     }
 
-    const width = globeContainer.value.clientWidth || 400;
-    const height = globeContainer.value.clientHeight || 400;
+    const width = globeContainer.value.clientWidth || (typeof window !== 'undefined' && window.innerWidth < 480 ? 320 : 400);
+    const height = globeContainer.value.clientHeight || width;
 
     const countries = feature(countries110m, countries110m.objects.countries);
     const { points, arcs, rings } = buildPointsAndArcs();
@@ -195,11 +194,10 @@ const initGlobe = () => {
 };
 
 onMounted(() => {
-    isDesktop.value = typeof window !== 'undefined' && window.innerWidth >= 768;
-    isWebglSupported.value = isDesktop.value && checkWebGL();
+    isWebglSupported.value = checkWebGL();
 
     nextTick(() => {
-        if (isWebglSupported.value && isDesktop.value) {
+        if (isWebglSupported.value) {
             initGlobe();
 
             if (window.ResizeObserver && globeContainer.value) {
@@ -247,35 +245,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="relative w-full aspect-square max-w-[430px] mx-auto flex items-center justify-center select-none">
-        <!-- True 3D Three.js Globe Container (Desktop >= 768px only) -->
+    <div class="relative w-full aspect-square max-w-[340px] sm:max-w-[430px] mx-auto flex items-center justify-center select-none">
+        <!-- True 3D Three.js Globe Container (Rendered seamlessly on Smartphone, Tablet, and Desktop) -->
         <div
-            v-if="isWebglSupported && isDesktop"
+            v-if="isWebglSupported"
             ref="globeContainer"
-            class="w-full h-full cursor-grab active:cursor-grabbing flex items-center justify-center drop-shadow-[0_28px_60px_rgba(19,41,61,0.28)]"
+            class="w-full h-full cursor-grab active:cursor-grabbing flex items-center justify-center drop-shadow-[0_28px_60px_rgba(19,41,61,0.28)] [touch-action:pan-y]"
             aria-label="Globe 3D Interaktif Delixie"
         ></div>
 
-        <!-- Graceful SVG Fallback on Mobile (< 768px), unsupported WebGL, or during initial mount -->
-        <svg
-            v-if="!isWebglSupported || !isDesktop || !isReady"
-            :class="['w-full h-full drop-shadow-[0_28px_60px_rgba(19,41,61,0.22)]', isReady && isDesktop ? 'hidden' : '']"
-            viewBox="0 0 420 420"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
+        <!-- Graceful Loading / Fallback if WebGL completely unsupported -->
+        <div
+            v-if="!isReady"
+            class="absolute inset-0 flex items-center justify-center pointer-events-none"
         >
-            <defs>
-                <radialGradient id="fallbackSphere" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#354B60" />
-                    <stop offset="55%" stop-color="#182430" />
-                    <stop offset="100%" stop-color="#101820" />
-                </radialGradient>
-            </defs>
-            <circle cx="210" cy="210" r="178" fill="url(#fallbackSphere)" stroke="#F43F5E" stroke-width="2" />
-            <path d="M105,140 Q145,105 190,128 T235,165 Q215,215 170,225 T110,195 Z" fill="#354B60" fill-opacity="0.9" stroke="#B8D0DE" stroke-width="1" />
-            <path d="M245,105 Q295,95 330,138 T315,205 Q270,215 245,175 Z" fill="#354B60" fill-opacity="0.9" stroke="#B8D0DE" stroke-width="1" />
-            <ellipse cx="210" cy="210" rx="95" ry="178" fill="none" stroke="rgba(190,35,136,0.30)" stroke-width="1.2" />
-            <ellipse cx="210" cy="210" rx="178" ry="62" fill="none" stroke="rgba(190,35,136,0.30)" stroke-width="1.2" />
-        </svg>
+            <div class="w-10 h-10 border-2 border-[#F43F5E] border-t-transparent rounded-full animate-spin"></div>
+        </div>
     </div>
 </template>

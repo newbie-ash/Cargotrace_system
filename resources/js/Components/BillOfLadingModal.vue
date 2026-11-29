@@ -121,12 +121,12 @@ const printDocument = () => {
                         <div class="text-[10px] font-mono text-[#B8D0DE] uppercase">{{ shipment.carrier?.transport_mode }} FREIGHT</div>
                     </div>
                     <div>
-                        <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Pelabuhan Muat (Origin)</span>
+                        <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Pelabuhan Muat</span>
                         <strong class="text-[#F0F5F7]">{{ shipment.origin_location?.code }}</strong>
                         <div class="text-[10px] text-[#B8D0DE] truncate">{{ shipment.origin_location?.city }}</div>
                     </div>
                     <div>
-                        <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Pelabuhan Bongkar (Dest)</span>
+                        <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Pelabuhan Bongkar</span>
                         <strong class="text-emerald-800">{{ shipment.destination_location?.code }}</strong>
                         <div class="text-[10px] text-[#B8D0DE] truncate">{{ shipment.destination_location?.city }}</div>
                     </div>
@@ -142,7 +142,7 @@ const printDocument = () => {
                 <!-- Cargo Particulars / Manifest Table -->
                 <div>
                     <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#F0F5F7] mb-2 flex items-center justify-between">
-                        <span>Rincian Muatan Kargo (Particulars of Goods)</span>
+                        <span>Rincian Muatan Kargo</span>
                         <span class="text-[#B8D0DE] font-normal">Klasifikasi: {{ shipment.cargo_type || 'General Cargo' }}</span>
                     </div>
 
