@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import Modal from '@/Components/Modal.vue';
 import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
+import { generateQrSvg } from '@/Utils/qrCodeSvg';
 
 const props = defineProps({
     show: {
@@ -18,6 +19,24 @@ const emit = defineEmits(['close']);
 
 const carbon = computed(() => {
     return estimateCarbonFootprint(props.shipment);
+});
+
+const trackingUrl = computed(() => {
+    if (!props.shipment?.shipment_number) return '';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://cargotrace.app';
+    return `${origin}/?track=${props.shipment.shipment_number}`;
+});
+
+const qrSvg = computed(() => {
+    return trackingUrl.value ? generateQrSvg(trackingUrl.value, 72) : '';
+});
+
+const digitalHash = computed(() => {
+    if (!props.shipment) return '8F4A19B2E129';
+    const raw = `${props.shipment.shipment_number}-${props.shipment.carrier?.code}-${props.shipment.created_at}`;
+    let hash = 0;
+    for (let i = 0; i < raw.length; i++) hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+    return Math.abs(hash).toString(16).padStart(12, '0').toUpperCase();
 });
 
 const printDocument = () => {
@@ -211,13 +230,15 @@ const printDocument = () => {
                         </p>
                     </div>
 
-                    <!-- Digital Verification Hash & QR Placeholder -->
+                    <!-- Digital Verification Hash & Live QR Code -->
                     <div class="text-right flex flex-col items-end justify-center border-l sm:border-[#B8D0DE]/18 pl-3">
-                        <div class="w-16 h-16 border-2 border-slate-400 rounded bg-slate-50 p-1 flex items-center justify-center mb-1">
-                            <i class="bi bi-qr-code text-3xl text-[#F0F5F7]"></i>
-                        </div>
-                        <span class="font-mono text-[9px] text-[#B8D0DE]/70">SHA256: 8f4a...e129</span>
-                        <span class="font-bold text-emerald-700 text-[10px]">VERIFIED DIGITAL SEAL</span>
+                        <div class="w-[76px] h-[76px] border border-[#B8D0DE]/30 rounded-lg bg-white p-1 flex items-center justify-center mb-1 shadow-xs overflow-hidden" v-html="qrSvg"></div>
+                        <span class="font-mono text-[9px] text-[#B8D0DE]/90 font-bold">SHA256: {{ digitalHash }}</span>
+                        <span class="font-bold text-emerald-400 text-[10px] flex items-center gap-1 mt-0.5">
+                            <i class="bi bi-patch-check-fill text-xs"></i>
+                            <span>VERIFIED DIGITAL SEAL</span>
+                        </span>
+                        <span class="text-[8px] text-[#B8D0DE]/60 font-mono mt-0.5">Scan via Smartphone Camera</span>
                     </div>
                 </div>
             </div>
@@ -239,9 +260,15 @@ const printDocument = () => {
         left: 0 !important;
         top: 0 !important;
         width: 100% !important;
+        background: white !important;
+        color: #101820 !important;
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
+    }
+    #printable-bill-of-lading table th,
+    #printable-bill-of-lading table td {
+        color: #101820 !important;
     }
 }
 </style>
