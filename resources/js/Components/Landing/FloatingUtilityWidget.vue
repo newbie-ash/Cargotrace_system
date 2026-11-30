@@ -295,9 +295,9 @@ defineExpose({
     <!-- SECTION 2: STRUCTURED TRACKING COMMAND BAR & KEY STATS -->
     <section id="utility-hub" aria-label="Tracking Command Bar" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <!-- Main Tabbed Command Bar -->
-        <div class="rounded-2xl bg-[#354B60] text-[#F0F5F7] p-6 sm:p-10 shadow-xl border border-[#B8D0DE]/20 relative overflow-hidden">
+        <div class="rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] text-[#F0F5F7] p-6 sm:p-10 shadow-lg border border-[#B8D0DE]/15 relative overflow-hidden">
             <!-- 3-Tab Selector Bar -->
-            <div class="flex flex-wrap gap-2 p-1.5 bg-[#101820] rounded-2xl mb-8 border border-[#B8D0DE]/18 relative z-10">
+            <div class="flex flex-wrap gap-2 p-1.5 bg-[#101820]/80 backdrop-blur-[12px] rounded-2xl mb-8 border border-[#B8D0DE]/15 relative z-10">
                 <button
                     type="button"
                     @click="activeTab = 'track'"
@@ -400,8 +400,8 @@ defineExpose({
                     enter-from-class="opacity-0 -translate-y-2"
                     enter-to-class="opacity-100 translate-y-0"
                 >
-                    <div v-if="trackingResult" class="mt-6 pt-6 border-t border-[#B8D0DE]/20 space-y-4">
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#101820] border border-[#B8D0DE]/20">
+                    <div v-if="trackingResult" class="mt-6 pt-6 border-t border-[#B8D0DE]/15 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-sm">
                             <div>
                                 <div class="flex items-center gap-2 mb-1">
                                     <span class="text-[10px] uppercase font-mono tracking-wider text-[#B8D0DE] font-semibold block">HASIL PELACAKAN RESI</span>
@@ -438,7 +438,7 @@ defineExpose({
                         </div>
 
                         <!-- Progress Step Minimalist -->
-                        <div class="p-4 rounded-2xl bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7]/80 shadow-xs">
+                        <div class="p-4 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7]/80 shadow-xs">
                             <div class="flex items-center justify-between text-xs text-[#B8D0DE] mb-2 font-mono">
                                 <span>Timeline Progres</span>
                                 <span class="font-bold text-[#F0F5F7]">{{ trackingProgressPercent }}%</span>
@@ -549,21 +549,21 @@ defineExpose({
                     enter-from-class="opacity-0 -translate-y-2"
                     enter-to-class="opacity-100 translate-y-0"
                 >
-                    <div v-if="calcResult" class="p-5 rounded-2xl bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] space-y-3 text-xs shadow-xs">
-                        <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/20">
+                    <div v-if="calcResult" class="p-5 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7] space-y-3 text-xs shadow-sm">
+                        <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/15">
                             <div>
                                 <span class="text-[10px] text-[#B8D0DE] font-mono font-semibold block">KORIDOR RUTE</span>
                                 <div class="font-bold text-[#F0F5F7]">
                                     {{ calcResult.origin.code }} ({{ calcResult.origin.city }}) &rarr; {{ calcResult.destination.code }} ({{ calcResult.destination.city }})
                                 </div>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] font-mono font-semibold text-xs">
+                            <span class="px-2.5 py-1 rounded-full bg-[#101820]/80 border border-[#B8D0DE]/15 text-[#F0F5F7] font-mono font-semibold text-xs">
                                 ~{{ calcResult.distance_km }} km
                             </span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 py-1">
-                            <div class="p-4 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 flex flex-col justify-between">
+                            <div class="p-4 rounded-xl bg-[#101820]/60 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between">
                                 <div>
                                     <span class="text-[10px] text-[#B8D0DE] block font-mono font-semibold">ESTIMASI BIAYA</span>
                                     <div class="text-lg font-extrabold font-mono text-[#F0F5F7] mt-0.5">
@@ -573,13 +573,13 @@ defineExpose({
                                         &asymp; ${{ Number(calcResult.total_cost_usd).toFixed(2) }} USD
                                     </span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/20 text-[10px] text-[#B8D0DE] flex items-center gap-1">
-                                    <i class="bi bi-shield-check text-emerald-600 shrink-0" aria-hidden="true"></i>
+                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/15 text-[10px] text-[#B8D0DE] flex items-center gap-1">
+                                    <i class="bi bi-shield-check text-emerald-400 shrink-0" aria-hidden="true"></i>
                                     <span class="truncate">Tarif dasar terverifikasi</span>
                                 </div>
                             </div>
 
-                            <div class="p-4 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 flex flex-col justify-between">
+                            <div class="p-4 rounded-xl bg-[#101820]/60 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between">
                                 <div>
                                     <span class="text-[10px] text-[#B8D0DE] block font-mono font-semibold">ESTIMASI TRANSIT</span>
                                     <div class="text-lg font-extrabold font-mono text-[#F0F5F7] mt-0.5">
@@ -589,17 +589,17 @@ defineExpose({
                                         Moda: {{ calcResult.transport_mode }}
                                     </span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/20 text-[10px] text-[#B8D0DE] flex items-center gap-1">
-                                    <i class="bi bi-speedometer2 text-blue-600 shrink-0" aria-hidden="true"></i>
+                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/15 text-[10px] text-[#B8D0DE] flex items-center gap-1">
+                                    <i class="bi bi-speedometer2 text-blue-400 shrink-0" aria-hidden="true"></i>
                                     <span class="truncate">Termasuk buffer pelabuhan</span>
                                 </div>
                             </div>
 
-                            <div class="p-4 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 flex flex-col justify-between">
+                            <div class="p-4 rounded-xl bg-[#101820]/60 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between">
                                         <span class="text-[10px] text-[#B8D0DE] font-mono font-semibold">JEJAK KARBON (GLEC)</span>
-                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/20">
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#101820] text-emerald-400 border border-[#B8D0DE]/15">
                                             {{ calcCarbon?.tier }}
                                         </span>
                                     </div>
@@ -608,11 +608,11 @@ defineExpose({
                                         <span class="text-xs font-semibold text-[#B8D0DE]">kg CO&#8322;e</span>
                                     </div>
                                     <span class="text-[11px] font-mono text-[#B8D0DE] flex items-center gap-1 mt-0.5">
-                                        <i class="bi bi-tree-fill text-emerald-600" aria-hidden="true"></i>
+                                        <i class="bi bi-tree-fill text-emerald-400" aria-hidden="true"></i>
                                         <span>&asymp; {{ calcCarbon?.trees_equivalent }} pohon/thn offset</span>
                                     </span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/20 text-[10px] text-[#B8D0DE] flex items-center gap-1">
+                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/15 text-[10px] text-[#B8D0DE] flex items-center gap-1">
                                     <i class="bi bi-info-circle text-[#B8D0DE] shrink-0" aria-hidden="true"></i>
                                     <span class="truncate" :title="calcCarbon?.comparison_note">{{ calcCarbon?.comparison_note }}</span>
                                 </div>
@@ -638,12 +638,12 @@ defineExpose({
                     <div
                         v-for="hub in filteredHubs"
                         :key="hub.id"
-                        class="p-3.5 rounded-xl bg-[#354B60] hover:bg-[#101820]/80 border border-[#B8D0DE]/20/80 transition flex items-start justify-between gap-2 shadow-xs"
+                        class="p-3.5 rounded-xl bg-[#101820]/60 hover:bg-[#354B60]/40 backdrop-blur-[12px] border border-[#B8D0DE]/15 hover:border-[#F43F5E]/50 transition flex items-start justify-between gap-2 shadow-xs"
                     >
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <span class="font-mono font-bold text-xs text-[#F0F5F7]">{{ hub.code }}</span>
-                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] font-semibold font-mono">{{ hub.type }}</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#101820] border border-[#B8D0DE]/15 text-[#B8D0DE] font-semibold font-mono">{{ hub.type }}</span>
                             </div>
                             <div class="font-semibold text-xs text-[#F0F5F7] truncate mt-0.5">{{ hub.name }}</div>
                             <div class="text-[11px] font-normal text-[#B8D0DE]">{{ hub.city }}, {{ hub.country }}</div>
@@ -657,8 +657,8 @@ defineExpose({
         </div>
 
         <!-- 3 KEY STATS: HORIZONTALLY IN A SINGLE MINIMAL ROW DIRECTLY BENEATH IT (BRICKWISE / BLOOMFI STYLE) -->
-        <div class="mt-12 pt-8 border-t border-[#B8D0DE]/20 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            <div class="sm:border-r border-[#B8D0DE]/20 sm:pr-4">
+        <div class="mt-12 p-6 sm:p-8 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+            <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
                 <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
                     {{ displayShipments }}<span class="text-[#F43F5E]">+</span>
                 </div>
@@ -666,7 +666,7 @@ defineExpose({
                     Pengiriman Aktif
                 </div>
             </div>
-            <div class="sm:border-r border-[#B8D0DE]/20 sm:pr-4">
+            <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
                 <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
                     {{ displayCarriers }}
                 </div>

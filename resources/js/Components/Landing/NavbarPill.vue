@@ -54,7 +54,7 @@ onUnmounted(() => {
     >
         <nav
             aria-label="Navigasi Utama"
-            class="pointer-events-auto rounded-full flex items-center transition-all duration-300 relative overflow-hidden bg-[#354B60] border border-[#B8D0DE]/20 shadow-lg text-[#F0F5F7]"
+            class="pointer-events-auto rounded-full flex items-center transition-all duration-300 relative overflow-hidden bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7]"
             :class="[
                 isScrolled
                     ? 'w-12 h-12 justify-center p-0 shadow-md hover:scale-105 cursor-pointer'

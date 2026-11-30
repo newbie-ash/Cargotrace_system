@@ -25,7 +25,7 @@ defineEmits(['scrollToTrack']);
             <!-- Left Column: Typography & CTAs (Apple / Brickwise style) -->
             <div class="lg:col-span-7 flex flex-col justify-center space-y-6">
                 <!-- Top Badge Pill -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#354B60] border border-[#B8D0DE]/20 shadow-sm w-fit">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-sm w-fit">
                     <span class="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse"></span>
                     <span class="text-xs font-semibold text-[#F0F5F7] tracking-tight">CargoTrace 2.0 &bull; Global Shipment Visibility</span>
                 </div>
@@ -56,7 +56,7 @@ defineEmits(['scrollToTrack']);
 
                     <a
                         href="#bento"
-                        class="px-6 py-3.5 rounded-full bg-[#354B60] hover:bg-[#101820]/40 border border-[#B8D0DE]/20/90 text-[#F0F5F7] font-medium text-sm transition-all duration-200 shadow-2xs hover:border-[#B8D0DE]/35 flex items-center gap-2"
+                        class="px-6 py-3.5 rounded-full bg-[#101820]/65 hover:bg-[#354B60]/40 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7] font-medium text-sm transition-all duration-200 shadow-2xs hover:border-[#F43F5E]/60 flex items-center gap-2"
                     >
                         <span>Pelajari Fitur</span>
                     </a>
@@ -71,14 +71,14 @@ defineEmits(['scrollToTrack']);
                         <HeroGlobe3D :locations="locations" />
                     </div>
 
-                    <!-- Clean Floating Telemetry Badge (Brickwise style) -->
-                    <div class="relative z-20 mt-3 sm:mt-0 sm:absolute -bottom-2 right-2 bg-[#354B60] border border-[#B8D0DE]/20/90 rounded-2xl p-4 shadow-md w-full max-w-xs mx-auto text-[#F0F5F7]">
+                    <!-- Clean Floating Telemetry Badge with Liquid Glass -->
+                    <div class="relative z-20 mt-3 sm:mt-0 sm:absolute -bottom-2 right-2 bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 rounded-2xl p-4 shadow-lg w-full max-w-xs mx-auto text-[#F0F5F7]">
                         <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[#B8D0DE]/15">
                             <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                                 <span class="text-xs font-semibold text-[#F0F5F7]">Rute Pelayaran Aktif</span>
                             </div>
-                            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                 21.4 KTS
                             </span>
                         </div>
@@ -89,7 +89,7 @@ defineEmits(['scrollToTrack']);
                             </div>
                             <div class="text-right">
                                 <span class="text-[10px] text-[#B8D0DE] font-medium block">ESTIMASI TIBA</span>
-                                <span class="text-xs font-medium text-emerald-700">Tepat Waktu</span>
+                                <span class="text-xs font-medium text-emerald-400">Tepat Waktu</span>
                             </div>
                         </div>
                     </div>

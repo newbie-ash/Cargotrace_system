@@ -74,10 +74,10 @@ onUnmounted(() => {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Panel Asisten Fixie"
-                class="mb-3 w-[92vw] sm:w-96 rounded-3xl bg-[#02332A]/95 backdrop-blur-2xl border border-[#B8D0DE]/18 p-5 shadow-xl text-[#F0F5F7] text-xs relative overflow-hidden"
+                class="mb-3 w-[92vw] sm:w-96 rounded-3xl bg-[#101820]/85 backdrop-blur-[16px] border border-[#B8D0DE]/15 p-5 shadow-2xl text-[#F0F5F7] text-xs relative overflow-hidden"
             >
                 <!-- Header with Mascot Avatar & Close -->
-                <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/18 relative z-10">
+                <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/15 relative z-10">
                     <div class="flex items-center gap-3">
                         <!-- Fixie Mascot SVG Avatar -->
                         <div class="w-12 h-12 rounded-2xl bg-[#F43F5E] p-1 flex items-center justify-center shadow-lg shadow-sm shrink-0">
@@ -190,7 +190,7 @@ onUnmounted(() => {
             >
                 <div
                     v-if="showTooltip && !isOpen"
-                    class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-[#02332A]/85 backdrop-blur-2xl border border-[#B8D0DE]/20/25 text-[#F0F5F7] font-medium text-xs shadow-lg shadow-black/30"
+                    class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-[#101820]/80 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7] font-medium text-xs shadow-lg shadow-black/30"
                 >
                     <span class="w-2 h-2 rounded-full bg-[#F43F5E]"></span>
                     <span>Fixie standby. Sini kubantu lacak resimu.</span>

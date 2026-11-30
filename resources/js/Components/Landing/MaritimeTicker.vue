@@ -72,11 +72,11 @@ const bottlenecks = [
 const badgeClass = (type) => {
     switch (type) {
         case 'success':
-            return 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300';
+            return 'bg-emerald-950/70 backdrop-blur-[12px] border-emerald-500/40 text-emerald-300';
         case 'warning':
-            return 'bg-amber-950/70 border-amber-500/40 text-amber-300';
+            return 'bg-amber-950/70 backdrop-blur-[12px] border-amber-500/40 text-amber-300';
         default:
-            return 'bg-[#101820] border-[#F43F5E]/40 text-[#B8D0DE]';
+            return 'bg-[#101820]/65 backdrop-blur-[12px] border-[#F43F5E]/40 text-[#B8D0DE]';
     }
 };
 
@@ -96,13 +96,13 @@ const dotColorClass = (type) => {
     <section
         role="region"
         aria-label="Status Telemetri Jalur Maritim Global"
-        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#B8D0DE]/18 bg-[#354B60]"
+        class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#B8D0DE]/15 bg-[#101820]/65 backdrop-blur-[12px]"
         @mouseenter="isPaused = true"
         @mouseleave="isPaused = false"
     >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-3">
             <!-- Left Static Badge Label -->
-            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#B8D0DE]/20">
+            <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#B8D0DE]/15">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F43F5E]"></span>
