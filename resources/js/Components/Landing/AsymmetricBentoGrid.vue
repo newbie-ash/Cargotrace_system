@@ -2,6 +2,9 @@
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { useI18n } from '@/Utils/i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
     carriers: {
@@ -375,10 +378,10 @@ onUnmounted(() => {
             <!-- Section Header -->
             <div class="max-w-2xl mb-10 sm:mb-14">
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F0F5F7] leading-tight">
-                    Lintasan Maritim &amp; Koridor Intermodal.
+                    {{ t('bento.section_title') }}
                 </h2>
                 <p class="text-sm sm:text-base text-[#B8D0DE] mt-3 leading-relaxed">
-                    Pantau pergerakan armada lintas samudera dan transfer darat yang menghubungkan pelabuhan strategis di Asia, Eropa, dan Amerika secara terverifikasi.
+                    {{ t('bento.section_desc') }}
                 </p>
             </div>
 
@@ -391,14 +394,14 @@ onUnmounted(() => {
                         <div class="flex items-center gap-2.5">
                             <i class="bi bi-geo-alt-fill text-[#F43F5E] text-base" aria-hidden="true"></i>
                             <span class="text-xs sm:text-sm font-bold text-[#F0F5F7] font-mono uppercase tracking-wide">
-                                Peta Navigasi Interkontinental
+                                {{ t('bento.map_title') }}
                             </span>
                         </div>
                         <div class="flex items-center gap-3">
                             <!-- Live Feed Indicator -->
                             <span class="text-[11px] font-mono font-bold text-emerald-400 flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Live Geospatial Feed
+                                {{ t('bento.live_feed') }}
                             </span>
                             <!-- Basemap Mode Selector -->
                             <div class="flex items-center p-0.5 rounded-lg bg-[#101820]/80 border border-[#B8D0DE]/15 text-[11px] font-mono">
@@ -412,7 +415,7 @@ onUnmounted(() => {
                                             : 'text-[#B8D0DE] hover:text-white'
                                     ]"
                                 >
-                                    Satelit
+                                    {{ t('bento.satellite') }}
                                 </button>
                                 <button
                                     type="button"
@@ -424,7 +427,7 @@ onUnmounted(() => {
                                             : 'text-[#B8D0DE] hover:text-white'
                                     ]"
                                 >
-                                    Dark
+                                    {{ t('bento.dark') }}
                                 </button>
                             </div>
                         </div>
@@ -483,19 +486,19 @@ onUnmounted(() => {
                         <div class="flex items-center gap-4 text-[11px] text-[#B8D0DE]">
                             <span class="flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]"></span>
-                                Koridor Eurasia (IDJKT &rarr; NLRTM)
+                                {{ t('bento.eurasia_corridor') }}
                             </span>
                             <span class="flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
-                                Trans-Atlantik
+                                {{ t('bento.trans_atlantic') }}
                             </span>
                             <span class="flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-[#A78BFA]"></span>
-                                Asia Timur
+                                {{ t('bento.east_asia') }}
                             </span>
                         </div>
                         <span class="text-[11px] text-[#B8D0DE]/70">
-                            {{ locations.length || 8 }} Pelabuhan Terpetakan
+                            {{ locations.length || 8 }} {{ t('bento.mapped_ports') }}
                         </span>
                     </div>
                 </div>
@@ -507,9 +510,9 @@ onUnmounted(() => {
                         <div class="flex items-center justify-between pb-3.5 border-b border-[#B8D0DE]/15 mb-4">
                             <div>
                                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#F43F5E] block">
-                                    MITRA EKSPEDISI GLOBAL
+                                    {{ t('bento.fleet_partner_title') }}
                                 </span>
-                                <h3 class="text-lg font-bold text-[#F0F5F7] mt-0.5">Integrasi Armada</h3>
+                                <h3 class="text-lg font-bold text-[#F0F5F7] mt-0.5">{{ t('bento.fleet_integration') }}</h3>
                             </div>
                             <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#101820]/80 border border-[#B8D0DE]/15 text-[#B8D0DE]">
                                 {{ carriers.length }} Carrier
@@ -517,7 +520,7 @@ onUnmounted(() => {
                         </div>
 
                         <p class="text-xs font-normal text-[#B8D0DE] leading-relaxed mb-4">
-                            Koneksi EDI &amp; REST API terverifikasi dengan operator pelayaran dan logistik kontinental terkemuka.
+                            {{ t('bento.fleet_desc') }}
                         </p>
 
                         <!-- Liquid Glass Carrier List -->
@@ -554,7 +557,7 @@ onUnmounted(() => {
                     <div class="mt-4 pt-3.5 border-t border-[#B8D0DE]/15 flex items-center justify-between text-xs text-[#B8D0DE] font-mono">
                         <span class="flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            API Telemetri Terhubung
+                            {{ t('bento.telemetry_connected') }}
                         </span>
                         <span class="text-[11px] font-bold text-emerald-400">100% Uptime</span>
                     </div>
@@ -569,10 +572,10 @@ onUnmounted(() => {
             <!-- Section Header -->
             <div class="max-w-2xl mb-10 sm:mb-14">
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F0F5F7] leading-tight">
-                    Keunggulan Operasional &amp; Presisi SLA.
+                    {{ t('bento.sla_heading') }}
                 </h2>
                 <p class="text-sm sm:text-base text-[#B8D0DE] mt-3 leading-relaxed">
-                    Sistem otomatis deterministik untuk deteksi deviasi jalur, manajemen kendala logistik, dan transparansi kepatuhan waktu kirim.
+                    {{ t('bento.sla_desc') }}
                 </p>
             </div>
 
@@ -584,16 +587,16 @@ onUnmounted(() => {
                         <div class="w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/15 flex items-center justify-center text-amber-400 mb-5 shadow-xs">
                             <i class="bi bi-hourglass-split text-xl" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-extrabold text-[#F0F5F7]">Deteksi Keterlambatan ETA</h3>
+                        <h3 class="text-xl font-extrabold text-[#F0F5F7]">{{ t('bento.card_eta_title') }}</h3>
                         <p class="text-xs sm:text-sm font-normal text-[#B8D0DE] mt-2.5 leading-relaxed">
-                            Algoritma prediktif menganalisis cuaca maritim dan deviasi rute untuk mendeteksi potensi keterlambatan sebelum kapal merapat.
+                            {{ t('bento.card_eta_desc') }}
                         </p>
                     </div>
 
                     <div class="mt-8 pt-5 border-t border-[#B8D0DE]/15 flex items-center justify-between text-xs font-mono">
-                        <span class="text-[#B8D0DE] font-bold">Deviasi Ambang</span>
+                        <span class="text-[#B8D0DE] font-bold">{{ t('bento.threshold_label') }}</span>
                         <span class="font-extrabold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/30">
-                            &gt; 6 Jam (Auto Alert)
+                            {{ t('bento.card_eta_badge') }}
                         </span>
                     </div>
                 </article>
@@ -604,9 +607,9 @@ onUnmounted(() => {
                         <div class="w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/15 flex items-center justify-center text-rose-400 mb-5 shadow-xs">
                             <i class="bi bi-shield-exclamation text-xl" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-extrabold text-[#F0F5F7]">Penanganan Insiden Proaktif</h3>
+                        <h3 class="text-xl font-extrabold text-[#F0F5F7]">{{ t('bento.card_exception_title') }}</h3>
                         <p class="text-xs sm:text-sm font-normal text-[#B8D0DE] mt-2.5 leading-relaxed">
-                            Pencatatan insiden Customs Hold, Weather Alert, dan Port Congestion dengan siklus resolusi yang teraudit transparan.
+                            {{ t('bento.card_exception_desc') }}
                         </p>
                     </div>
 
@@ -626,9 +629,9 @@ onUnmounted(() => {
                         <div class="w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/15 flex items-center justify-center text-[#F43F5E] mb-5 shadow-xs">
                             <i class="bi bi-shield-check text-xl" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-extrabold text-[#F0F5F7]">Ketepatan Jadwal Armada</h3>
+                        <h3 class="text-xl font-extrabold text-[#F0F5F7]">{{ t('bento.card_sla_title') }}</h3>
                         <p class="text-xs sm:text-sm font-normal text-[#B8D0DE] mt-2.5 leading-relaxed">
-                            Persentase pengantaran kargo tepat waktu dihitung langsung dari histori database pengiriman aktual.
+                            {{ t('bento.card_sla_desc') }}
                         </p>
                     </div>
 
@@ -656,7 +659,7 @@ onUnmounted(() => {
                             </div>
                             <div>
                                 <span class="text-xs font-extrabold text-[#F0F5F7] block">SLA On-Time</span>
-                                <span class="text-[11px] font-mono text-emerald-400 font-extrabold">Memenuhi Standar</span>
+                                <span class="text-[11px] font-mono text-emerald-400 font-extrabold">{{ t('bento.sla_standard') }}</span>
                             </div>
                         </div>
                     </div>

@@ -2,6 +2,10 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
+import LanguageToggle from '@/Components/LanguageToggle.vue';
+import { useI18n } from '@/Utils/i18n';
+
+const { t } = useI18n();
 
 defineProps({
     authUser: {
@@ -92,38 +96,40 @@ onUnmounted(() => {
                         @click="emit('scrollTo', 'track')"
                         class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
-                        Cek Resi
+                        {{ t('nav.track_instant') }}
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'tariff')"
                         class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
-                        Kalkulator Tarif
+                        {{ t('nav.tariff_calculator') }}
                     </button>
                     <button
                         type="button"
                         @click="emit('scrollTo', 'hubs')"
                         class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
-                        Jaringan Hub
+                        {{ t('nav.hub_network') }}
                     </button>
                     <a
                         href="#bento"
                         class="hover:text-[#F0F5F7] transition-colors duration-150 cursor-pointer"
                     >
-                        Keunggulan
+                        {{ t('nav.advantages') }}
                     </a>
                 </div>
 
-                <!-- Auth CTA: Black Pill Button (Apple / BloomFi / Brickwise) -->
-                <div class="flex items-center gap-3 shrink-0">
+                <!-- Language Toggle & Auth CTA -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <LanguageToggle />
+
                     <Link
                         v-if="authUser"
                         href="/dashboard"
                         class="rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
-                        <span>Dashboard</span>
+                        <span>{{ t('nav.dashboard') }}</span>
                         <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
                     </Link>
                     <Link
@@ -131,7 +137,7 @@ onUnmounted(() => {
                         href="/login"
                         class="rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-medium transition-all duration-200 inline-flex items-center gap-1.5 px-5 py-2 text-xs shadow-xs cursor-pointer"
                     >
-                        <span>Masuk Akun</span>
+                        <span>{{ t('nav.login') }}</span>
                         <i class="bi bi-arrow-right text-[11px]" aria-hidden="true"></i>
                     </Link>
                 </div>

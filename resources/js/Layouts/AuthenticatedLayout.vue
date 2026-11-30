@@ -2,10 +2,14 @@
 import { ref, computed, onMounted, onUnmounted, defineAsyncComponent } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
 import NotificationBell from '@/Components/NotificationBell.vue';
+import LanguageToggle from '@/Components/LanguageToggle.vue';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
 import SkeletonLoader from '@/Components/SkeletonLoader.vue';
 import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
+import { useI18n } from '@/Utils/i18n';
+
+const { t } = useI18n();
 
 const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/DraggableAiCopilot.vue'));
 
@@ -182,6 +186,7 @@ onUnmounted(() => {
                             </kbd>
                         </form>
 
+                        <LanguageToggle />
                         <NotificationBell />
 
                         <!-- Minimalist User Avatar Icon & Logout -->
@@ -297,7 +302,8 @@ onUnmounted(() => {
                             />
                         </Link>
 
-                        <div class="flex items-center gap-1">
+                        <div class="flex items-center gap-1.5">
+                            <LanguageToggle />
                             <!-- Notification Bell in Sidebar Header -->
                             <NotificationBell />
 
@@ -516,6 +522,7 @@ onUnmounted(() => {
                         </button>
                         <DelixieLogo size-class="w-6 h-6" wordmark-class="font-extrabold text-base text-[#F0F5F7]" />
                         <div class="flex items-center gap-1.5">
+                            <LanguageToggle />
                             <NotificationBell />
                             <button
                                 @click="logout"

@@ -1,5 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { useI18n } from '@/Utils/i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
     locations: {
@@ -309,7 +312,7 @@ defineExpose({
                     ]"
                 >
                     <i class="bi bi-search" aria-hidden="true"></i>
-                    <span>Cek Resi Instan</span>
+                    <span>{{ t('utility.tab_track') }}</span>
                 </button>
 
                 <button
@@ -323,7 +326,7 @@ defineExpose({
                     ]"
                 >
                     <i class="bi bi-calculator" aria-hidden="true"></i>
-                    <span>Cek Tarif &amp; ETA</span>
+                    <span>{{ t('utility.tab_tariff') }}</span>
                 </button>
 
                 <button
@@ -337,7 +340,7 @@ defineExpose({
                     ]"
                 >
                     <i class="bi bi-geo-alt" aria-hidden="true"></i>
-                    <span>Jaringan Hub ({{ locations.length }})</span>
+                    <span>{{ t('utility.tab_hubs') }} ({{ locations.length }})</span>
                 </button>
             </div>
 
@@ -345,7 +348,7 @@ defineExpose({
             <div v-if="activeTab === 'track'" class="space-y-5 relative z-10">
                 <div>
                     <label for="tracking-main-input" class="block text-xs font-semibold text-[#F0F5F7] mb-2">
-                        Nomor Resi / Referensi Pengiriman (Pencarian Publik Tanpa Login)
+                        {{ t('utility.label_tracking_input') }}
                     </label>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
@@ -354,7 +357,7 @@ defineExpose({
                                 id="tracking-main-input"
                                 v-model="trackingInput"
                                 type="text"
-                                placeholder="Contoh: TRK-2026-0001 atau PO-2026-SEA-001"
+                                :placeholder="t('utility.placeholder_tracking')"
                                 class="w-full h-12 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-2xl text-sm font-medium text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E] focus:border-transparent font-mono shadow-xs"
                                 @keyup.enter="runPublicTrack()"
                             />
@@ -368,14 +371,14 @@ defineExpose({
                             <span v-if="trackingLoading" class="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                             <span v-else class="flex items-center gap-2">
                                 <i class="bi bi-search text-xs" aria-hidden="true"></i>
-                                <span>Lacak Pengiriman</span>
+                                <span>{{ t('utility.btn_track') }}</span>
                             </span>
                         </button>
                     </div>
 
                     <!-- Sample Quick Pills -->
                     <div v-if="sampleShipments.length" class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="text-[#B8D0DE] text-[11px] font-mono font-medium">Resi Sampel:</span>
+                        <span class="text-[#B8D0DE] text-[11px] font-mono font-medium">{{ t('utility.sample_label') }}</span>
                         <button
                             v-for="code in sampleShipments"
                             :key="code"
@@ -663,7 +666,7 @@ defineExpose({
                     {{ displayShipments }}<span class="text-[#F43F5E]">+</span>
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
-                    Pengiriman Aktif
+                    {{ t('utility.active_shipments') }}
                 </div>
             </div>
             <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
@@ -671,7 +674,7 @@ defineExpose({
                     {{ displayCarriers }}
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
-                    Mitra Ekspedisi
+                    {{ t('utility.fleet_partners') }}
                 </div>
             </div>
             <div>
@@ -679,7 +682,7 @@ defineExpose({
                     {{ displayLocations }}
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
-                    Pelabuhan &amp; Hub
+                    {{ t('utility.ports_hubs') }}
                 </div>
             </div>
         </div>

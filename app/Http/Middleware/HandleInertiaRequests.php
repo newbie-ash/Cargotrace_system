@@ -61,6 +61,7 @@ class HandleInertiaRequests extends Middleware
                 ]) : [],
             ],
             'appName' => config('app.name', 'Delixie'),
+            'locale' => fn () => app()->getLocale(),
         ]);
     }
 }

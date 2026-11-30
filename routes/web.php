@@ -8,6 +8,7 @@ use App\Http\Controllers\CarrierController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ShipmentController;
@@ -23,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/maintenance', [LandingController::class, 'maintenance'])->name('maintenance');
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 Route::get('/track-public', [LandingController::class, 'trackPublic'])->middleware('throttle:30,1')->name('public.track');
 Route::get('/estimate-tariff', [LandingController::class, 'estimateTariff'])->middleware('throttle:30,1')->name('public.estimate');
 Route::post('/copilot/query', [AiCopilotController::class, 'query'])->middleware('throttle:60,1')->name('copilot.query');

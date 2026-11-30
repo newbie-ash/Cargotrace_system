@@ -2,6 +2,7 @@ import '../css/app.css';
 
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
+import { t, setLocale, currentLocale } from './Utils/i18n';
 
 const appName = 'Delixie';
 
@@ -16,9 +17,17 @@ createInertiaApp({
         return page;
     },
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
-            .use(plugin)
-            .mount(el);
+        // If backend passed a locale prop and localStorage is empty, align it
+        if (props.initialPage?.props?.locale && !localStorage.getItem('cargotrace_locale')) {
+            currentLocale.value = props.initialPage.props.locale;
+        }
+
+        const app = createApp({ render: () => h(App, props) });
+        app.use(plugin);
+        app.config.globalProperties.$t = t;
+        app.provide('locale', currentLocale);
+        app.provide('setLocale', setLocale);
+        app.mount(el);
     },
     progress: {
         color: '#F43F5E',
