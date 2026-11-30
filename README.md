@@ -4,12 +4,29 @@
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![Vue 3](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Leaflet.js](https://img.shields.io/badge/Leaflet-1.9-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com)
-[![Test Suite](https://img.shields.io/badge/Tests-83%20Passed%20(596%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
+[![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-6.20-396B94?style=for-the-badge&logo=maplibre&logoColor=white)](https://maplibre.org)
+[![Open-Meteo](https://img.shields.io/badge/Open--Meteo-Live_Weather-orange?style=for-the-badge)](https://open-meteo.com)
+[![Test Suite](https://img.shields.io/badge/Tests-121%20Passed%20(802%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
 
 > **Academic Milestone:** Web Programming 2 Final Project (UAS)  
 > **Architecture:** Service-Layer Monolith with Inertia.js (Vue 3) & RESTful Sanctum API  
-> **UI Design Language:** Clean Minimalist & Solid Design — 60% Deep Teal (`#012B23`), 30% Warm Bone (`#FAEFDB`), 10% Vivid Magenta (`#BE2388`), crisp 1px borders, zero liquid-glass blur artifacts, and enterprise readability.
+> **UI Design Language:** Modern Maritime Liquid Glass & Solid Dashboard — Deep Obsidian Teal (`#101820`), Steel Slate (`#354B60`), Ice Frost (`#F0F5F7`), Rose Accent (`#F43F5E`), and high-readability enterprise data presentation.
+
+---
+
+## 📸 Platform Interface & Screenshots
+
+### 🌐 Public Landing Page & Interactive 3D Digital Twin
+*High-performance 3D Globe with dual-language toggle (ID/EN), real-time MapLibre GL maritime corridor rendering, interactive cargo cost & CO₂ footprint calculator, and instant public tracking.*
+
+![CargoTrace Landing Page](docs/screenshots/landing_page_preview.png)
+
+---
+
+### 📊 Mission Control Operational Dashboard
+*Unified operational telemetry for Administrators and Logistics Operators featuring active fleet distribution, Chart.js SLA delivery analytics, live delay radar, and audit logging.*
+
+![CargoTrace Operational Admin Dashboard](docs/screenshots/admin_dashboard_preview.png)
 
 ---
 
@@ -290,8 +307,8 @@ php artisan test
 
 ### Test Suite Summary:
 ```
-Tests:    83 passed (596 assertions)
-Duration: 11.23s
+Tests:    121 passed (802 assertions)
+Duration: 15.13s
 Status:   100% PASS (Zero Failures, Zero Deprecations)
 ```
 
@@ -301,6 +318,8 @@ Status:   100% PASS (Zero Failures, Zero Deprecations)
 - `tests/Feature/EtaDelayDetectionTest.php` — Mathematical delay calculations & automated incident triggers.
 - `tests/Feature/TelemetryPollingTest.php` — Inertia partial reload isolation & public telemetry responsiveness.
 - `tests/Feature/ShipmentApiTest.php` — Sanctum authentication, authorization boundaries, and validation rules.
+- `tests/Feature/WeatherApiTest.php` — Open-Meteo integration, caching, and coordinate validations.
+- `tests/Feature/LocaleTest.php` — Dual-language (ID/EN) session and cookie state synchronizations.
 - `tests/Feature/CarrierScorecardTest.php` — Carrier operational performance and on-time delivery rates.
 
 ---
@@ -329,26 +348,31 @@ Designed for the Web Programming 2 **Code Ownership Interview (5% + individual m
 
 ---
 
-## 12. Future Development Roadmap (Post-UAS Extensions)
+## 12. Enterprise Extensions & Delivered Milestones
 
-Three strategic features are scheduled in the development roadmap to expand enterprise visibility and reporting:
+Strategic capabilities developed and integrated into CargoTrace:
 
-1. **Dedicated Admin Audit Trail Viewer (`/audit-logs`):**
+1. **✅ Dedicated Admin Audit Trail Viewer (`/audit-logs`):**
    - Interactive administrative console to inspect immutable audit trails recorded in `audit_logs`.
    - Search & filter by user, event action, IP address, and date range.
    - Visual JSON payload diff comparing `old_values` and `new_values`.
 
-2. **Geospatial Weather Overlay Badges on Leaflet Map:**
-   - Weather badges anchored directly onto Leaflet port/checkpoint pins.
-   - Visual display of temperature, sky conditions, and wind speed (knots) from Open-Meteo cache.
-   - Instant visual cues for weather-related maritime delays.
+2. **✅ Geospatial Weather Overlay Badges on MapLibre Map:**
+   - Real-time weather badges anchored directly onto port/checkpoint pins.
+   - Visual display of temperature, sky conditions, and wind speed (km/h) from Open-Meteo cache.
+   - Live maritime sailing condition chip (`Kondisi Aman`, `Gelombang Sedang`, `Waspada Badai`).
 
-3. **Manifest & Operational Reporting Engine (CSV / PDF):**
+3. **✅ Manifest & Verifiable e-Bill of Lading with Dynamic QR Code:**
    - One-click manifest data export to standard CSV format.
-   - Formatted PDF Bill of Lading & Green Logistics Carbon Emission Certificates with authentic verification QR codes.
-   - Strict customer scoping ensuring zero cross-tenant report leakage.
+   - Printable e-Bill of Lading conforming to ISO 28000 & UNCITRAL MLETR standards.
+   - Pure client-side SVG QR code linking to authentic public tracking URLs, verifiable with any smartphone camera.
+   - Cryptographic SHA-256 digital seal verification.
 
-4. **Interactive Logistics AI Copilot with Draggable Floating Widget:**
+4. **✅ Dual-Language i18n System (Indonesian / English):**
+   - Instant zero-latency language switching via reactive Vue composable (`useI18n`).
+   - Seamless session & cookie synchronization with Laravel backend (`SetLocaleMiddleware`).
+
+5. **✅ Interactive Logistics AI Copilot with Draggable Floating Widget:**
    - Free-floating AI button with smooth pointer and touch drag physics (repositionable anywhere in the viewport without blocking tables or maps).
    - Conversational assistant for instant shipment status lookup, delay root-cause analysis, and arrival forecasts.
    - Smart multimodal freight tariff comparisons (Air vs. Sea vs. Land) and GLEC carbon footprint benchmarks via natural language prompts.
