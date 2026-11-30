@@ -27,7 +27,7 @@ const logout = () => {
 </script>
 
 <template>
-    <header class="w-full rounded-2xl sm:rounded-3xl bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-[#F0F5F7]">
+    <header class="w-full relative z-40 rounded-2xl sm:rounded-3xl bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-[#F0F5F7]">
         <!-- Left: Global Search Input -->
         <div class="relative flex-1 max-w-xl">
             <i class="bi bi-search absolute left-3.5 top-2.5 text-[#B8D0DE]/60 text-xs"></i>

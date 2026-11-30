@@ -27,7 +27,7 @@ const logout = () => {
 </script>
 
 <template>
-    <header class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl flex items-center justify-between gap-3 text-[#F0F5F7] transition">
+    <header class="w-full relative z-40 rounded-full px-5 sm:px-6 py-2.5 bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl flex items-center justify-between gap-3 text-[#F0F5F7] transition">
         <!-- Left: Brand Logo -->
         <div class="flex items-center gap-3 shrink-0">
             <Link href="/dashboard" class="flex items-center gap-2 hover:opacity-90 transition">
