@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CarrierApiController;
 use App\Http\Controllers\Api\ExceptionApiController;
 use App\Http\Controllers\Api\LocationApiController;
 use App\Http\Controllers\Api\ShipmentApiController;
+use App\Http\Controllers\Api\WeatherApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,6 +25,9 @@ use Illuminate\Support\Facades\Route;
 // Public Authentication
 Route::post('/register', [AuthController::class, 'register'])->name('api.register');
 Route::post('/login', [AuthController::class, 'login'])->name('api.login');
+
+// Public Weather & Geocoding Telemetry
+Route::get('/weather', [WeatherApiController::class, 'show'])->name('api.weather');
 
 // Authenticated Endpoints (Sanctum)
 Route::middleware('auth:sanctum')->group(function () {

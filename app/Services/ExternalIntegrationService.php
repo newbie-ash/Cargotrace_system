@@ -124,12 +124,18 @@ class ExternalIntegrationService
                     $current = $response->json('current_weather');
                     if ($current) {
                         $code = (int) ($current['weathercode'] ?? 0);
+                        $windspeed = (float) ($current['windspeed'] ?? 0);
+                        $temp = (float) ($current['temperature'] ?? 0);
+
                         return [
-                            'temperature' => (float) ($current['temperature'] ?? 0),
-                            'windspeed' => (float) ($current['windspeed'] ?? 0),
+                            'temperature' => $temp,
+                            'windspeed' => $windspeed,
+                            'wind_speed' => $windspeed,
                             'weathercode' => $code,
                             'condition' => $this->interpretWmoWeatherCode($code),
                             'is_day' => (int) ($current['is_day'] ?? 1),
+                            'safety_status' => $this->assessMaritimeSafety($code, $windspeed),
+                            'icon' => $this->resolveWeatherIcon($code, (bool) ($current['is_day'] ?? 1)),
                             'recorded_at' => $current['time'] ?? now()->toIso8601String(),
                         ];
                     }
@@ -162,6 +168,38 @@ class ExternalIntegrationService
             95 => 'Thunderstorm',
             96, 99 => 'Severe Thunderstorm & Hail',
             default => 'Moderate Marine Weather',
+        };
+    }
+
+    /**
+     * Assess maritime/transportation safety status based on wind speed and WMO condition.
+     */
+    public function assessMaritimeSafety(int $code, float $windspeed): string
+    {
+        if ($windspeed >= 50 || in_array($code, [95, 96, 99])) {
+            return 'CAUTION'; // Severe storm / gale force winds
+        }
+
+        if ($windspeed >= 30 || in_array($code, [55, 65, 75, 82, 86])) {
+            return 'MODERATE'; // High waves / heavy precipitation
+        }
+
+        return 'SAFE'; // Optimal navigation conditions
+    }
+
+    /**
+     * Map WMO code to standardized icon identifier.
+     */
+    public function resolveWeatherIcon(int $code, bool $isDay = true): string
+    {
+        return match (true) {
+            in_array($code, [0, 1]) => $isDay ? 'sun' : 'moon',
+            in_array($code, [2, 3]) => 'cloud',
+            in_array($code, [45, 48]) => 'fog',
+            in_array($code, [51, 53, 55, 61, 63, 65, 80, 81, 82]) => 'rain',
+            in_array($code, [71, 73, 75, 77, 85, 86]) => 'snow',
+            in_array($code, [95, 96, 99]) => 'thunderstorm',
+            default => 'cloud',
         };
     }
 }

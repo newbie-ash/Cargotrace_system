@@ -50,6 +50,80 @@ const hasValidCoordinates = ref(true);
 const activeWaypoint = ref(null);
 
 // ==========================================
+// Live Maritime Weather Telemetry (Open-Meteo)
+// ==========================================
+const liveWeatherMap = ref({});
+
+const getWeatherEmoji = (weather) => {
+    if (!weather) return '🌤️';
+    const code = Number(weather.weathercode ?? 0);
+    const cond = (weather.condition || '').toLowerCase();
+    if (code === 0 || code === 1) return weather.is_day === 0 ? '🌙' : '☀️';
+    if (code === 2 || code === 3 || cond.includes('cloud') || cond.includes('berawan')) return '⛅';
+    if (code === 45 || code === 48 || cond.includes('fog') || cond.includes('kabut')) return '🌫️';
+    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code) || cond.includes('rain') || cond.includes('hujan')) return '🌧️';
+    if ([71, 73, 75, 77, 85, 86].includes(code) || cond.includes('snow') || cond.includes('salju')) return '❄️';
+    if ([95, 96, 99].includes(code) || cond.includes('thunder') || cond.includes('badai')) return '⛈️';
+    return '🌤️';
+};
+
+const getSafetyBadge = (status) => {
+    if (status === 'CAUTION') return { label: 'Waspada Badai', class: 'bg-rose-500/25 text-rose-300 border border-rose-500/40' };
+    if (status === 'MODERATE') return { label: 'Gelombang Sedang', class: 'bg-amber-500/25 text-amber-300 border border-amber-500/40' };
+    return { label: 'Kondisi Aman', class: 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40' };
+};
+
+const activeWeather = computed(() => {
+    if (!activeWaypoint.value) return null;
+    if (activeWaypoint.value.weather) return activeWaypoint.value.weather;
+    const key = `${activeWaypoint.value.lat.toFixed(4)},${activeWaypoint.value.lng.toFixed(4)}`;
+    return liveWeatherMap.value[key] || null;
+});
+
+const updateMarkerBadgeHtml = (wp) => {
+    if (!wp || !wp.weather) return;
+    const key = `${wp.lat.toFixed(4)},${wp.lng.toFixed(4)}`;
+    const badgeEl = document.querySelector(`[data-weather-key="${key}"]`);
+    if (badgeEl) {
+        const emoji = getWeatherEmoji(wp.weather);
+        const temp = wp.weather.temperature !== undefined ? `${wp.weather.temperature}°C` : '';
+        const wind = wp.weather.windspeed || wp.weather.wind_speed;
+        badgeEl.innerHTML = `
+            <span>${emoji}</span>
+            <span>${temp}</span>
+            ${wind ? `<span class="text-sky-300 text-[8px] hidden sm:inline">&bull; ${wind}km/h</span>` : ''}
+        `;
+        badgeEl.classList.remove('opacity-0');
+        badgeEl.classList.add('opacity-100');
+    }
+};
+
+const fetchLiveWeatherForWaypoints = async (wps) => {
+    for (const wp of wps) {
+        if (!wp.lat || !wp.lng) continue;
+        const key = `${wp.lat.toFixed(4)},${wp.lng.toFixed(4)}`;
+        if (liveWeatherMap.value[key]) {
+            wp.weather = liveWeatherMap.value[key];
+            updateMarkerBadgeHtml(wp);
+            continue;
+        }
+        try {
+            const res = await fetch(`/api/weather?latitude=${wp.lat}&longitude=${wp.lng}`);
+            if (res.ok) {
+                const json = await res.json();
+                if (json.status === 'success' && json.data) {
+                    liveWeatherMap.value[key] = json.data;
+                    wp.weather = json.data;
+                    updateMarkerBadgeHtml(wp);
+                }
+            }
+        } catch (e) {
+            // Silently fallback without disrupting UI
+        }
+    }
+};
+
+// ==========================================
 // MapLibre Raster Styles (No API key needed)
 // ==========================================
 const SATELLITE_STYLE = {
@@ -391,21 +465,19 @@ const initMap = () => {
     waypoints.forEach((wp, idx) => {
         const isCurrentActive = idx === activeIdx && status !== 'DELIVERED' && status !== 'CANCELLED';
 
-        // Weather Badge
-        let weatherBadgeHtml = '';
-        if (wp.weather) {
-            const condition = (wp.weather.condition || '').toLowerCase();
-            const icon = condition.includes('rain') || condition.includes('hujan') ? '🌧️'
-                       : (condition.includes('cloud') || condition.includes('berawan') ? '⛅'
-                       : (condition.includes('wind') || condition.includes('angin') ? '💨' : '☀️'));
-            const temp = wp.weather.temperature !== undefined ? `${wp.weather.temperature}°C` : '';
-            weatherBadgeHtml = `
-                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#101820] border border-[#B8D0DE]/30 text-[#F0F5F7] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
-                    <span>${icon}</span>
-                    <span>${temp}</span>
-                </div>
-            `;
-        }
+        // Weather Badge Container
+        const weatherKey = `${wp.lat.toFixed(4)},${wp.lng.toFixed(4)}`;
+        const initialEmoji = getWeatherEmoji(wp.weather);
+        const initialTemp = wp.weather ? `${wp.weather.temperature}°C` : '';
+        const initialWind = wp.weather ? (wp.weather.windspeed || wp.weather.wind_speed) : null;
+
+        const weatherBadgeHtml = `
+            <div data-weather-key="${weatherKey}" class="weather-badge-container absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded-full bg-[#101820]/95 backdrop-blur-[6px] border border-[#B8D0DE]/30 text-[#F0F5F7] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none transition-opacity duration-300 ${wp.weather ? 'opacity-100' : 'opacity-0'}">
+                <span>${initialEmoji}</span>
+                <span>${initialTemp}</span>
+                ${initialWind ? `<span class="text-sky-300 text-[8px] hidden sm:inline">&bull; ${initialWind}km/h</span>` : ''}
+            </div>
+        `;
 
         let iconHtml = '';
         if (wp.type === 'ORIGIN') {
@@ -449,14 +521,22 @@ const initMap = () => {
 
         let weatherHtml = '';
         if (wp.weather) {
+            const safety = getSafetyBadge(wp.weather.safety_status);
             weatherHtml = `
                 <div class="mt-2.5 p-2 bg-[#101820]/90 rounded-xl border border-white/15 text-[11px]">
-                    <div class="font-bold text-[#B8D0DE] flex items-center gap-1.5">
-                        <i class="bi bi-cloud-sun text-amber-400"></i>
-                        <span>${wp.weather.condition || 'Kondisi Cuaca'} &bull; ${wp.weather.temperature ?? 'N/A'}°C</span>
+                    <div class="font-bold text-[#B8D0DE] flex items-center justify-between">
+                        <span class="flex items-center gap-1.5 text-white">
+                            <span>${getWeatherEmoji(wp.weather)}</span>
+                            <span>${wp.weather.condition || 'Kondisi Cuaca'}</span>
+                            <span class="font-mono text-emerald-300 font-bold">&bull; ${wp.weather.temperature ?? 'N/A'}&deg;C</span>
+                        </span>
+                        <span class="text-[9px] px-1.5 py-0.2 rounded-full font-bold ${safety.class}">
+                            ${safety.label}
+                        </span>
                     </div>
-                    <div class="text-[#B8D0DE]/80 text-[10px] mt-0.5 font-mono">
-                        Angin: ${wp.weather.wind_speed ?? 'N/A'} km/h &bull; Kelembapan: ${wp.weather.humidity ?? 'N/A'}%
+                    <div class="text-[#B8D0DE]/80 text-[10px] mt-1 font-mono flex items-center justify-between">
+                        <span>Angin: <span class="text-sky-300">${wp.weather.wind_speed || wp.weather.windspeed || 'N/A'} km/h</span></span>
+                        <span>WMO: #${wp.weather.weathercode ?? 0}</span>
                     </div>
                 </div>
             `;
@@ -498,6 +578,9 @@ const initMap = () => {
 
         markersList.push(marker);
     });
+
+    // Asynchronously fetch live Open-Meteo weather for waypoints without weather
+    fetchLiveWeatherForWaypoints(waypoints);
 };
 
 // ==========================================
@@ -816,6 +899,25 @@ defineExpose({
                 </div>
 
                 <div class="flex items-center gap-3">
+                    <!-- Live Maritime Weather Badge Chip -->
+                    <div v-if="activeWeather" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#354B60]/75 border border-[#B8D0DE]/20 shadow-xs">
+                        <span class="text-base">{{ getWeatherEmoji(activeWeather) }}</span>
+                        <div class="leading-tight">
+                            <div class="text-[9px] font-mono text-[#B8D0DE] uppercase font-bold flex items-center gap-1.5">
+                                <span>Cuaca Rute</span>
+                                <span :class="getSafetyBadge(activeWeather.safety_status).class" class="px-1.5 py-0.2 rounded-full text-[8px] font-bold">
+                                    {{ getSafetyBadge(activeWeather.safety_status).label }}
+                                </span>
+                            </div>
+                            <div class="text-xs font-black text-white font-mono flex items-center gap-1.5">
+                                <span>{{ activeWeather.temperature }}&deg;C</span>
+                                <span class="text-[#B8D0DE]/40">&bull;</span>
+                                <span class="text-sky-300">{{ activeWeather.windspeed || activeWeather.wind_speed }} km/h</span>
+                                <span class="text-[#B8D0DE] font-sans text-[11px] font-medium hidden lg:inline">({{ activeWeather.condition }})</span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="text-right font-mono hidden sm:block">
                         <div class="text-[10px] text-[#B8D0DE] uppercase tracking-wider font-semibold">Estimasi Tiba</div>
                         <div class="text-xs font-black text-emerald-400">
