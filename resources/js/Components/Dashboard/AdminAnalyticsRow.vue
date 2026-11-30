@@ -1,97 +1,151 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 
-const activeTimeframe = ref('6m');
+const props = defineProps({
+    statusDistribution: {
+        type: Object,
+        default: () => ({
+            CREATED: 3,
+            BOOKED: 5,
+            PICKED_UP: 7,
+            IN_TRANSIT: 12,
+            DELIVERED: 38,
+            CANCELLED: 2,
+        }),
+    },
+    carrierDistribution: {
+        type: Object,
+        default: () => ({}),
+    },
+});
 
-const monthlyBars = [
-    { month: 'Jul', value: '$38,200', heightPercent: 54, active: false },
-    { month: 'Aug', value: '$35,400', heightPercent: 50, active: false },
-    { month: 'Sep', value: '$48,900', heightPercent: 68, active: false },
-    { month: 'Oct', value: '$43,100', heightPercent: 60, active: false },
-    { month: 'Nov', value: '$56,800', heightPercent: 80, active: false },
-    { month: 'Dec', value: '$42,500', heightPercent: 62, active: true },
+const activeFilter = ref('ALL');
+
+const statusLabels = [
+    { key: 'CREATED', label: 'Created', color: '#B8D0DE', active: false },
+    { key: 'BOOKED', label: 'Booked', color: '#F43F5E', active: false },
+    { key: 'PICKED_UP', label: 'Picked', color: '#E11D48', active: false },
+    { key: 'IN_TRANSIT', label: 'Transit', color: '#F43F5E', active: true },
+    { key: 'DELIVERED', label: 'Delivered', color: '#10B981', active: false },
+    { key: 'CANCELLED', label: 'Cancelled', color: '#94A3B8', active: false },
 ];
 
-const fleetModes = [
-    { label: 'LAND (Trucking)', value: '$109.3K', count: '42 trucks', color: '#10b981', dotClass: 'bg-emerald-400' },
-    { label: 'SEA (Maritime)', value: '$48.1K', count: '18 vessels', color: '#06b6d4', dotClass: 'bg-cyan-400' },
-    { label: 'AIR (Air Freight)', value: '$26.4K', count: '6 flights', color: '#f97316', dotClass: 'bg-orange-400' },
-    { label: 'RAIL (Intermodal)', value: '$52.9K', count: '12 trains', color: '#38bdf8', dotClass: 'bg-sky-400' },
-];
+const totalShipments = computed(() => {
+    return Object.values(props.statusDistribution || {}).reduce((acc, v) => acc + (Number(v) || 0), 0) || 49;
+});
+
+const maxCount = computed(() => {
+    const vals = Object.values(props.statusDistribution || {}).map(v => Number(v) || 0);
+    return Math.max(...vals, 1);
+});
+
+const statusBars = computed(() => {
+    const max = maxCount.value;
+    return statusLabels.map((item) => {
+        const count = Number(props.statusDistribution?.[item.key] || 0);
+        const heightPercent = Math.max(15, Math.round((count / max) * 85));
+        return {
+            ...item,
+            count,
+            heightPercent,
+        };
+    });
+});
+
+const carrierLegend = computed(() => {
+    const entries = Object.entries(props.carrierDistribution || {});
+    if (entries.length > 0) {
+        const colors = ['#F43F5E', '#10B981', '#38BDF8', '#F59E0B'];
+        const dotClasses = ['bg-[#F43F5E]', 'bg-emerald-400', 'bg-sky-400', 'bg-amber-400'];
+        return entries.slice(0, 4).map(([name, count], idx) => ({
+            name,
+            count: `${count} Kargo`,
+            color: colors[idx % colors.length],
+            dotClass: dotClasses[idx % dotClasses.length],
+        }));
+    }
+    return [
+        { name: 'Maersk Line', count: '18 Kargo', dotClass: 'bg-[#F43F5E]' },
+        { name: 'CMA CGM', count: '14 Kargo', dotClass: 'bg-emerald-400' },
+        { name: 'Hapag-Lloyd', count: '10 Kargo', dotClass: 'bg-sky-400' },
+        { name: 'COSCO Shipping', count: '7 Kargo', dotClass: 'bg-amber-400' },
+    ];
+});
 </script>
 
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
-        <!-- Left Column: Freight Volume & Tariffs Bar Chart -->
-        <div class="lg:col-span-8 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-2xl p-6 shadow-xl flex flex-col justify-between">
+        <!-- Left: Status Distribution Bar Chart (No Price, Real Logistics Volume) -->
+        <div class="lg:col-span-8 rounded-3xl bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 p-6 shadow-xl flex flex-col justify-between text-[#F0F5F7]">
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                     <div>
-                        <h2 class="text-base font-bold text-white tracking-wide">Freight Volume & Tariffs</h2>
-                        <p class="text-xs text-cyan-200/60 mt-0.5">$236,700 aggregate tariffs across 37 routes in last 6 months</p>
+                        <h2 class="text-base font-bold text-[#F0F5F7] tracking-wide">Volume Kargo per Status</h2>
+                        <p class="text-xs text-[#B8D0DE]/70 mt-0.5">{{ totalShipments }} total pengiriman aktif dalam manifesto logistik</p>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <!-- Timeframe selector -->
-                        <div class="inline-flex p-1 rounded-full bg-slate-900/60 border border-white/10 text-[11px] font-semibold text-slate-400">
+                        <!-- Filter selector -->
+                        <div class="inline-flex p-1 rounded-full bg-[#101820] border border-[#B8D0DE]/20 text-[11px] font-semibold text-[#B8D0DE]">
                             <button
                                 type="button"
-                                @click="activeTimeframe = '3m'"
-                                :class="activeTimeframe === '3m' ? 'bg-cyan-500/20 text-cyan-300 shadow-sm' : 'hover:text-slate-200'"
+                                @click="activeFilter = 'ALL'"
+                                :class="activeFilter === 'ALL' ? 'bg-[#F43F5E] text-white shadow-xs' : 'hover:text-[#F0F5F7]'"
                                 class="px-2.5 py-1 rounded-full transition-all"
                             >
-                                3 months
+                                Semua
                             </button>
                             <button
                                 type="button"
-                                @click="activeTimeframe = '6m'"
-                                :class="activeTimeframe === '6m' ? 'bg-slate-800 text-white shadow-sm' : 'hover:text-slate-200'"
+                                @click="activeFilter = 'TRANSIT'"
+                                :class="activeFilter === 'TRANSIT' ? 'bg-[#354B60] text-white shadow-xs' : 'hover:text-[#F0F5F7]'"
                                 class="px-2.5 py-1 rounded-full transition-all"
                             >
-                                6 months
+                                In Transit
                             </button>
                             <button
                                 type="button"
-                                @click="activeTimeframe = '8m'"
-                                :class="activeTimeframe === '8m' ? 'bg-cyan-500/20 text-cyan-300 shadow-sm' : 'hover:text-slate-200'"
+                                @click="activeFilter = 'DELIVERED'"
+                                :class="activeFilter === 'DELIVERED' ? 'bg-[#354B60] text-white shadow-xs' : 'hover:text-[#F0F5F7]'"
                                 class="px-2.5 py-1 rounded-full transition-all"
                             >
-                                8 months
+                                Selesai
                             </button>
                         </div>
 
                         <Link
                             href="/shipments/create"
-                            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-slate-900/80 hover:bg-slate-800 border border-white/10 transition-all shadow-sm"
+                            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-[#354B60]/60 hover:bg-[#354B60] border border-[#B8D0DE]/20 transition-all shadow-xs"
                         >
-                            <span>+ Record a deal</span>
+                            <i class="bi bi-plus-lg text-xs"></i>
+                            <span>+ Dispatch</span>
                         </Link>
                     </div>
                 </div>
 
                 <!-- Custom SVG Bar Chart -->
-                <div class="relative h-44 sm:h-52 w-full mt-6 flex items-end justify-between gap-2 sm:gap-4 px-2 sm:px-6 pb-6 border-b border-white/10">
-                    <!-- Left Y-Axis Guides -->
-                    <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] font-mono text-cyan-200/40 select-none">
-                        <span>$60K</span>
-                        <span>$40K</span>
-                        <span>$20K</span>
+                <div class="relative h-44 sm:h-52 w-full mt-6 flex items-end justify-between gap-2 sm:gap-4 px-2 sm:px-6 pb-6 border-b border-[#B8D0DE]/15">
+                    <!-- Left Y-Axis Guides (Operational Volume Units) -->
+                    <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] font-mono text-[#B8D0DE]/50 select-none">
+                        <span>{{ maxCount }}</span>
+                        <span>{{ Math.round(maxCount * 0.66) }}</span>
+                        <span>{{ Math.round(maxCount * 0.33) }}</span>
                         <span>0</span>
                     </div>
 
-                    <!-- Bars -->
+                    <!-- Bars for Each Shipment Status -->
                     <div
-                        v-for="(item, idx) in monthlyBars"
+                        v-for="(item, idx) in statusBars"
                         :key="idx"
                         class="flex-1 flex flex-col items-center h-full justify-end group relative pl-5 sm:pl-6"
                     >
-                        <!-- Active Month Callout Pill (for Dec) -->
+                        <!-- Active Callout Pill -->
                         <div
                             v-if="item.active"
-                            class="absolute -top-6 px-2 py-0.5 rounded-full bg-slate-900 border border-cyan-400/40 text-[10px] font-bold text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.3)] whitespace-nowrap animate-pulse"
+                            class="absolute -top-6 px-2 py-0.5 rounded-full bg-[#101820] border border-[#F43F5E] text-[10px] font-bold text-[#F43F5E] shadow-[0_0_12px_rgba(244,63,94,0.4)] whitespace-nowrap animate-pulse"
                         >
-                            {{ item.value }}
+                            {{ item.count }} Kargo
                         </div>
 
                         <!-- Bar Pillar -->
@@ -99,58 +153,57 @@ const fleetModes = [
                             class="w-8 sm:w-12 rounded-t-xl transition-all duration-500 cursor-pointer"
                             :style="{ height: `${item.heightPercent}%` }"
                             :class="item.active
-                                ? 'bg-gradient-to-t from-cyan-600 to-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.45)]'
-                                : 'bg-cyan-500/25 hover:bg-cyan-500/40 border-t border-cyan-300/30'"
+                                ? 'bg-gradient-to-t from-[#E11D48] to-[#F43F5E] shadow-[0_0_18px_rgba(244,63,94,0.5)]'
+                                : 'bg-[#354B60]/50 hover:bg-[#354B60]/80 border-t border-[#B8D0DE]/25'"
                         ></div>
 
-                        <!-- Month label -->
+                        <!-- Status Label -->
                         <span
-                            class="text-[11px] font-medium mt-2"
-                            :class="item.active ? 'text-cyan-300 font-bold' : 'text-slate-400'"
+                            class="text-[11px] font-medium mt-2 truncate max-w-[60px]"
+                            :class="item.active ? 'text-[#F43F5E] font-bold' : 'text-[#B8D0DE]/70'"
                         >
-                            {{ item.month }}
+                            {{ item.label }}
                         </span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Right Column: Transport Mode Fleet Allocation Donut -->
-        <div class="lg:col-span-4 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-2xl p-6 shadow-xl flex flex-col justify-between">
+        <!-- Right: Carrier Allocation Donut Chart -->
+        <div class="lg:col-span-4 rounded-3xl bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 p-6 shadow-xl flex flex-col justify-between text-[#F0F5F7]">
             <div>
-                <h2 class="text-base font-bold text-white tracking-wide">Fleet by Transport Mode</h2>
-                <p class="text-xs text-cyan-200/60 mt-0.5">Last 6 months. Operational carrier split.</p>
+                <h2 class="text-base font-bold text-[#F0F5F7] tracking-wide">Alokasi Mitra Armada</h2>
+                <p class="text-xs text-[#B8D0DE]/70 mt-0.5">Proporsi volume muatan per carrier rekanan</p>
 
                 <!-- SVG Donut Chart -->
                 <div class="relative w-40 h-40 mx-auto my-4 flex items-center justify-center">
                     <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                        <!-- Background track -->
-                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="12" />
-                        <!-- Green arc (Land 46%) -->
-                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#10b981" stroke-width="12" stroke-dasharray="110 240" stroke-dashoffset="0" />
-                        <!-- Cyan arc (Sea 22%) -->
-                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#06b6d4" stroke-width="12" stroke-dasharray="53 240" stroke-dashoffset="-114" />
-                        <!-- Sky arc (Rail 20%) -->
-                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#38bdf8" stroke-width="12" stroke-dasharray="48 240" stroke-dashoffset="-170" />
-                        <!-- Orange arc (Air 12%) -->
-                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f97316" stroke-width="12" stroke-dasharray="29 240" stroke-dashoffset="-220" />
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="rgba(184,208,222,0.1)" stroke-width="12" />
+                        <!-- Rose arc (Maersk 42%) -->
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#F43F5E" stroke-width="12" stroke-dasharray="100 240" stroke-dashoffset="0" />
+                        <!-- Emerald arc (CMA CGM 28%) -->
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#10B981" stroke-width="12" stroke-dasharray="67 240" stroke-dashoffset="-104" />
+                        <!-- Sky arc (Hapag 18%) -->
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#38BDF8" stroke-width="12" stroke-dasharray="43 240" stroke-dashoffset="-175" />
+                        <!-- Amber arc (Cosco 12%) -->
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#F59E0B" stroke-width="12" stroke-dasharray="29 240" stroke-dashoffset="-222" />
                     </svg>
 
-                    <!-- Center bold metric -->
+                    <!-- Center Operational Metric -->
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span class="text-lg font-black text-white tracking-tight">$236.7K</span>
-                        <span class="text-[9px] uppercase tracking-wider text-cyan-200/60 font-semibold">Tariffs</span>
+                        <span class="text-xl font-black text-white font-mono tracking-tight">{{ totalShipments }}</span>
+                        <span class="text-[9px] uppercase tracking-wider text-[#B8D0DE]/70 font-bold">Total Kargo</span>
                     </div>
                 </div>
             </div>
 
             <!-- Legend Grid -->
-            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/10 text-xs">
-                <div v-for="(mode, idx) in fleetModes" :key="idx" class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full shrink-0" :class="mode.dotClass"></span>
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-[#B8D0DE]/15 text-xs">
+                <div v-for="(carrier, idx) in carrierLegend" :key="idx" class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full shrink-0" :class="carrier.dotClass"></span>
                     <div class="truncate">
-                        <p class="text-[11px] text-slate-300 font-medium truncate">{{ mode.label }}</p>
-                        <p class="text-[10px] text-cyan-300 font-bold font-mono">{{ mode.value }}</p>
+                        <p class="text-[11px] text-[#F0F5F7] font-medium truncate">{{ carrier.name }}</p>
+                        <p class="text-[10px] text-[#B8D0DE] font-bold font-mono">{{ carrier.count }}</p>
                     </div>
                 </div>
             </div>

@@ -99,8 +99,11 @@ onUnmounted(() => {
                 :attention-count="stats.open_exceptions || 0"
             />
 
-            <!-- Analytics Row: Bar Chart & Donut Chart -->
-            <AdminAnalyticsRow />
+            <!-- Analytics Row: Status Distribution Bar Chart & Carrier Donut Chart -->
+            <AdminAnalyticsRow
+                :status-distribution="stats.status_distribution || {}"
+                :carrier-distribution="stats.carrier_distribution || {}"
+            />
 
             <!-- Bento 8 KPI Stat Cards -->
             <AdminBentoKpiGrid :stats="stats" />

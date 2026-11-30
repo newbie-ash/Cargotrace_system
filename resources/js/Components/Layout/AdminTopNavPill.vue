@@ -27,18 +27,18 @@ const logout = () => {
 </script>
 
 <template>
-    <header class="w-full rounded-2xl sm:rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/10 shadow-xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-slate-200">
+    <header class="w-full rounded-2xl sm:rounded-3xl bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-[#F0F5F7]">
         <!-- Left: Global Search Input -->
         <div class="relative flex-1 max-w-xl">
-            <i class="bi bi-search absolute left-3.5 top-2.5 text-slate-400 text-xs"></i>
+            <i class="bi bi-search absolute left-3.5 top-2.5 text-[#B8D0DE]/60 text-xs"></i>
             <input
                 v-model="searchInput"
                 @keyup.enter="handleSearch"
                 type="text"
                 placeholder="Search shipments, carriers, port hubs, exceptions..."
-                class="w-full h-9 pl-9 pr-14 rounded-2xl bg-slate-900/40 border border-white/10 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 focus:border-cyan-400 transition"
+                class="w-full h-9 pl-9 pr-14 rounded-2xl bg-[#354B60]/30 border border-[#B8D0DE]/20 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] transition"
             />
-            <div class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded-lg bg-white/10 text-[10px] font-mono text-slate-400 font-bold pointer-events-none">
+            <div class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded-lg bg-[#354B60]/40 text-[10px] font-mono text-[#B8D0DE]/70 font-bold pointer-events-none border border-[#B8D0DE]/15">
                 Ctrl K
             </div>
         </div>
@@ -52,15 +52,15 @@ const logout = () => {
             <NotificationBell />
 
             <!-- User Profile Avatar Pill -->
-            <div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 to-sky-400 text-slate-950 font-black text-xs flex items-center justify-center font-mono shadow-[0_0_12px_rgba(6,182,212,0.5)]">
+            <div class="flex items-center gap-2.5 pl-2 border-l border-[#B8D0DE]/15">
+                <div class="w-8 h-8 rounded-full bg-[#F43F5E] text-white font-black text-xs flex items-center justify-center font-mono shadow-[0_0_12px_rgba(244,63,94,0.45)]">
                     {{ initials }}
                 </div>
                 <div class="hidden md:block text-left leading-tight">
-                    <div class="text-xs font-extrabold text-white truncate max-w-[120px]">
+                    <div class="text-xs font-extrabold text-[#F0F5F7] truncate max-w-[120px]">
                         {{ user.name || 'Administrator' }}
                     </div>
-                    <div class="text-[10px] text-cyan-400 font-mono uppercase font-bold">
+                    <div class="text-[10px] text-[#F43F5E] font-mono uppercase font-bold">
                         {{ user.role || 'Admin' }}
                     </div>
                 </div>
@@ -68,7 +68,7 @@ const logout = () => {
                     type="button"
                     @click="logout"
                     title="Sign Out"
-                    class="ml-1 w-7 h-7 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 flex items-center justify-center transition cursor-pointer"
+                    class="ml-1 w-7 h-7 rounded-xl bg-white/5 hover:bg-[#F43F5E]/20 hover:text-[#F43F5E] text-[#B8D0DE] flex items-center justify-center transition cursor-pointer"
                 >
                     <i class="bi bi-box-arrow-right text-xs"></i>
                 </button>

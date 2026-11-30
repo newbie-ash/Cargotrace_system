@@ -27,11 +27,11 @@ const logout = () => {
 </script>
 
 <template>
-    <header class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-white/[0.05] backdrop-blur-2xl border border-white/10 shadow-2xl flex items-center justify-between gap-3 text-slate-200 transition">
+    <header class="w-full rounded-full px-5 sm:px-6 py-2.5 bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl flex items-center justify-between gap-3 text-[#F0F5F7] transition">
         <!-- Left: Brand Logo -->
         <div class="flex items-center gap-3 shrink-0">
             <Link href="/dashboard" class="flex items-center gap-2 hover:opacity-90 transition">
-                <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-lg tracking-tight text-white" />
+                <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-lg tracking-tight text-[#F0F5F7]" />
             </Link>
         </div>
 
@@ -39,68 +39,71 @@ const logout = () => {
         <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold">
             <Link
                 href="/dashboard"
-                class="flex items-center gap-1.5 px-4 py-1.5 rounded-full transition duration-150"
-                :class="isCurrent('/dashboard')
-                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_18px_rgba(6,182,212,0.6)]'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'"
+                :class="[
+                    'flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200',
+                    isCurrent('/dashboard')
+                        ? 'bg-[#F43F5E] text-white shadow-[0_0_15px_rgba(244,63,94,0.45)]'
+                        : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
+                ]"
             >
-                <i class="bi bi-grid-fill text-xs"></i>
+                <i class="bi bi-grid-1x2-fill text-xs"></i>
                 <span>Dashboard</span>
             </Link>
+
             <Link
                 href="/shipments"
-                class="flex items-center gap-1.5 px-4 py-1.5 rounded-full transition duration-150"
-                :class="isCurrent('/shipments')
-                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_18px_rgba(6,182,212,0.6)]'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'"
+                :class="[
+                    'flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200',
+                    isCurrent('/shipments')
+                        ? 'bg-[#F43F5E] text-white shadow-[0_0_15px_rgba(244,63,94,0.45)]'
+                        : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
+                ]"
             >
                 <i class="bi bi-box-seam-fill text-xs"></i>
                 <span>Kargo Saya</span>
             </Link>
+
             <Link
                 href="/documents"
-                class="flex items-center gap-1.5 px-4 py-1.5 rounded-full transition duration-150"
-                :class="isCurrent('/documents')
-                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_18px_rgba(6,182,212,0.6)]'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'"
+                :class="[
+                    'flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200',
+                    isCurrent('/documents')
+                        ? 'bg-[#F43F5E] text-white shadow-[0_0_15px_rgba(244,63,94,0.45)]'
+                        : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
+                ]"
             >
                 <i class="bi bi-file-earmark-text-fill text-xs"></i>
                 <span>Dokumen &amp; e-B/L</span>
             </Link>
+
             <Link
                 href="/calculator"
-                class="flex items-center gap-1.5 px-4 py-1.5 rounded-full transition duration-150"
-                :class="isCurrent('/calculator')
-                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_18px_rgba(6,182,212,0.6)]'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'"
+                :class="[
+                    'flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200',
+                    isCurrent('/calculator')
+                        ? 'bg-[#F43F5E] text-white shadow-[0_0_15px_rgba(244,63,94,0.45)]'
+                        : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
+                ]"
             >
                 <i class="bi bi-calculator-fill text-xs"></i>
                 <span>Kalkulator Tarif</span>
             </Link>
         </nav>
 
-        <!-- Right: Actions, Language Toggle & Avatar -->
-        <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Right: Actions & Profile -->
+        <div class="flex items-center gap-3 shrink-0">
             <LanguageToggle />
             <NotificationBell />
 
-            <div class="flex items-center gap-2 pl-2 border-l border-white/10">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 to-sky-400 text-slate-950 font-black text-xs flex items-center justify-center font-mono shadow-[0_0_12px_rgba(6,182,212,0.5)]">
+            <div class="flex items-center gap-2.5 pl-2 border-l border-[#B8D0DE]/15">
+                <div class="w-8 h-8 rounded-full bg-[#F43F5E] text-white font-bold text-xs flex items-center justify-center font-mono shadow-[0_0_10px_rgba(244,63,94,0.4)]">
                     {{ initials }}
-                </div>
-                <div class="hidden sm:block text-left leading-tight">
-                    <div class="text-xs font-extrabold text-white truncate max-w-[110px]">
-                        {{ user.name || 'Customer' }}
-                    </div>
-                    <div class="text-[10px] text-cyan-400 font-mono uppercase font-bold">
-                        Client
-                    </div>
                 </div>
                 <button
                     type="button"
                     @click="logout"
-                    title="Keluar"
-                    class="ml-1 w-7 h-7 rounded-full bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 flex items-center justify-center transition cursor-pointer"
+                    title="Sign Out"
+                    class="w-7 h-7 rounded-xl bg-white/5 hover:bg-[#F43F5E]/20 hover:text-[#F43F5E] text-[#B8D0DE] flex items-center justify-center transition cursor-pointer"
                 >
                     <i class="bi bi-box-arrow-right text-xs"></i>
                 </button>

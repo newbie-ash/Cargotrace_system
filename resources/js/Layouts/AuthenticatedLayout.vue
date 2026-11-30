@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
+import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 import AdminSidebar from '@/Components/Layout/AdminSidebar.vue';
 import AdminTopNavPill from '@/Components/Layout/AdminTopNavPill.vue';
 import CustomerNavbar from '@/Components/Layout/CustomerNavbar.vue';
@@ -14,10 +15,9 @@ const isCustomer = computed(() => user.value.role === 'customer');
 </script>
 
 <template>
-    <div class="min-h-screen bg-gradient-to-br from-[#072836] via-[#051C26] to-[#030E14] text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
-        <!-- Ambient Glowing Background Accents -->
-        <div class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="fixed bottom-0 right-1/4 w-[30rem] h-[30rem] bg-sky-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col font-sans selection:bg-[#F43F5E] selection:text-white relative overflow-x-hidden">
+        <!-- Original Telemetry Shipping Corridors & Wave Canvas -->
+        <TelemetryWaveBg variant="dashboard" :fixed="true" class="opacity-35 pointer-events-none" />
 
         <!-- Dynamic Island Flash Notification -->
         <DynamicIslandToast />
@@ -30,9 +30,9 @@ const isCustomer = computed(() => user.value.role === 'customer');
             </main>
         </div>
 
-        <!-- Admin & Operator Layout Wrapper (Matching Reference Grid) -->
+        <!-- Admin & Operator Layout Wrapper (Preserving Floating Sidebar & Top Nav Layout) -->
         <div v-else class="flex flex-1 min-h-screen p-4 sm:p-6 gap-5 max-w-[1720px] mx-auto w-full relative z-10">
-            <!-- Left: Floating Frosted Glass Sidebar -->
+            <!-- Left: Floating Sidebar -->
             <AdminSidebar />
 
             <!-- Right: Top Search Pill & Main Content Canvas -->

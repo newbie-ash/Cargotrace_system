@@ -15,17 +15,18 @@ const props = defineProps({
 
 const greeting = computed(() => {
     const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 17) return 'Good afternoon';
-    if (hour < 21) return 'Good evening';
-    return 'Good night';
+    if (hour < 12) return 'Selamat pagi';
+    if (hour < 15) return 'Selamat siang';
+    if (hour < 18) return 'Selamat sore';
+    return 'Selamat malam';
 });
 
 const currentDate = computed(() => {
-    return new Intl.DateTimeFormat('en-US', {
+    return new Intl.DateTimeFormat('id-ID', {
         weekday: 'long',
-        month: 'long',
         day: 'numeric',
+        month: 'long',
+        year: 'numeric',
     }).format(new Date());
 });
 </script>
@@ -33,14 +34,14 @@ const currentDate = computed(() => {
 <template>
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                {{ greeting }}, {{ user?.name || 'Commander' }}
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#F0F5F7] tracking-tight">
+                {{ greeting }}, {{ user?.name || 'Administrator' }}
             </h1>
-            <p class="text-sm text-cyan-200/70 mt-1 flex items-center gap-2">
+            <p class="text-sm text-[#B8D0DE]/70 mt-1 flex items-center gap-2">
                 <span>{{ currentDate }}</span>
                 <span>•</span>
-                <span class="text-cyan-400 font-medium">
-                    {{ attentionCount }} {{ attentionCount === 1 ? 'matter needs' : 'matters need' }} operational attention
+                <span :class="attentionCount > 0 ? 'text-[#F43F5E] font-bold' : 'text-[#B8D0DE] font-medium'">
+                    {{ attentionCount }} status operasional memerlukan perhatian
                 </span>
             </p>
         </div>
@@ -48,22 +49,18 @@ const currentDate = computed(() => {
         <div class="flex items-center gap-3">
             <Link
                 href="/audit-logs"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 border border-white/10 backdrop-blur-md transition-all shadow-sm hover:shadow"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-[#F0F5F7] bg-[#101820]/80 hover:bg-[#354B60]/40 border border-[#B8D0DE]/20 backdrop-blur-md transition-all shadow-sm hover:shadow"
             >
-                <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <i class="bi bi-clock-history text-[#B8D0DE]"></i>
                 <span>Activity log</span>
             </Link>
 
             <Link
                 href="/shipments/create"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-300 hover:from-cyan-300 hover:to-sky-200 transition-all shadow-[0_0_20px_rgba(34,211,238,0.4)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)]"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#F43F5E] hover:bg-[#E11D48] transition-all shadow-[0_0_18px_rgba(244,63,94,0.45)] hover:shadow-[0_0_24px_rgba(244,63,94,0.65)]"
             >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
-                </svg>
-                <span>+ New Shipment</span>
+                <i class="bi bi-plus-lg font-bold"></i>
+                <span>+ Buat Pengiriman</span>
             </Link>
         </div>
     </div>
