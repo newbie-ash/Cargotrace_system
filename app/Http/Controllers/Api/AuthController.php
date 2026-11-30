@@ -44,6 +44,7 @@ class AuthController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'User registered successfully',
+            'token' => $token,
             'data' => [
                 'token' => $token,
                 'token_type' => 'Bearer',
@@ -99,6 +100,7 @@ class AuthController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Token issued successfully',
+            'token' => $token,
             'data' => [
                 'token' => $token,
                 'token_type' => 'Bearer',

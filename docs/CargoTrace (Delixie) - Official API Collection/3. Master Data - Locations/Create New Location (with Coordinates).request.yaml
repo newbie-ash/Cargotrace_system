@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{base_url}}/api/locations"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "code": "CNSHG",
+        "name": "Port of Shanghai",
+        "type": "PORT",
+        "city": "Shanghai",
+        "country": "China",
+        "latitude": 31.2304,
+        "longitude": 121.4737,
+        "is_active": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.data && jsonData.data.id) {
+          pm.collectionVariables.set('location_id', jsonData.data.id);
+      }
+    language: text/javascript
+order: 2000

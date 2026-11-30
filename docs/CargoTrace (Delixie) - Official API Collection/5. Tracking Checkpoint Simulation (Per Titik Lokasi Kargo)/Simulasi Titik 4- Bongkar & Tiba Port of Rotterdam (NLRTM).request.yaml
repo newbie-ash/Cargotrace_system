@@ -1,0 +1,20 @@
+$kind: http-request
+name: "Simulasi Titik 4: Bongkar & Tiba Port of Rotterdam (NLRTM)"
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "location_id": 4,
+        "status": "DELIVERED",
+        "occurred_at": "2026-12-20T16:00:00Z",
+        "latitude": 51.9244,
+        "longitude": 4.4777,
+        "description": "Kontainer berhasil dibongkar di Pelabuhan Rotterdam, Belanda. Dokumen serah terima selesai ditandatangani."
+    }
+order: 5000

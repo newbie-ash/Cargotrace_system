@@ -1,0 +1,16 @@
+$kind: http-request
+name: Update Shipment Status / Metadata
+url: "{{base_url}}/api/shipments/{{shipment_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "status": "IN_TRANSIT",
+        "notes": "Vessel departed on schedule from Tanjung Priok."
+    }
+order: 4000

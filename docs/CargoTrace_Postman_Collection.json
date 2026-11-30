@@ -36,9 +36,11 @@
 							"script": {
 								"exec": [
 									"var jsonData = pm.response.json();",
-									"if (jsonData.token) {",
-									"    pm.collectionVariables.set('token', jsonData.token);",
-									"    console.log('Bearer token saved to collection variable:', jsonData.token);",
+									"var token = jsonData.token || (jsonData.data && jsonData.data.token);",
+									"if (token) {",
+									"    pm.collectionVariables.set('token', token);",
+									"    pm.environment.set('token', token);",
+									"    console.log('Bearer token saved to collection & environment:', token);",
 									"}"
 								],
 								"type": "text/javascript"

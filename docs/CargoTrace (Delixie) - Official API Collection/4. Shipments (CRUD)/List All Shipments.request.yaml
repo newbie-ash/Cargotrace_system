@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments?page=1&per_page=15"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+queryParams:
+  page: "1"
+  per_page: "15"
+order: 1000

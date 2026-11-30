@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/api/carriers"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "name": "Evergreen Marine Corp",
+        "code": "EMC",
+        "transport_mode": "SEA",
+        "contact_email": "ops@evergreen-marine.com",
+        "contact_phone": "+886-2-2501-1473",
+        "is_active": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.data && jsonData.data.id) {
+          pm.collectionVariables.set('carrier_id', jsonData.data.id);
+      }
+    language: text/javascript
+order: 2000

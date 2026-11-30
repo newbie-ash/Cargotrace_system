@@ -1,0 +1,20 @@
+$kind: http-request
+name: "Simulasi Titik 3: Hub Maritim Timur Tengah Jebel Ali (AEDXB)"
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "location_id": 3,
+        "status": "IN_TRANSIT",
+        "occurred_at": "2026-12-11T20:45:00Z",
+        "latitude": 25.0113,
+        "longitude": 55.0617,
+        "description": "Pemeriksaan kontainer laut di Jebel Ali Port Dubai. Berlayar melintasi Terusan Suez."
+    }
+order: 4000

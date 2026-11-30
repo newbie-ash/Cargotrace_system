@@ -1,0 +1,20 @@
+$kind: http-request
+name: "Simulasi Titik 1: Keberangkatan Tanjung Priok (IDJKT)"
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "location_id": 1,
+        "status": "IN_TRANSIT",
+        "occurred_at": "2026-12-01T09:30:00Z",
+        "latitude": -6.1028,
+        "longitude": 106.8833,
+        "description": "Kargo telah dimuat ke kapal Maersk dan bertolak dari Pelabuhan Tanjung Priok menuju Singapore."
+    }
+order: 2000

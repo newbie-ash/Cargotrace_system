@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/exceptions/{{exception_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "resolution_notes": "Dokumen faktur komersial dan sertifikasi kepabeanan telah diverifikasi secara elektronik. Izin keberangkatan disetujui.",
+        "resolved_at": "2026-12-12T15:30:00Z"
+    }
+order: 3000

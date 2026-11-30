@@ -1,0 +1,20 @@
+$kind: http-request
+name: "Simulasi Titik 2: Transit Hub PSA Singapore (SGSIN)"
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "location_id": 2,
+        "status": "IN_TRANSIT",
+        "occurred_at": "2026-12-03T14:15:00Z",
+        "latitude": 1.2903,
+        "longitude": 103.8520,
+        "description": "Kapal bersandar di PSA Singapore Terminal. Transshipment transfer dan pengisian bunker selesai."
+    }
+order: 3000

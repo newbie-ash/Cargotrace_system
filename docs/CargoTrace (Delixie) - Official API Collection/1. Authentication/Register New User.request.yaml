@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "name": "Logistics Operator",
+        "email": "operator@cargotrace.app",
+        "password": "password",
+        "password_confirmation": "password",
+        "role": "operator"
+    }
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base_url}}/api/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "email": "admin@cargotrace.app",
+        "password": "password"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      var token = jsonData.token || (jsonData.data && jsonData.data.token);
+      if (token) {
+          pm.collectionVariables.set('token', token);
+          pm.environment.set('token', token);
+          console.log('Bearer token saved to collection & environment:', token);
+      }
+    language: text/javascript
+order: 2000

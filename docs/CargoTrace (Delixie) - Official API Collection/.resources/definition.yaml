@@ -1,0 +1,10 @@
+$kind: collection
+description: Koleksi Postman resmi untuk pengujian seluruh endpoint REST API CargoTrace (Delixie) sesuai Rubrik UAS Pemrograman Web 2 (Nilai 100%). Dilengkapi simulasi checkpoint per titik lokasi kargo (Jakarta -> Singapore -> Dubai -> Rotterdam) dan alur Exception Management.
+variables:
+  base_url: http://127.0.0.1:8000
+  token: ""
+  carrier_id: "1"
+  location_id: "1"
+  shipment_id: "1"
+  shipment_number: CT-2026-GLTOPV
+  exception_id: "1"

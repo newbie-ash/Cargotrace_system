@@ -1,0 +1,27 @@
+$kind: http-request
+name: Report New Exception (Customs Hold / Weather Delay)
+url: "{{base_url}}/api/shipments/{{shipment_id}}/exceptions"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "exception_type": "CUSTOMS_HOLD",
+        "severity": "HIGH",
+        "description": "Dokumen HS Code semikonduktor memerlukan verifikasi tambahan dari otoritas kepabeanan maritim.",
+        "reported_at": "2026-12-12T10:00:00Z"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.data && jsonData.data.id) {
+          pm.collectionVariables.set('exception_id', jsonData.data.id);
+          console.log('Created Exception ID:', jsonData.data.id);
+      }
+    language: text/javascript
+order: 2000

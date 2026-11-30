@@ -1,0 +1,54 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+        "carrier_id": 1,
+        "origin_location_id": 1,
+        "destination_location_id": 4,
+        "customer_name": "Global Trade Corp",
+        "customer_email": "shipping@globaltrade.com",
+        "customer_phone": "+62-811-9876-5432",
+        "cargo_type": "Electronics & Semiconductor",
+        "total_weight": 4500.50,
+        "total_volume": 28.50,
+        "expected_departure": "2026-12-01T08:00:00Z",
+        "expected_arrival": "2026-12-20T18:00:00Z",
+        "po_reference": "PO-2026-ASIA-EUR-099",
+        "notes": "Priority container requiring climate monitoring.",
+        "items": [
+            {
+                "description": "Server Motherboard Units",
+                "quantity": 200,
+                "weight": 2500.00,
+                "volume": 16.00,
+                "sku": "MB-SRV-901",
+                "declared_value": 150000.00
+            },
+            {
+                "description": "Solid State Drives Enterprise 8TB",
+                "quantity": 500,
+                "weight": 2000.50,
+                "volume": 12.50,
+                "sku": "SSD-ENT-8TB",
+                "declared_value": 125000.00
+            }
+        ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.data && jsonData.data.id) {
+          pm.collectionVariables.set('shipment_id', jsonData.data.id);
+          pm.collectionVariables.set('shipment_number', jsonData.data.shipment_number);
+          console.log('Created Shipment ID:', jsonData.data.id);
+      }
+    language: text/javascript
+order: 2000

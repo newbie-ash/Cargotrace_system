@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 1000
