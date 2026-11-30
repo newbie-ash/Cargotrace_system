@@ -80,13 +80,13 @@ class AuthController extends Controller
     /**
      * Show register form.
      */
-    public function showRegisterForm(): View|RedirectResponse
+    public function showRegisterForm(): Response|RedirectResponse
     {
         if (Auth::check()) {
             return redirect()->route('dashboard');
         }
 
-        return view('auth.register');
+        return Inertia::render('Auth/Register');
     }
 
     /**

@@ -16,8 +16,8 @@ const isCustomer = computed(() => user.value.role === 'customer');
 
 <template>
     <div class="min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col font-sans selection:bg-[#F43F5E] selection:text-white relative overflow-x-hidden">
-        <!-- Original Telemetry Shipping Corridors & Wave Canvas -->
-        <TelemetryWaveBg variant="dashboard" :fixed="true" class="opacity-35 pointer-events-none" />
+        <!-- Original Telemetry Shipping Corridors & Wave Canvas with Enhanced Translucency -->
+        <TelemetryWaveBg variant="landing" :fixed="true" class="opacity-50 pointer-events-none" />
 
         <!-- Dynamic Island Flash Notification -->
         <DynamicIslandToast />

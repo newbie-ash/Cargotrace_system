@@ -56,14 +56,14 @@ const submit = () => {
                 </div>
             </div>
 
-            <!-- Right Column: Liquid Glassmorphic Card -->
+            <!-- Right Column: Liquid Glassmorphic Card (Translucent & Glowing) -->
             <div class="lg:col-span-5 relative">
-                <!-- Ambient Background Liquid Glow -->
+                <!-- Ambient Liquid Backlight Orbs -->
                 <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-[#F43F5E]/20 blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
 
-                <!-- Card Body -->
-                <div class="relative rounded-[36px] bg-gradient-to-b from-white/[0.08] to-white/[0.02] bg-[#101820]/75 backdrop-blur-2xl border border-white/15 p-8 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(244,63,94,0.15)] overflow-hidden text-[#F0F5F7]">
+                <!-- Card Body with High-Translucency Liquid Glass -->
+                <div class="relative rounded-[36px] bg-gradient-to-b from-white/[0.08] to-white/[0.02] bg-[#101820]/45 backdrop-blur-2xl border border-white/15 p-8 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(244,63,94,0.15)] overflow-hidden text-[#F0F5F7]">
                     <!-- Specular Glass Refraction Highlight -->
                     <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
 
@@ -93,7 +93,7 @@ const submit = () => {
                                     required
                                     autofocus
                                     autocomplete="username"
-                                    class="w-full h-12 pl-11 pr-4 bg-[#354B60]/30 backdrop-blur-md border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
+                                    class="w-full h-12 pl-11 pr-4 bg-white/5 backdrop-blur-md border border-white/15 text-[#F0F5F7] rounded-2xl text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
                                     placeholder="Enter your email"
                                 />
                             </div>
@@ -116,7 +116,7 @@ const submit = () => {
                                     :type="showPassword ? 'text' : 'password'"
                                     required
                                     autocomplete="current-password"
-                                    class="w-full h-12 pl-11 pr-11 bg-[#354B60]/30 backdrop-blur-md border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
+                                    class="w-full h-12 pl-11 pr-11 bg-white/5 backdrop-blur-md border border-white/15 text-[#F0F5F7] rounded-2xl text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
                                     placeholder="Enter your password"
                                 />
                                 <button
@@ -154,7 +154,7 @@ const submit = () => {
                             </Link>
                         </div>
 
-                        <!-- Submit CTA with Glowing Liquid Rose -->
+                        <!-- Submit CTA -->
                         <div class="pt-2">
                             <button
                                 type="submit"
@@ -167,6 +167,16 @@ const submit = () => {
                                     <i class="bi bi-arrow-right text-xs" aria-hidden="true"></i>
                                 </span>
                             </button>
+                        </div>
+
+                        <!-- Customer Registration Link -->
+                        <div class="text-center pt-2">
+                            <p class="text-xs text-[#B8D0DE]">
+                                Belum memiliki akun customer?
+                                <Link href="/register" class="text-[#F43F5E] font-bold hover:underline ml-1">
+                                    Daftar sekarang
+                                </Link>
+                            </p>
                         </div>
                     </form>
                 </div>
