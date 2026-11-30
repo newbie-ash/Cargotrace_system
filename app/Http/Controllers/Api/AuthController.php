@@ -9,12 +9,58 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
     /**
-     * Issue Sanctum API token upon valid credentials.
+     * Register a new user and issue an API token.
+     */
+    public function register(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8'],
+            'role' => ['nullable', 'string', Rule::in(['customer', 'operator', 'admin'])],
+            'company_name' => ['nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'device_name' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => strtolower($validated['email']),
+            'password' => Hash::make($validated['password']),
+            'role' => $validated['role'] ?? 'customer',
+            'company_name' => $validated['company_name'] ?? null,
+            'phone' => $validated['phone'] ?? null,
+        ]);
+
+        $deviceName = $request->device_name ?: 'cargotrace-api-client';
+        $token = $user->createToken($deviceName)->plainTextToken;
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'User registered successfully',
+            'data' => [
+                'token' => $token,
+                'token_type' => 'Bearer',
+                'user' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                    'company_name' => $user->company_name,
+                    'phone' => $user->phone,
+                ],
+            ],
+        ], 201);
+    }
+
+    /**
+     * Issue Sanctum API token upon valid credentials (login).
      */
     public function token(Request $request): JsonResponse
     {
@@ -68,6 +114,14 @@ class AuthController extends Controller
     }
 
     /**
+     * Alias for POST /api/login
+     */
+    public function login(Request $request): JsonResponse
+    {
+        return $this->token($request);
+    }
+
+    /**
      * Revoke current Sanctum access token.
      */
     public function revoke(Request $request): JsonResponse
@@ -78,6 +132,14 @@ class AuthController extends Controller
             'status' => 'success',
             'message' => 'Current API token revoked successfully',
         ], 200);
+    }
+
+    /**
+     * Alias for POST /api/logout
+     */
+    public function logout(Request $request): JsonResponse
+    {
+        return $this->revoke($request);
     }
 
     /**
@@ -98,5 +160,13 @@ class AuthController extends Controller
                 'phone' => $user->phone,
             ],
         ], 200);
+    }
+
+    /**
+     * Alias for GET /api/user
+     */
+    public function user(Request $request): JsonResponse
+    {
+        return $this->me($request);
     }
 }

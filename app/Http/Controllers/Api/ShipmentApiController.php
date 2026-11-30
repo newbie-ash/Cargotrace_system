@@ -3,18 +3,31 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ShipmentExceptionResource;
 use App\Http\Resources\ShipmentResource;
 use App\Http\Resources\TrackingEventResource;
 use App\Models\Shipment;
+use App\Services\ExceptionService;
 use App\Services\ShipmentService;
 use App\Services\TrackingService;
 use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Validation\Rule;
 
 class ShipmentApiController extends Controller
 {
+    /**
+     * Resolve shipment by numeric ID or unique shipment_number.
+     */
+    protected function resolveShipment(string $id): Shipment
+    {
+        return is_numeric($id)
+            ? Shipment::findOrFail((int) $id)
+            : Shipment::where('shipment_number', $id)->firstOrFail();
+    }
+
     /**
      * List shipments with server-side pagination and filters.
      */
@@ -59,18 +72,27 @@ class ShipmentApiController extends Controller
     }
 
     /**
-     * Get detailed shipment information by shipment number.
+     * Get detailed shipment information by ID or shipment number.
      */
-    public function show(Request $request, string $shipmentNumber): ShipmentResource
+    public function show(Request $request, string $id): ShipmentResource
     {
-        $shipment = Shipment::with([
-            'carrier',
-            'originLocation',
-            'destinationLocation',
-            'customer',
-            'lineItems',
-            'trackingEvents.location',
-        ])->where('shipment_number', $shipmentNumber)->firstOrFail();
+        $shipment = is_numeric($id)
+            ? Shipment::with([
+                'carrier',
+                'originLocation',
+                'destinationLocation',
+                'customer',
+                'lineItems',
+                'trackingEvents.location',
+            ])->findOrFail((int) $id)
+            : Shipment::with([
+                'carrier',
+                'originLocation',
+                'destinationLocation',
+                'customer',
+                'lineItems',
+                'trackingEvents.location',
+            ])->where('shipment_number', $id)->firstOrFail();
 
         // RBAC: Customer can only view their own shipment
         if ($request->user()->isCustomer() && $shipment->customer_id !== $request->user()->id) {
@@ -144,15 +166,88 @@ class ShipmentApiController extends Controller
     }
 
     /**
-     * Append a tracking checkpoint to a shipment (Admin/Operator only).
+     * Update an existing shipment (Admin/Operator only).
      */
-    public function appendEvent(Request $request, string $shipmentNumber, TrackingService $trackingService): JsonResponse
+    public function update(Request $request, string $id): JsonResponse
+    {
+        if ($request->user()->isCustomer()) {
+            abort(403, 'Customer tidak memiliki otorisasi untuk mengubah shipment.');
+        }
+
+        $shipment = $this->resolveShipment($id);
+
+        $validated = $request->validate([
+            'carrier_id' => ['nullable', 'exists:carriers,id'],
+            'cargo_type' => ['nullable', 'string', 'max:255'],
+            'expected_departure' => ['nullable', 'date'],
+            'expected_arrival' => ['nullable', 'date'],
+            'reference_number' => ['nullable', 'string', 'max:100'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $shipment->update(array_filter($validated, fn ($val) => $val !== null));
+        $shipment->load(['carrier', 'originLocation', 'destinationLocation', 'customer']);
+
+        return (new ShipmentResource($shipment))
+            ->response()
+            ->setStatusCode(200);
+    }
+
+    /**
+     * Cancel/Delete a shipment (Admin/Operator only).
+     */
+    public function destroy(Request $request, string $id, ShipmentService $shipmentService): JsonResponse
+    {
+        if ($request->user()->isCustomer()) {
+            abort(403, 'Customer tidak memiliki otorisasi untuk menghapus shipment.');
+        }
+
+        $shipment = $this->resolveShipment($id);
+
+        if ($shipment->current_status === 'DELIVERED') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Shipment yang telah berstatus DELIVERED tidak dapat dihapus/dibatalkan.',
+            ], 422);
+        }
+
+        $shipment->update(['current_status' => 'CANCELLED']);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Shipment {$shipment->shipment_number} berhasil dibatalkan.",
+        ], 200);
+    }
+
+    /**
+     * List tracking checkpoints for a shipment.
+     */
+    public function tracking(Request $request, string $id): AnonymousResourceCollection
+    {
+        $shipment = $this->resolveShipment($id);
+
+        if ($request->user()->isCustomer() && $shipment->customer_id !== $request->user()->id) {
+            abort(403, 'Anda tidak memiliki hak akses untuk melihat tracking pengiriman ini.');
+        }
+
+        $events = $shipment->trackingEvents()
+            ->with(['location', 'creator'])
+            ->orderBy('occurred_at', 'asc')
+            ->get();
+
+        return TrackingEventResource::collection($events);
+    }
+
+    /**
+     * Append a tracking checkpoint to a shipment (POST /api/shipments/{id}/tracking).
+     */
+    public function appendTracking(Request $request, string $id, TrackingService $trackingService): JsonResponse
     {
         if ($request->user()->isCustomer()) {
             abort(403, 'Customer tidak memiliki otorisasi untuk mencatat event tracking.');
         }
 
-        $shipment = Shipment::where('shipment_number', $shipmentNumber)->firstOrFail();
+        $shipment = $this->resolveShipment($id);
 
         $validated = $request->validate([
             'status' => ['required', 'string', 'in:CREATED,BOOKED,PICKED_UP,IN_TRANSIT,OUT_FOR_DELIVERY,DELIVERED,EXCEPTION,CANCELLED'],
@@ -177,5 +272,55 @@ class ShipmentApiController extends Controller
                 'message' => $e->getMessage(),
             ], 422);
         }
+    }
+
+    /**
+     * List exceptions for a shipment.
+     */
+    public function exceptions(Request $request, string $id): AnonymousResourceCollection
+    {
+        $shipment = $this->resolveShipment($id);
+
+        if ($request->user()->isCustomer() && $shipment->customer_id !== $request->user()->id) {
+            abort(403, 'Anda tidak memiliki hak akses untuk melihat exception pengiriman ini.');
+        }
+
+        $exceptions = $shipment->exceptions()
+            ->latest('detected_at')
+            ->get();
+
+        return ShipmentExceptionResource::collection($exceptions);
+    }
+
+    /**
+     * Log a new exception for a shipment (POST /api/shipments/{id}/exceptions).
+     */
+    public function storeException(Request $request, string $id, ExceptionService $exceptionService): JsonResponse
+    {
+        if ($request->user()->isCustomer()) {
+            abort(403, 'Customer tidak memiliki otorisasi untuk mencatat exception.');
+        }
+
+        $shipment = $this->resolveShipment($id);
+
+        $validated = $request->validate([
+            'exception_type' => ['required', 'string', Rule::in(['CUSTOMS_HOLD', 'WEATHER_DELAY', 'PORT_CONGESTION', 'DAMAGED', 'MISROUTED', 'DOCUMENTATION_ISSUE'])],
+            'severity' => ['required', 'string', Rule::in(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'])],
+            'description' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $exception = $exceptionService->createException($shipment, $validated, $request->user()->id);
+
+        return (new ShipmentExceptionResource($exception))
+            ->response()
+            ->setStatusCode(201);
+    }
+
+    /**
+     * Backwards-compatible alias for /api/v1/shipments/{shipment_number}/events
+     */
+    public function appendEvent(Request $request, string $shipmentNumber, TrackingService $trackingService): JsonResponse
+    {
+        return $this->appendTracking($request, $shipmentNumber, $trackingService);
     }
 }

@@ -1,0 +1,558 @@
+{
+	"info": {
+		"_postman_id": "cargotrace-postman-v1-collection",
+		"name": "CargoTrace (Delixie) - Official API Collection",
+		"description": "Koleksi Postman resmi untuk pengujian seluruh endpoint REST API CargoTrace (Delixie) sesuai Rubrik UAS Pemrograman Web 2 (Nilai 100%). Dilengkapi simulasi checkpoint per titik lokasi kargo (Jakarta -> Singapore -> Dubai -> Rotterdam) dan alur Exception Management.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Register New User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Logistics Operator\",\n    \"email\": \"operator@cargotrace.app\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\",\n    \"role\": \"operator\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login (Generate Bearer Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.token) {",
+									"    pm.collectionVariables.set('token', jsonData.token);",
+									"    console.log('Bearer token saved to collection variable:', jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@cargotrace.app\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "login"]
+						}
+					}
+				},
+				{
+					"name": "Get Authenticated User Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Master Data - Carriers",
+			"item": [
+				{
+					"name": "List All Carriers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/carriers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "carriers"]
+						}
+					}
+				},
+				{
+					"name": "Create New Carrier",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set('carrier_id', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Evergreen Marine Corp\",\n    \"code\": \"EMC\",\n    \"transport_mode\": \"SEA\",\n    \"contact_email\": \"ops@evergreen-marine.com\",\n    \"contact_phone\": \"+886-2-2501-1473\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/carriers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "carriers"]
+						}
+					}
+				},
+				{
+					"name": "Get Carrier Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/carriers/{{carrier_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "carriers", "{{carrier_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Master Data - Locations",
+			"item": [
+				{
+					"name": "List All Locations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/locations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "locations"]
+						}
+					}
+				},
+				{
+					"name": "Create New Location (with Coordinates)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set('location_id', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"CNSHG\",\n    \"name\": \"Port of Shanghai\",\n    \"type\": \"PORT\",\n    \"city\": \"Shanghai\",\n    \"country\": \"China\",\n    \"latitude\": 31.2304,\n    \"longitude\": 121.4737,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/locations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "locations"]
+						}
+					}
+				},
+				{
+					"name": "Get Location Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/locations/{{location_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "locations", "{{location_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Shipments (CRUD)",
+			"item": [
+				{
+					"name": "List All Shipments",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shipments?page=1&per_page=15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "per_page", "value": "15" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create New Shipment Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set('shipment_id', jsonData.data.id);",
+									"    pm.collectionVariables.set('shipment_number', jsonData.data.shipment_number);",
+									"    console.log('Created Shipment ID:', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"carrier_id\": 1,\n    \"origin_location_id\": 1,\n    \"destination_location_id\": 4,\n    \"customer_name\": \"Global Trade Corp\",\n    \"customer_email\": \"shipping@globaltrade.com\",\n    \"customer_phone\": \"+62-811-9876-5432\",\n    \"cargo_type\": \"Electronics & Semiconductor\",\n    \"total_weight\": 4500.50,\n    \"total_volume\": 28.50,\n    \"expected_departure\": \"2026-12-01T08:00:00Z\",\n    \"expected_arrival\": \"2026-12-20T18:00:00Z\",\n    \"po_reference\": \"PO-2026-ASIA-EUR-099\",\n    \"notes\": \"Priority container requiring climate monitoring.\",\n    \"items\": [\n        {\n            \"description\": \"Server Motherboard Units\",\n            \"quantity\": 200,\n            \"weight\": 2500.00,\n            \"volume\": 16.00,\n            \"sku\": \"MB-SRV-901\",\n            \"declared_value\": 150000.00\n        },\n        {\n            \"description\": \"Solid State Drives Enterprise 8TB\",\n            \"quantity\": 500,\n            \"weight\": 2000.50,\n            \"volume\": 12.50,\n            \"sku\": \"SSD-ENT-8TB\",\n            \"declared_value\": 125000.00\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments"]
+						}
+					}
+				},
+				{
+					"name": "Get Shipment Details (by ID or Number)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Shipment Status / Metadata",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"IN_TRANSIT\",\n    \"notes\": \"Vessel departed on schedule from Tanjung Priok.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Shipment Order (Soft Cancel)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Tracking Checkpoint Simulation (Per Titik Lokasi Kargo)",
+			"item": [
+				{
+					"name": "Get Shipment Tracking History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/tracking",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "tracking"]
+						}
+					}
+				},
+				{
+					"name": "Simulasi Titik 1: Keberangkatan Tanjung Priok (IDJKT)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"location_id\": 1,\n    \"status\": \"IN_TRANSIT\",\n    \"occurred_at\": \"2026-12-01T09:30:00Z\",\n    \"latitude\": -6.1028,\n    \"longitude\": 106.8833,\n    \"description\": \"Kargo telah dimuat ke kapal Maersk dan bertolak dari Pelabuhan Tanjung Priok menuju Singapore.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/tracking",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "tracking"]
+						}
+					}
+				},
+				{
+					"name": "Simulasi Titik 2: Transit Hub PSA Singapore (SGSIN)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"location_id\": 2,\n    \"status\": \"IN_TRANSIT\",\n    \"occurred_at\": \"2026-12-03T14:15:00Z\",\n    \"latitude\": 1.2903,\n    \"longitude\": 103.8520,\n    \"description\": \"Kapal bersandar di PSA Singapore Terminal. Transshipment transfer dan pengisian bunker selesai.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/tracking",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "tracking"]
+						}
+					}
+				},
+				{
+					"name": "Simulasi Titik 3: Hub Maritim Timur Tengah Jebel Ali (AEDXB)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"location_id\": 3,\n    \"status\": \"IN_TRANSIT\",\n    \"occurred_at\": \"2026-12-11T20:45:00Z\",\n    \"latitude\": 25.0113,\n    \"longitude\": 55.0617,\n    \"description\": \"Pemeriksaan kontainer laut di Jebel Ali Port Dubai. Berlayar melintasi Terusan Suez.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/tracking",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "tracking"]
+						}
+					}
+				},
+				{
+					"name": "Simulasi Titik 4: Bongkar & Tiba Port of Rotterdam (NLRTM)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"location_id\": 4,\n    \"status\": \"DELIVERED\",\n    \"occurred_at\": \"2026-12-20T16:00:00Z\",\n    \"latitude\": 51.9244,\n    \"longitude\": 4.4777,\n    \"description\": \"Kontainer berhasil dibongkar di Pelabuhan Rotterdam, Belanda. Dokumen serah terima selesai ditandatangani.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/tracking",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "tracking"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Exceptions Management",
+			"item": [
+				{
+					"name": "List Shipment Exceptions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/exceptions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "exceptions"]
+						}
+					}
+				},
+				{
+					"name": "Report New Exception (Customs Hold / Weather Delay)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set('exception_id', jsonData.data.id);",
+									"    console.log('Created Exception ID:', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"exception_type\": \"CUSTOMS_HOLD\",\n    \"severity\": \"HIGH\",\n    \"description\": \"Dokumen HS Code semikonduktor memerlukan verifikasi tambahan dari otoritas kepabeanan maritim.\",\n    \"reported_at\": \"2026-12-12T10:00:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/exceptions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shipments", "{{shipment_id}}", "exceptions"]
+						}
+					}
+				},
+				{
+					"name": "Resolve Exception (Resolution Workflow)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"resolution_notes\": \"Dokumen faktur komersial dan sertifikasi kepabeanan telah diverifikasi secara elektronik. Izin keberangkatan disetujui.\",\n    \"resolved_at\": \"2026-12-12T15:30:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/exceptions/{{exception_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "exceptions", "{{exception_id}}"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "carrier_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "location_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "shipment_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "shipment_number",
+			"value": "CT-2026-GLTOPV",
+			"type": "string"
+		},
+		{
+			"key": "exception_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

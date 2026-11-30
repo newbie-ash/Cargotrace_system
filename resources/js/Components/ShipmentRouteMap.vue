@@ -1,8 +1,13 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { Link } from '@inertiajs/vue3';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import * as maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import {
+    calculateBearing,
+    buildFullRouteWaypoints,
+    buildDenseRoute,
+} from '@/Utils/routePathGenerator';
 
 const props = defineProps({
     shipment: {
@@ -11,7 +16,7 @@ const props = defineProps({
     },
     height: {
         type: String,
-        default: '420px',
+        default: '450px',
     },
     liveMode: {
         type: Boolean,
@@ -25,15 +30,238 @@ const props = defineProps({
 
 const mapContainer = ref(null);
 let map = null;
-let layerGroup = null;
+let markersList = [];
 
+const svgRoutePath = ref('');
+
+const updateSvgRoute = () => {
+    if (!map || rawRouteCoordinates.length < 2) {
+        svgRoutePath.value = '';
+        return;
+    }
+    svgRoutePath.value = rawRouteCoordinates.map((c, i) => {
+        const pt = map.project(c);
+        return `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+    }).join(' ');
+};
+
+const mapMode = ref('satellite'); // 'satellite' (default) or 'dark'
 const hasValidCoordinates = ref(true);
 const activeWaypoint = ref(null);
+
+// ==========================================
+// MapLibre Raster Styles (No API key needed)
+// ==========================================
+const SATELLITE_STYLE = {
+    version: 8,
+    sources: {
+        'esri-imagery': {
+            type: 'raster',
+            tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Tiles &copy; Esri &mdash; World Imagery',
+        },
+        'esri-labels': {
+            type: 'raster',
+            tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+        },
+    },
+    layers: [
+        {
+            id: 'esri-imagery-layer',
+            type: 'raster',
+            source: 'esri-imagery',
+            minzoom: 0,
+            maxzoom: 19,
+        },
+        {
+            id: 'esri-labels-layer',
+            type: 'raster',
+            source: 'esri-labels',
+            minzoom: 0,
+            maxzoom: 19,
+        },
+    ],
+};
+
+const DARK_STYLE = {
+    version: 8,
+    sources: {
+        'esri-dark': {
+            type: 'raster',
+            tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Tiles &copy; Esri &mdash; Dark Canvas',
+        },
+        'esri-dark-labels': {
+            type: 'raster',
+            tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+        },
+    },
+    layers: [
+        {
+            id: 'esri-dark-layer',
+            type: 'raster',
+            source: 'esri-dark',
+            minzoom: 0,
+            maxzoom: 16,
+        },
+        {
+            id: 'esri-dark-labels-layer',
+            type: 'raster',
+            source: 'esri-dark-labels',
+            minzoom: 0,
+            maxzoom: 16,
+        },
+    ],
+};
+
+// ==========================================
+// Cargo Simulation State
+// ==========================================
+const isSimulating = ref(false);
+const simProgress = ref(0); // 0 to 100%
+const simSpeedLabel = ref('');
+let simInterval = null;
+let vehicleMarker = null;
+let densePathCoordinates = []; // [{ lat, lng }]
+let rawRouteCoordinates = []; // [[lng, lat], ...]
+let simCurrentIndex = 0;
+
+const transportMode = computed(() => {
+    return props.shipment.carrier?.transport_mode || 'SEA';
+});
+
+// Vehicle icon configuration based on transport mode
+const getVehicleSvg = (mode, heading = 0) => {
+    const rot = Math.round(heading);
+    if (mode === 'AIR') {
+        return `
+            <div style="transform: rotate(${rot}deg);" class="transition-transform duration-75 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#F0F5F7] drop-shadow-[0_0_8px_#F43F5E]" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+            </div>
+        `;
+    }
+    if (mode === 'LAND') {
+        return `
+            <div style="transform: rotate(${rot}deg);" class="transition-transform duration-75 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#F0F5F7] drop-shadow-[0_0_8px_#F43F5E]" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-5 1.5V11H4V6h11v3.5zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zM18 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                </svg>
+            </div>
+        `;
+    }
+    // SEA Default: Cargo Container Vessel
+    return `
+        <div style="transform: rotate(${rot}deg);" class="transition-transform duration-75 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#F0F5F7] drop-shadow-[0_0_8px_#F43F5E]" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.64 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.62-.48L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.26.26c-.28.06-.5.24-.62.48s-.14.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z"/>
+            </svg>
+        </div>
+    `;
+};
+
+// Render GeoJSON Route Layers on MapLibre
+const renderRouteLayers = () => {
+    if (!map) return;
+
+    if (map.getSource('cargo-route-source')) {
+        if (map.getLayer('route-glow')) map.removeLayer('route-glow');
+        if (map.getLayer('route-main')) map.removeLayer('route-main');
+        if (map.getLayer('route-dash')) map.removeLayer('route-dash');
+        map.removeSource('cargo-route-source');
+    }
+
+    if (rawRouteCoordinates.length < 2) return;
+
+    map.addSource('cargo-route-source', {
+        type: 'geojson',
+        data: {
+            type: 'Feature',
+            properties: {},
+            geometry: {
+                type: 'LineString',
+                coordinates: rawRouteCoordinates, // [[lng, lat], ...]
+            },
+        },
+    });
+
+    map.addLayer({
+        id: 'route-glow',
+        type: 'line',
+        source: 'cargo-route-source',
+        layout: {
+            'line-join': 'round',
+            'line-cap': 'round',
+        },
+        paint: {
+            'line-color': '#101820',
+            'line-width': 8,
+            'line-opacity': 0.7,
+        },
+    });
+
+    map.addLayer({
+        id: 'route-main',
+        type: 'line',
+        source: 'cargo-route-source',
+        layout: {
+            'line-join': 'round',
+            'line-cap': 'round',
+        },
+        paint: {
+            'line-color': '#F43F5E',
+            'line-width': 3.5,
+            'line-opacity': 0.95,
+        },
+    });
+
+    map.addLayer({
+        id: 'route-dash',
+        type: 'line',
+        source: 'cargo-route-source',
+        layout: {
+            'line-join': 'round',
+            'line-cap': 'round',
+        },
+        paint: {
+            'line-color': '#F0F5F7',
+            'line-width': 1.5,
+            'line-dasharray': [2, 4],
+            'line-opacity': 0.9,
+        },
+    });
+};
+
+const setMapMode = (mode) => {
+    if (!map || mapMode.value === mode) return;
+    mapMode.value = mode;
+
+    map.setStyle(mode === 'satellite' ? SATELLITE_STYLE : DARK_STYLE);
+    map.once('style.load', () => {
+        renderRouteLayers();
+    });
+};
 
 const initMap = () => {
     if (!mapContainer.value) return;
 
     if (map) {
+        stopSimulation();
+        markersList.forEach((m) => m.remove());
+        markersList = [];
         map.remove();
         map = null;
     }
@@ -47,6 +275,7 @@ const initMap = () => {
     if (origin && origin.latitude && origin.longitude) {
         waypoints.push({
             type: 'ORIGIN',
+            code: origin.code,
             name: origin.name || 'Origin Port',
             city: origin.city,
             country: origin.country,
@@ -66,6 +295,7 @@ const initMap = () => {
         if (lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng)) {
             waypoints.push({
                 type: 'CHECKPOINT',
+                code: evt.location?.code,
                 sequence: idx + 1,
                 name: evt.location?.name || `Checkpoint #${idx + 1}`,
                 city: evt.location?.city,
@@ -83,6 +313,7 @@ const initMap = () => {
     if (destination && destination.latitude && destination.longitude) {
         waypoints.push({
             type: 'DESTINATION',
+            code: destination.code,
             name: destination.name || 'Destination Port',
             city: destination.city,
             country: destination.country,
@@ -102,6 +333,9 @@ const initMap = () => {
     }
 
     hasValidCoordinates.value = true;
+    const fullRouteWaypoints = buildFullRouteWaypoints(waypoints, transportMode.value);
+    densePathCoordinates = buildDenseRoute(fullRouteWaypoints);
+    rawRouteCoordinates = fullRouteWaypoints.map((w) => [w.lng, w.lat]);
 
     // Determine active position index
     const status = props.shipment.current_status;
@@ -109,46 +343,55 @@ const initMap = () => {
     if (status === 'DELIVERED') {
         activeIdx = waypoints.length - 1;
     } else if (events.length > 0) {
-        // Last recorded checkpoint
-        activeIdx = waypoints.filter(w => w.type !== 'DESTINATION').length - 1;
+        activeIdx = waypoints.filter((w) => w.type !== 'DESTINATION').length - 1;
     } else {
         activeIdx = 0;
     }
     activeWaypoint.value = waypoints[activeIdx] || waypoints[0];
 
-    map = L.map(mapContainer.value, {
-        zoomControl: false,
+    // Initial center point
+    const firstPoint = waypoints[0];
+
+    map = new maplibregl.Map({
+        container: mapContainer.value,
+        style: mapMode.value === 'satellite' ? SATELLITE_STYLE : DARK_STYLE,
+        center: [firstPoint.lng, firstPoint.lat],
+        zoom: 3,
+        pitch: 15, // Subtle 3D perspective
         attributionControl: true,
-        scrollWheelZoom: false,
     });
 
-    L.control.zoom({ position: 'topright' }).addTo(map);
+    window.__maplibre = map;
 
-    // Esri World Dark Gray Canvas (No API Key Required)
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        attribution: 'Tiles &copy; Esri',
-        maxZoom: 16,
-        maxNativeZoom: 10,
-    }).addTo(map);
+    // MapLibre Navigation Controls (Compass & Zoom)
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true, showZoom: true }), 'top-right');
 
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '',
-        maxZoom: 16,
-        maxNativeZoom: 10,
-        opacity: 0.75,
-    }).addTo(map);
+    map.on('move', updateSvgRoute);
+    map.on('zoom', updateSvgRoute);
+    map.on('resize', updateSvgRoute);
+    map.on('render', updateSvgRoute);
 
-    layerGroup = L.layerGroup().addTo(map);
+    map.on('load', () => {
+        renderRouteLayers();
+        updateSvgRoute();
 
-    const latLngs = [];
+        // Fit map bounds to encompass all route coordinates including maritime corridors
+        if (rawRouteCoordinates.length > 1) {
+            const bounds = new maplibregl.LngLatBounds();
+            rawRouteCoordinates.forEach(([lng, lat]) => bounds.extend([lng, lat]));
+            map.fitBounds(bounds, {
+                padding: { top: 60, bottom: 60, left: 60, right: 60 },
+                maxZoom: 11,
+                duration: 1000,
+            });
+        }
+    });
 
+    // Create markers for each waypoint
     waypoints.forEach((wp, idx) => {
-        const point = [wp.lat, wp.lng];
-        latLngs.push(point);
-
         const isCurrentActive = idx === activeIdx && status !== 'DELIVERED' && status !== 'CANCELLED';
 
-        // Weather Overlay Badge floating atop pin
+        // Weather Badge
         let weatherBadgeHtml = '';
         if (wp.weather) {
             const condition = (wp.weather.condition || '').toLowerCase();
@@ -157,7 +400,7 @@ const initMap = () => {
                        : (condition.includes('wind') || condition.includes('angin') ? '💨' : '☀️'));
             const temp = wp.weather.temperature !== undefined ? `${wp.weather.temperature}°C` : '';
             weatherBadgeHtml = `
-                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#101820] border border-[#B8D0DE]/20/40 text-[#F0F5F7] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-[#101820] border border-[#B8D0DE]/30 text-[#F0F5F7] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none">
                     <span>${icon}</span>
                     <span>${temp}</span>
                 </div>
@@ -165,46 +408,44 @@ const initMap = () => {
         }
 
         let iconHtml = '';
-        if (isCurrentActive) {
+        if (wp.type === 'ORIGIN') {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-10 h-10">
+                <div class="relative flex items-center justify-center w-8 h-8">
                     ${weatherBadgeHtml}
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75 animate-ping"></span>
-                    <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#101820] text-[#F0F5F7] border-2 border-[#F43F5E] shadow-[0_0_18px_#F43F5E]">
-                        <i class="bi bi-broadcast text-xs font-bold text-amber-300"></i>
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-300 font-extrabold shadow-[0_0_15px_#10B981]">
+                        <svg class="w-4 h-4 fill-emerald-300" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                     </div>
-                </div>
-            `;
-        } else if (wp.type === 'ORIGIN') {
-            iconHtml = `
-                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white font-bold shadow-[0_0_14px_#10b981] border-2 border-[#B8D0DE]/20">
-                    <i class="bi bi-geo-alt-fill text-xs"></i>
                 </div>
             `;
         } else if (wp.type === 'DESTINATION') {
             iconHtml = `
-                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-rose-600 text-white font-bold shadow-[0_0_14px_#f43f5e] border-2 border-[#B8D0DE]/20">
-                    <i class="bi bi-flag-fill text-xs"></i>
+                <div class="relative flex items-center justify-center w-8 h-8">
+                    ${weatherBadgeHtml}
+                    <div class="w-8 h-8 rounded-full bg-rose-500/25 border-2 border-rose-500 flex items-center justify-center text-rose-300 font-extrabold shadow-[0_0_15px_#F43F5E]">
+                        <svg class="w-4 h-4 fill-rose-300" viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+                    </div>
+                </div>
+            `;
+        } else if (isCurrentActive) {
+            iconHtml = `
+                <div class="relative flex items-center justify-center w-9 h-9">
+                    ${weatherBadgeHtml}
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75 animate-ping"></span>
+                    <div class="relative w-8 h-8 rounded-full bg-[#101820] border-2 border-[#F43F5E] flex items-center justify-center text-[#F43F5E] font-extrabold shadow-[0_0_18px_#F43F5E]">
+                        <span class="text-[10px] font-mono">${wp.sequence || '•'}</span>
+                    </div>
                 </div>
             `;
         } else {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-7 h-7">
                     ${weatherBadgeHtml}
-                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#101820] text-[#F0F5F7] font-black font-mono shadow-[0_0_12px_#101820] border-2 border-[#B8D0DE]/20">
+                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#101820] text-[#F0F5F7] font-black font-mono shadow-[0_0_12px_#101820] border-2 border-[#B8D0DE]/30">
                         <span class="text-[10px]">${wp.sequence || '•'}</span>
                     </div>
                 </div>
             `;
         }
-
-        const customIcon = L.divIcon({
-            html: iconHtml,
-            className: 'custom-leaflet-pin',
-            iconSize: [36, 36],
-            iconAnchor: [18, 18],
-            popupAnchor: [0, -20],
-        });
 
         let weatherHtml = '';
         if (wp.weather) {
@@ -240,83 +481,170 @@ const initMap = () => {
             </div>
         `;
 
-        const marker = L.marker(point, { icon: customIcon }).bindPopup(popupContent);
-        layerGroup.addLayer(marker);
+        const markerEl = document.createElement('div');
+        markerEl.className = 'custom-maplibre-pin cursor-pointer';
+        markerEl.innerHTML = iconHtml;
+
+        const popup = new maplibregl.Popup({
+            offset: 20,
+            closeButton: false,
+            className: 'maplibre-dark-popup',
+        }).setHTML(popupContent);
+
+        const marker = new maplibregl.Marker({ element: markerEl, anchor: 'center' })
+            .setLngLat([wp.lng, wp.lat])
+            .setPopup(popup)
+            .addTo(map);
+
+        markersList.push(marker);
     });
+};
 
-    if (latLngs.length > 1) {
-        // Split Completed vs Projected Path
-        const completedSlice = latLngs.slice(0, activeIdx + 1);
-        const projectedSlice = latLngs.slice(activeIdx);
+// ==========================================
+// Simulation Controls
+// ==========================================
+const startSimulation = () => {
+    if (!map || densePathCoordinates.length < 2) return;
 
-        // Completed segment (Solid Glowing Aqua)
-        if (completedSlice.length > 1) {
-            L.polyline(completedSlice, {
-                color: '#354B60',
-                weight: 6,
-                opacity: 0.45,
-                smoothFactor: 1,
-            }).addTo(layerGroup);
+    if (isSimulating.value) {
+        pauseSimulation();
+        return;
+    }
 
-            L.polyline(completedSlice, {
-                color: '#F43F5E',
-                weight: 3.5,
-                opacity: 0.95,
-                smoothFactor: 1,
-            }).addTo(layerGroup);
+    if (simCurrentIndex >= densePathCoordinates.length - 1) {
+        simCurrentIndex = 0;
+        simProgress.value = 0;
+    }
+
+    isSimulating.value = true;
+
+    if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+    }
+
+    const startPoint = densePathCoordinates[simCurrentIndex] || densePathCoordinates[0];
+
+    if (!vehicleMarker) {
+        const vehicleEl = document.createElement('div');
+        vehicleEl.className = 'custom-vehicle-marker pointer-events-none';
+        vehicleEl.innerHTML = `
+            <div class="relative flex items-center justify-center w-12 h-12">
+                <span class="absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75 animate-ping"></span>
+                <div class="relative w-10 h-10 rounded-2xl bg-[#101820]/90 border-2 border-[#F43F5E] shadow-[0_0_20px_#F43F5E] flex items-center justify-center vehicle-icon-box">
+                    ${getVehicleSvg(transportMode.value, 0)}
+                </div>
+            </div>
+        `;
+
+        vehicleMarker = new maplibregl.Marker({ element: vehicleEl, anchor: 'center' })
+            .setLngLat([startPoint.lng, startPoint.lat])
+            .addTo(map);
+    } else {
+        vehicleMarker.setLngLat([startPoint.lng, startPoint.lat]);
+    }
+
+    simSpeedLabel.value = transportMode.value === 'AIR' ? '850 km/h (In-Flight)' : (transportMode.value === 'LAND' ? '75 km/h (Express Highway)' : '21.4 Knots (Cruising)');
+
+    simInterval = setInterval(() => {
+        if (simCurrentIndex >= densePathCoordinates.length - 1) {
+            simCurrentIndex = densePathCoordinates.length - 1;
+            simProgress.value = 100;
+            pauseSimulation();
+            return;
         }
 
-        // Projected segment to destination (Dashed Light Teal)
-        if (projectedSlice.length > 1 && status !== 'DELIVERED') {
-            L.polyline(projectedSlice, {
-                color: '#B8D0DE',
-                weight: 2.5,
-                opacity: 0.85,
-                dashArray: '6, 10',
-                smoothFactor: 1,
-            }).addTo(layerGroup);
-        } else if (completedSlice.length <= 1 && projectedSlice.length <= 1) {
-            // Fallback direct line
-            L.polyline(latLngs, {
-                color: '#F43F5E',
-                weight: 3,
-                opacity: 0.9,
-                dashArray: '6, 12',
-            }).addTo(layerGroup);
+        simCurrentIndex += 1;
+        simProgress.value = Math.round((simCurrentIndex / (densePathCoordinates.length - 1)) * 100);
+
+        const current = densePathCoordinates[simCurrentIndex];
+        const next = densePathCoordinates[Math.min(simCurrentIndex + 1, densePathCoordinates.length - 1)];
+        const heading = calculateBearing(current.lat, current.lng, next.lat, next.lng);
+
+        vehicleMarker.setLngLat([current.lng, current.lat]);
+
+        const iconBox = vehicleMarker.getElement().querySelector('.vehicle-icon-box');
+        if (iconBox) {
+            iconBox.innerHTML = getVehicleSvg(transportMode.value, heading);
         }
 
-        map.fitBounds(L.polyline(latLngs).getBounds(), {
-            padding: [45, 45],
-            maxZoom: 12,
+        // Camera follow
+        if (simCurrentIndex % 25 === 0) {
+            map.panTo([current.lng, current.lat], { duration: 600 });
+        }
+    }, 60); // 60ms fluid motion
+};
+
+const pauseSimulation = () => {
+    isSimulating.value = false;
+    if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+    }
+};
+
+const resetSimulation = () => {
+    pauseSimulation();
+    simCurrentIndex = 0;
+    simProgress.value = 0;
+    if (vehicleMarker && densePathCoordinates.length > 0) {
+        const startPoint = densePathCoordinates[0];
+        vehicleMarker.setLngLat([startPoint.lng, startPoint.lat]);
+        const iconBox = vehicleMarker.getElement().querySelector('.vehicle-icon-box');
+        if (iconBox) {
+            iconBox.innerHTML = getVehicleSvg(transportMode.value, 0);
+        }
+    }
+};
+
+const stopSimulation = () => {
+    pauseSimulation();
+    if (vehicleMarker) {
+        vehicleMarker.remove();
+        vehicleMarker = null;
+    }
+    simCurrentIndex = 0;
+    simProgress.value = 0;
+};
+
+const centerMap = () => {
+    if (!map) return;
+    const bounds = new maplibregl.LngLatBounds();
+
+    if (rawRouteCoordinates && rawRouteCoordinates.length > 0) {
+        rawRouteCoordinates.forEach(([lng, lat]) => bounds.extend([lng, lat]));
+    } else {
+        const origin = props.shipment.origin_location;
+        const destination = props.shipment.destination_location;
+        if (origin && origin.latitude && origin.longitude) {
+            bounds.extend([parseFloat(origin.longitude), parseFloat(origin.latitude)]);
+        }
+        if (destination && destination.latitude && destination.longitude) {
+            bounds.extend([parseFloat(destination.longitude), parseFloat(destination.latitude)]);
+        }
+        (props.shipment.tracking_events || []).forEach((e) => {
+            const lat = e.latitude || e.location?.latitude;
+            const lng = e.longitude || e.location?.longitude;
+            if (lat && lng) bounds.extend([parseFloat(lng), parseFloat(lat)]);
         });
-    } else if (latLngs.length === 1) {
-        map.setView(latLngs[0], 6);
     }
-};
 
-const resetBounds = () => {
-    if (map && layerGroup) {
-        const layers = layerGroup.getLayers();
-        const markers = layers.filter(l => l.getLatLng);
-        if (markers.length > 0) {
-            const group = L.featureGroup(markers);
-            map.fitBounds(group.getBounds(), { padding: [45, 45], maxZoom: 12 });
-        }
-    }
-};
-
-const focusCoordinate = (lat, lng, zoom = 8) => {
-    if (map && lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng)) {
-        map.flyTo([parseFloat(lat), parseFloat(lng)], zoom, {
-            duration: 1.2,
+    if (!bounds.isEmpty()) {
+        map.fitBounds(bounds, {
+            padding: { top: 60, bottom: 60, left: 60, right: 60 },
+            duration: 1000,
+            maxZoom: 11,
         });
     }
 };
 
-defineExpose({
-    resetBounds,
-    focusCoordinate,
-});
+watch(
+    () => props.shipment,
+    () => {
+        nextTick(() => initMap());
+    },
+    { deep: true }
+);
 
 onMounted(() => {
     nextTick(() => {
@@ -324,81 +652,150 @@ onMounted(() => {
     });
 });
 
-watch(() => props.shipment, () => {
-    nextTick(() => {
-        initMap();
-    });
-}, { deep: true });
-
 onUnmounted(() => {
+    stopSimulation();
+    markersList.forEach((m) => m.remove());
+    markersList = [];
     if (map) {
         map.remove();
         map = null;
     }
 });
+
+defineExpose({
+    centerMap,
+    startSimulation,
+    pauseSimulation,
+    resetSimulation,
+    setMapMode,
+    getMapInstance: () => map,
+    getRouteCoordinates: () => rawRouteCoordinates,
+});
 </script>
 
 <template>
-    <div class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] rounded-2xl overflow-hidden shadow-xs mb-6 relative">
-        <!-- Map Header Toolbar -->
-        <div class="p-3.5 sm:p-4 border-b border-[#B8D0DE]/15 flex flex-wrap items-center justify-between gap-3 bg-[#354B60]">
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 flex items-center justify-center text-[#B8D0DE] shrink-0">
-                    <i :class="['bi text-xs', liveMode ? 'bi-broadcast-pin text-emerald-600' : 'bi-map-fill']"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h3 class="text-xs font-bold text-[#F0F5F7] uppercase tracking-wider truncate">
-                            {{ liveMode ? 'Pemantauan Trek Realtime' : 'Visualisasi Rute & Geospasial' }}
-                        </h3>
-                        <span v-if="liveMode" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-700 shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>LIVE</span>
-                        </span>
-                    </div>
-                    <p class="text-[11px] font-normal text-[#B8D0DE] truncate">
-                        {{ shipment?.shipment_number ? `${shipment.shipment_number} &bull; ${shipment.cargo_type || 'General Cargo'}` : 'Pelacakan posisi kargo intercontinental' }}
-                    </p>
-                </div>
+    <div class="relative w-full rounded-2xl overflow-hidden border border-[#B8D0DE]/20 shadow-xl bg-[#101820]">
+        <!-- Map Control Header Bar -->
+        <div class="px-4 py-2.5 bg-[#101820] border-b border-[#B8D0DE]/18 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse"></span>
+                <span class="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                    {{ liveMode ? 'Pemantauan Rute Maritim / Udara (MapLibre WebGL)' : 'Rute Pengiriman Kargo' }}
+                </span>
+                <span class="text-[11px] font-mono text-[#B8D0DE]/80 hidden sm:inline">
+                    &bull; {{ shipment.shipment_number }}
+                </span>
             </div>
 
-            <!-- Legend & Reset Button -->
-            <div class="flex items-center gap-2 flex-wrap">
-                <div class="hidden md:flex items-center gap-3 text-[11px] text-[#F0F5F7] px-3.5 py-1.5 bg-[#101820] rounded-xl border border-[#B8D0DE]/20 font-mono">
-                    <span class="inline-flex items-center gap-1.5 font-semibold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Asal
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 font-semibold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E] inline-block"></span> Checkpoint
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 font-semibold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Tujuan
-                    </span>
+            <div class="flex items-center gap-2">
+                <!-- Map Layer Switcher: Satelit vs Gelap -->
+                <div class="inline-flex rounded-xl p-0.5 bg-[#354B60] border border-[#B8D0DE]/20 text-[11px] font-mono font-bold">
+                    <button
+                        type="button"
+                        @click="setMapMode('satellite')"
+                        :class="[
+                            'px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5',
+                            mapMode === 'satellite' ? 'bg-[#F43F5E] text-white shadow-xs' : 'text-[#B8D0DE] hover:text-white'
+                        ]"
+                        title="Mode Peta Citra Satelit Dunia (Esri World Imagery)"
+                    >
+                        <i class="bi bi-globe-americas"></i>
+                        <span>Satelit</span>
+                    </button>
+                    <button
+                        type="button"
+                        @click="setMapMode('dark')"
+                        :class="[
+                            'px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5',
+                            mapMode === 'dark' ? 'bg-[#F43F5E] text-white shadow-xs' : 'text-[#B8D0DE] hover:text-white'
+                        ]"
+                        title="Mode Peta Gelap Minimalis"
+                    >
+                        <i class="bi bi-moon-stars-fill"></i>
+                        <span>Gelap</span>
+                    </button>
                 </div>
 
+                <!-- Simulation Trigger Button -->
                 <button
-                    @click="resetBounds"
                     type="button"
-                    title="Pusatkan Rute"
-                    class="px-3.5 py-1.5 text-xs font-semibold bg-[#F43F5E] hover:bg-[#E11D48] rounded-full text-[#F0F5F7] inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+                    @click="isSimulating ? pauseSimulation() : startSimulation()"
+                    :class="[
+                        'px-3 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm',
+                        isSimulating ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    ]"
+                    :title="isSimulating ? 'Jeda Simulasi Pergerakan' : 'Mulai Simulasi Kargo Bergerak'"
+                >
+                    <i :class="isSimulating ? 'bi bi-pause-fill' : 'bi bi-play-fill'" class="text-sm"></i>
+                    <span>{{ isSimulating ? 'Jeda' : (simProgress > 0 && simProgress < 100 ? 'Lanjutkan' : 'Putar Simulasi Kargo') }}</span>
+                </button>
+
+                <!-- Reset Simulation Button (Only visible if progress > 0) -->
+                <button
+                    v-if="simProgress > 0"
+                    type="button"
+                    @click="resetSimulation"
+                    class="px-2 py-1.5 text-xs font-semibold bg-[#354B60] hover:bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-[#F0F5F7] inline-flex items-center gap-1 transition cursor-pointer"
+                    title="Ulangi Simulasi dari Awal"
+                >
+                    <i class="bi bi-arrow-counterclockwise text-xs"></i>
+                </button>
+
+                <!-- Recenter Button -->
+                <button
+                    type="button"
+                    @click="centerMap"
+                    class="px-3 py-1.5 text-xs font-semibold bg-[#101820] hover:bg-[#354B60] border border-[#B8D0DE]/20 rounded-xl text-[#F0F5F7] inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
                 >
                     <i class="bi bi-arrows-fullscreen text-xs"></i>
-                    <span>Pusatkan</span>
+                    <span class="hidden sm:inline">Pusatkan</span>
                 </button>
             </div>
         </div>
 
+        <!-- Simulation Progress & Live Telemetry Bar -->
+        <div v-if="isSimulating || simProgress > 0" class="px-4 py-2 bg-[#101820] border-b border-[#B8D0DE]/15 flex items-center justify-between text-xs font-mono">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-emerald-400 font-bold uppercase">Simulasi {{ transportMode }} Berjalan:</span>
+                <span class="text-[#F0F5F7] font-extrabold">{{ simProgress }}%</span>
+                <span class="text-[#B8D0DE] hidden sm:inline">&bull; Kecepatan: {{ simSpeedLabel }}</span>
+            </div>
+            <div class="w-28 sm:w-44 bg-[#354B60] h-1.5 rounded-full overflow-hidden">
+                <div class="bg-[#F43F5E] h-full transition-all duration-75" :style="{ width: `${simProgress}%` }"></div>
+            </div>
+        </div>
+
         <!-- Map Container -->
-        <div v-if="hasValidCoordinates" class="relative w-full ocean-map-container" :style="{ height }">
+        <div v-if="hasValidCoordinates" class="relative w-full maplibre-map-container" :style="{ height }">
             <div ref="mapContainer" class="w-full h-full z-10"></div>
 
-            <!-- Floating Telemetry HUD Overlay (Yellow Express & Biswas inspired) -->
+            <!-- Dynamic Hardware-Accelerated SVG Nautical/Transit Line Overlay -->
+            <svg v-if="svgRoutePath" class="absolute inset-0 w-full h-full pointer-events-none z-15">
+                <defs>
+                    <filter id="route-neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+                <!-- Outer Dark Boundary Shadow -->
+                <path :d="svgRoutePath" fill="none" stroke="#101820" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                <!-- Neon Glowing Primary Transit Line -->
+                <path :d="svgRoutePath" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#route-neon-glow)" />
+                <!-- Inner Navigation Dash Track -->
+                <path :d="svgRoutePath" fill="none" stroke="#F0F5F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" />
+            </svg>
+
+            <!-- Floating Telemetry HUD Overlay -->
             <div
                 v-if="liveMode && shipment && activeWaypoint"
-                class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-[#354B60] border border-[#B8D0DE]/25 rounded-2xl p-3 sm:p-3.5 text-white shadow-xl flex flex-wrap items-center justify-between gap-3"
+                class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-[#101820]/90 backdrop-blur-[12px] border border-[#B8D0DE]/25 rounded-2xl p-3 sm:p-3.5 text-white shadow-xl flex flex-wrap items-center justify-between gap-3"
             >
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-[#101820] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center shrink-0">
                         <i class="bi bi-geo-alt-fill text-sm"></i>
                     </div>
                     <div class="min-w-0">
@@ -409,73 +806,104 @@ onUnmounted(() => {
                         <div class="text-xs sm:text-sm font-extrabold truncate text-white">
                             {{ activeWaypoint.name }}
                         </div>
-                        <div class="text-[10px] text-[#B8D0DE]/80 truncate font-mono">
-                            Menuju: <span class="text-white font-semibold">{{ shipment.destination_location?.name || shipment.destination_location?.city }}</span> ({{ shipment.destination_location?.code }})
+                        <div class="text-[11px] text-[#B8D0DE] truncate">
+                            {{ activeWaypoint.city ? activeWaypoint.city + ', ' : '' }}{{ activeWaypoint.country || '' }}
+                            <span v-if="shipment.destination_location" class="text-white/60">
+                                &rarr; Menuju: {{ shipment.destination_location.name }} ({{ shipment.destination_location.code }})
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-auto">
-                    <div class="text-right hidden sm:block">
-                        <div class="text-[10px] font-mono text-[#B8D0DE] uppercase font-bold">Estimasi Tiba</div>
-                        <div class="text-xs font-bold font-mono text-white">
-                            {{ (shipment.estimated_arrival || shipment.expected_arrival) ? new Date(shipment.estimated_arrival || shipment.expected_arrival).toLocaleDateString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-' }}
+                <div class="flex items-center gap-3">
+                    <div class="text-right font-mono hidden sm:block">
+                        <div class="text-[10px] text-[#B8D0DE] uppercase tracking-wider font-semibold">Estimasi Tiba</div>
+                        <div class="text-xs font-black text-emerald-400">
+                            {{ shipment.estimated_arrival ? new Date(shipment.estimated_arrival).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Tepat Waktu' }}
                         </div>
                     </div>
                     <Link
+                        v-if="!compact"
                         :href="`/shipments/${shipment.id}`"
-                        class="px-3.5 py-1.5 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                        class="px-3.5 py-1.5 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] text-xs font-bold transition shadow-sm cursor-pointer whitespace-nowrap"
                     >
-                        <span>Lihat Detail</span>
-                        <i class="bi bi-arrow-right"></i>
+                        Lihat Detail &rarr;
                     </Link>
                 </div>
             </div>
         </div>
 
-        <!-- Fallback if coordinates missing -->
-        <div v-else class="p-8 text-center bg-[#354B60]/50 text-xs text-[#B8D0DE]">
-            <i class="bi bi-geo-alt-slash text-2xl text-[#F43F5E] mb-2 block"></i>
-            <p class="font-bold text-[#F0F5F7]">Koordinat Geospasial Belum Lengkap</p>
-            <p class="text-[11px] mt-1 max-w-sm mx-auto">
-                Lokasi asal atau tujuan belum memiliki titik koordinat (latitude &amp; longitude) yang valid. Perbarui data master lokasi untuk menampilkan peta rute.
+        <!-- No Coordinates Fallback -->
+        <div v-else class="flex flex-col items-center justify-center p-8 text-center bg-[#101820]" :style="{ height }">
+            <div class="w-12 h-12 rounded-2xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#B8D0DE] flex items-center justify-center mb-3">
+                <i class="bi bi-geo-alt-slash text-2xl"></i>
+            </div>
+            <div class="text-sm font-bold text-white mb-1">Koordinat Geospasial Belum Tersedia</div>
+            <p class="text-xs text-[#B8D0DE] max-w-sm">
+                Pelabuhan asal atau tujuan pengiriman ini belum memiliki koordinat lintang/bujur terdaftar.
             </p>
         </div>
     </div>
 </template>
 
 <style>
-/* Leaflet Ocean Tint styling matching 3D Globe (#101820 ocean + #354B60 land) */
-.ocean-map-container .leaflet-container {
-    background: #101820 !important;
-}
-.ocean-map-container .leaflet-tile-pane {
-    filter: grayscale(0.8) opacity(0.8);
+/* MapLibre Canvas Styling */
+.maplibre-map-container .maplibregl-map {
+    background: #0b141d !important;
 }
 
-/* Leaflet Dark Canvas styling overrides */
-.leaflet-popup-content-wrapper {
-    background: #354B60 !important;
-    border: 1px solid rgba(184, 208, 222, 0.2) !important;
-    border-radius: 18px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
-    color: #F0F5F7 !important;
-}
-.leaflet-popup-tip {
-    background: #354B60 !important;
-    border: 1px solid rgba(184, 208, 222, 0.2) !important;
-}
-.custom-leaflet-pin {
+/* Custom Marker Pins */
+.custom-maplibre-pin,
+.custom-vehicle-marker {
     background: transparent !important;
     border: none !important;
 }
-.leaflet-bar a {
-    background-color: #354B60 !important;
-    border-color: rgba(255, 255, 255, 0.2) !important;
+
+/* MapLibre Dark Popups */
+.maplibre-dark-popup .maplibregl-popup-content {
+    background: #101820 !important;
+    border: 1px solid rgba(184, 208, 222, 0.25) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6) !important;
     color: #F0F5F7 !important;
+    padding: 10px 14px !important;
 }
-.leaflet-bar a:hover {
-    background-color: #F43F5E !important;
-    color: #FFFFFF !important;
+
+.maplibre-dark-popup .maplibregl-popup-tip {
+    border-top-color: #101820 !important;
+    border-bottom-color: #101820 !important;
+}
+
+/* Navigation Control Dark styling */
+.maplibre-map-container .maplibregl-ctrl-group {
+    background: #101820 !important;
+    border: 1px solid rgba(184, 208, 222, 0.25) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.maplibre-map-container .maplibregl-ctrl-group button {
+    border-bottom: 1px solid rgba(184, 208, 222, 0.15) !important;
+}
+
+.maplibre-map-container .maplibregl-ctrl-group button:last-child {
+    border-bottom: none !important;
+}
+
+.maplibre-map-container .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+    filter: invert(1) brightness(1.8) !important;
+}
+
+.maplibre-map-container .maplibregl-ctrl-attrib {
+    background: rgba(16, 24, 32, 0.8) !important;
+    color: #B8D0DE !important;
+    font-size: 10px !important;
+    border-radius: 6px !important;
+    margin: 4px !important;
+}
+
+.maplibre-map-container .maplibregl-ctrl-attrib a {
+    color: #B8D0DE !important;
 }
 </style>

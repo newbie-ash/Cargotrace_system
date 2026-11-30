@@ -14,9 +14,9 @@ return [
     | - Delay > medium_max_hours: HIGH
     */
     'delay_thresholds' => [
-        'low_max_hours'    => (int) env('CARGOTRACE_DELAY_LOW_MAX', 12),
-        'medium_max_hours' => (int) env('CARGOTRACE_DELAY_MEDIUM_MAX', 48),
-        'group_threshold'  => (int) env('CARGOTRACE_GROUP_DELAY_THRESHOLD', 24),
+        'low_max_hours'    => (int) env('CARGOTRACE_DELAY_LOW_MAX', 6),
+        'medium_max_hours' => (int) env('CARGOTRACE_DELAY_MEDIUM_MAX', 24),
+        'group_threshold'  => (int) env('CARGOTRACE_GROUP_DELAY_THRESHOLD', 6),
     ],
 
     /*
