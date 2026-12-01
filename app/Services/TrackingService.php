@@ -23,9 +23,11 @@ class TrackingService
         protected ShipmentService $shipmentService,
         protected AuditLogService $auditLogService,
         protected ExternalIntegrationService $externalIntegrationService,
-        protected ?EtaService $etaService = null
+        protected ?EtaService $etaService = null,
+        protected ?RoutePathService $routePathService = null
     ) {
         $this->etaService = $etaService ?? app(EtaService::class);
+        $this->routePathService = $routePathService ?? app(RoutePathService::class);
     }
 
     /**
@@ -151,10 +153,9 @@ class TrackingService
         $mode = strtoupper($shipment->carrier?->transport_mode ?? 'SEA');
         $carrierName = $shipment->carrier?->name ?? 'Carrier';
 
-        // Subtle arc per transport mode
-        $arcOffset = $mode === 'AIR' ? (sin($fraction * M_PI) * 0.45) : (sin($stepIndex) * 0.06);
-        $nextLat = round($originLat + $fraction * ($destLat - $originLat) + $arcOffset, 6);
-        $nextLng = round($originLng + $fraction * ($destLng - $originLng) + (cos($stepIndex) * 0.06), 6);
+        $pt = $this->routePathService->interpolateWaypoint($origin, $dest, $mode, $fraction);
+        $nextLat = $pt['lat'];
+        $nextLng = $pt['lng'];
 
         if ($fraction >= 1.0) {
             $nextStatus = 'DELIVERED';

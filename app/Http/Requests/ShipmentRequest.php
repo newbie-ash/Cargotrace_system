@@ -2,7 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Carrier;
+use App\Models\Location;
+use App\Services\RoutePathService;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class ShipmentRequest extends FormRequest
 {
@@ -49,6 +53,29 @@ class ShipmentRequest extends FormRequest
             'expected_departure.required' => 'Expected departure date and time is required.',
             'expected_arrival.required' => 'Expected arrival date and time is required.',
             'expected_arrival.after_or_equal' => 'Expected arrival cannot be earlier than departure date.',
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                if ($validator->errors()->any()) {
+                    return;
+                }
+                $carrier = Carrier::find($this->input('carrier_id'));
+                if (! $carrier || strtoupper((string) $carrier->transport_mode) !== 'LAND') {
+                    return;
+                }
+                $origin = Location::find($this->input('origin_location_id'));
+                $destination = Location::find($this->input('destination_location_id'));
+                if (! app(RoutePathService::class)->isOverlandConnected($origin, $destination)) {
+                    $validator->errors()->add(
+                        'carrier_id',
+                        'Rute antarbenua / terpisah lautan tidak dapat dilayani Truk Darat (LAND). Pilih armada Laut (SEA) atau Udara (AIR).'
+                    );
+                }
+            },
         ];
     }
 }

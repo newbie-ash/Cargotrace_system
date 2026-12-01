@@ -9,6 +9,7 @@ import {
     buildDenseRoute,
     fetchOverlandRoadGeometry,
 } from '@/Utils/routePathGenerator';
+import { normalizeLng, unwrapLongitudeSequence } from '@/Utils/nauticalCorridors';
 import { get3DVehicleMarkerHtml, getModeVisualMeta } from '@/Utils/vehicleMarkers3d';
 
 const props = defineProps({
@@ -78,13 +79,13 @@ const getSafetyBadge = (status) => {
 const activeWeather = computed(() => {
     if (!activeWaypoint.value) return null;
     if (activeWaypoint.value.weather) return activeWaypoint.value.weather;
-    const key = `${activeWaypoint.value.lat.toFixed(4)},${activeWaypoint.value.lng.toFixed(4)}`;
+    const key = `${activeWaypoint.value.lat.toFixed(4)},${normalizeLng(activeWaypoint.value.lng).toFixed(4)}`;
     return liveWeatherMap.value[key] || null;
 });
 
 const updateMarkerBadgeHtml = (wp) => {
     if (!wp || !wp.weather) return;
-    const key = `${wp.lat.toFixed(4)},${wp.lng.toFixed(4)}`;
+    const key = `${wp.lat.toFixed(4)},${normalizeLng(wp.lng).toFixed(4)}`;
     const badgeEl = document.querySelector(`[data-weather-key="${key}"]`);
     if (badgeEl) {
         const emoji = getWeatherEmoji(wp.weather);
@@ -102,15 +103,16 @@ const updateMarkerBadgeHtml = (wp) => {
 
 const fetchLiveWeatherForWaypoints = async (wps) => {
     for (const wp of wps) {
-        if (!wp.lat || !wp.lng) continue;
-        const key = `${wp.lat.toFixed(4)},${wp.lng.toFixed(4)}`;
+        if (!wp.lat || wp.lng === undefined || wp.lng === null) continue;
+        const stdLng = normalizeLng(wp.lng);
+        const key = `${wp.lat.toFixed(4)},${stdLng.toFixed(4)}`;
         if (liveWeatherMap.value[key]) {
             wp.weather = liveWeatherMap.value[key];
             updateMarkerBadgeHtml(wp);
             continue;
         }
         try {
-            const res = await fetch(`/api/weather?latitude=${wp.lat}&longitude=${wp.lng}`);
+            const res = await fetch(`/api/weather?latitude=${wp.lat}&longitude=${stdLng}`);
             if (res.ok) {
                 const json = await res.json();
                 if (json.status === 'success' && json.data) {
@@ -414,7 +416,8 @@ const initMap = () => {
     }
 
     hasValidCoordinates.value = true;
-    const fullRouteWaypoints = buildFullRouteWaypoints(waypoints, transportMode.value);
+    const alignedWaypoints = unwrapLongitudeSequence(waypoints);
+    const fullRouteWaypoints = buildFullRouteWaypoints(alignedWaypoints, transportMode.value);
     densePathCoordinates = buildDenseRoute(fullRouteWaypoints);
     rawRouteCoordinates = fullRouteWaypoints.map((w) => [w.lng, w.lat]);
 
@@ -422,22 +425,25 @@ const initMap = () => {
     const status = props.shipment.current_status;
     let activeIdx = 0;
     if (status === 'DELIVERED') {
-        activeIdx = waypoints.length - 1;
+        activeIdx = alignedWaypoints.length - 1;
     } else if (events.length > 0) {
-        activeIdx = waypoints.filter((w) => w.type !== 'DESTINATION').length - 1;
+        activeIdx = alignedWaypoints.filter((w) => w.type !== 'DESTINATION').length - 1;
     } else {
         activeIdx = 0;
     }
-    activeWaypoint.value = waypoints[activeIdx] || waypoints[0];
+    activeWaypoint.value = alignedWaypoints[activeIdx] || alignedWaypoints[0];
 
-    // Initial center point
-    const firstPoint = waypoints[0];
+    const initView = computeUnwrappedView(
+        rawRouteCoordinates,
+        mapContainer.value.clientWidth || 640,
+        mapContainer.value.clientHeight || 360
+    );
 
     map = new maplibregl.Map({
         container: mapContainer.value,
         style: mapMode.value === 'satellite' ? SATELLITE_STYLE : DARK_STYLE,
-        center: [firstPoint.lng, firstPoint.lat],
-        zoom: 3,
+        center: initView.center,
+        zoom: initView.zoom,
         pitch: 15, // Subtle 3D perspective
         attributionControl: true,
     });
@@ -452,7 +458,7 @@ const initMap = () => {
     map.on('resize', updateSvgRoute);
     map.on('render', updateSvgRoute);
 
-    map.on('load', () => {
+    map.once('style.load', () => {
         renderRouteLayers();
         updateSvgRoute();
 
@@ -467,23 +473,14 @@ const initMap = () => {
             placeOrMoveVehicleMarker(currPt.lng, currPt.lat, initHeading);
         }
 
-        // Fit map bounds to encompass all route coordinates
-        if (rawRouteCoordinates.length > 1) {
-            const bounds = new maplibregl.LngLatBounds();
-            rawRouteCoordinates.forEach(([lng, lat]) => bounds.extend([lng, lat]));
-            map.fitBounds(bounds, {
-                padding: { top: 60, bottom: 60, left: 60, right: 60 },
-                maxZoom: 11,
-                duration: 1000,
-            });
-        }
+        fitUnwrappedBounds(rawRouteCoordinates, 800);
 
         // For LAND mode, asynchronously fetch real road geometry via OSRM
-        if (transportMode.value === 'LAND' && waypoints.length >= 2) {
+        if (transportMode.value === 'LAND' && alignedWaypoints.length >= 2) {
             roadAbortController = new AbortController();
-            fetchOverlandRoadGeometry(waypoints, roadAbortController.signal).then((roadPts) => {
+            fetchOverlandRoadGeometry(alignedWaypoints, roadAbortController.signal).then((roadPts) => {
                 if (!roadPts || !map || isSimulating.value) return;
-                const roadFull = [waypoints[0], ...roadPts, waypoints[waypoints.length - 1]];
+                const roadFull = unwrapLongitudeSequence([alignedWaypoints[0], ...roadPts, alignedWaypoints[alignedWaypoints.length - 1]]);
                 densePathCoordinates = buildDenseRoute(roadFull);
                 rawRouteCoordinates = roadFull.map((w) => [w.lng, w.lat]);
                 renderRouteLayers();
@@ -497,12 +494,13 @@ const initMap = () => {
         }
     });
 
-    // Create markers for each waypoint
-    waypoints.forEach((wp, idx) => {
+    // Create markers for each aligned waypoint (same world copy as unwrapped route)
+    alignedWaypoints.forEach((wp, idx) => {
         const isCurrentActive = idx === activeIdx && status !== 'DELIVERED' && status !== 'CANCELLED';
 
         // Weather Badge Container
-        const weatherKey = `${wp.lat.toFixed(4)},${wp.lng.toFixed(4)}`;
+        const stdLng = normalizeLng(wp.lng);
+        const weatherKey = `${wp.lat.toFixed(4)},${stdLng.toFixed(4)}`;
         const initialEmoji = getWeatherEmoji(wp.weather);
         const initialTemp = wp.weather ? `${wp.weather.temperature}°C` : '';
         const initialWind = wp.weather ? (wp.weather.windspeed || wp.weather.wind_speed) : null;
@@ -585,7 +583,7 @@ const initMap = () => {
                         wp.type === 'ORIGIN' ? 'bg-emerald-500/25 text-[#B8D0DE] border border-emerald-400/40' :
                         wp.type === 'DESTINATION' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : 'bg-[#354B60] text-[#B8D0DE] border border-[#F43F5E]'
                     }">${isCurrentActive ? 'POSISI AKTIF' : wp.type}</span>
-                    <span class="text-[10px] text-[#B8D0DE]/80 font-mono">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</span>
+                    <span class="text-[10px] text-[#B8D0DE]/80 font-mono">${wp.lat.toFixed(4)}, ${normalizeLng(wp.lng).toFixed(4)}</span>
                 </div>
                 <div class="font-extrabold text-white text-sm tracking-tight">${wp.name}</div>
                 <div class="text-[11px] text-[#B8D0DE]/80 mt-0.5">${wp.city ? wp.city + ', ' : ''}${wp.country || ''}</div>
@@ -616,7 +614,7 @@ const initMap = () => {
     });
 
     // Asynchronously fetch live Open-Meteo weather for waypoints without weather
-    fetchLiveWeatherForWaypoints(waypoints);
+    fetchLiveWeatherForWaypoints(alignedWaypoints);
 };
 
 // ==========================================
@@ -703,35 +701,56 @@ const stopSimulation = () => {
     simProgress.value = 0;
 };
 
+const computeUnwrappedView = (coords, width = 640, height = 360) => {
+    if (!coords || coords.length === 0) return { center: [106.88, -6.1], zoom: 3 };
+    if (coords.length === 1) return { center: coords[0], zoom: 6 };
+    let minLng = Infinity;
+    let maxLng = -Infinity;
+    let minLat = Infinity;
+    let maxLat = -Infinity;
+    coords.forEach(([lng, lat]) => {
+        if (lng < minLng) minLng = lng;
+        if (lng > maxLng) maxLng = lng;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+    });
+    const spanLng = Math.max(1.5, maxLng - minLng);
+    const spanLat = Math.max(1.5, maxLat - minLat);
+    const zLng = Math.log2((360 * (width * 0.72)) / (512 * spanLng));
+    const zLat = Math.log2((170 * (height * 0.72)) / (512 * spanLat));
+    return {
+        center: [(minLng + maxLng) / 2, (minLat + maxLat) / 2],
+        zoom: Math.max(0.8, Math.min(10.5, Math.min(zLng, zLat))),
+    };
+};
+
+const fitUnwrappedBounds = (coords, duration = 800) => {
+    if (!map || !coords || coords.length === 0) return;
+    const view = computeUnwrappedView(
+        coords,
+        map.getContainer()?.clientWidth || 640,
+        map.getContainer()?.clientHeight || 360
+    );
+    if (duration <= 0) {
+        map.jumpTo(view);
+    } else {
+        map.easeTo({ ...view, duration });
+    }
+};
+
 const centerMap = () => {
     if (!map) return;
-    const bounds = new maplibregl.LngLatBounds();
-
     if (rawRouteCoordinates && rawRouteCoordinates.length > 0) {
-        rawRouteCoordinates.forEach(([lng, lat]) => bounds.extend([lng, lat]));
-    } else {
-        const origin = props.shipment.origin_location;
-        const destination = props.shipment.destination_location;
-        if (origin && origin.latitude && origin.longitude) {
-            bounds.extend([parseFloat(origin.longitude), parseFloat(origin.latitude)]);
-        }
-        if (destination && destination.latitude && destination.longitude) {
-            bounds.extend([parseFloat(destination.longitude), parseFloat(destination.latitude)]);
-        }
-        (props.shipment.tracking_events || []).forEach((e) => {
-            const lat = e.latitude || e.location?.latitude;
-            const lng = e.longitude || e.location?.longitude;
-            if (lat && lng) bounds.extend([parseFloat(lng), parseFloat(lat)]);
-        });
+        fitUnwrappedBounds(rawRouteCoordinates, 800);
+        return;
     }
-
-    if (!bounds.isEmpty()) {
-        map.fitBounds(bounds, {
-            padding: { top: 60, bottom: 60, left: 60, right: 60 },
-            duration: 1000,
-            maxZoom: 11,
-        });
-    }
+    const origin = props.shipment.origin_location;
+    const destination = props.shipment.destination_location;
+    const pts = [];
+    if (origin?.latitude && origin?.longitude) pts.push({ lat: parseFloat(origin.latitude), lng: parseFloat(origin.longitude) });
+    if (destination?.latitude && destination?.longitude) pts.push({ lat: parseFloat(destination.latitude), lng: parseFloat(destination.longitude) });
+    const unwrapped = unwrapLongitudeSequence(pts).map((p) => [p.lng, p.lat]);
+    fitUnwrappedBounds(unwrapped, 800);
 };
 
 watch(

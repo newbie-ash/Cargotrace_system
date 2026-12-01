@@ -1,10 +1,17 @@
-import { findSeaCorridor, findLandCorridor } from '@/Utils/nauticalCorridors';
+import {
+    findSeaCorridor,
+    findLandCorridor,
+    isLandRouteFeasible,
+    unwrapLongitudeSequence,
+    shortestDeltaLng,
+    normalizeLng,
+} from '@/Utils/nauticalCorridors';
 
 /**
  * CargoTrace (Delixie) - Mode-Aware Transport Route Engine
- * - AIR: Great-Circle flight arcs across the sky
- * - SEA: Stitched Maritime Sea Lanes across oceans/straits
- * - LAND: Real highway/road geometry via OSRM with overland corridor fallback
+ * - AIR: Shortest-path Great-Circle flight arcs (Antimeridian-aware)
+ * - SEA: Weighted Dijkstra maritime sea lanes (Trans-Pacific, Panama, Suez, Malacca)
+ * - LAND: Real road geometry via OSRM with curated toll fallback
  */
 
 export const calculateBearing = (startLat, startLng, endLat, endLng) => {
@@ -13,7 +20,7 @@ export const calculateBearing = (startLat, startLng, endLat, endLng) => {
 
     const lat1 = toRad(startLat);
     const lat2 = toRad(endLat);
-    const dLng = toRad(endLng - startLng);
+    const dLng = toRad(shortestDeltaLng(startLng, endLng));
 
     const y = Math.sin(dLng) * Math.cos(lat2);
     const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
@@ -29,10 +36,10 @@ const interpolateGreatCircle = (p1, p2, steps = 28) => {
     const lat2 = toRad(p2.lat);
     const lon2 = toRad(p2.lng);
 
-    const d = 2 * Math.asin(Math.sqrt(
+    const d = 2 * Math.asin(Math.min(1, Math.sqrt(
         Math.sin((lat2 - lat1) / 2) ** 2 +
-        Math.cos(lat1) * Math.cos(lat2) * (Math.sin((lon2 - lon1) / 2) ** 2)
-    ));
+        Math.cos(lat1) * Math.cos(lat2) * (Math.sin(toRad(shortestDeltaLng(p1.lng, p2.lng)) / 2) ** 2)
+    )));
 
     if (d < 0.0001) return [{ lat: p1.lat, lng: p1.lng }];
 
@@ -51,7 +58,7 @@ const interpolateGreatCircle = (p1, p2, steps = 28) => {
             lng: toDeg(Math.atan2(y, x)),
         });
     }
-    return points;
+    return unwrapLongitudeSequence(points);
 };
 
 const CORRIDOR_META = {
@@ -62,13 +69,13 @@ const CORRIDOR_META = {
 
 const findIntermediateCorridor = (p1, p2, transportMode) => {
     const mode = (transportMode || 'SEA').toUpperCase();
-    if (mode === 'AIR') return interpolateGreatCircle(p1, p2, 26).slice(1, -1);
+    if (mode === 'AIR') return interpolateGreatCircle(p1, p2, 30).slice(1, -1);
     if (mode === 'LAND') return findLandCorridor(p1, p2);
     return findSeaCorridor(p1, p2);
 };
 
 export const buildFullRouteWaypoints = (rawWaypoints, transportMode = 'SEA') => {
-    if (!rawWaypoints || rawWaypoints.length < 2) return rawWaypoints || [];
+    if (!rawWaypoints || rawWaypoints.length < 2) return unwrapLongitudeSequence(rawWaypoints || []);
 
     const mode = (transportMode || 'SEA').toUpperCase();
     const meta = CORRIDOR_META[mode] || CORRIDOR_META.SEA;
@@ -91,17 +98,18 @@ export const buildFullRouteWaypoints = (rawWaypoints, transportMode = 'SEA') => 
     }
 
     fullList.push(rawWaypoints[rawWaypoints.length - 1]);
-    return fullList;
+    return unwrapLongitudeSequence(fullList);
 };
 
 /**
- * Fetch real road geometry from public OSRM driving engine for LAND shipments.
- * Returns null if disconnected by water or offline, keeping curated highway fallback intact.
+ * Fetch real road geometry from public OSRM driving engine for overland-connected LAND shipments.
  */
 export const fetchOverlandRoadGeometry = async (rawWaypoints, signal) => {
     if (!rawWaypoints || rawWaypoints.length < 2) return null;
+    if (!isLandRouteFeasible(rawWaypoints[0], rawWaypoints[rawWaypoints.length - 1])) return null;
+
     try {
-        const coordsParam = rawWaypoints.map((w) => `${w.lng},${w.lat}`).join(';');
+        const coordsParam = rawWaypoints.map((w) => `${normalizeLng(w.lng)},${w.lat}`).join(';');
         const url = `https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=simplified&geometries=geojson`;
         const res = await fetch(url, { signal });
         if (!res.ok) return null;
@@ -124,14 +132,15 @@ export const fetchOverlandRoadGeometry = async (rawWaypoints, signal) => {
 
 export const buildDenseRoute = (waypoints) => {
     const dense = [];
-    if (!waypoints || waypoints.length < 2) return dense;
+    const safeWaypoints = unwrapLongitudeSequence(waypoints);
+    if (safeWaypoints.length < 2) return dense;
 
-    const totalWaypoints = waypoints.length;
-    const stepsPerSeg = totalWaypoints > 80 ? 4 : (totalWaypoints > 35 ? 10 : 28);
+    const totalWaypoints = safeWaypoints.length;
+    const stepsPerSeg = totalWaypoints > 80 ? 4 : (totalWaypoints > 35 ? 10 : 24);
 
     for (let i = 0; i < totalWaypoints - 1; i++) {
-        const p1 = waypoints[i];
-        const p2 = waypoints[i + 1];
+        const p1 = safeWaypoints[i];
+        const p2 = safeWaypoints[i + 1];
         for (let s = 0; s < stepsPerSeg; s++) {
             const t = s / stepsPerSeg;
             dense.push({
@@ -142,7 +151,7 @@ export const buildDenseRoute = (waypoints) => {
             });
         }
     }
-    const last = waypoints[totalWaypoints - 1];
+    const last = safeWaypoints[totalWaypoints - 1];
     dense.push({ lat: last.lat, lng: last.lng, segmentStart: last, segmentEnd: last });
     return dense;
 };

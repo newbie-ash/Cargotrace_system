@@ -1,20 +1,20 @@
 ---
 name: cargotrace-engineering-standards
-description: Domain rules, architecture patterns, and testing standards for the CargoTrace Shipment Visibility Platform. Apply whenever writing or reviewing Models, Services, Controllers, Blade views, Leaflet maps, or Tests.
+description: Domain rules, architecture patterns, geospatial routing standards, and testing rules for CargoTrace (Delixie). Apply whenever writing or reviewing Models, Services, Controllers, Vue/Inertia views, MapLibre maps, GSAP motion, or Tests.
 ---
 
 # CargoTrace Domain & Engineering Skill
 
-When developing or refactoring any feature in **CargoTrace**, strictly enforce the following patterns and rules.
+When developing or refactoring any feature in **CargoTrace (Delixie)**, strictly enforce these patterns and rules.
 
 ## 1. Service Layer & Controller Separation
 
-- **NEVER** place state transition checks, ETA math, or exception resolution logic inside a Controller.
+- **NEVER** place state transition checks, ETA math, geospatial routing, or exception resolution logic inside a Controller.
 - Controllers must only:
-  1. Authorize the request (`$this->authorize(...)`).
+  1. Authorize the request (`$this->authorize(...)` or `RoleMiddleware`).
   2. Validate input via a dedicated `FormRequest`.
-  3. Call a method on a Service class (`ShipmentService`, `TrackingService`, `EtaService`, `ExceptionService`).
-  4. Return a Blade view, redirect, or API JSON response.
+  3. Call a method on a Service class (`ShipmentService`, `TrackingService`, `RoutePathService`, `EtaService`, `ExceptionService`, `TariffEstimatorService`, `GeminiAiService`).
+  4. Return an Inertia response, redirect, PDF download, or API JSON Resource.
 
 ## 2. Shipment State Machine Pattern
 
@@ -35,49 +35,32 @@ public function canTransition(string $from, string $to): bool
     return in_array($to, self::ALLOWED_TRANSITIONS[$from] ?? [], true);
 }
 ```
-- If a transition is invalid, throw a `DomainException` or `ValidationException` with a clear message explaining why the transition from `$from` to `$to` is prohibited.
+- If a transition is invalid, throw a `DomainException` with an explicit message explaining why the transition is prohibited.
 
 ## 3. Append-Only Tracking Events
 
-- `TrackingEvent` records are immutable history. Never call `update()` on an existing `TrackingEvent` to represent a new status.
-- Before creating a `TrackingEvent`, verify chronological order:
-  - Query the latest event for the shipment (`$shipment->trackingEvents()->latest('occurred_at')->first()`).
-  - If `$newOccurredAt->lt($latestEvent->occurred_at)`, reject with a `422` validation error.
+- `TrackingEvent` records are immutable history. Never call `update()` on an existing `TrackingEvent` to represent a new milestone.
+- Always enforce chronological order (`occurred_at >= $latestEvent->occurred_at`).
+- When simulating waypoints (`TrackingService::simulateNextCheckpoint()`), always delegate coordinate math to `RoutePathService::interpolateWaypoint()`.
 
-## 4. Configurable ETA & Delay Calculation
+## 4. Global Multimodal Routing & Antimeridian Rules
 
-- Never hardcode magic numbers for delay thresholds inside `EtaService` methods.
-- Read thresholds from configuration or database settings so they can be changed in 10 seconds during the lecturer's Code Ownership Interview:
+- **Antimeridian (`180°` Pacific):** Never draw linear longitude spans across `0°` when the shortest spherical route crosses `180°` (e.g., `KRPUS` → `USLAX`). Always unwrap polyline vertices and marker longitudes using `unwrapLongitudeSequence()` and compute viewport framing via `computeUnwrappedView()`, while normalizing popup coordinates and weather queries back to `[-180, 180]` via `normalizeLng()`.
+- **Cross-Ocean Land Protection:** Never allow `LAND` trucking carriers across ocean-separated ports. Enforce `RoutePathService::isOverlandConnected()` in `ShipmentRequest::after()` and mirror `isLandRouteFeasible()` in `Shipments/Create.vue`.
 
-```php
-// config/cargotrace.php
-return [
-    'delay_thresholds' => [
-        'low_max_hours'    => (int) env('CARGOTRACE_DELAY_LOW_MAX', 6),
-        'medium_max_hours' => (int) env('CARGOTRACE_DELAY_MEDIUM_MAX', 24),
-        'group_threshold'  => (int) env('CARGOTRACE_GROUP_DELAY_THRESHOLD', 12),
-    ],
-];
-```
+## 5. External API Resilience & UI Motion Rules
 
-## 5. External API Resilience & Leaflet Map Rules
+- **HTTP Client:** Wrap external calls (Open-Meteo Weather, Gemini AI, Nominatim) in `try / catch` with timeouts/retries and safe fallback arrays.
+- **GSAP Motion (`useGsapMotion.js`):**
+  - Restrict entrance/reveal motion to scroll sections, containers, KPI counters, and card content staggers (`transform` + `opacity` only, `clearProps: 'transform,opacity'`).
+  - Keep 3D vehicle cutouts static without distracting motion; preserve `HeroGlobe3D` native `autoRotate`.
+  - Always clean up contexts (`ctx.revert()`) on unmount, skip above-fold elements (`top < innerHeight * 0.95`), and respect `prefers-reduced-motion: reduce`.
+- **File Modularity:** Keep Vue pages/components and utility modules cleanly decoupled below **300 lines**.
 
-- **HTTP Client:** Always wrap external geocoding/weather calls in `try / catch` with `Http::timeout(5)->retry(2, 100)`.
-- If the external API fails or returns empty data, log a warning and return a graceful fallback array—never let a third-party outage break the shipment detail page.
-- **Leaflet.js:**
-  - Always include the required OpenStreetMap copyright attribution in `L.tileLayer`.
-  - Render markers for Origin, Destination, and valid Tracking Events with coordinates, and fit map bounds automatically (`map.fitBounds(polyline.getBounds())`).
+## 6. Mandatory Automated Test Coverage
 
-## 6. REST API Response Consistency
-
-- Use Laravel API Resources (`ShipmentResource`, `TrackingEventResource`, `ExceptionResource`).
-- Ensure unauthorized access returns `401` (unauthenticated) or `403` (forbidden, e.g., Customer accessing another Customer's shipment), missing records return `404`, and invalid inputs return `422`.
-- Never expose stack traces when `Accept: application/json` is requested.
-
-## 7. Mandatory Automated Test Coverage
-
-Every new module must include PHPUnit/Pest tests covering:
-1. Authentication (valid login, invalid login, unauthenticated redirect/401).
-2. Shipment CRUD + Customer isolation (Customer A cannot view/API-fetch Customer B's shipment $\rightarrow$ `403`).
-3. Tracking event creation + rejection of invalid status transitions (e.g., `DELIVERED` $\rightarrow$ `BOOKED` $\rightarrow$ `422`).
-4. Deterministic ETA/delay severity calculation under different threshold configurations.
+Every new module or routing rule must include PHPUnit feature tests covering:
+1. RBAC & customer tenant isolation (`401` / `403`).
+2. Shipment FSM validation & chronological tracking constraints.
+3. Cross-ocean `LAND` rejection (`422` validation errors) and Pacific Antimeridian waypoint interpolation (`MultimodalRoutingTest.php`).
+4. ETA delay thresholds and API endpoint contracts.

@@ -1,51 +1,63 @@
 # CargoTrace (Delixie) — Global Shipment Visibility & Tracking Platform
 
-[![Laravel 12](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![Laravel 13](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
-[![Vue 3](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org)
+[![Vue 3](https://img.shields.io/badge/Vue.js-3.5-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org)
+[![Inertia 3](https://img.shields.io/badge/Inertia.js-3.x-9553E9?style=for-the-badge&logo=inertia&logoColor=white)](https://inertiajs.com)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-6.20-396B94?style=for-the-badge&logo=maplibre&logoColor=white)](https://maplibre.org)
-[![Open-Meteo](https://img.shields.io/badge/Open--Meteo-Live_Weather-orange?style=for-the-badge)](https://open-meteo.com)
-[![Test Suite](https://img.shields.io/badge/Tests-121%20Passed%20(802%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
+[![GSAP](https://img.shields.io/badge/GSAP-3.15-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com)
+[![Test Suite](https://img.shields.io/badge/Tests-124%20Passed%20(813%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
 
 > **Academic Milestone:** Web Programming 2 Final Project (UAS)  
 > **Architecture:** Service-Layer Monolith with Inertia.js (Vue 3) & RESTful Sanctum API  
-> **UI Design Language:** Modern Maritime Liquid Glassmorphism — Deep Obsidian Canvas (`#101820`), Delixie Coral Accent (`#F43F5E`), Soft Ice Frost (`#B8D0DE`), and High-Contrast Typography (`#F0F5F7`).
+> **UI Design Language:** Delixie Obsidian Telemetry — Deep Obsidian Canvas (`#101820`), Studio Surface (`#0B1218`), Coral Accent (`#F43F5E`), Ice Frost (`#B8D0DE`), and Crisp High-Contrast Typography (`#F0F5F7`).
 
 ---
 
-## 📸 Platform Interface & Screenshots
+## Platform Interface & Screenshots
 
-### 🌐 1. Public Landing Page & Interactive 3D Digital Twin
-*High-performance 3D Globe with dual-language toggle (ID/EN), real-time MapLibre GL maritime corridor rendering, interactive cargo cost & CO₂ footprint calculator, and instant public tracking.*
+### 1. Public Landing Page, 3D Globe & Multimodal Fleet Showcase
+*Interactive Three.js / Globe.gl 3D Digital Twin with preserved native rotation, bilingual toggle (ID/EN), scroll-triggered GSAP reveals, live Maritime Bottleneck Ticker, Ocean/Air/Overland fleet showcase (`#fleet`), public shipment tracker, tariff & CO₂ calculator, and interactive world map.*
 
-![CargoTrace Landing Page](docs/screenshots/landing_page_preview.png)
+| Hero & 3D Globe (`/`) | Multimodal Fleet Showcase (`/#fleet`) |
+|:---:|:---:|
+| ![CargoTrace Landing Hero](docs/screenshots/landing_page_preview.png) | ![Multimodal Fleet Showcase](docs/screenshots/landing_fleet_showcase.png) |
 
 ---
 
-### 📊 2. Mission Control Operational Command Dashboard
-*Executive command dashboard for Administrators and Operators featuring floating frosted glass sidebar, status distribution bar chart, carrier fleet allocation donut, 8 Bento KPI cards, review queue, and carrier SLA scorecard.*
+### 2. Administrator Operational Command Dashboard
+*Full executive mission control for Administrators featuring status volume bar chart, fleet allocation donut, 8 Bento KPI cards with GSAP stagger & count-up motion, delay review queue, carrier SLA scorecard, and full RBAC + Audit Log sidebar navigation.*
 
 ![CargoTrace Operational Admin Dashboard](docs/screenshots/admin_dashboard_preview.png)
 
 ---
 
-### 📦 3. Customer Interactive Cargo Tracking Portal
-*Dedicated customer dashboard featuring maritime slide banner, auto-sync telemetry polling (30s), shipment search, status filter pills, interactive MapLibre GL route tracking, and instant e-B/L modal access.*
+### 3. Operator Logistics Dispatcher Dashboard
+*Role-scoped operational workspace for Dispatchers (`OPERATOR`) displaying live active shipment analytics, SLA compliance metrics, and quick dispatch tools while locking Admin-only User/RBAC management out of scope.*
+
+![CargoTrace Operator Dispatcher Dashboard](docs/screenshots/operator_dashboard_preview.png)
+
+---
+
+### 4. Customer Interactive Cargo Tracking Portal
+*Streamlined customer workspace featuring role-isolated shipment counts, 30s live telemetry auto-sync, searchable cargo list, chronological checkpoint timeline, and full-height MapLibre GL route simulation with 3D transport icons.*
 
 ![CargoTrace Customer Tracking Dashboard](docs/screenshots/customer_dashboard_preview.png)
 
 ---
 
-### 📄 4. Official e-Bill of Lading & Document Catalog
-*Simplified, de-noised legal document archive with high-contrast metadata, ISO 28000 compliance, instant printable modal, offline SVG QR code, and SHA-256 digital verification seal.*
+### 5. Shipments Split View & Official e-Bill of Lading Archive
+*Split-screen tracking workbench with aligned scrollable cargo selector and de-noised legal e-Bill of Lading archive supporting DomPDF export, client-side SVG QR codes, and SHA-256 verification seals.*
 
-![CargoTrace Document Catalog](docs/screenshots/documents_preview.png)
+| Shipments Split View (`/shipments`) | Official e-B/L & Documents (`/documents`) |
+|:---:|:---:|
+| ![Shipments Split View](docs/screenshots/shipments_split_preview.png) | ![CargoTrace Document Catalog](docs/screenshots/documents_preview.png) |
 
 ---
 
-### 🔐 5. Customer Self-Registration & Liquid Glass Login
-*Full customer onboarding flow with role-scoped registration (`/register`) and liquid glassmorphic authentication cards displaying ambient backlights and live telemetry waves.*
+### 6. Customer Self-Registration & Authentication
+*Role-locked onboarding flow (`/register`) and glassmorphic authentication cards (`/login`) over live telemetry wave canvas backgrounds.*
 
 | Customer Registration (`/register`) | Liquid Glass Login (`/login`) |
 |:---:|:---:|
@@ -55,87 +67,117 @@
 
 ## 1. Problem Statement & Executive Summary
 
-International freight forwarding and multimodal logistics (maritime, air, and land cargo) face significant operational challenges:
-- **Fragmented Visibility:** Cargo shippers and consignees lack real-time visibility into intercontinental transit milestones.
-- **Undetected Delays:** Port congestion, customs inspections, and adverse maritime weather cause costly supply chain disruptions without early automated warnings.
-- **Weak Audit Trails:** Inconsistent checkpoint logging allows out-of-order or retroactively altered tracking data, compromising SLA verifications.
+International freight forwarding and multimodal logistics (maritime, air, and land cargo) face persistent operational blind spots:
+- **Fragmented Visibility:** Shippers and consignees lack unified, real-time tracking across sea lanes, air airways, and overland trucking corridors.
+- **Unrealistic Naïve Routing Bugs:** Standard straight-line map polylines cut across continents and fail when crossing the 180° International Date Line (Trans-Pacific routes like Korea → USA).
+- **Undetected Delays & Weak Audit Trails:** Port congestion, customs holds, and maritime weather disrupt schedules without deterministic alerts or tamper-evident event history.
 
-**CargoTrace (Delixie)** resolves these challenges through an enterprise-grade visibility platform offering append-only chronological tracking, deterministic delay detection, interactive geospatial route mapping, green logistics carbon accounting (GLEC framework), verifiable e-Bill of Lading documentation, customer self-registration, and strict role-based access control (RBAC).
+**CargoTrace (Delixie)** resolves these challenges through a Laravel 13 + Vue 3 Service-Layer platform featuring append-only chronological tracking, Antimeridian-aware world multimodal routing (`RoutePathService` + `nauticalCorridors.js`), deterministic ETA/delay evaluation, GLEC green carbon accounting, DomPDF e-Bill of Lading verification, a Gemini-powered draggable AI Copilot (`Fixie`), and strict server-side RBAC.
 
 ---
 
 ## 2. Core Feature Highlights
 
 ### 2.1 Multimodal Shipment Lifecycle & Finite State Machine
-- Monotonic status progression: $\text{CREATED} \rightarrow \text{BOOKED} \rightarrow \text{PICKED\_UP} \rightarrow \text{IN\_TRANSIT} \rightarrow \text{DELIVERED}$.
-- Terminal state locks for `DELIVERED` and `CANCELLED` statuses.
-- Automatic shipment number generation (format: `CT-YYYY-XXXXXX`).
+- Monotonic status progression: `CREATED` → `BOOKED` → `PICKED_UP` → `IN_TRANSIT` → `DELIVERED`.
+- Controlled pre-transit cancellation: `CREATED` / `BOOKED` → `CANCELLED`.
+- Terminal state locks preventing mutations once `DELIVERED` or `CANCELLED`.
+- Atomic transaction registration with unique tracking IDs (`CT-YYYY-XXXXXX`) via `ShipmentService`.
 
-### 2.2 Append-Only Chronological Tracking Engine
-- Non-decreasing timestamp enforcement: checkpoints cannot be logged earlier than the latest recorded event.
-- Sequential status monotonic check: rejects status regressions or illegal jumps.
-- Delta duration math (`+X.Xh delta`) between consecutive transit milestones.
+### 2.2 Global Mode-Aware Routing & Antimeridian (`180°`) Support
+- **Maritime (`SEA`):** Weighted Dijkstra shortest ocean path routing across real global corridors including Trans-Pacific North routes (`KRPUS`/`CNSHA`/`SGSIN` ↔ `USLAX` crossing the `180°` Pacific continuously), the Panama Canal (`NLRTM` ↔ `USLAX`), Malacca Strait, Suez Canal, and Java Sea — avoiding landmass shortcuts.
+- **Air Freight (`AIR`):** Shortest spherical Great-Circle flight arcs across the Pacific/polar corridors with monotonic longitude unwrapping (`unwrapLongitudeSequence`).
+- **Overland Trucking (`LAND`):** Live driving road geometry fetched from OSRM (`router.project-osrm.org`) with curated Trans-Java toll fallback (`IDJKT` ↔ `IDSUB`) and strict cross-ocean validation in both `Shipments/Create.vue` and `ShipmentRequest.php` rejecting ocean-separated `LAND` routes (e.g., Korea → USA).
+- **3D Mode-Specific Markers & Simulation:** Custom top-down rotated 3D ship, cargo aircraft, and box-truck markers (`vehicleMarkers3d.js`) gliding smoothly across unwrapped MapLibre camera bounds (`computeUnwrappedView`).
 
-### 2.3 Interactive Geospatial Route Visualization (MapLibre GL + Leaflet.js)
-- Dark canvas nautical vector maps with geodesic route polylines and port beacons.
-- Live radar beacon on the active vessel or vehicle.
-- Interactive pan-to-map: clicking any timeline checkpoint centers the viewport and highlights coordinates.
+### 2.3 Append-Only Chronological Tracking Engine
+- Non-decreasing timestamp validation in `TrackingService`: checkpoints cannot be inserted earlier than the latest recorded event.
+- Sequential status guard rejecting backward regressions.
+- Realistic checkpoint simulation (`RoutePathService::interpolateWaypoint`) generating waypoints strictly along the real Pacific/maritime/air corridor rather than naive straight lines.
 
 ### 2.4 Deterministic ETA & Rule-Based Delay Engine
-- Evaluates estimated arrival against expected contractual arrival.
-- Deterministic severity classification:
-  - $\le 12\text{ hours}$: `LOW`
-  - $12 \text{ to } 48\text{ hours}$: `MEDIUM`
-  - $> 48\text{ hours}$: `HIGH`
-- Reactive incident generation (`WEATHER_DELAY`, `CUSTOMS_HOLD`, `PORT_CONGESTION`) with customer in-app notifications and audit logging.
+- Evaluates `estimated_arrival` against `expected_arrival` inside `EtaService`.
+- Configurable severity classification:
+  - `<= 12 hours` (or `low_max_hours` config): `LOW`
+  - `12 to 48 hours`: `MEDIUM`
+  - `> 48 hours`: `HIGH`
+- Structured exception lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`) covering `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, and `DOCUMENTATION_ISSUE`.
 
 ### 2.5 Green Logistics Carbon Accounting (GLEC Framework)
-- Deterministic emission calculations based on Global Logistics Emissions Council (GLEC) modal factors:
-  - **Maritime Vessel (SEA):** $0.015\text{ kg CO}_2\text{e / t-km}$
-  - **Overland Truck (LAND):** $0.095\text{ kg CO}_2\text{e / t-km}$
-  - **Air Cargo Freighter (AIR):** $0.500\text{ kg CO}_2\text{e / t-km}$
-- Calculates equivalent tree absorption offsets and efficiency ratings.
+- Deterministic CO₂e estimation across Calculator, Shipment Show, Split Cockpit, and e-B/L:
+  - **Maritime Vessel (`SEA`):** `0.015 kg CO₂e / t·km`
+  - **Overland Truck (`LAND`):** `0.095 kg CO₂e / t·km`
+  - **Air Cargo Freighter (`AIR`):** `0.500 kg CO₂e / t·km`
 
-### 2.6 Digital e-Bill of Lading & Cryptographic Verification
-- Printable, high-contrast modal document conforming to international maritime standard formatting.
-- Pure client-side SVG QR code linking to authentic public verification URLs.
-- SHA-256 digital seal verification string for non-repudiation.
-- Native mobile Web Share API integration with automatic fallback to clipboard copy.
+### 2.6 Digital e-Bill of Lading, PDF Export & Cryptographic Seal
+- Printable modal (`BillOfLadingModal.vue`) and DomPDF server-side document export (`barryvdh/laravel-dompdf`).
+- Pure client-side SVG QR verification linking to public tracking (`/?track=CT-...`), SHA-256 verification digest, and native Web Share / clipboard fallback.
 
-### 2.7 Modern Liquid Glassmorphism & Micro-Component Architecture (< 300 Lines)
-- Complete UI refactoring into decoupled micro-components strictly below 300 lines each to prevent code bloat and avoid token limits.
-- High-translucency frosted glass styling (`bg-white/[0.04] bg-[#101820]/45 backdrop-blur-2xl`) allowing dynamic nautical telemetry waves to shine through.
-- De-noised card containers removing box-inside-box nesting for clean enterprise data readability.
+### 2.7 Modular Architecture (`< 300` Lines) & GSAP Motion System
+- Decoupled Vue 3 micro-components kept strictly under 300 lines per file (`HeroFleetShowcase.vue`, `ShipmentSplitView.vue`, `useGsapMotion.js`, `nauticalCorridors.js`, `routePathGenerator.js`).
+- Centralized GSAP 3.15 motion (`useGsapMotion.js`) scoped cleanly to scroll reveals (`ScrollTrigger`), container switches, and card content staggers while honoring `prefers-reduced-motion` and preserving native `HeroGlobe3D` 3D rotation.
 
 ---
 
-## 3. System Architecture & Service Layer Blueprint
+## 3. AI Agents, Developer Tools & Engineering Skills
 
-CargoTrace strictly enforces the **Service Layer Pattern**. Controllers remain thin, delegating all domain logic and transactional boundaries to dedicated services in `app/Services/`:
+### 3.1 In-App AI Copilot Agent (`Fixie`)
+- **Backend Engine (`app/Services/GeminiAiService.php` & `AiCopilotController`):** Powered by Google Gemini (`gemini-3.5-flash-lite` via `services.gemini.api_key`), grounded exclusively with tenant-scoped active shipment telemetry (`origin`, `destination`, `status`, `ETA`, `delay_hours`, `cargo_type`). Includes deterministic offline fallback responses if no API key is configured.
+- **Frontend Interface (`DraggableAiCopilot.vue` & `FixieAssistantFab.vue`):** Repositionable pointer/touch-draggable floating copilot supporting delay diagnosis, tracking queries, and tariff advice scoped to the user's RBAC role.
+
+### 3.2 Geospatial, Atmospheric & Motion Tools
+| Tool / Library | Role in CargoTrace |
+|---|---|
+| **MapLibre GL (`6.20`)** | Satellite & dark vector canvas rendering unwrapped global sea/air/land routes, 3D markers, and custom bounds framing. |
+| **Globe.gl (`2.46`) + `topojson-client`** | Interactive 3D landing-page Digital Twin Earth with continuously rotating (`autoRotate`) trade arcs and port pins. |
+| **GSAP (`3.15`) + `ScrollTrigger`** | GPU-friendly entrance, container switch, KPI count-up, and viewport-safe scroll reveals (`ctx.revert()` cleanup). |
+| **Open-Meteo API** | Cached (`/api/weather`) port temperature, wind velocity, WMO weather codes, and maritime safety badges. |
+| **OSRM Driving Engine + Nominatim** | Live highway geometry for connected overland `LAND` corridors and location geocoding fallback. |
+| **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards and downloadable PDF waybills. |
+| **Puppeteer + PHPUnit (`12.5`)** | Headless Chromium visual/DOM verification (1280px desktop & mobile drawer) and 124 automated feature tests. |
+
+### 3.3 Engineering Skills & Agent Rules
+Project coding standards and automation guardrails are codified in repository skills and instruction manifests:
+- **Domain & Architecture Skill ([`SKILL.md`](SKILL.md)):** Enforces Service-Layer separation, FSM state machine validation, append-only `TrackingEvent` chronology, and external API resilience.
+- **Repository `.claude/skills/`:**
+  - `laravel-best-practices` — Eloquent query optimization (N+1 prevention), FormRequests, DB transactions, security & config hygiene.
+  - `testing-best-practices` — `RefreshDatabase` feature test isolation, HTTP contract assertions, and RBAC boundary proofs.
+  - `tailwindcss-development` — Tailwind CSS v4 `@theme` design tokens, responsive drawer/grid layouts, and de-noised surfaces.
+  - `infer-conventions` & `deploying-to-cloud` — Convention alignment and deployment checklist readiness.
+- **Collaboration & Code Ownership Blueprint ([`AGENTS.md`](AGENTS.md)):** Enforces plan-before-coding, zero-assumption clarification, strict `< 300`-line file modularity, and **Code Ownership Breakdown** readiness per feature.
+
+---
+
+## 4. System Architecture & Service Layer Blueprint
+
+CargoTrace strictly enforces the **Service Layer Pattern**. Controllers handle HTTP transport only and delegate domain logic to `app/Services/`:
 
 ```
-HTTP / REST Request
+HTTP / Inertia / Sanctum Request
         │
         ▼
-FormRequest Validation (app/Http/Requests/)
+FormRequest Validation & Policies (app/Http/Requests/, app/Policies/)
         │
         ▼
-Thin Controller (app/Http/Controllers/)
+Thin Controllers (app/Http/Controllers/)
         │
-        ├──▶ ShipmentService            (CRUD, State Machine, Status Transitions)
-        ├──▶ TrackingService            (Chronological Checkpoints, Non-Decreasing Time)
-        ├──▶ EtaService                 (Haversine Distance, Dynamic ETA & Speeds)
-        ├──▶ ExceptionService           (Threshold Delays, Incident Flagging, Queue)
-        ├──▶ ExternalIntegrationService (Open-Meteo Weather API & Caching)
-        └──▶ AuditLogService            (Immutable Security & Operational Logging)
+        ├──▶ ShipmentService            (CRUD, FSM State Transitions, TX Safety)
+        ├──▶ TrackingService            (Append-Only Checkpoints, Chronology Guard)
+        ├──▶ RoutePathService           (World Sea Corridors, 180° Unwrap, Land Check)
+        ├──▶ EtaService                 (Haversine ETA Math & Delay Severity)
+        ├──▶ ExceptionService           (Incident Lifecycle & Resolution Metrics)
+        ├──▶ TariffEstimatorService     (Multimodal Cost & GLEC CO₂ Estimator)
+        ├──▶ ExternalIntegrationService (Open-Meteo Weather & Nominatim Cache)
+        ├──▶ GeminiAiService            (Scoped Fixie Copilot AI Reasoning)
+        └──▶ AuditLogService            (Immutable Mutation Audit Trail)
         │
         ▼
-Eloquent Models & Database (SQLite / MySQL)
+Eloquent ORM & SQLite / MySQL Database
 ```
 
 ---
 
-## 4. Entity-Relationship Diagram (ERD)
+## 5. Entity-Relationship Diagram (ERD)
 
 ```mermaid
 erDiagram
@@ -143,18 +185,29 @@ erDiagram
     USERS ||--o{ SHIPMENTS : "creates as operator"
     USERS ||--o{ AUDIT_LOGS : "triggers action"
     USERS ||--o{ NOTIFICATIONS : "receives"
-    
+
     CARRIERS ||--o{ SHIPMENTS : "transports"
-    
-    LOCATIONS ||--o{ SHIPMENTS : "origin port"
-    LOCATIONS ||--o{ SHIPMENTS : "destination port"
+
+    LOCATIONS ||--o{ SHIPMENTS : "origin hub"
+    LOCATIONS ||--o{ SHIPMENTS : "destination hub"
     LOCATIONS ||--o{ TRACKING_EVENTS : "checkpoint location"
-    
-    SHIPMENTS ||--o{ TRACKING_EVENTS : "records chronological history"
-    SHIPMENTS ||--o{ SHIPMENT_ITEMS : "contains cargo items"
-    SHIPMENTS ||--o{ SHIPMENT_EXCEPTIONS : "flags incidents"
-    SHIPMENTS ||--o{ AUDIT_LOGS : "audited"
-    
+
+    SHIPMENTS ||--o{ TRACKING_EVENTS : "chronological timeline"
+    SHIPMENTS ||--o{ SHIPMENT_ITEMS : "cargo manifest items"
+    SHIPMENTS ||--o{ SHIPMENT_EXCEPTIONS : "operational incidents"
+    SHIPMENTS ||--o{ AUDIT_LOGS : "audited entity"
+
+    SHIPPING_TARIFFS {
+        bigint id PK
+        string transport_mode UK
+        string service_name
+        decimal base_fee_usd
+        decimal rate_per_kg_usd
+        decimal rate_per_km_usd
+        integer avg_speed_kmh
+        integer handling_hours
+    }
+
     SHIPMENTS {
         bigint id PK
         string shipment_number UK
@@ -164,7 +217,7 @@ erDiagram
         datetime expected_arrival
         datetime estimated_arrival
         boolean is_delayed
-        integer delay_duration_hours
+        decimal delay_duration_hours
         bigint customer_id FK
         bigint carrier_id FK
         bigint origin_location_id FK
@@ -176,152 +229,98 @@ erDiagram
 
 ---
 
-## 5. Role-Based Access Control (RBAC) Matrix
+## 6. Role-Based Access Control (RBAC) Matrix
 
 | Feature / Resource | Administrator (`admin`) | Operator (`operator`) | Customer (`customer`) | Guest / Public |
 |---|:---:|:---:|:---:|:---:|
-| **Public Landing Page & 3D Globe** | ✅ | ✅ | ✅ | ✅ |
+| **Public Landing Page, 3D Globe & Fleet Showcase** | ✅ | ✅ | ✅ | ✅ |
 | **Public Waybill Tracking (`/?track=`)** | ✅ | ✅ | ✅ | ✅ |
 | **Customer Self-Registration (`/register`)** | ❌ (Redirect) | ❌ (Redirect) | ❌ (Redirect) | ✅ |
-| **Mission Control Dashboard** | ✅ (Full View) | ✅ (Full View) | ❌ | ❌ |
-| **Customer Tracking Portal** | ❌ | ❌ | ✅ (Scoped to Self) | ❌ |
-| **Create & Update Shipments** | ✅ | ✅ | ❌ | ❌ |
-| **Log Tracking Checkpoint** | ✅ | ✅ | ❌ | ❌ |
-| **Resolve Operational Exception** | ✅ | ✅ | ❌ | ❌ |
-| **Print & Verify e-B/L PDF Modal** | ✅ | ✅ | ✅ (Own Cargo) | ✅ (Public Scan) |
-| **Dedicated Audit Log GUI (`/audit-logs`)**| ✅ | ❌ | ❌ | ❌ |
-| **User Management & Role Assignment** | ✅ | ❌ | ❌ | ❌ |
+| **Operational Command Dashboard** | ✅ (Full View) | ✅ (Operational View) | ❌ | ❌ |
+| **Customer Tracking Portal** | ❌ | ❌ | ✅ (Own Shipments) | ❌ |
+| **Create Shipments (with LAND Ocean Validation)** | ✅ | ✅ | ❌ | ❌ |
+| **Log & Simulate Checkpoints** | ✅ | ✅ | ❌ | ❌ |
+| **Create & Resolve Exceptions** | ✅ | ✅ | View Relevant Only | ❌ |
+| **Print & Download PDF e-B/L** | ✅ | ✅ | ✅ (Own Cargo) | ✅ (Public Verify) |
+| **Audit Log Console (`/audit-logs`)** | ✅ | ✅ (Activity View) | ❌ | ❌ |
+| **User Management & RBAC (`/users`)** | ✅ | ❌ | ❌ | ❌ |
 
 ---
 
-## 6. RESTful API Specification (Sanctum Authenticated)
+## 7. RESTful API Specification (Sanctum Authenticated)
 
-All endpoints accept and return JSON. Authenticate via Bearer Token obtained from `POST /api/login`.
+Authenticate via Bearer Token from `POST /api/login`.
 
-### Authentication Endpoints
-- `POST /api/login` — Authenticate and retrieve Sanctum bearer token.
-- `POST /api/logout` — Revoke current access token.
-- `GET /api/user` — Retrieve authenticated user profile and permissions.
-
-### Core Logistics Endpoints
-- `GET /api/shipments` — List shipments (customers receive tenant-scoped results).
-- `POST /api/shipments` — Register new shipment (*Operators & Admins*).
-- `GET /api/shipments/{id}` — Retrieve shipment detail, checkpoints, and route metadata.
-- `PUT /api/shipments/{id}` — Update cargo parameters (*Operators & Admins*).
-- `POST /api/shipments/{id}/events` — Append chronological checkpoint (*Operators & Admins*).
-- `POST /api/shipments/{id}/exceptions` — Flag operational exception or delay (*Operators & Admins*).
-- `PUT /api/exceptions/{id}/resolve` — Resolve open exception (*Operators & Admins*).
-
-### Public Telemetry & Integration Endpoints
-- `GET /api/tracking/public?shipment_number=CT-2026-XXXXXX` — Unauthenticated public tracking.
-- `GET /api/weather?lat={lat}&lon={lon}` — Live Open-Meteo weather telemetry with 1-hour cache.
+- **Auth:** `POST /api/login`, `POST /api/logout`, `GET /api/user`
+- **Shipments & Exceptions:** `GET /api/shipments`, `POST /api/shipments`, `GET /api/shipments/{id}`, `PUT /api/shipments/{id}`, `POST /api/shipments/{id}/events`, `POST /api/shipments/{id}/exceptions`, `PUT /api/exceptions/{id}/resolve`
+- **Public & AI Telemetry:** `GET /api/tracking/public?shipment_number=CT-2026-XXXXXX`, `GET /api/weather?latitude={lat}&longitude={lng}`, `POST /api/copilot/ask`
 
 ---
 
-## 7. Installation & Local Development Setup
+## 8. Installation & Local Development Setup
 
 ### Prerequisites
-- PHP >= 8.3 with SQLite3, cURL, MBString, and BCMath extensions
-- Composer >= 2.x
-- Node.js >= 20.x & npm >= 10.x
+- PHP >= 8.3 (SQLite3 / MySQL, cURL, MBString, BCMath, GD)
+- Composer >= 2.x & Node.js >= 20.x
 
-### Quickstart Guide
+### Quickstart
 ```bash
-# 1. Clone repository
 git clone https://github.com/username/cargotrace.git
-cd cargotrace
-
-# 2. Install backend dependencies
+cd cargotracer
 composer install
-
-# 3. Install frontend dependencies
 npm install
-
-# 4. Environment configuration
 cp .env.example .env
 php artisan key:generate
-
-# 5. Database migration & automated seeding
 php artisan migrate:fresh --seed
-
-# 6. Build production frontend assets
 npm run build
-
-# 7. Start local development server
 php artisan serve
 ```
 
-Platform will be accessible at `http://127.0.0.1:8000`.
+Access the application at `http://127.0.0.1:8000`.
 
 ---
 
-## 8. Default Demonstration Credentials
+## 9. Default Demonstration Credentials
 
 | Role | Email Address | Password | Intended Portal |
-|---|---|:---:|---|
-| **System Administrator** | `admin@cargotrace.app` | `password` | Operational Command Dashboard & Audit Logs |
-| **Logistics Dispatcher** | `operator@cargotrace.app` | `password` | Operational Command Dashboard & Quick Logger |
-| **Verified Customer** | `customer@cargotrace.app` | `password` | Customer Tracking Portal & Documents |
-| **New Customer Registration** | Public Self-Registration at `/register` | Custom | Customer Tracking Portal |
+|---|---|---|---|
+| **System Administrator** | `admin@cargotrace.app` | `password` | Full Mission Control, Users/RBAC & Audit Logs |
+| **Logistics Dispatcher** | `operator@cargotrace.app` | `password` | Operational Dispatch, Shipments & Exception Handling |
+| **Verified Customer** | `customer@cargotrace.app` | `password` | Scoped Customer Tracking Portal & e-B/L Documents |
+| **New Customer Registration** | Self-Register at `/register` | Custom | Immediate Customer Tracking Access |
 
 ---
 
-## 9. Automated Testing & Quality Assurance
-
-CargoTrace features a **100% passing automated test suite** covering state transitions, chronological constraints, delay math, GLEC carbon accounting, and API contracts:
+## 10. Automated Testing & Quality Assurance
 
 ```bash
 php artisan test
 ```
 
-**Latest Verification Results:**
+**Latest Observed Verification Results:**
 ```json
-{"tool": "phpunit", "result": "passed", "tests": 121, "passed": 121, "assertions": 802, "duration_ms": 15720}
+{"tool":"phpunit","result":"passed","tests":124,"passed":124,"assertions":813,"duration_ms":16848}
 ```
 
 ### Key Feature Test Suites
-- `tests/Feature/ShipmentStatusTransitionTest.php` — Finite state machine validation.
-- `tests/Feature/TrackingChronologyTest.php` — Non-decreasing timestamp enforcement.
-- `tests/Feature/EtaDelayCalculationTest.php` — Deterministic delay severity classification.
-- `tests/Feature/WeatherApiTest.php` — Open-Meteo caching and coordinate validation.
-- `tests/Feature/CarrierScorecardTest.php` — SLA delivery rate calculations.
+- `tests/Feature/MultimodalRoutingTest.php` — Cross-ocean `LAND` rejection, overland Java acceptance, and Trans-Pacific `180°` checkpoint verification.
+- `tests/Feature/ShipmentLifecycleTest.php` — Finite state machine validation and immutable terminal state guards.
+- `tests/Feature/TrackingChronologyValidationTest.php` — Non-decreasing timestamp enforcement.
+- `tests/Feature/EtaDelayDetectionTest.php` — Deterministic delay severity classification.
+- `tests/Feature/CustomerPortalEnhancementTest.php` — Customer isolation (`403` cross-tenant guard) and self-registration.
+- `tests/Feature/AiCopilotTest.php` — Gemini AI Copilot endpoint authorization and scoped context checks.
 
 ---
 
-## 10. Code Ownership Interview Readiness Guide
-
-Designed for the Web Programming 2 **Code Ownership Interview (5% + individual multiplier)**:
+## 11. Code Ownership Interview Readiness Guide
 
 1. **Why is business logic decoupled into `app/Services/`?**  
-   Controllers remain thin (HTTP mapping only). Logic is reused across Web controllers, REST API, CLI commands (`cargotrace:check-delays`), and queue jobs.
-2. **Why are chronological tracking rules enforced in `TrackingService` instead of FormRequests?**  
-   Form requests lack database state context. Placing validation in `TrackingService` ensures append-only integrity regardless of entry point (Web, API, IoT webhook).
-3. **What prevents data leakage between rival customers?**  
-   Server-side query scoping (`where('customer_id', $user->id)`) and `ShipmentPolicy`. Even if a customer tampers with frontend DOM elements or guesses URL IDs, unauthorized requests return `403 Forbidden`.
-4. **Why is customer self-registration locked to `customer` role?**  
-   Prevent privilege escalation. Operators and Admins are seeded or created through secure administrative workflows.
+   Controllers stay thin (HTTP mapping only). Services like `ShipmentService`, `TrackingService`, and `RoutePathService` share identical validation and transaction logic across Inertia web routes, Sanctum API endpoints, seeders, and Artisan commands.
+2. **Why is crossing the `180°` Antimeridian solved with longitude unwrapping instead of naive straight lines?**  
+   Map projections wrapping `-118.27°` next to `+129.04°` draw polylines backwards across Eurasia. `unwrapLongitudeSequence()` and `computeUnwrappedView()` extend Pacific coordinates monotonically (`129° → 180° → 241.73°`) while normalizing display popups and weather queries back to `[-180, 180]`.
+3. **Why is cross-ocean `LAND` trucking blocked on both `ShipmentRequest` and `Shipments/Create.vue`?**  
+   Frontend disabling improves UX immediately, while server-side validation in `ShipmentRequest::after()` enforces data integrity against direct API or modified client payloads.
 
 ---
 
-## 11. Enterprise Extensions & Delivered Milestones
-
-1. **✅ Modern Maritime Liquid Glassmorphism (< 300 Lines Constraint):**
-   - Translucent glass styling (`bg-white/[0.04] bg-[#101820]/45 backdrop-blur-2xl`) letting live telemetry wave background shine through.
-   - Decoupled into micro-components strictly below 300 lines each for maximum maintainability.
-2. **✅ Customer Self-Registration Portal (`/register`):**
-   - Public customer sign-up with password confirmation, auto-login, and immediate routing to customer tracking portal.
-3. **✅ Simplified, De-noised Enterprise Container Interface:**
-   - Removed nested dark boxes (*box-inside-box*) across Document Catalog and Shipment Registration.
-   - Clean, open horizontal metrics with crystal-clear contrast and typography.
-4. **✅ Dedicated Admin Audit Trail Console (`/audit-logs`):**
-   - Inspect immutable audit trails with search, action filtering, and JSON payload diffs.
-5. **✅ Maritime Weather Telemetry Overlay (Open-Meteo):**
-   - Real-time weather badges, temperature, wind speed, and sailing condition chips on port pins.
-6. **✅ Verifiable e-Bill of Lading with Dynamic QR Code & SHA-256 Seal:**
-   - Printable modal, ISO 28000 & MLETR compliance, client-side SVG QR code, and cryptographic seal.
-7. **✅ Interactive Logistics AI Copilot Fixie (Google Gemini Powered):**
-   - Free-floating draggable copilot widget for instant tracking, delay analysis, and tariff queries.
-
----
-
-*Developed by Muhammad Fikri (Delixie) — Web Programming 2 Final Project (UAS).*
+*Developed by Fikri Haykal Rananta Sinulingga (Delixie) — Web Programming 2 Final Project (UAS).*

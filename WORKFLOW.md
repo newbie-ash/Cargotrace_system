@@ -1,16 +1,16 @@
 # Project Execution Workflow (< 1 Month / 7 Phases) — CargoTrace
 
-This document governs how the Developer (Student) and **Agent Antigravity** collaborate to complete **CargoTrace** within $< 30$ days, covering all academic milestones (P8–P15).
+This document governs how the Developer (Student) and **Agent Antigravity** collaborate to complete **CargoTrace** within < 30 days, covering all academic milestones (P8–P15).
 
 ---
 
 ## 1. The 6-Step Interactive Loop (Applied to Every Feature)
 
-To ensure two-way communication and $100\%$ readiness for the **Code Ownership Interview**, every task must follow this exact loop:
+To ensure two-way communication and 100% readiness for the **Code Ownership Interview**, every task follows this loop:
 
-1. **Clarify & Question (Agent $\rightarrow$ Student):**
-   - Agent reviews the current phase goal, checks existing code, and asks $1\text{--}5$ clarifying questions if anything is ambiguous.
-2. **Propose & Recommend (Agent $\leftrightarrow$ Student):**
+1. **Clarify & Question (Agent → Student):**
+   - Agent reviews the current phase goal, checks existing code, and asks 1–5 clarifying questions if anything is ambiguous.
+2. **Propose & Recommend (Agent ↔ Student):**
    - Agent proposes the technical design (tables, service methods, routes, UI layout) and recommends helpful tools/improvements. Student approves or adjusts.
 3. **Incremental Implementation (Agent):**
    - Agent writes clean, modular code following `ARCHITECTURE.md` and `SKILL.md`.
@@ -62,49 +62,33 @@ To ensure two-way communication and $100\%$ readiness for the **Code Ownership I
 - [ ] Implement In-App Notifications (and optional Email notifications) for status updates, delays, and exceptions.
 
 ### Phase 6: Security Hardening, Realistic Seeders & Full Test Suite (Days 25–27 | Milestone P14)
-- [ ] Build `DatabaseSeeder` with realistic, consistent synthetic data tailored to the Group Scenario (including accounts for Admin, Operator, and Customer).
-- [ ] Perform Security Audit (Backend authorization on all routes, FormRequest validation, CSRF, XSS, SQLi, Mass Assignment protection, zero secrets in Git).
-- [ ] Run full automated test suite (`php artisan test`) and document test evidence.
+- [x] Build `DatabaseSeeder` with realistic, consistent synthetic data tailored to the Group Scenario (including accounts for Admin, Operator, and Customer).
+- [x] Perform Security Audit (Backend authorization on all routes, FormRequest validation, CSRF, XSS, SQLi, Mass Assignment protection, zero secrets in Git).
+- [x] Run full automated test suite (`php artisan test`) and document test evidence (124 tests / 813 assertions passing).
 
 ### Phase 7: Cloud Deployment, English Documentation & Interview Prep (Days 28–30 | Milestone P15)
-- [x] Deploy live application to Cloud/VPS (with Docker / GitHub Actions CI/CD if applicable) and verify live demo accounts.
-- [x] Write comprehensive **English `README.md`** (Problem, Features, ERD, Architecture Diagram, Setup, Running Tests, API Docs, Attribution, Known Limitations).
-- [ ] Conduct **Mock Code Ownership Interview** with Agent Antigravity (random file explanations + live threshold/rule modification practice).
+- [x] Build production UI (`Welcome.vue`, `HeroFleetShowcase.vue`, Role Dashboards, MapLibre + Globe.gl + GSAP motion system).
+- [x] Write & sync English documentation (`README.md`, `ARCHITECTURE.md`, `PRD.md`, `SKILL.md`, `desain.md`) with fresh Puppeteer UI screenshots.
+- [ ] Conduct final **Mock Code Ownership Interview** rehearsal.
 
 ---
 
-## 3. Future Development Roadmap (Post-UAS Strategic Extensions)
+## 3. Delivered Strategic Extensions
 
-The following 3 prioritized extensions are planned to enhance enterprise compliance, operational visibility, and reporting:
+### Extension 1: Dedicated Admin Audit Trail Viewer (`/audit-logs`) — Shipped
+- Immutable audit inspection with action/actor filters and payload diffs.
 
-### Extension 1: Dedicated Admin Audit Trail Viewer (`/audit-logs`)
-- **Objective:** Provide a dedicated administrative GUI to browse, filter, and inspect immutable system audit records stored in `audit_logs`.
-- **Key Capabilities:**
-  - Filtering by mutation event (`CREATED`, `UPDATED`, `DELETED`), actor (`user_id`, `system`), target entity, and IP address.
-  - Interactive JSON diff modal comparing pre-change and post-change payloads (`old_values` vs. `new_values`).
-  - Read-only integrity lock ensuring audit records cannot be truncated or manipulated through the web interface.
+### Extension 2: Live Open-Meteo Weather Overlays & Antimeridian World Routing — Shipped
+- Cached weather pins, mode-specific 3D icons (`vehicleMarkers3d.js`), Dijkstra sea corridors including North Pacific (`180°`) and Panama Canal (`nauticalCorridors.js`), Great-Circle `AIR`, and cross-ocean `LAND` validation (`RoutePathService`).
 
-### Extension 2: Live Weather Overlay Badges on Leaflet Map Checkpoints
-- **Objective:** Visually enrich the Shipment Detail and Bento world maps with contextual atmospheric data.
-- **Key Capabilities:**
-  - Floating weather badges pinned directly above Leaflet location markers displaying current temperature (°C), meteorological icon (sun, rain, fog), and maritime wind velocity (knots).
-  - Pre-cached Open-Meteo API ingestion ensuring zero latency penalty for frontend map interactions.
-  - Severe weather alert beacons highlighting maritime corridors experiencing high waves or tropical storms.
+### Extension 3: Export Manifest & Operational e-B/L Reports (CSV & DomPDF) — Shipped
+- High-contrast printable e-B/L modal, DomPDF downloads, SVG QR codes, and SHA-256 verification seals.
 
-### Extension 3: Export Manifest & Operational SLA Reports (CSV & PDF)
-- **Objective:** Enable one-click report generation for cargo compliance and customer shipping manifests.
-- **Key Capabilities:**
-  - Structured CSV export for shipment manifests, milestone tracking history, and open exception queues.
-  - Publication-grade PDF e-Waybill & Carbon Audit Certificate generation with official Delixie letterhead, QR verification code, and customer stamp.
-  - Role-based export limits ensuring customers can only export their authenticated company shipments.
+### Extension 4: Draggable Logistics AI Copilot `Fixie` (`GeminiAiService`) — Shipped
+- Role-scoped Gemini AI copilot widget with tracking analysis and tariff insights.
 
-### Extension 4: Interactive Logistics AI Copilot with Draggable Floating Widget
-- **Objective:** Embed an intelligent, conversational logistics copilot (Delixie AI) accessible via a repositionable floating widget to guide users through tracking inquiries, delay diagnoses, and tariff calculations.
-- **Key Capabilities:**
-  - **Draggable Floating Launcher:** Free-floating AI button with smooth pointer and touch drag physics (clamped within viewport bounds), enabling users to move the launcher anywhere so it never obscures critical data tables or maps.
-  - **Contextual Inquiries & Delay Diagnosis:** Natural language explanations for cargo delay causes (e.g., weather severity, port congestion), next-step suggestions, and arrival forecasts.
-  - **Smart Rate & Route Advisor:** Instant tariff estimation comparisons (Air vs. Sea vs. Land) and GLEC carbon footprint benchmarks via conversational prompts.
-  - **Enterprise Role-Scoping:** Enforces tenant data isolation so customer users can only query shipments belonging to their authenticated corporation.
+### Extension 5: GSAP Scroll, Container & Card Motion System (`useGsapMotion.js`) — Shipped
+- Lightweight entrance/scroll/counter motion with `prefers-reduced-motion` support while preserving `HeroGlobe3D` rotation.
 
 ---
 

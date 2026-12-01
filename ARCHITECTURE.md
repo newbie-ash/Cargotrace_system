@@ -1,117 +1,110 @@
-# System Architecture & Technical Blueprint — CargoTrace
+# System Architecture & Technical Blueprint — CargoTrace (Delixie)
 
-This document defines the architectural standards, service layer boundaries, database schema, and integration patterns for **CargoTrace**.
+This document defines the architectural standards, service layer boundaries, database schema, geospatial routing engine, and integration patterns for **CargoTrace**.
 
 ---
 
 ## 1. Technology Stack
 
-- **Application Backend:** PHP 8.3+, Laravel 12+
-- **Database:** MySQL 8+ (InnoDB, strict foreign key constraints, composite indexes)
-- **Frontend UI:** Laravel Blade Templates, Tailwind CSS, Vanilla JavaScript + Fetch API
-- **Maps & Visualization:** Leaflet.js + OpenStreetMap (Map), Chart.js (Operational Dashboard)
-- **API & Auth:** RESTful JSON API, Laravel Sanctum (Token Authentication)
-- **External Integration:** Laravel HTTP Client (`Illuminate\Support\Facades\Http`)
-- **Testing & Quality:** PHPUnit / Pest, Postman Collection, GitHub Actions CI (optional/advanced)
+- **Application Backend:** PHP 8.3+, Laravel 13.x (`laravel/framework: ^13.17`)
+- **Database:** SQLite (Local / CI) & MySQL 8+ (Production InnoDB, composite indexes, strict foreign keys)
+- **Frontend SPA Bridge & UI:** Vue 3.5 (`@inertiajs/vue3: ^3.10`), Inertia.js Laravel (`^3.6`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Geospatial & 3D Visualization:** MapLibre GL (`6.20`), Globe.gl (`2.46` / Three.js + `topojson-client`), Leaflet (`1.9.4`), OSRM Driving API, Esri World Imagery / Dark Gray Canvas
+- **Motion & Data Visualization:** GSAP (`3.15` + `ScrollTrigger`), Chart.js (`4.6.1`), Lucide Icons
+- **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
+- **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding
+- **API & Auth:** RESTful JSON API, Laravel Sanctum (`^4.0`), Role Middleware & Laravel Policies
+- **Testing & QA Tools:** PHPUnit `12.5.12`, Laravel Pint, Puppeteer (headless browser visual verification)
 
 ---
 
 ## 2. Layered Architecture Guideline
 
-CargoTrace strictly separates HTTP transport concerns from business rules using a **Service Layer Pattern**:
+CargoTrace strictly separates HTTP transport concerns from domain logic using a **Service Layer Pattern**:
 
-$$\text{Browser / API Client} \rightarrow \text{Routes + Middleware} \rightarrow \text{Controllers + FormRequests} \rightarrow \text{Service Layer} \rightarrow \text{Eloquent Models / External APIs}$$
+`Browser / API Client` → `Routes + Middleware` → `Controllers + FormRequests / Policies` → `Service Layer (app/Services/)` → `Eloquent Models / External APIs`
 
 ### 2.1 Layer Responsibilities
 1. **Routes & Middleware (`routes/web.php`, `routes/api.php`):**
    - Route definition, authentication (`auth`, `auth:sanctum`), and role-based access middleware (`role:admin,operator,customer`).
 2. **FormRequests & Policies (`app/Http/Requests/`, `app/Policies/`):**
-   - Input validation (`422 Unprocessable Entity` on failure) and resource-level authorization (`ShipmentPolicy`, `ExceptionPolicy`) ensuring Customers can only access their own shipments (`403 Forbidden` otherwise).
+   - Input validation (`422 Unprocessable Entity` on failure, including cross-ocean `LAND` trucking check in `ShipmentRequest::after()`) and resource-level authorization (`ShipmentPolicy`, `ExceptionPolicy`) ensuring Customers can only access their own shipments (`403 Forbidden` otherwise).
 3. **Controllers (`app/Http/Controllers/`, `app/Http/Controllers/Api/`):**
-   - Thin orchestrators: receive validated data, invoke the appropriate Service class, and return a Blade view, redirect, or standardized JSON Resource.
+   - Thin orchestrators: receive validated payloads, invoke dedicated Service classes, and return Inertia responses (`Inertia::render`), redirects, PDF downloads, or JSON resources.
 4. **Service Layer (`app/Services/`):**
-   - Contains all business rules, state machine validations, deterministic calculations, database transactions (`DB::transaction`), notification triggers, and audit logging.
-5. **Models / Persistence (`app/Models/`):**
-   - Eloquent definitions, relationships, scopes, and type casting.
+   - Houses all business rules, FSM state transitions, chronological guards, antimeridian route interpolation, ETA/delay math, Gemini AI grounding, and transactional boundaries (`DB::transaction`).
+5. **Models & Persistence (`app/Models/`):**
+   - Eloquent definitions, relationships, scopes, and casts.
 
 ---
 
-## 3. Core Service Layer Design
+## 3. Core Service Layer Design (9 Services)
 
 ### 3.1 `ShipmentService`
-- Generates unique shipment numbers (e.g., `CT-2026-XXXXXX`).
-- Handles shipment creation and item attachment inside `DB::transaction()`.
-- Enforces the **Shipment State Machine**:
-  - Allowed transitions:
-    - `CREATED` $\rightarrow$ `BOOKED`, `CANCELLED`
-    - `BOOKED` $\rightarrow$ `PICKED_UP`, `CANCELLED`
-    - `PICKED_UP` $\rightarrow$ `IN_TRANSIT`
-    - `IN_TRANSIT` $\rightarrow$ `DELIVERED`
-    - `DELIVERED` $\rightarrow$ *(Terminal State — no further transitions allowed without Admin override)*
-- Automatically triggers `TrackingService` and `AuditLogService` when status changes.
+- Generates unique shipment numbers (`CT-YYYY-XXXXXX`).
+- Persists shipments and `shipment_items` atomically inside `DB::transaction()`.
+- Enforces the **Shipment Finite State Machine**:
+  - `CREATED` → `BOOKED`, `CANCELLED`
+  - `BOOKED` → `PICKED_UP`, `CANCELLED`
+  - `PICKED_UP` → `IN_TRANSIT`
+  - `IN_TRANSIT` → `DELIVERED`
+  - `DELIVERED` / `CANCELLED` → *(Terminal State)*
 
 ### 3.2 `TrackingService`
-- Appends new `TrackingEvent` records (strictly **append-only**, never overwriting past events).
-- Validates chronological integrity: new event `occurred_at` must be $\ge$ the latest existing event's `occurred_at` for that shipment.
-- Updates the parent shipment's `current_status` and current coordinates (`current_lat`, `current_lng`) if the event represents a forward status progression.
-- Dispatches in-app notifications to the shipment's Customer.
+- Appends immutable `TrackingEvent` records (strictly **append-only**).
+- Enforces non-decreasing `occurred_at` chronology.
+- Uses `RoutePathService::interpolateWaypoint()` during checkpoint simulation (`simulateNextCheckpoint`) so coordinates advance along real maritime corridors or shortest Pacific Great Circle arcs rather than crossing landmass backwards.
+- Dispatches customer notifications (`ShipmentEventNotification`) and audit entries.
 
-### 3.3 `EtaService`
-- Performs deterministic comparison between `estimated_arrival` (ETA) and `expected_arrival`.
-- Calculates delay duration in hours:
-  $$\text{Delay Hours} = \max\left(0, \frac{\text{ETA} - \text{Expected Arrival}}{3600}\right)$$
-- Evaluates configurable delay thresholds (loaded from `config('cargotrace.delay')` or database settings for the Group Scenario):
-  - If $\text{Delay Hours} \le 0$: `is_delayed = false`, `delay_severity = null`
-  - Bracket 1 (e.g., $> 0 \text{ to } T_1 \text{ hours}$): `LOW`
-  - Bracket 2 (e.g., $> T_1 \text{ to } T_2 \text{ hours}$): `MEDIUM`
-  - Bracket 3 (e.g., $> T_2 \text{ hours}$): `HIGH`
+### 3.3 `RoutePathService`
+- Validates overland road feasibility (`isOverlandConnected`) comparing island/continental regions (`JAVA` = `IDJKT`/`IDSUB` permitted; cross-ocean routes like `KRPUS` → `USLAX` blocked for `LAND` carriers).
+- Interpolates checkpoints across real world shipping chokepoints (`KRPUS`/`CNSHA`/`SGSIN` ↔ `USLAX` via Trans-Pacific, `NLRTM` ↔ `USLAX` via Panama Canal, `SGSIN` ↔ `NLRTM` via Suez) and spherical Great Circle paths (`AIR`) normalized to `[-180, 180]`.
 
-### 3.4 `ExceptionService`
-- Manages `ShipmentException` lifecycle (`OPEN` $\rightarrow$ `INVESTIGATING` $\rightarrow$ `RESOLVED`).
-- Validates allowed `exception_type`: `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`.
-- Automatically records an associated exception event on the shipment timeline and notifies the Customer and Operators.
-- Computes resolution duration ($\text{resolved\_at} - \text{detected\_at}$) for KPI reporting.
+### 3.4 `EtaService`
+- Compares `estimated_arrival` against `expected_arrival`: `delay_hours = max(0, (eta - expected) / 3600)`.
+- Applies configurable delay severity (`LOW`, `MEDIUM`, `HIGH`) backed by `config/cargotrace.php` / `system_settings`.
 
-### 3.5 `ExternalIntegrationService` (Geocoding & Weather)
-- Uses `Http::timeout(5)->retry(2, 200)` to call external APIs:
-  - **Geocoding (e.g., Nominatim / OpenCage):** Resolves location city/port/country into `latitude` and `longitude`.
-  - **Weather (e.g., Open-Meteo):** Fetches current weather conditions at a location's coordinates.
-- Caches responses (`Cache::remember`) to respect rate limits and improve page speed.
-- Returns a structured DTO/array with `available = false` and a safe fallback message if the external service times out or fails, ensuring the application never crashes.
+### 3.5 `ExceptionService`
+- Manages `ShipmentException` lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`) across 6 exception categories (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`).
+- Calculates resolution duration for operational SLA KPIs.
 
-### 3.6 `AuditLogService`
-- Records critical state changes (`shipment.created`, `shipment.status_changed`, `exception.opened`, `exception.resolved`, `config.updated`) with `user_id`, `ip_address`, `old_values` (JSON), and `new_values` (JSON).
+### 3.6 `TariffEstimatorService`
+- Computes shipping rates across `SEA`, `AIR`, and `LAND` tariff schedules (`shipping_tariffs`), route distance (antimeridian-safe Haversine), transit duration, and GLEC carbon emissions.
+
+### 3.7 `ExternalIntegrationService`
+- Integrates Open-Meteo Weather & Nominatim Geocoding via Laravel HTTP client (`timeout`, retries, `Cache::remember`) with safe fallback payloads on outage.
+
+### 3.8 `GeminiAiService`
+- Grounds `Fixie` Copilot queries with scoped active shipment telemetry (`Gemini 3.5 Flash Lite`) and provides deterministic rule fallback if `services.gemini.api_key` is unconfigured.
+
+### 3.9 `AuditLogService`
+- Records immutable `audit_logs` (`shipment.created`, `tracking_event.appended`, `shipment.status_changed`, `exception.resolved`) with actor, IP, user agent, and old/new JSON diffs.
 
 ---
 
-## 4. Database Schema & Entity Relationships (Minimum 9 Core Tables)
+## 4. Frontend Modular Architecture (`< 300` Lines Guideline)
 
-1. **`users`**
-   - `id`, `name`, `email` (unique), `password`, `role` (`admin`, `operator`, `customer`), `phone`, `company_name`, `timestamps`
-2. **`carriers`**
-   - `id`, `code` (unique, e.g., `MAERSK`, `DHL`), `name`, `transport_mode` (`SEA`, `AIR`, `LAND`, `MULTIMODAL`), `contact_email`, `contact_phone`, `is_active`, `timestamps`
-3. **`locations`**
-   - `id`, `code` (unique UN/LOCODE or custom code), `name`, `city`, `country`, `type` (`PORT`, `AIRPORT`, `WAREHOUSE`, `HUB`), `latitude` (`decimal(10,7)`), `longitude` (`decimal(10,7)`), `timestamps`
-4. **`shipments`**
-   - `id`, `shipment_number` (unique, indexed), `reference_number` (indexed), `customer_id` (FK $\rightarrow$ `users`), `carrier_id` (FK $\rightarrow$ `carriers`), `origin_location_id` (FK $\rightarrow$ `locations`), `destination_location_id` (FK $\rightarrow$ `locations`), `created_by` (FK $\rightarrow$ `users`), `cargo_type`, `total_weight_kg`, `total_volume_cbm`, `expected_departure`, `expected_arrival`, `estimated_arrival`, `actual_arrival` (nullable), `current_status` (indexed), `is_delayed` (boolean, indexed), `delay_duration_hours` (decimal), `delay_severity` (`LOW`, `MEDIUM`, `HIGH`, nullable), `delay_reason` (nullable), `notes`, `timestamps`
-5. **`shipment_items`**
-   - `id`, `shipment_id` (FK $\rightarrow$ `shipments` cascade delete), `sku`, `description`, `quantity`, `weight_kg`, `volume_cbm`, `declared_value`, `timestamps`
-6. **`tracking_events`**
-   - `id`, `shipment_id` (FK $\rightarrow$ `shipments` cascade delete), `location_id` (FK $\rightarrow$ `locations`, nullable), `created_by` (FK $\rightarrow$ `users`), `status`, `event_type` (`NORMAL`, `EXCEPTION`, `SYSTEM`), `latitude` (`decimal(10,7)`, nullable), `longitude` (`decimal(10,7)`, nullable), `description`, `weather_snapshot` (JSON, nullable), `occurred_at` (indexed), `timestamps`
-7. **`shipment_exceptions`**
-   - `id`, `shipment_id` (FK $\rightarrow$ `shipments` cascade delete), `tracking_event_id` (FK $\rightarrow$ `tracking_events`, nullable), `reported_by` (FK $\rightarrow$ `users`), `resolved_by` (FK $\rightarrow$ `users`, nullable), `exception_type` (indexed), `severity` (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), `status` (`OPEN`, `INVESTIGATING`, `RESOLVED`, indexed), `description`, `resolution_notes` (nullable), `detected_at`, `resolved_at` (nullable), `timestamps`
-8. **`notifications`**
-   - Standard Laravel notifications table (`id` UUID, `type`, `notifiable_type`, `notifiable_id`, `data` JSON, `read_at`, `timestamps`) or custom structure linked to `user_id` and `shipment_id`.
-9. **`audit_logs`**
-   - `id`, `user_id` (FK $\rightarrow$ `users`, nullable), `action` (indexed), `auditable_type`, `auditable_id`, `old_values` (JSON, nullable), `new_values` (JSON, nullable), `ip_address`, `user_agent`, `created_at`
+- **Layout & Motion (`resources/js/Composables/useGsapMotion.js`):**
+  - Centralizes GSAP `usePageEntrance`, `useStaggerEntrance`, `useScrollReveal` (with above-fold guard & `onLeave` fallback), and `useCountUp`, always calling `ctx.revert()` on unmount and respecting `prefers-reduced-motion: reduce`.
+- **Geospatial Utilities (`resources/js/Utils/`):**
+  - `nauticalCorridors.js` (`281` lines): Haversine-weighted Dijkstra sea corridor router (`HUB_COORDS`, `SEA_EDGES`), `unwrapLongitudeSequence`, `normalizeLng`, `shortestDeltaLng`, and `isLandRouteFeasible`.
+  - `routePathGenerator.js` (`157` lines): Great-Circle `AIR` arcs, `SEA` corridors, OSRM `LAND` fetching, antimeridian-safe `calculateBearing` & `buildDenseRoute`.
+  - `vehicleMarkers3d.js` (`152` lines): Top-down 3D shaded SVG vessel, plane, and truck markers rotated dynamically by heading.
+- **Role-Based Portals & Landing (`resources/js/Pages/`, `resources/js/Components/`):**
+  - Modular subcomponents strictly below 300 lines (`HeroSection.vue`, `HeroFleetShowcase.vue`, `HeroGlobe3D.vue`, `ShipmentSplitView.vue`, `AdminBentoKpiGrid.vue`, `CustomerDashboardView.vue`).
 
-*(Optional 10th helper table: `system_settings` to dynamically store Group Scenario parameters like `delay_threshold_low`, `delay_threshold_high`, and `primary_route` so they can be changed live during the lecturer's interview).*
+---
 
-### 4.1 Cardinality Summary
-- `User` (Customer) $1 \leftrightarrow N$ `Shipment` (`hasMany` / `belongsTo`)
-- `Carrier` $1 \leftrightarrow N$ `Shipment` (`hasMany` / `belongsTo`)
-- `Location` $1 \leftrightarrow N$ `Shipment` (as Origin and as Destination)
-- `Shipment` $1 \leftrightarrow N$ `ShipmentItem` (`hasMany` / `belongsTo`)
-- `Shipment` $1 \leftrightarrow N$ `TrackingEvent` (`hasMany` ordered by `occurred_at` / `belongsTo`)
-- `Shipment` $1 \leftrightarrow N$ `ShipmentException` (`hasMany` / `belongsTo`)
-- `User` $1 \leftrightarrow N$ `AuditLog` (`hasMany` / `belongsTo`)
+## 5. Database Schema (Core Tables)
+
+1. **`users`** — `id`, `name`, `email`, `password`, `role` (`admin`, `operator`, `customer`), `phone`, `company_name`
+2. **`carriers`** — `id`, `code`, `name`, `transport_mode` (`SEA`, `AIR`, `LAND`, `MULTIMODAL`), `contact_email`, `contact_phone`, `is_active`
+3. **`locations`** — `id`, `code`, `name`, `city`, `country`, `type` (`PORT`, `AIRPORT`, `WAREHOUSE`, `HUB`), `latitude`, `longitude`, `is_active`
+4. **`shipments`** — `id`, `shipment_number`, `reference_number`, `customer_id`, `carrier_id`, `origin_location_id`, `destination_location_id`, `created_by`, `cargo_type`, `total_weight_kg`, `total_volume_cbm`, `expected_departure`, `expected_arrival`, `estimated_arrival`, `actual_arrival`, `current_status`, `current_lat`, `current_lng`, `is_delayed`, `delay_duration_hours`, `delay_severity`, `delay_reason`
+5. **`shipment_items`** — `id`, `shipment_id`, `sku`, `description`, `quantity`, `weight_kg`, `volume_cbm`, `declared_value`
+6. **`tracking_events`** — `id`, `shipment_id`, `location_id`, `created_by`, `status`, `event_type`, `latitude`, `longitude`, `description`, `weather_snapshot` (JSON), `occurred_at`
+7. **`shipment_exceptions`** — `id`, `shipment_id`, `tracking_event_id`, `reported_by`, `resolved_by`, `exception_type`, `severity`, `status`, `description`, `resolution_notes`, `detected_at`, `resolved_at`
+8. **`shipping_tariffs`** — `id`, `transport_mode`, `service_name`, `base_fee_usd`, `rate_per_kg_usd`, `rate_per_km_usd`, `min_weight_kg`, `avg_speed_kmh`, `handling_hours`, `is_active`
+9. **`notifications`** — Laravel UUID notification records linked to `User`
+10. **`audit_logs`** — `id`, `user_id`, `action`, `auditable_type`, `auditable_id`, `old_values`, `new_values`, `ip_address`, `user_agent`
+11. **`system_settings`** — Dynamic operational configuration parameters (`cargotrace_delay_threshold_hours`, geocoding/weather providers)

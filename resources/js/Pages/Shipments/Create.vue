@@ -2,20 +2,12 @@
 import { computed } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import { isLandRouteFeasible } from '@/Utils/nauticalCorridors';
 
 const props = defineProps({
-    carriers: {
-        type: Array,
-        required: true,
-    },
-    locations: {
-        type: Array,
-        required: true,
-    },
-    customers: {
-        type: Array,
-        required: true,
-    },
+    carriers: { type: Array, required: true },
+    locations: { type: Array, required: true },
+    customers: { type: Array, required: true },
 });
 
 const defaultDeparture = new Date().toISOString().slice(0, 16);
@@ -31,52 +23,28 @@ const form = useForm({
     expected_arrival: defaultArrival,
     reference_number: '',
     notes: '',
-    items: [
-        {
-            sku: 'SKU-MICRO-01',
-            description: 'Automotive Microcontroller Units',
-            quantity: 100,
-            weight_kg: 15.5,
-            volume_cbm: 0.12,
-            declared_value: 15000,
-        },
-    ],
+    items: [{ sku: 'SKU-MICRO-01', description: 'Automotive Microcontroller Units', quantity: 100, weight_kg: 15.5, volume_cbm: 0.12, declared_value: 15000 }],
 });
 
-const addItem = () => {
-    form.items.push({
-        sku: `SKU-${form.items.length + 1}00`,
-        description: '',
-        quantity: 1,
-        weight_kg: 0,
-        volume_cbm: 0,
-        declared_value: 0,
-    });
-};
+const addItem = () => form.items.push({ sku: `SKU-${form.items.length + 1}00`, description: '', quantity: 1, weight_kg: 0, volume_cbm: 0, declared_value: 0 });
+const removeItem = (index) => { if (form.items.length > 1) form.items.splice(index, 1); };
 
-const removeItem = (index) => {
-    if (form.items.length > 1) {
-        form.items.splice(index, 1);
-    }
-};
+const totalWeight = computed(() => form.items.reduce((sum, item) => sum + (Number(item.weight_kg) || 0) * (Number(item.quantity) || 0), 0));
+const totalVolume = computed(() => form.items.reduce((sum, item) => sum + (Number(item.volume_cbm) || 0) * (Number(item.quantity) || 0), 0));
 
-const totalWeight = computed(() => {
-    return form.items.reduce((sum, item) => sum + (Number(item.weight_kg) || 0) * (Number(item.quantity) || 0), 0);
-});
+const totalQuantity = computed(() => form.items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0));
+const totalDeclaredValue = computed(() => form.items.reduce((sum, item) => sum + (Number(item.declared_value) || 0) * (Number(item.quantity) || 0), 0));
 
-const totalVolume = computed(() => {
-    return form.items.reduce((sum, item) => sum + (Number(item.volume_cbm) || 0) * (Number(item.quantity) || 0), 0);
-});
-
-const totalQuantity = computed(() => {
-    return form.items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
-});
-
-const totalDeclaredValue = computed(() => {
-    return form.items.reduce((sum, item) => sum + (Number(item.declared_value) || 0) * (Number(item.quantity) || 0), 0);
+const landBlocked = computed(() => {
+    const car = props.carriers.find((c) => c.id == form.carrier_id);
+    if (!car || car.transport_mode !== 'LAND') return false;
+    const orig = props.locations.find((l) => l.id == form.origin_location_id);
+    const dest = props.locations.find((l) => l.id == form.destination_location_id);
+    return orig && dest && orig.id !== dest.id && !isLandRouteFeasible(orig, dest);
 });
 
 const submit = () => {
+    if (landBlocked.value) return;
     form.post('/shipments');
 };
 </script>
@@ -150,6 +118,11 @@ const submit = () => {
                                 </select>
                                 <div v-if="form.errors.destination_location_id" class="text-xs text-rose-400 font-semibold mt-1">{{ form.errors.destination_location_id }}</div>
                             </div>
+                        </div>
+
+                        <div v-if="landBlocked" class="p-3 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs flex items-start gap-2">
+                            <i class="bi bi-exclamation-triangle-fill text-rose-400 mt-0.5"></i>
+                            <span>Rute ini terpisah lautan/antarbenua sehingga tidak bisa dilalui Truk Darat (LAND). Pilih armada Laut (SEA) atau Udara (AIR).</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -283,7 +256,7 @@ const submit = () => {
                     <Link href="/shipments" class="px-5 py-2.5 border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold rounded-full text-white transition">
                         Batal
                     </Link>
-                    <button type="submit" :disabled="form.processing" class="px-6 py-2.5 bg-gradient-to-r from-[#F43F5E] to-[#E11D48] hover:from-[#E11D48] text-white text-xs font-bold rounded-full transition shadow-[0_0_20px_rgba(244,63,94,0.4)] disabled:opacity-60 flex items-center gap-2 cursor-pointer">
+                    <button type="submit" :disabled="form.processing || landBlocked" class="px-6 py-2.5 bg-gradient-to-r from-[#F43F5E] to-[#E11D48] hover:from-[#E11D48] text-white text-xs font-bold rounded-full transition shadow-[0_0_20px_rgba(244,63,94,0.4)] disabled:opacity-60 flex items-center gap-2 cursor-pointer">
                         <span v-if="form.processing" class="inline-block w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                         <i v-else class="bi bi-check2-circle"></i>
                         <span>Registrasikan Shipment</span>

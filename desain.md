@@ -1,4 +1,25 @@
-# Desain Landing Page & Dual-Hero Section — CargoTrace
+# Desain UI & Motion System — CargoTrace (Delixie)
+
+## 0. Implementasi Terkini (`Delixie Obsidian v2.0` — Shipped)
+
+Desain final yang sudah diterapkan di seluruh platform menggunakan sistem visual **Obsidian Telemetry** yang bersih, modular (`< 300` baris per file), dan bebas noise (*no box-inside-box*):
+
+- **Palet Warna Kanvas & Aksen:**
+  - Deep Obsidian Canvas: `#101820` | Deep Studio Surface: `#0B1218`
+  - Delixie Coral Accent: `#F43F5E` | Ice Frost Muted: `#B8D0DE` | High-Contrast Text: `#F0F5F7`
+- **Landing Page (`Welcome.vue`):**
+  1. `NavbarPill`: Nav kapsul responsif dengan switcher `ID`/`EN` dan tombol portal.
+  2. `HeroSection` + `HeroGlobe3D`: Tipografi editorial gelap + Globe 3D Three.js/Globe.gl dengan rotasi native aktif (`autoRotate = true`).
+  3. `HeroFleetShowcase` (`#fleet`): Panggung gelap 3 moda (`Laut`, `Udara`, `Darat`) dengan tab switcher, auto-rotate terjeda saat hover, koridor aktif, serta metrik GLEC.
+  4. `MaritimeTicker`, `FloatingUtilityWidget` (`#utility-hub` — Cek Resi, Kalkulator Tarif, Jaringan Hub), dan `AsymmetricBentoGrid` (`#bento` — MapLibre + Carrier Integration + 3 Kartu SLA).
+- **Sistem Animasi GSAP (`useGsapMotion.js`):**
+  - Fokus strictly pada **Efek Scroll** (`useScrollReveal` dengan guard viewport), **Transisi Kontainer** (`HeroFleetShowcase`, `usePageEntrance`), **KPI Count-Up**, dan **Stagger Konten Card** (`.gsap-hero`, `.gsap-bento-card`, `.bento-kpi-card`) serta dukungan penuh `prefers-reduced-motion: reduce`.
+- **Operasional Portal & Split Cockpit:**
+  - Admin & Operator Dashboard (`AdminAnalyticsRow`, 8 Bento KPI Cards), Customer Portal (map full-height tanpa slide banner), Shipments Split View (daftar kiri scrollable sejajar panel map kanan), Calculator (kartu kiri-kanan rata tinggi `items-stretch`), Documents Archive, serta Responsive Mobile Drawer.
+
+---
+
+# Referensi Awal Konsep & Eksplorasi (Arsip Desain)
 **Inspirasi Visual:** Winzy (Cinematic Layered Typography) $\times$ Veluno (Editorial Split Cutout) $\times$ Sentral Cargo (Logistics Utility)  
 **Gaya Utama:** Glassmorphism UI • Modern Bento Grid • Smooth Micro-Animations  
 **Tech Stack:** Vue 3 + Inertia.js + Laravel 12 + Tailwind CSS v4
