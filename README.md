@@ -265,7 +265,7 @@ Authenticate via Bearer Token from `POST /api/login`.
 
 ### Quickstart
 ```bash
-git clone https://github.com/username/cargotrace.git
+git clone https://github.com/newbie-ash/Cargotrace_system.git
 cd cargotracer
 composer install
 npm install
