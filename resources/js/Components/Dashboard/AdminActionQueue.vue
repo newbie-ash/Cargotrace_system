@@ -37,52 +37,51 @@ const formatDate = (dateStr) => {
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
         <!-- Exceptions Action Queue -->
-        <div class="lg:col-span-7 rounded-3xl bg-[#101820]/75 border border-[#B8D0DE]/15 backdrop-blur-[14px] p-5 sm:p-6 shadow-xl text-[#F0F5F7]">
+        <div class="lg:col-span-7 rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 sm:p-6 text-[#F0F5F7]">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>
-                    <h3 class="text-sm font-bold text-[#F0F5F7] tracking-wide">Tiket Exception Perlu Review</h3>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                    <h3 class="text-sm font-semibold text-[#F0F5F7]">Tiket Exception</h3>
+                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/25 tabular-nums">
                         {{ exceptions.length }}
                     </span>
                 </div>
                 <button
                     type="button"
                     @click="emit('openQuickCheckpoint', null)"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-[#F0F5F7] bg-[#354B60]/50 hover:bg-[#354B60] border border-[#B8D0DE]/20 transition-all cursor-pointer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#F0F5F7] bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-colors cursor-pointer"
                 >
-                    <i class="bi bi-plus-lg text-xs"></i>
+                    <i class="bi bi-plus-lg"></i>
                     <span>Log Checkpoint</span>
                 </button>
             </div>
 
-            <div v-if="exceptions.length === 0" class="py-8 text-center text-xs text-[#B8D0DE]/70">
-                <p>Tidak ada tiket insiden terbuka saat ini. Seluruh pengapalan sesuai jadwal.</p>
+            <div v-if="exceptions.length === 0" class="py-8 text-center text-xs text-[#B8D0DE]/65">
+                <p>Tidak ada tiket insiden terbuka</p>
             </div>
 
             <div v-else class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                 <div
                     v-for="exc in exceptions.slice(0, 5)"
                     :key="exc.id"
-                    class="rounded-2xl bg-[#354B60]/20 border border-[#B8D0DE]/10 p-3.5 flex items-center justify-between gap-3 hover:border-amber-400/40 transition-all"
+                    class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 flex items-center justify-between gap-3 hover:border-amber-400/35 transition-colors"
                 >
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border" :class="severityBadge(exc.exception_type)">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono border" :class="severityBadge(exc.exception_type)">
                                 {{ exc.exception_type || 'INCIDENT' }}
                             </span>
-                            <span class="text-xs font-mono font-bold text-[#F0F5F7] truncate">
+                            <span class="text-xs font-mono font-medium text-[#F0F5F7] truncate">
                                 {{ exc.shipment?.shipment_number || 'TRK-UNKNOWN' }}
                             </span>
                         </div>
-                        <p class="text-xs text-[#B8D0DE] mt-1 truncate">{{ exc.description || 'Tindakan mitigasi diperlukan.' }}</p>
-                        <p class="text-[10px] text-[#B8D0DE]/50 mt-0.5">{{ formatDate(exc.created_at) }}</p>
+                        <p class="text-xs text-[#B8D0DE]/80 mt-1 truncate">{{ exc.description || 'Tindakan mitigasi diperlukan' }}</p>
                     </div>
 
                     <button
                         type="button"
                         @click="emit('resolveException', exc)"
-                        class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F43F5E] hover:bg-[#E11D48] text-white transition-all shadow-[0_0_12px_rgba(244,63,94,0.35)] cursor-pointer"
+                        class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#F43F5E] hover:bg-[#E11D48] text-white transition-colors cursor-pointer"
                     >
                         Resolve
                     </button>
@@ -91,33 +90,33 @@ const formatDate = (dateStr) => {
         </div>
 
         <!-- Recent Audit Log Trail -->
-        <div class="lg:col-span-5 rounded-3xl bg-[#101820]/75 border border-[#B8D0DE]/15 backdrop-blur-[14px] p-6 shadow-xl flex flex-col justify-between text-[#F0F5F7]">
+        <div class="lg:col-span-5 rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between text-[#F0F5F7]">
             <div>
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm font-bold text-[#F0F5F7] tracking-wide">Audit Trail Terbaru</h3>
-                    <Link href="/audit-logs" class="text-xs font-medium text-[#F43F5E] hover:underline transition-colors">
-                        Lihat semua &rarr;
+                    <h3 class="text-sm font-semibold text-[#F0F5F7]">Audit Trail Terbaru</h3>
+                    <Link href="/audit-logs" class="text-xs font-medium text-[#F43F5E] hover:underline">
+                        Semua &rarr;
                     </Link>
                 </div>
 
-                <div v-if="audits.length === 0" class="py-8 text-center text-xs text-[#B8D0DE]/70">
-                    <p>Belum ada catatan aktivitas tercatat.</p>
+                <div v-if="audits.length === 0" class="py-8 text-center text-xs text-[#B8D0DE]/65">
+                    <p>Belum ada catatan aktivitas</p>
                 </div>
 
                 <div v-else class="space-y-2 max-h-72 overflow-y-auto pr-1">
                     <div
                         v-for="log in audits.slice(0, 5)"
                         :key="log.id"
-                        class="text-xs p-2.5 rounded-xl bg-[#354B60]/20 border border-[#B8D0DE]/10 flex items-start justify-between gap-2"
+                        class="text-xs p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-start justify-between gap-2"
                     >
                         <div class="min-w-0">
-                            <p class="text-[#F0F5F7] font-medium truncate">
-                                <span class="text-[#F43F5E] font-bold">{{ log.user?.name || 'System' }}</span>
-                                <span class="text-[#B8D0DE]/80"> • {{ log.action }}</span>
+                            <p class="text-[#F0F5F7] truncate">
+                                <span class="text-[#F43F5E] font-medium">{{ log.user?.name || 'System' }}</span>
+                                <span class="text-[#B8D0DE]/80"> &middot; {{ log.action }}</span>
                             </p>
-                            <p class="text-[10px] text-[#B8D0DE]/60 mt-0.5 truncate">{{ log.auditable_type?.split('\\').pop() }} #{{ log.auditable_id }}</p>
+                            <p class="text-[11px] text-[#B8D0DE]/60 mt-0.5 truncate">{{ log.auditable_type?.split('\\').pop() }} #{{ log.auditable_id }}</p>
                         </div>
-                        <span class="text-[10px] font-mono text-[#B8D0DE]/60 shrink-0">{{ formatDate(log.created_at) }}</span>
+                        <span class="text-[11px] font-mono text-[#B8D0DE]/60 shrink-0 tabular-nums">{{ formatDate(log.created_at) }}</span>
                     </div>
                 </div>
             </div>

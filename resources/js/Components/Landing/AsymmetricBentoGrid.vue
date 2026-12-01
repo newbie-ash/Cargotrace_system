@@ -582,7 +582,7 @@ onUnmounted(() => {
             <!-- 3 Equal-Height Liquid Glass Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                 <!-- CARD 1: Deteksi Keterlambatan ETA -->
-                <article class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 transition-all duration-300 hover:-translate-y-1">
+                <article class="gsap-bento-card bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 transition-all duration-300 hover:-translate-y-1">
                     <div>
                         <div class="w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/15 flex items-center justify-center text-amber-400 mb-5 shadow-xs">
                             <i class="bi bi-hourglass-split text-xl" aria-hidden="true"></i>
@@ -602,7 +602,7 @@ onUnmounted(() => {
                 </article>
 
                 <!-- CARD 2: Penanganan Insiden Proaktif -->
-                <article class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 transition-all duration-300 hover:-translate-y-1">
+                <article class="gsap-bento-card bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 transition-all duration-300 hover:-translate-y-1">
                     <div>
                         <div class="w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/15 flex items-center justify-center text-rose-400 mb-5 shadow-xs">
                             <i class="bi bi-shield-exclamation text-xl" aria-hidden="true"></i>
@@ -624,7 +624,7 @@ onUnmounted(() => {
                 </article>
 
                 <!-- CARD 3: Ketepatan Jadwal Armada (SLA Rate) -->
-                <article class="bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 transition-all duration-300 hover:-translate-y-1">
+                <article class="gsap-bento-card bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#354B60]/40 hover:border-[#F43F5E]/60 transition-all duration-300 hover:-translate-y-1">
                     <div>
                         <div class="w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/15 flex items-center justify-center text-[#F43F5E] mb-5 shadow-xs">
                             <i class="bi bi-shield-check text-xl" aria-hidden="true"></i>

@@ -16,52 +16,52 @@ const modeIcon = (mode) => {
 </script>
 
 <template>
-    <div v-if="scorecards.length" class="rounded-3xl bg-[#101820]/75 border border-[#B8D0DE]/15 backdrop-blur-[14px] p-6 shadow-xl mb-6 text-[#F0F5F7]">
+    <div v-if="scorecards.length" class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 sm:p-6 mb-6 text-[#F0F5F7]">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <div>
-                <h3 class="text-sm font-bold text-[#F0F5F7] tracking-wide">Carrier SLA &amp; Reliability Scorecard</h3>
-                <p class="text-xs text-[#B8D0DE]/70 mt-0.5">Metrik ketepatan waktu otomatis dihitung berdasarkan kronologi checkpoint tracking</p>
+                <h3 class="text-sm font-semibold text-[#F0F5F7]">Carrier SLA Scorecard</h3>
+                <p class="text-xs text-[#B8D0DE]/70 mt-0.5">Ketepatan waktu berdasarkan kronologi checkpoint</p>
             </div>
-            <span class="text-xs font-mono text-[#F43F5E] bg-[#F43F5E]/10 border border-[#F43F5E]/20 px-3 py-1 rounded-full self-start font-bold">
-                {{ scorecards.length }} Active Carriers
+            <span class="text-xs font-mono text-[#B8D0DE] bg-white/[0.05] border border-white/10 px-3 py-1 rounded-lg self-start tabular-nums">
+                {{ scorecards.length }} carrier aktif
             </span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-[#B8D0DE]/15 text-[#B8D0DE] font-semibold">
-                        <th class="py-3 px-3">Carrier Name</th>
-                        <th class="py-3 px-3">Mode</th>
-                        <th class="py-3 px-3 text-center">Total Cargo</th>
-                        <th class="py-3 px-3 text-center">In Transit</th>
+                    <tr class="border-b border-white/10 text-[#B8D0DE] font-medium">
+                        <th class="py-3 px-3">Carrier</th>
+                        <th class="py-3 px-3">Moda</th>
+                        <th class="py-3 px-3 text-center">Total</th>
+                        <th class="py-3 px-3 text-center">Transit</th>
                         <th class="py-3 px-3 text-center">Delayed</th>
                         <th class="py-3 px-3 text-center">On-Time SLA</th>
-                        <th class="py-3 px-3 text-right">Performance Tier</th>
+                        <th class="py-3 px-3 text-right">Tier</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#B8D0DE]/10">
-                    <tr v-for="carrier in scorecards" :key="carrier.id" class="hover:bg-[#354B60]/20 transition-colors">
-                        <td class="py-3 px-3 font-semibold text-[#F0F5F7]">
+                <tbody class="divide-y divide-white/10 tabular-nums">
+                    <tr v-for="carrier in scorecards" :key="carrier.id" class="hover:bg-white/[0.03] transition-colors">
+                        <td class="py-3 px-3 font-medium text-[#F0F5F7]">
                             {{ carrier.name }}
-                            <span class="text-[10px] text-[#B8D0DE]/60 font-mono ml-1.5">({{ carrier.code }})</span>
+                            <span class="text-[11px] text-[#B8D0DE]/60 font-mono ml-1">({{ carrier.code }})</span>
                         </td>
                         <td class="py-3 px-3 text-[#B8D0DE]">
                             <i :class="[modeIcon(carrier.transport_mode), 'mr-1.5 text-xs text-[#F43F5E]']"></i>
                             {{ carrier.transport_mode }}
                         </td>
                         <td class="py-3 px-3 text-center font-mono text-[#F0F5F7]">{{ carrier.total_shipments }}</td>
-                        <td class="py-3 px-3 text-center font-mono text-sky-400 font-bold">{{ carrier.in_transit }}</td>
-                        <td class="py-3 px-3 text-center font-mono" :class="carrier.delayed > 0 ? 'text-rose-400 font-bold' : 'text-[#B8D0DE]/60'">
+                        <td class="py-3 px-3 text-center font-mono text-sky-300">{{ carrier.in_transit }}</td>
+                        <td class="py-3 px-3 text-center font-mono" :class="carrier.delayed > 0 ? 'text-rose-300' : 'text-[#B8D0DE]/60'">
                             {{ carrier.delayed }}
                         </td>
-                        <td class="py-3 px-3 text-center font-mono font-bold" :class="carrier.on_time_rate >= 90 ? 'text-emerald-400' : 'text-amber-400'">
+                        <td class="py-3 px-3 text-center font-mono font-medium" :class="carrier.on_time_rate >= 90 ? 'text-emerald-300' : 'text-amber-300'">
                             {{ carrier.on_time_rate }}%
                         </td>
                         <td class="py-3 px-3 text-right">
                             <span
-                                class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold border"
-                                :class="carrier.tier?.badge || 'bg-slate-500/20 text-slate-300 border-slate-500/30'"
+                                class="inline-flex px-2.5 py-0.5 rounded-md text-[10px] font-medium border"
+                                :class="carrier.tier?.badge || 'bg-white/[0.06] text-[#B8D0DE] border-white/10'"
                             >
                                 {{ carrier.tier?.label || 'Tier B' }}
                             </span>

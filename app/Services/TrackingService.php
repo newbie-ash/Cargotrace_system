@@ -148,21 +148,33 @@ class TrackingService
 
         $fraction = min(1.0, $stepIndex / (float) $totalSteps);
 
-        // Compute simulated position along interpolated route with slight oceanic curve
-        $nextLat = round($originLat + $fraction * ($destLat - $originLat) + (sin($stepIndex) * 0.08), 6);
-        $nextLng = round($originLng + $fraction * ($destLng - $originLng) + (cos($stepIndex) * 0.08), 6);
+        $mode = strtoupper($shipment->carrier?->transport_mode ?? 'SEA');
+        $carrierName = $shipment->carrier?->name ?? 'Carrier';
+
+        // Subtle arc per transport mode
+        $arcOffset = $mode === 'AIR' ? (sin($fraction * M_PI) * 0.45) : (sin($stepIndex) * 0.06);
+        $nextLat = round($originLat + $fraction * ($destLat - $originLat) + $arcOffset, 6);
+        $nextLng = round($originLng + $fraction * ($destLng - $originLng) + (cos($stepIndex) * 0.06), 6);
 
         if ($fraction >= 1.0) {
             $nextStatus = 'DELIVERED';
             $nextLat = $destLat;
             $nextLng = $destLng;
             $locationId = $dest?->id;
-            $desc = "Simulasi Selesai: Kontainer sukses bersandar dan dibongkar di pelabuhan tujuan " . ($dest?->name ?? 'Tujuan') . " (" . ($dest?->code ?? 'DEST') . ").";
+            $destLabel = ($dest?->name ?? 'Tujuan') . ' (' . ($dest?->code ?? 'DEST') . ')';
+            $desc = match ($mode) {
+                'AIR' => "Simulasi Selesai: Pesawat kargo {$carrierName} mendarat dan bongkar muat di bandara tujuan {$destLabel}.",
+                'LAND' => "Simulasi Selesai: Armada truk {$carrierName} tiba dan bongkar muat di terminal darat tujuan {$destLabel}.",
+                default => "Simulasi Selesai: Kapal kontainer {$carrierName} bersandar dan dibongkar di pelabuhan tujuan {$destLabel}.",
+            };
         } else {
             $nextStatus = 'IN_TRANSIT';
             $locationId = null;
-            $carrierName = $shipment->carrier?->name ?? 'Carrier';
-            $desc = "Simulasi Demo Waypoint #{$stepIndex}: Armada {$carrierName} melintasi koridor perairan internasional. Telemetri transmisi normal.";
+            $desc = match ($mode) {
+                'AIR' => "Simulasi Waypoint #{$stepIndex}: Pesawat kargo {$carrierName} melintasi jalur penerbangan udara. Telemetri transmisi normal.",
+                'LAND' => "Simulasi Waypoint #{$stepIndex}: Truk logistik {$carrierName} melintasi koridor jalan tol darat. Telemetri transmisi normal.",
+                default => "Simulasi Waypoint #{$stepIndex}: Kapal {$carrierName} melintasi alur pelayaran laut. Telemetri transmisi normal.",
+            };
         }
 
         $latestEvent = $shipment->trackingEvents()->reorder()->latest('occurred_at')->first();

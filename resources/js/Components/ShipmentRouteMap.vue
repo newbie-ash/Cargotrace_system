@@ -7,7 +7,9 @@ import {
     calculateBearing,
     buildFullRouteWaypoints,
     buildDenseRoute,
+    fetchOverlandRoadGeometry,
 } from '@/Utils/routePathGenerator';
+import { get3DVehicleMarkerHtml, getModeVisualMeta } from '@/Utils/vehicleMarkers3d';
 
 const props = defineProps({
     shipment: {
@@ -212,39 +214,40 @@ let densePathCoordinates = []; // [{ lat, lng }]
 let rawRouteCoordinates = []; // [[lng, lat], ...]
 let simCurrentIndex = 0;
 
+let roadAbortController = null;
+
 const transportMode = computed(() => {
-    return props.shipment.carrier?.transport_mode || 'SEA';
+    return (props.shipment.carrier?.transport_mode || 'SEA').toUpperCase();
 });
 
-// Vehicle icon configuration based on transport mode
-const getVehicleSvg = (mode, heading = 0) => {
-    const rot = Math.round(heading);
-    if (mode === 'AIR') {
-        return `
-            <div style="transform: rotate(${rot}deg);" class="transition-transform duration-75 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#F0F5F7] drop-shadow-[0_0_8px_#F43F5E]" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                </svg>
+const modeVisual = computed(() => getModeVisualMeta(transportMode.value));
+
+const getVehicleSvg = (mode, heading = 0) => get3DVehicleMarkerHtml(mode, heading);
+
+const placeOrMoveVehicleMarker = (lng, lat, heading = 0) => {
+    if (!map) return;
+    if (!vehicleMarker) {
+        const vehicleEl = document.createElement('div');
+        vehicleEl.className = 'custom-vehicle-marker pointer-events-none';
+        vehicleEl.innerHTML = `
+            <div class="relative flex items-center justify-center w-12 h-12">
+                <div class="relative w-11 h-11 rounded-full bg-[#101820]/85 border-2 flex items-center justify-center shadow-xl vehicle-icon-box" style="border-color: ${modeVisual.value.color}; box-shadow: 0 0 18px ${modeVisual.value.glow};">
+                    ${getVehicleSvg(transportMode.value, heading)}
+                </div>
             </div>
         `;
+        vehicleMarker = new maplibregl.Marker({ element: vehicleEl, anchor: 'center' })
+            .setLngLat([lng, lat])
+            .addTo(map);
+    } else {
+        vehicleMarker.setLngLat([lng, lat]);
+        const iconBox = vehicleMarker.getElement().querySelector('.vehicle-icon-box');
+        if (iconBox) {
+            iconBox.style.borderColor = modeVisual.value.color;
+            iconBox.style.boxShadow = `0 0 18px ${modeVisual.value.glow}`;
+            iconBox.innerHTML = getVehicleSvg(transportMode.value, heading);
+        }
     }
-    if (mode === 'LAND') {
-        return `
-            <div style="transform: rotate(${rot}deg);" class="transition-transform duration-75 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#F0F5F7] drop-shadow-[0_0_8px_#F43F5E]" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-5 1.5V11H4V6h11v3.5zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zM18 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-                </svg>
-            </div>
-        `;
-    }
-    // SEA Default: Cargo Container Vessel
-    return `
-        <div style="transform: rotate(${rot}deg);" class="transition-transform duration-75 flex items-center justify-center">
-            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#F0F5F7] drop-shadow-[0_0_8px_#F43F5E]" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.64 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.62-.48L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.26.26c-.28.06-.5.24-.62.48s-.14.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z"/>
-            </svg>
-        </div>
-    `;
 };
 
 // Render GeoJSON Route Layers on MapLibre
@@ -267,7 +270,7 @@ const renderRouteLayers = () => {
             properties: {},
             geometry: {
                 type: 'LineString',
-                coordinates: rawRouteCoordinates, // [[lng, lat], ...]
+                coordinates: rawRouteCoordinates,
             },
         },
     });
@@ -296,7 +299,7 @@ const renderRouteLayers = () => {
             'line-cap': 'round',
         },
         paint: {
-            'line-color': '#F43F5E',
+            'line-color': modeVisual.value.color,
             'line-width': 3.5,
             'line-opacity': 0.95,
         },
@@ -313,8 +316,8 @@ const renderRouteLayers = () => {
         paint: {
             'line-color': '#F0F5F7',
             'line-width': 1.5,
-            'line-dasharray': [2, 4],
-            'line-opacity': 0.9,
+            'line-dasharray': modeVisual.value.dash || [1, 0],
+            'line-opacity': modeVisual.value.dash ? 0.9 : 0.35,
         },
     });
 };
@@ -332,6 +335,10 @@ const setMapMode = (mode) => {
 const initMap = () => {
     if (!mapContainer.value) return;
 
+    if (roadAbortController) {
+        roadAbortController.abort();
+        roadAbortController = null;
+    }
     if (map) {
         stopSimulation();
         markersList.forEach((m) => m.remove());
@@ -449,7 +456,18 @@ const initMap = () => {
         renderRouteLayers();
         updateSvgRoute();
 
-        // Fit map bounds to encompass all route coordinates including maritime corridors
+        // Place initial 3D vehicle marker at active route position
+        if (densePathCoordinates.length > 0) {
+            const initIdx = status === 'DELIVERED'
+                ? densePathCoordinates.length - 1
+                : (events.length > 0 ? Math.floor(densePathCoordinates.length * 0.5) : 0);
+            const currPt = densePathCoordinates[initIdx];
+            const nextPt = densePathCoordinates[Math.min(initIdx + 1, densePathCoordinates.length - 1)];
+            const initHeading = calculateBearing(currPt.lat, currPt.lng, nextPt.lat, nextPt.lng);
+            placeOrMoveVehicleMarker(currPt.lng, currPt.lat, initHeading);
+        }
+
+        // Fit map bounds to encompass all route coordinates
         if (rawRouteCoordinates.length > 1) {
             const bounds = new maplibregl.LngLatBounds();
             rawRouteCoordinates.forEach(([lng, lat]) => bounds.extend([lng, lat]));
@@ -457,6 +475,24 @@ const initMap = () => {
                 padding: { top: 60, bottom: 60, left: 60, right: 60 },
                 maxZoom: 11,
                 duration: 1000,
+            });
+        }
+
+        // For LAND mode, asynchronously fetch real road geometry via OSRM
+        if (transportMode.value === 'LAND' && waypoints.length >= 2) {
+            roadAbortController = new AbortController();
+            fetchOverlandRoadGeometry(waypoints, roadAbortController.signal).then((roadPts) => {
+                if (!roadPts || !map || isSimulating.value) return;
+                const roadFull = [waypoints[0], ...roadPts, waypoints[waypoints.length - 1]];
+                densePathCoordinates = buildDenseRoute(roadFull);
+                rawRouteCoordinates = roadFull.map((w) => [w.lng, w.lat]);
+                renderRouteLayers();
+                updateSvgRoute();
+                if (densePathCoordinates.length > 1) {
+                    const c = densePathCoordinates[0];
+                    const n = densePathCoordinates[1];
+                    placeOrMoveVehicleMarker(c.lng, c.lat, calculateBearing(c.lat, c.lng, n.lat, n.lng));
+                }
             });
         }
     });
@@ -607,27 +643,10 @@ const startSimulation = () => {
     }
 
     const startPoint = densePathCoordinates[simCurrentIndex] || densePathCoordinates[0];
+    const secondPoint = densePathCoordinates[Math.min(simCurrentIndex + 1, densePathCoordinates.length - 1)] || startPoint;
+    placeOrMoveVehicleMarker(startPoint.lng, startPoint.lat, calculateBearing(startPoint.lat, startPoint.lng, secondPoint.lat, secondPoint.lng));
 
-    if (!vehicleMarker) {
-        const vehicleEl = document.createElement('div');
-        vehicleEl.className = 'custom-vehicle-marker pointer-events-none';
-        vehicleEl.innerHTML = `
-            <div class="relative flex items-center justify-center w-12 h-12">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75 animate-ping"></span>
-                <div class="relative w-10 h-10 rounded-2xl bg-[#101820]/90 border-2 border-[#F43F5E] shadow-[0_0_20px_#F43F5E] flex items-center justify-center vehicle-icon-box">
-                    ${getVehicleSvg(transportMode.value, 0)}
-                </div>
-            </div>
-        `;
-
-        vehicleMarker = new maplibregl.Marker({ element: vehicleEl, anchor: 'center' })
-            .setLngLat([startPoint.lng, startPoint.lat])
-            .addTo(map);
-    } else {
-        vehicleMarker.setLngLat([startPoint.lng, startPoint.lat]);
-    }
-
-    simSpeedLabel.value = transportMode.value === 'AIR' ? '850 km/h (In-Flight)' : (transportMode.value === 'LAND' ? '75 km/h (Express Highway)' : '21.4 Knots (Cruising)');
+    simSpeedLabel.value = modeVisual.value.speedLabel;
 
     simInterval = setInterval(() => {
         if (simCurrentIndex >= densePathCoordinates.length - 1) {
@@ -644,18 +663,12 @@ const startSimulation = () => {
         const next = densePathCoordinates[Math.min(simCurrentIndex + 1, densePathCoordinates.length - 1)];
         const heading = calculateBearing(current.lat, current.lng, next.lat, next.lng);
 
-        vehicleMarker.setLngLat([current.lng, current.lat]);
+        placeOrMoveVehicleMarker(current.lng, current.lat, heading);
 
-        const iconBox = vehicleMarker.getElement().querySelector('.vehicle-icon-box');
-        if (iconBox) {
-            iconBox.innerHTML = getVehicleSvg(transportMode.value, heading);
-        }
-
-        // Camera follow
         if (simCurrentIndex % 25 === 0) {
             map.panTo([current.lng, current.lat], { duration: 600 });
         }
-    }, 60); // 60ms fluid motion
+    }, 60);
 };
 
 const pauseSimulation = () => {
@@ -729,13 +742,32 @@ watch(
     { deep: true }
 );
 
+let mapResizeObserver = null;
+
 onMounted(() => {
     nextTick(() => {
         initMap();
+        if (typeof ResizeObserver !== 'undefined' && mapContainer.value) {
+            mapResizeObserver = new ResizeObserver(() => {
+                if (map) {
+                    map.resize();
+                    updateSvgRoute();
+                }
+            });
+            mapResizeObserver.observe(mapContainer.value);
+        }
     });
 });
 
 onUnmounted(() => {
+    if (mapResizeObserver) {
+        mapResizeObserver.disconnect();
+        mapResizeObserver = null;
+    }
+    if (roadAbortController) {
+        roadAbortController.abort();
+        roadAbortController = null;
+    }
     stopSimulation();
     markersList.forEach((m) => m.remove());
     markersList = [];
@@ -757,16 +789,16 @@ defineExpose({
 </script>
 
 <template>
-    <div class="relative w-full rounded-2xl overflow-hidden border border-[#B8D0DE]/20 shadow-xl bg-[#101820]">
+    <div :class="['relative w-full rounded-2xl overflow-hidden border border-[#B8D0DE]/20 shadow-xl bg-[#101820]', height === '100%' ? 'h-full flex flex-col flex-1' : '']">
         <!-- Map Control Header Bar -->
         <div class="px-4 py-2.5 bg-[#101820] border-b border-[#B8D0DE]/18 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse"></span>
-                <span class="text-xs font-bold text-white uppercase tracking-wider font-mono">
-                    {{ liveMode ? 'Pemantauan Rute Maritim / Udara (MapLibre WebGL)' : 'Rute Pengiriman Kargo' }}
+                <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: modeVisual.color }"></span>
+                <span class="text-xs font-semibold text-white font-mono">
+                    {{ modeVisual.label }} ({{ transportMode }})
                 </span>
                 <span class="text-[11px] font-mono text-[#B8D0DE]/80 hidden sm:inline">
-                    &bull; {{ shipment.shipment_number }}
+                    &middot; {{ shipment.shipment_number }}
                 </span>
             </div>
 
@@ -850,8 +882,12 @@ defineExpose({
         </div>
 
         <!-- Map Container -->
-        <div v-if="hasValidCoordinates" class="relative w-full maplibre-map-container" :style="{ height }">
-            <div ref="mapContainer" class="w-full h-full z-10"></div>
+        <div
+            v-if="hasValidCoordinates"
+            :class="['relative w-full maplibre-map-container', height === '100%' ? 'flex-1 min-h-[360px]' : '']"
+            :style="height === '100%' ? undefined : { height }"
+        >
+            <div ref="mapContainer" class="absolute inset-0 w-full h-full z-10"></div>
 
             <!-- Dynamic Hardware-Accelerated SVG Nautical/Transit Line Overlay -->
             <svg v-if="svgRoutePath" class="absolute inset-0 w-full h-full pointer-events-none z-15">
@@ -866,10 +902,20 @@ defineExpose({
                 </defs>
                 <!-- Outer Dark Boundary Shadow -->
                 <path :d="svgRoutePath" fill="none" stroke="#101820" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
-                <!-- Neon Glowing Primary Transit Line -->
-                <path :d="svgRoutePath" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#route-neon-glow)" />
+                <!-- Mode-Colored Primary Transit Line -->
+                <path :d="svgRoutePath" fill="none" :stroke="modeVisual.color" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#route-neon-glow)" />
                 <!-- Inner Navigation Dash Track -->
-                <path :d="svgRoutePath" fill="none" stroke="#F0F5F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" />
+                <path
+                    :d="svgRoutePath"
+                    fill="none"
+                    stroke="#F0F5F7"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    :stroke-dasharray="transportMode === 'LAND' ? 'none' : '8 6'"
+                    :class="transportMode === 'LAND' ? '' : 'route-flow-dash'"
+                    :opacity="transportMode === 'LAND' ? 0.35 : 0.9"
+                />
             </svg>
 
             <!-- Floating Telemetry HUD Overlay -->
@@ -1007,5 +1053,21 @@ defineExpose({
 
 .maplibre-map-container .maplibregl-ctrl-attrib a {
     color: #B8D0DE !important;
+}
+
+@keyframes routeFlowDash {
+    to {
+        stroke-dashoffset: -28;
+    }
+}
+
+.route-flow-dash {
+    animation: routeFlowDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .route-flow-dash {
+        animation: none;
+    }
 }
 </style>

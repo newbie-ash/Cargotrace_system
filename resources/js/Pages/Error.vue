@@ -1,8 +1,12 @@
 <script setup>
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
+import { useStaggerEntrance } from '@/Composables/useGsapMotion';
+
+const errorRoot = ref(null);
+useStaggerEntrance(errorRoot, '.delixie-card', { y: 14, duration: 0.45 });
 
 const props = defineProps({
     status: {
@@ -85,7 +89,7 @@ const reloadPage = () => {
         </header>
 
         <!-- Main Center Error Card -->
-        <main class="relative z-10 max-w-xl mx-auto w-full my-auto py-8">
+        <main ref="errorRoot" class="relative z-10 max-w-xl mx-auto w-full my-auto py-8">
             <div
                 class="delixie-card rounded-3xl p-8 sm:p-10 relative overflow-hidden text-center flex flex-col items-center"
             >

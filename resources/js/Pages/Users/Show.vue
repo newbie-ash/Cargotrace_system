@@ -2,11 +2,8 @@
 import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 
-const props = defineProps({
-    user: {
-        type: Object,
-        required: true,
-    },
+defineProps({
+    user: { type: Object, required: true },
 });
 </script>
 
@@ -14,58 +11,49 @@ const props = defineProps({
     <AuthenticatedLayout>
         <Head :title="`User ${user.name}`" />
 
-        <div class="max-w-2xl mx-auto">
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-[#F0F5F7] p-6 mb-6 shadow-xs flex items-center justify-between">
+        <div class="max-w-2xl mx-auto space-y-5">
+            <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <div class="flex items-center gap-2.5">
-                        <h1 class="text-xl font-extrabold tracking-tight text-[#F0F5F7]">{{ user.name }}</h1>
-                        <span
-                            :class="[
-                                'px-2.5 py-0.5 rounded-md font-mono font-bold text-xs border uppercase',
-                                user.role === 'admin'
-                                    ? 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20'
-                                    : user.role === 'operator'
-                                      ? 'bg-[#F43F5E]/25 text-[#F0F5F7] border-[#B8D0DE]/20'
-                                      : 'bg-emerald-500/15 text-emerald-400 border-emerald-600/30',
-                            ]"
-                        >
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-xl font-semibold tracking-tight">{{ user.name }}</h1>
+                        <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs border border-white/15 bg-white/[0.06] text-[#B8D0DE] uppercase">
                             {{ user.role }}
                         </span>
                     </div>
-                    <p class="text-xs font-normal text-[#B8D0DE] mt-0.5 font-mono">{{ user.email }}</p>
+                    <p class="text-xs text-[#B8D0DE]/70 mt-0.5 font-mono">{{ user.email }}</p>
                 </div>
                 <div class="flex gap-2">
-                    <Link href="/users" class="px-3.5 py-1.5 border border-[#B8D0DE]/20 bg-[#101820] hover:bg-[#354B60] text-xs font-semibold rounded-full text-[#F0F5F7] transition inline-flex items-center gap-1.5">
+                    <Link href="/users" class="px-3.5 py-2 border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-xs font-medium rounded-xl text-[#F0F5F7] transition-colors inline-flex items-center gap-1.5">
                         <i class="bi bi-arrow-left"></i>
                         <span>Kembali</span>
                     </Link>
-                    <Link :href="`/users/${user.id}/edit`" class="px-4 py-1.5 bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] shadow-xs text-xs font-semibold rounded-full transition inline-flex items-center gap-1.5 shadow-md shadow-sm">
+                    <Link :href="`/users/${user.id}/edit`" class="px-4 py-2 bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5">
                         <i class="bi bi-pencil"></i>
                         <span>Edit</span>
                     </Link>
                 </div>
             </div>
 
-            <div class="bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-2xl text-[#F0F5F7] p-6 shadow-xs space-y-4 text-xs">
-                <div class="flex justify-between py-2 border-b border-[#B8D0DE]/20">
-                    <span class="text-[#B8D0DE]">Email:</span>
-                    <span class="font-mono font-semibold text-[#F0F5F7]">{{ user.email }}</span>
+            <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 text-[#F0F5F7] p-5 sm:p-6 space-y-3 text-xs">
+                <div class="flex justify-between py-2 border-b border-white/10">
+                    <span class="text-[#B8D0DE]/70">Email</span>
+                    <span class="font-mono">{{ user.email }}</span>
                 </div>
-                <div class="flex justify-between py-2 border-b border-[#B8D0DE]/20">
-                    <span class="text-[#B8D0DE]">Peran Sistem (RBAC):</span>
-                    <span class="font-mono font-bold uppercase text-[#F0F5F7]">{{ user.role }}</span>
+                <div class="flex justify-between py-2 border-b border-white/10">
+                    <span class="text-[#B8D0DE]/70">Peran</span>
+                    <span class="font-mono uppercase">{{ user.role }}</span>
                 </div>
-                <div class="flex justify-between py-2 border-b border-[#B8D0DE]/20">
-                    <span class="text-[#B8D0DE]">Perusahaan:</span>
-                    <span class="font-semibold text-[#F0F5F7]">{{ user.company_name || '-' }}</span>
+                <div class="flex justify-between py-2 border-b border-white/10">
+                    <span class="text-[#B8D0DE]/70">Perusahaan</span>
+                    <span>{{ user.company_name || '-' }}</span>
                 </div>
-                <div class="flex justify-between py-2 border-b border-[#B8D0DE]/20">
-                    <span class="text-[#B8D0DE]">Telepon:</span>
-                    <span class="font-mono font-semibold text-[#F0F5F7]">{{ user.phone || '-' }}</span>
+                <div class="flex justify-between py-2 border-b border-white/10">
+                    <span class="text-[#B8D0DE]/70">Telepon</span>
+                    <span class="font-mono">{{ user.phone || '-' }}</span>
                 </div>
                 <div class="flex justify-between py-2">
-                    <span class="text-[#B8D0DE]">Total Shipments Terkait:</span>
-                    <span class="font-mono font-bold text-[#B8D0DE]">{{ user.shipments_count || 0 }} kargo</span>
+                    <span class="text-[#B8D0DE]/70">Total Shipments</span>
+                    <span class="font-mono tabular-nums">{{ user.shipments_count || 0 }} kargo</span>
                 </div>
             </div>
         </div>

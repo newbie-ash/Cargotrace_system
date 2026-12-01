@@ -28,13 +28,13 @@ defineEmits(['scrollToTrack']);
             <!-- Left Column: Typography & CTAs (Apple / Brickwise style) -->
             <div class="lg:col-span-7 flex flex-col justify-center space-y-6">
                 <!-- Top Badge Pill -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-sm w-fit">
+                <div class="gsap-hero inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-sm w-fit">
                     <span class="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse"></span>
                     <span class="text-xs font-semibold text-[#F0F5F7] tracking-tight">{{ t('hero.badge') }}</span>
                 </div>
 
                 <!-- Headline -->
-                <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-tight leading-[1.08] text-[#F0F5F7]">
+                <h1 class="gsap-hero text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-tight leading-[1.08] text-[#F0F5F7]">
                     {{ t('hero.title_prefix') }}
                     <span class="block font-semibold text-[#B8D0DE]">
                         {{ t('hero.title_highlight') }}
@@ -42,12 +42,12 @@ defineEmits(['scrollToTrack']);
                 </h1>
 
                 <!-- Sub-Headline -->
-                <p class="text-base sm:text-lg text-[#B8D0DE] font-normal leading-relaxed max-w-xl">
+                <p class="gsap-hero text-base sm:text-lg text-[#B8D0DE] font-normal leading-relaxed max-w-xl">
                     {{ t('hero.subtitle') }}
                 </p>
 
                 <!-- Action Button Group -->
-                <div class="pt-2 flex flex-wrap items-center gap-4">
+                <div class="gsap-hero pt-2 flex flex-wrap items-center gap-4">
                     <button
                         type="button"
                         @click="$emit('scrollToTrack')"

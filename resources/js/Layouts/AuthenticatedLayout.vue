@@ -6,6 +6,7 @@ import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 import AdminSidebar from '@/Components/Layout/AdminSidebar.vue';
 import AdminTopNavPill from '@/Components/Layout/AdminTopNavPill.vue';
 import CustomerNavbar from '@/Components/Layout/CustomerNavbar.vue';
+import { usePageEntrance } from '@/Composables/useGsapMotion';
 
 const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/DraggableAiCopilot.vue'));
 
@@ -13,6 +14,9 @@ const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const isCustomer = computed(() => user.value.role === 'customer');
 const isSidebarOpen = ref(false);
+const mainRef = ref(null);
+
+usePageEntrance(mainRef);
 </script>
 
 <template>
@@ -26,7 +30,7 @@ const isSidebarOpen = ref(false);
         <!-- Customer Layout Wrapper -->
         <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen p-3 sm:p-6 max-w-7xl mx-auto w-full relative z-10 space-y-5 sm:space-y-6">
             <CustomerNavbar />
-            <main class="flex-1 w-full min-w-0">
+            <main ref="mainRef" class="flex-1 w-full min-w-0">
                 <slot />
             </main>
         </div>
@@ -39,7 +43,7 @@ const isSidebarOpen = ref(false);
             <!-- Right: Top Search Pill & Main Content Canvas -->
             <div class="flex-1 flex flex-col min-w-0 space-y-4 sm:space-y-5">
                 <AdminTopNavPill @toggle-sidebar="isSidebarOpen = !isSidebarOpen" />
-                <main class="flex-1 w-full min-w-0">
+                <main ref="mainRef" class="flex-1 w-full min-w-0">
                     <slot />
                 </main>
             </div>

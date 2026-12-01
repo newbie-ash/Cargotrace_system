@@ -3,6 +3,10 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { Head } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
+import { useStaggerEntrance } from '@/Composables/useGsapMotion';
+
+const maintRoot = ref(null);
+useStaggerEntrance(maintRoot, '.maint-reveal', { y: 12, stagger: 0.06, duration: 0.45 });
 
 // Live Countdown Timer (Configured for 2 hours estimated maintenance window)
 const hours = ref(1);
@@ -51,9 +55,9 @@ const checkStatus = () => {
         <TelemetryWaveBg variant="auth" :fixed="true" />
         <Head title="Pemeliharaan Sistem — CargoTrace Delixie" />
 
-        <div class="relative z-10 w-full max-w-xl text-center space-y-6">
+        <div ref="maintRoot" class="relative z-10 w-full max-w-xl text-center space-y-6">
             <!-- Brand Logo -->
-            <div class="flex justify-center">
+            <div class="maint-reveal flex justify-center">
                 <DelixieLogo
                     size-class="w-10 h-10"
                     wordmark-class="font-extrabold text-2xl tracking-tight text-text-main"
@@ -62,7 +66,7 @@ const checkStatus = () => {
             </div>
 
             <!-- Main Liquid Glass Card -->
-            <div class="bg-canvas/65 backdrop-blur-[12px] border border-text-muted/15 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-8">
+            <div class="maint-reveal bg-canvas/65 backdrop-blur-[12px] border border-text-muted/15 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-8">
                 
                 <!-- 1. Pesan (Status & Deskripsi) -->
                 <div class="space-y-3">
