@@ -40,13 +40,13 @@ const openDocument = (shipment) => {
     <AuthenticatedLayout>
         <div class="space-y-6 text-[#F0F5F7]">
             <!-- Header Banner (Liquid Glass) -->
-            <div class="rounded-3xl bg-white/[0.04] bg-[#101820]/45 backdrop-blur-xl border border-white/10 p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="rounded-3xl bg-white/[0.04] bg-[#101820]/45 backdrop-blur-xl border border-white/10 p-5 sm:p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <div class="flex items-center gap-2.5 mb-1.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#F43F5E]/20 text-[#F43F5E] flex items-center justify-center text-sm shadow-xs border border-[#F43F5E]/30">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                        <div class="w-8 h-8 rounded-xl bg-[#F43F5E]/20 text-[#F43F5E] flex items-center justify-center text-sm shadow-xs border border-[#F43F5E]/30 shrink-0">
                             <i class="bi bi-file-earmark-check-fill"></i>
                         </div>
-                        <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+                        <h1 class="text-lg sm:text-2xl font-black text-white tracking-tight">
                             Arsip Dokumen &amp; e-Bill of Lading
                         </h1>
                         <span class="px-3 py-0.5 rounded-full bg-[#F43F5E]/15 text-[#F43F5E] border border-[#F43F5E]/30 text-xs font-mono font-bold shadow-xs">
@@ -85,11 +85,11 @@ const openDocument = (shipment) => {
                 <div
                     v-for="s in documents.data"
                     :key="s.id"
-                    class="rounded-3xl bg-white/[0.04] bg-[#101820]/45 backdrop-blur-xl border border-white/10 p-5 sm:p-6 shadow-xl hover:border-[#F43F5E]/40 hover:shadow-[0_0_30px_rgba(244,63,94,0.15)] transition duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-[#F0F5F7]"
+                    class="rounded-3xl bg-white/[0.04] bg-[#101820]/45 backdrop-blur-xl border border-white/10 p-5 sm:p-6 shadow-xl hover:border-[#F43F5E]/40 hover:shadow-[0_0_30px_rgba(244,63,94,0.15)] transition duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 text-[#F0F5F7]"
                 >
                     <!-- Left: Shipment ID & Route -->
                     <div class="space-y-2 min-w-0 flex-1 max-w-md">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#B8D0DE] text-[10px] font-mono font-bold uppercase">
                                 {{ s.carrier?.transport_mode }} FREIGHT
                             </span>
@@ -100,7 +100,7 @@ const openDocument = (shipment) => {
                         </div>
 
                         <div>
-                            <div class="text-xl font-black font-mono text-white tracking-tight whitespace-nowrap">
+                            <div class="text-lg sm:text-xl font-black font-mono text-white tracking-tight truncate">
                                 {{ s.shipment_number }}
                             </div>
                             <div class="text-xs text-[#B8D0DE]/70 font-mono mt-0.5 truncate">
@@ -109,7 +109,7 @@ const openDocument = (shipment) => {
                         </div>
 
                         <!-- Route Strip -->
-                        <div class="flex items-center gap-2 text-xs font-mono pt-0.5 text-[#B8D0DE]">
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono pt-0.5 text-[#B8D0DE]">
                             <span class="font-bold text-white">{{ s.origin_location?.code }} ({{ s.origin_location?.city }})</span>
                             <i class="bi bi-arrow-right text-[#F43F5E] font-bold"></i>
                             <span class="font-bold text-white">{{ s.destination_location?.code }} ({{ s.destination_location?.city }})</span>
@@ -117,7 +117,7 @@ const openDocument = (shipment) => {
                     </div>
 
                     <!-- Center: Open Clean Spec Metrics (No Box-Inside-Box Noise) -->
-                    <div class="grid grid-cols-3 gap-4 text-xs font-mono py-3 px-5 rounded-2xl bg-white/[0.03] border border-white/5 flex-1 max-w-lg">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs font-mono py-3 px-4 sm:px-5 rounded-2xl bg-white/[0.03] border border-white/5 flex-1 max-w-lg">
                         <div>
                             <span class="text-[10px] uppercase text-[#B8D0DE]/60 block font-bold">Armada</span>
                             <strong class="text-white truncate block font-bold text-sm mt-0.5">{{ s.carrier?.name || '-' }}</strong>
@@ -133,7 +133,7 @@ const openDocument = (shipment) => {
                     </div>
 
                     <!-- Right: Action Buttons -->
-                    <div class="flex items-center gap-3 self-start lg:self-auto shrink-0">
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 self-stretch sm:self-start lg:self-auto shrink-0">
                         <button
                             type="button"
                             @click="openDocument(s)"

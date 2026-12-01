@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent } from 'vue';
+import { ref, computed, defineAsyncComponent } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
 import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
@@ -12,6 +12,7 @@ const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/Dragg
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const isCustomer = computed(() => user.value.role === 'customer');
+const isSidebarOpen = ref(false);
 </script>
 
 <template>
@@ -23,22 +24,22 @@ const isCustomer = computed(() => user.value.role === 'customer');
         <DynamicIslandToast />
 
         <!-- Customer Layout Wrapper -->
-        <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen p-4 sm:p-6 max-w-7xl mx-auto w-full relative z-10 space-y-6">
+        <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen p-3 sm:p-6 max-w-7xl mx-auto w-full relative z-10 space-y-5 sm:space-y-6">
             <CustomerNavbar />
-            <main class="flex-1 w-full">
+            <main class="flex-1 w-full min-w-0">
                 <slot />
             </main>
         </div>
 
-        <!-- Admin & Operator Layout Wrapper (Preserving Floating Sidebar & Top Nav Layout) -->
-        <div v-else class="flex flex-1 min-h-screen p-4 sm:p-6 gap-5 max-w-[1720px] mx-auto w-full relative z-10">
-            <!-- Left: Floating Sidebar -->
-            <AdminSidebar />
+        <!-- Admin & Operator Layout Wrapper (Responsive Drawer on Mobile, Floating Sidebar on Desktop) -->
+        <div v-else class="flex flex-1 min-h-screen p-3 sm:p-6 gap-4 lg:gap-5 max-w-[1720px] mx-auto w-full relative z-10">
+            <!-- Left: Floating Sidebar / Mobile Slide-Over Drawer -->
+            <AdminSidebar :mobile-open="isSidebarOpen" @close="isSidebarOpen = false" />
 
             <!-- Right: Top Search Pill & Main Content Canvas -->
-            <div class="flex-1 flex flex-col min-w-0 space-y-5">
-                <AdminTopNavPill />
-                <main class="flex-1 w-full">
+            <div class="flex-1 flex flex-col min-w-0 space-y-4 sm:space-y-5">
+                <AdminTopNavPill @toggle-sidebar="isSidebarOpen = !isSidebarOpen" />
+                <main class="flex-1 w-full min-w-0">
                     <slot />
                 </main>
             </div>

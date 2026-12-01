@@ -125,7 +125,7 @@ const carrierLegend = computed(() => {
                 </div>
 
                 <!-- Custom SVG Bar Chart -->
-                <div class="relative h-44 sm:h-52 w-full mt-6 flex items-end justify-between gap-2 sm:gap-4 px-2 sm:px-6 pb-6 border-b border-[#B8D0DE]/15">
+                <div class="relative h-44 sm:h-52 w-full mt-8 flex items-end justify-between gap-1.5 sm:gap-4 pl-7 sm:pl-9 pr-1 sm:pr-4 pb-6 border-b border-[#B8D0DE]/15">
                     <!-- Left Y-Axis Guides (Operational Volume Units) -->
                     <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] font-mono text-[#B8D0DE]/50 select-none">
                         <span>{{ maxCount }}</span>
@@ -138,19 +138,19 @@ const carrierLegend = computed(() => {
                     <div
                         v-for="(item, idx) in statusBars"
                         :key="idx"
-                        class="flex-1 flex flex-col items-center h-full justify-end group relative pl-5 sm:pl-6"
+                        class="flex-1 min-w-0 flex flex-col items-center h-full justify-end group relative"
                     >
                         <!-- Active Callout Pill -->
                         <div
                             v-if="item.active"
-                            class="absolute -top-6 px-2 py-0.5 rounded-full bg-[#101820] border border-[#F43F5E] text-[10px] font-bold text-[#F43F5E] shadow-[0_0_12px_rgba(244,63,94,0.4)] whitespace-nowrap animate-pulse"
+                            class="absolute -top-6 px-2 py-0.5 rounded-full bg-[#101820] border border-[#F43F5E] text-[9px] sm:text-[10px] font-bold text-[#F43F5E] shadow-[0_0_12px_rgba(244,63,94,0.4)] whitespace-nowrap animate-pulse"
                         >
                             {{ item.count }} Kargo
                         </div>
 
                         <!-- Bar Pillar -->
                         <div
-                            class="w-8 sm:w-12 rounded-t-xl transition-all duration-500 cursor-pointer"
+                            class="w-full max-w-[30px] sm:max-w-[48px] rounded-t-xl transition-all duration-500 cursor-pointer"
                             :style="{ height: `${item.heightPercent}%` }"
                             :class="item.active
                                 ? 'bg-gradient-to-t from-[#E11D48] to-[#F43F5E] shadow-[0_0_18px_rgba(244,63,94,0.5)]'
@@ -159,7 +159,7 @@ const carrierLegend = computed(() => {
 
                         <!-- Status Label -->
                         <span
-                            class="text-[11px] font-medium mt-2 truncate max-w-[60px]"
+                            class="text-[10px] sm:text-[11px] font-medium mt-2 truncate max-w-full"
                             :class="item.active ? 'text-[#F43F5E] font-bold' : 'text-[#B8D0DE]/70'"
                         >
                             {{ item.label }}

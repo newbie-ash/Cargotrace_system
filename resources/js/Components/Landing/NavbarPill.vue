@@ -62,7 +62,7 @@ onUnmounted(() => {
             :class="[
                 isScrolled
                     ? 'w-12 h-12 justify-center p-0 shadow-md hover:scale-105 cursor-pointer'
-                    : 'w-full max-w-4xl h-14 justify-between py-2 px-6 gap-6'
+                    : 'w-full max-w-4xl h-14 justify-between py-2 px-4 sm:px-6 gap-3 sm:gap-6'
             ]"
         >
             <!-- Logo Delixie -->
@@ -82,7 +82,7 @@ onUnmounted(() => {
 
             <!-- Nav Links & Auth CTA (Brickwise & BloomFi Style) -->
             <div
-                class="flex items-center justify-between flex-1 gap-6 transition-all duration-200 overflow-hidden whitespace-nowrap"
+                class="flex items-center justify-end md:justify-between flex-1 gap-3 sm:gap-6 transition-all duration-200 overflow-hidden whitespace-nowrap"
                 :class="[
                     isScrolled
                         ? 'opacity-0 max-w-0 pointer-events-none'

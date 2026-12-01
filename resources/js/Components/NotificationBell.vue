@@ -68,7 +68,7 @@ onUnmounted(() => {
         <!-- Floating Liquid Glass Dropdown -->
         <div
             v-if="isOpen"
-            class="absolute right-0 top-full mt-3 w-80 sm:w-96 rounded-3xl bg-[#101820]/95 backdrop-blur-2xl border border-[#B8D0DE]/20 shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_25px_rgba(244,63,94,0.15)] z-50 overflow-hidden font-sans text-[#F0F5F7] animate-in fade-in slide-in-from-top-2 duration-200"
+            class="fixed left-3 right-3 top-[76px] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-3 sm:w-96 rounded-3xl bg-[#101820]/95 backdrop-blur-2xl border border-[#B8D0DE]/20 shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_25px_rgba(244,63,94,0.15)] z-50 overflow-hidden font-sans text-[#F0F5F7] animate-in fade-in slide-in-from-top-2 duration-200"
         >
             <!-- Dropdown Glass Header -->
             <div class="p-4 bg-white/[0.04] border-b border-[#B8D0DE]/15 flex items-center justify-between">

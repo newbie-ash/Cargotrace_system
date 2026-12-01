@@ -37,10 +37,10 @@ const formatDate = (dateStr) => {
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
         <!-- Exceptions Action Queue -->
-        <div class="lg:col-span-7 rounded-3xl bg-[#101820]/75 border border-[#B8D0DE]/15 backdrop-blur-[14px] p-6 shadow-xl text-[#F0F5F7]">
-            <div class="flex items-center justify-between mb-4">
+        <div class="lg:col-span-7 rounded-3xl bg-[#101820]/75 border border-[#B8D0DE]/15 backdrop-blur-[14px] p-5 sm:p-6 shadow-xl text-[#F0F5F7]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>
                     <h3 class="text-sm font-bold text-[#F0F5F7] tracking-wide">Tiket Exception Perlu Review</h3>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                         {{ exceptions.length }}

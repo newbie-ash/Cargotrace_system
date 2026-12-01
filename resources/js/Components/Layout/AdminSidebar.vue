@@ -13,7 +13,15 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    mobileOpen: {
+        type: Boolean,
+        default: false,
+    },
 });
+
+const emit = defineEmits(['close']);
+
+const closeMobile = () => emit('close');
 
 const isCurrent = (path) => {
     if (path === '/dashboard') return url.value === '/dashboard' || url.value.startsWith('/dashboard?');
@@ -22,14 +30,33 @@ const isCurrent = (path) => {
 </script>
 
 <template>
+    <!-- Mobile Backdrop -->
+    <div
+        v-if="mobileOpen"
+        @click="closeMobile"
+        class="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"
+        aria-hidden="true"
+    ></div>
+
     <aside
-        class="w-64 shrink-0 rounded-3xl bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl p-4 flex flex-col justify-between text-[#F0F5F7] font-sans transition-all duration-300"
+        :class="[
+            'fixed inset-y-3 left-3 z-50 w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto lg:static lg:inset-auto lg:w-64 lg:shrink-0 lg:overflow-visible rounded-3xl bg-[#101820]/95 lg:bg-[#101820]/75 backdrop-blur-xl border border-[#B8D0DE]/15 shadow-2xl lg:shadow-xl p-4 flex flex-col justify-between text-[#F0F5F7] font-sans transition-transform duration-300 ease-out',
+            mobileOpen ? 'translate-x-0' : '-translate-x-[120%] lg:translate-x-0'
+        ]"
     >
         <!-- Top: Brand & Navigation -->
         <div class="space-y-6">
             <!-- Brand Logo Header -->
-            <div class="flex items-center gap-3 px-2 pt-1">
+            <div class="flex items-center justify-between gap-3 px-2 pt-1">
                 <DelixieLogo size-class="w-9 h-9" wordmark-class="font-extrabold text-base tracking-tight text-[#F0F5F7]" />
+                <button
+                    type="button"
+                    @click="closeMobile"
+                    aria-label="Tutup Menu"
+                    class="lg:hidden w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-[#B8D0DE] flex items-center justify-center cursor-pointer"
+                >
+                    <i class="bi bi-x-lg text-xs"></i>
+                </button>
             </div>
 
             <!-- Group 1: Dashboard -->
@@ -40,6 +67,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/dashboard"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/dashboard')
@@ -55,6 +83,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/documents"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/documents')
@@ -77,6 +106,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/shipments"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/shipments')
@@ -97,6 +127,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/carriers"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/carriers')
@@ -112,6 +143,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/locations"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/locations')
@@ -128,6 +160,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/calculator"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/calculator')
@@ -150,6 +183,7 @@ const isCurrent = (path) => {
 
                 <Link
                     href="/audit-logs"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/audit-logs')
@@ -166,6 +200,7 @@ const isCurrent = (path) => {
                 <Link
                     v-if="isAdmin"
                     href="/users"
+                    @click="closeMobile"
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/users')
