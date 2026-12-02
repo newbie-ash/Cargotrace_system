@@ -124,9 +124,11 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ## 3. AI Agents, Developer Tools & Engineering Skills
 
-### 3.1 In-App AI Copilot Agent (`Fixie`)
+### 3.1 In-App AI Copilot Agent (`Fixie`) & AI Agent 
 - **Backend Engine (`app/Services/GeminiAiService.php` & `AiCopilotController`):** Powered by Google Gemini (`gemini-3.5-flash-lite` via `services.gemini.api_key`), grounded exclusively with tenant-scoped active shipment telemetry (`origin`, `destination`, `status`, `ETA`, `delay_hours`, `cargo_type`). Includes deterministic offline fallback responses if no API key is configured.
 - **Frontend Interface (`DraggableAiCopilot.vue` & `FixieAssistantFab.vue`):** Repositionable pointer/touch-draggable floating copilot supporting delay diagnosis, tracking queries, and tariff advice scoped to the user's RBAC role.
+- **Agent & Models (`Antigravity & Codex`):** Using Antigravity & Codex with Models Gemini-flash 4.8, Gpt 6.2 Astra, Gpt 6 Sol
+
 
 ### 3.2 Geospatial, Atmospheric & Motion Tools
 | Tool / Library | Role in CargoTrace |
