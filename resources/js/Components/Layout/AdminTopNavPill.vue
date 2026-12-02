@@ -56,16 +56,16 @@ const logout = () => {
         <!-- Right: Actions & User Info -->
         <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <!-- Language Toggle Pill -->
-            <LanguageToggle />
+            <div class="hidden lg:block"><LanguageToggle /></div>
 
             <!-- Notification Bell -->
             <NotificationBell />
 
             <!-- User Profile Avatar Pill -->
             <div class="flex items-center gap-2 pl-1.5 sm:pl-2 border-l border-[#B8D0DE]/15">
-                    <div class="w-8 h-8 rounded-full bg-[#F43F5E] text-white font-semibold text-xs flex items-center justify-center font-mono shrink-0">
-                    {{ initials }}
-                </div>
+                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="w-9 h-9 rounded-full bg-[#F43F5E] text-white font-semibold text-xs flex items-center justify-center font-mono shrink-0">
+                        {{ initials }}
+                    </Link>
                 <Link href="/account/settings" aria-label="Pengaturan Akun" class="hidden md:block text-left leading-tight hover:opacity-80 transition-opacity">
                     <div class="text-xs font-extrabold text-[#F0F5F7] truncate max-w-[120px]">
                         {{ user.name || 'Administrator' }}
@@ -74,14 +74,14 @@ const logout = () => {
                         {{ user.role || 'Admin' }}
                     </div>
                 </Link>
-                <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="w-7 h-7 rounded-xl bg-white/5 hover:bg-white/10 text-[#B8D0DE] flex items-center justify-center transition-colors shrink-0">
+                <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="hidden lg:flex w-7 h-7 rounded-xl bg-white/5 hover:bg-white/10 text-[#B8D0DE] items-center justify-center transition-colors shrink-0">
                     <i class="bi bi-gear text-xs" aria-hidden="true"></i>
                 </Link>
                 <button
                     type="button"
                     @click="logout"
                     title="Sign Out"
-                    class="w-7 h-7 rounded-xl bg-white/5 hover:bg-[#F43F5E]/20 hover:text-[#F43F5E] text-[#B8D0DE] flex items-center justify-center transition cursor-pointer shrink-0"
+                    class="hidden lg:flex w-7 h-7 rounded-xl bg-white/5 hover:bg-[#F43F5E]/20 hover:text-[#F43F5E] text-[#B8D0DE] items-center justify-center transition cursor-pointer shrink-0"
                 >
                     <i class="bi bi-box-arrow-right text-xs"></i>
                 </button>

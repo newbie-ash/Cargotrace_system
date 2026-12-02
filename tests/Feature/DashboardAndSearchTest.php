@@ -130,6 +130,20 @@ class DashboardAndSearchTest extends TestCase
             );
     }
 
+    public function test_empty_dashboard_reports_zero_counts_and_no_carrier_reliability_rate(): void
+    {
+        $this->actingAs($this->admin)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Dashboard/Index')
+                ->where('stats.total_shipments', 0)
+                ->where('stats.delivered', 0)
+                ->where('stats.delay_rate', 0)
+                ->where('stats.carrier_distribution', [])
+                ->where('stats.carrier_scorecard.0.on_time_rate', null)
+            );
+    }
+
     public function test_shipments_multi_parameter_filters_and_sorting(): void
     {
         $this->actingAs($this->admin);

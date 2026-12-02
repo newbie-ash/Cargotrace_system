@@ -1,9 +1,19 @@
 <script setup>
-import { computed, defineAsyncComponent } from 'vue';
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue';
+import MobileRouteMap from '@/Components/MobileRouteMap.vue';
 import { Link } from '@inertiajs/vue3';
 import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
 
 const ShipmentRouteMap = defineAsyncComponent(() => import('@/Components/ShipmentRouteMap.vue'));
+const isMobile = ref(typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
+let mobileQuery;
+const updateViewport = (event) => { isMobile.value = event.matches; };
+onMounted(() => {
+    mobileQuery = window.matchMedia('(max-width: 639px)');
+    isMobile.value = mobileQuery.matches;
+    mobileQuery.addEventListener('change', updateViewport);
+});
+onUnmounted(() => mobileQuery?.removeEventListener('change', updateViewport));
 
 const props = defineProps({
     shipment: {
@@ -40,7 +50,7 @@ const formattedEta = computed(() => {
 </script>
 
 <template>
-    <div class="flex-1 flex flex-col rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 sm:p-6 text-[#F0F5F7]">
+    <div class="flex-1 flex flex-col min-w-0 rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-3 sm:p-6 text-[#F0F5F7]">
         <!-- Top Shipment Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div class="min-w-0">
@@ -101,8 +111,9 @@ const formattedEta = computed(() => {
         </div>
 
         <!-- Live Route Map -->
-        <div class="mt-4 rounded-xl overflow-hidden border border-white/10 flex-1 min-h-[400px] flex flex-col">
-            <ShipmentRouteMap :shipment="shipment" height="100%" />
+        <div class="mt-4 rounded-xl overflow-hidden border border-white/10 min-w-0 flex flex-col sm:flex-1 sm:min-h-[400px]">
+            <MobileRouteMap v-if="isMobile" :shipment="shipment" />
+            <ShipmentRouteMap v-else :shipment="shipment" height="100%" />
         </div>
     </div>
 </template>

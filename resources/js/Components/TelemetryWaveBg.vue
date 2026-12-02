@@ -64,7 +64,7 @@ const renderWave = () => {
     lastWidth = W;
     lastHeight = H;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, W <= 640 ? 1.5 : 2);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
 

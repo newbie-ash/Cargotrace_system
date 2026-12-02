@@ -63,7 +63,6 @@ class DashboardController extends Controller
             ->select('carriers.name', DB::raw('count(shipments.id) as count'))
             ->groupBy('carriers.name')
             ->orderByDesc('count')
-            ->take(6)
             ->pluck('count', 'name')
             ->toArray();
 
@@ -92,7 +91,7 @@ class DashboardController extends Controller
                 $total = (int) $carrier->shipments_count;
                 $delayed = (int) $carrier->delayed_count;
                 $onTime = max(0, $total - $delayed);
-                $onTimeRate = $total > 0 ? round(($onTime / $total) * 100, 1) : 100.0;
+                $onTimeRate = $total > 0 ? round(($onTime / $total) * 100, 1) : null;
 
                 $tier = match (true) {
                     $total === 0 => ['label' => 'No Data', 'code' => 'TIER_ND', 'badge' => 'bg-slate-100 text-slate-700 border-slate-300'],

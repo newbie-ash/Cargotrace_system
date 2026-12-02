@@ -55,8 +55,8 @@ const modeIcon = (mode) => {
                         <td class="py-3 px-3 text-center font-mono" :class="carrier.delayed > 0 ? 'text-rose-300' : 'text-[#B8D0DE]/60'">
                             {{ carrier.delayed }}
                         </td>
-                        <td class="py-3 px-3 text-center font-mono font-medium" :class="carrier.on_time_rate >= 90 ? 'text-emerald-300' : 'text-amber-300'">
-                            {{ carrier.on_time_rate }}%
+                        <td class="py-3 px-3 text-center font-mono font-medium" :class="carrier.on_time_rate == null ? 'text-[#B8D0DE]/60' : carrier.on_time_rate >= 90 ? 'text-emerald-300' : 'text-amber-300'">
+                            {{ carrier.on_time_rate == null ? '—' : `${carrier.on_time_rate}%` }}
                         </td>
                         <td class="py-3 px-3 text-right">
                             <span
@@ -70,5 +70,9 @@ const modeIcon = (mode) => {
                 </tbody>
             </table>
         </div>
+    </div>
+    <div v-else class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 sm:p-6 text-[#F0F5F7]">
+        <h3 class="text-sm font-semibold">Carrier Scorecard</h3>
+        <p class="text-xs text-[#B8D0DE]/70 mt-2">Belum ada carrier aktif untuk dinilai.</p>
     </div>
 </template>

@@ -38,6 +38,7 @@ export function useStaggerEntrance(rootRef, selector, opts = {}) {
 export function usePageEntrance(mainRef, { splitColumns = false } = {}) {
     let ctx = null;
     let removeNavigationListener = null;
+    let lastUrl = null;
 
     const runAnimation = () => {
         if (!mainRef.value || prefersReducedMotion()) return;
@@ -57,9 +58,15 @@ export function usePageEntrance(mainRef, { splitColumns = false } = {}) {
     };
 
     onMounted(() => {
+        lastUrl = window.location.pathname + window.location.search;
         runAnimation();
-        // A successful visit (including back/forward) animates once after Vue renders new content.
-        removeNavigationListener = router.on('navigate', () => nextTick(runAnimation));
+        // Partial refreshes (including dashboard polling) should not replay a page entrance.
+        removeNavigationListener = router.on('navigate', (event) => {
+            const nextUrl = event.detail.page.url;
+            if (nextUrl === lastUrl) return;
+            lastUrl = nextUrl;
+            nextTick(runAnimation);
+        });
     });
     onUnmounted(() => {
         removeNavigationListener?.();

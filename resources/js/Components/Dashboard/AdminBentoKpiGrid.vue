@@ -14,8 +14,9 @@ useStaggerEntrance(gridRef, '.bento-kpi-card', { y: 10, stagger: 0.04, duration:
 useCountUp(gridRef, '.kpi-number');
 
 const onTimeRate = computed(() => {
+    if (!Number(props.stats.total_shipments)) return '—';
     const delay = Number(props.stats.delay_rate || 0);
-    return Math.max(0, (100 - delay)).toFixed(1);
+    return `${Math.max(0, (100 - delay)).toFixed(1)}%`;
 });
 
 const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0));
@@ -28,7 +29,7 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
                 <i class="bi bi-truck text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.active_carriers || 7 }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.active_carriers ?? 0 }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Armada Carrier Aktif</p>
             </div>
         </div>
@@ -51,7 +52,7 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
                 <i class="bi bi-water text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-sky-300 font-mono tracking-tight tabular-nums">{{ stats.in_transit || 5 }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-sky-300 font-mono tracking-tight tabular-nums">{{ stats.in_transit ?? 0 }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Dalam Perjalanan</p>
             </div>
         </div>
@@ -61,23 +62,18 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
                 <i class="bi bi-box-seam text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.total_shipments || 49 }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.total_shipments ?? 0 }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Total Kargo Terdaftar</p>
             </div>
         </div>
 
         <div class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 hover:border-white/20 transition-colors flex flex-col justify-between text-[#F0F5F7]">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
-                    <i class="bi bi-graph-up-arrow text-base"></i>
-                </div>
-                <span class="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
-                    95% SLA
-                </span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-3">
+                <i class="bi bi-graph-up-arrow text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-emerald-300 font-mono tracking-tight tabular-nums">{{ onTimeRate }}%</p>
-                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">SLA Ketepatan Waktu</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-emerald-300 font-mono tracking-tight tabular-nums">{{ onTimeRate }}</p>
+                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Kargo Tanpa Keterlambatan</p>
             </div>
         </div>
 
@@ -86,7 +82,7 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
                 <i class="bi bi-geo-alt text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.total_locations || 12 }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.total_locations ?? 0 }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Hub &amp; Pelabuhan</p>
             </div>
         </div>
@@ -97,17 +93,17 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
             </div>
             <div>
                 <p class="kpi-number text-2xl sm:text-3xl font-semibold text-rose-300 font-mono tracking-tight tabular-nums">{{ stats.delayed || 0 }}</p>
-                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Kargo Terlambat ({{ stats.delay_rate }}%)</p>
+                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Kargo Terlambat ({{ stats.delay_rate ?? 0 }}%)</p>
             </div>
         </div>
 
         <div class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 hover:border-white/20 transition-colors flex flex-col justify-between text-[#F0F5F7]">
             <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#B8D0DE] mb-3">
-                <i class="bi bi-broadcast text-base"></i>
+                <i class="bi bi-box2-check text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">99.96%</p>
-                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Uptime Telemetri</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.delivered ?? 0 }}</p>
+                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Kargo Terkirim</p>
             </div>
         </div>
     </div>

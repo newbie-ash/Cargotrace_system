@@ -5,16 +5,16 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { t, setLocale, currentLocale } from './Utils/i18n';
 
 const appName = 'Delixie';
+const pages = import.meta.glob('./Pages/**/*.vue');
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: (name) => {
-        const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
         const page = pages[`./Pages/${name}.vue`];
         if (!page) {
             throw new Error(`Inertia page not found: ./Pages/${name}.vue`);
         }
-        return page;
+        return page();
     },
     setup({ el, App, props, plugin }) {
         // If backend passed a locale prop and localStorage is empty, align it

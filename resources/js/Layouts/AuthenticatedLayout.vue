@@ -29,7 +29,7 @@ useStaggerEntrance(shellRef, '.workspace-nav', { y: 8, duration: 0.5 });
         <DynamicIslandToast />
 
         <!-- Customer Layout Wrapper -->
-        <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen p-4 sm:p-6 max-w-7xl mx-auto w-full relative z-10 gap-5 sm:gap-6">
+        <div v-if="isCustomer" class="flex flex-col flex-1 min-h-screen px-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] sm:p-6 max-w-7xl mx-auto w-full relative z-10 gap-5 sm:gap-6">
             <CustomerNavbar class="workspace-nav" />
             <main ref="mainRef" class="workspace-content flex-1 w-full min-w-0 pb-8">
                 <slot />
@@ -37,7 +37,7 @@ useStaggerEntrance(shellRef, '.workspace-nav', { y: 8, duration: 0.5 });
         </div>
 
         <!-- Admin & Operator Layout Wrapper (Responsive Drawer on Mobile, Floating Sidebar on Desktop) -->
-        <div v-else class="flex flex-1 min-h-screen p-4 sm:p-6 gap-4 lg:gap-6 max-w-[1600px] mx-auto w-full relative z-10">
+        <div v-else class="flex flex-1 min-h-screen px-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] sm:p-6 gap-4 lg:gap-6 max-w-[1600px] mx-auto w-full relative z-10">
             <!-- Left: Floating Sidebar / Mobile Slide-Over Drawer -->
             <AdminSidebar :mobile-open="isSidebarOpen" @close="isSidebarOpen = false" />
 

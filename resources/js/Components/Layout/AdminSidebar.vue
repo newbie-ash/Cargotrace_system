@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link, usePage, router } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
+import LanguageToggle from '@/Components/LanguageToggle.vue';
 
 const page = usePage();
 const url = computed(() => page.url);
@@ -40,7 +41,7 @@ const isCurrent = (path) => {
 
     <aside
         :class="[
-            'app-glass fixed inset-y-3 left-3 z-50 w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto lg:static lg:inset-auto lg:w-64 lg:shrink-0 lg:overflow-visible rounded-2xl p-4 flex flex-col justify-between text-[#F0F5F7] font-sans motion-safe:transition-transform motion-safe:duration-300 ease-out',
+            'app-glass fixed top-[max(12px,env(safe-area-inset-top))] bottom-[max(12px,env(safe-area-inset-bottom))] left-3 z-50 w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto lg:static lg:inset-auto lg:w-64 lg:shrink-0 lg:overflow-visible rounded-2xl p-4 flex flex-col justify-between text-[#F0F5F7] font-sans motion-safe:transition-transform motion-safe:duration-300 ease-out',
             mobileOpen ? 'translate-x-0' : '-translate-x-[120%] lg:translate-x-0'
         ]"
     >
@@ -216,15 +217,16 @@ const isCurrent = (path) => {
             </div>
         </div>
 
-        <!-- Bottom: Fleet Quota Status -->
+        <!-- Bottom: Account access -->
         <div class="pt-4 border-t border-[#B8D0DE]/15">
-            <div class="flex items-center justify-between text-[11px] mb-2 font-mono font-semibold">
-                <span class="text-[#B8D0DE]/80">Fleet Corridors</span>
-                <span class="text-[#F43F5E]">10 of 15 Active</span>
-            </div>
-            <div class="w-full h-1.5 rounded-full bg-[#354B60]/40 overflow-hidden">
-                <div class="h-full bg-[#F43F5E] rounded-full transition-all duration-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]" style="width: 66%;"></div>
-            </div>
+            <div class="lg:hidden px-3.5 pb-3"><LanguageToggle /></div>
+            <Link href="/account/settings" @click="closeMobile" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7] transition-colors">
+                <i class="bi bi-gear w-4 text-center"></i>
+                <span>Pengaturan Akun</span>
+            </Link>
+            <button type="button" @click="router.post('/logout')" class="lg:hidden flex items-center gap-3 w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#F0F5F7]/75 hover:bg-[#354B60]/40 cursor-pointer">
+                <i class="bi bi-box-arrow-right w-4 text-center"></i><span>Keluar</span>
+            </button>
         </div>
     </aside>
 </template>
