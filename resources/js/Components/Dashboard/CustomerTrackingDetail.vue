@@ -1,6 +1,5 @@
 <script setup>
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue';
-import MobileRouteMap from '@/Components/MobileRouteMap.vue';
 import { Link } from '@inertiajs/vue3';
 import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
 
@@ -111,9 +110,8 @@ const formattedEta = computed(() => {
         </div>
 
         <!-- Live Route Map -->
-        <div class="mt-4 rounded-xl overflow-hidden border border-white/10 min-w-0 flex flex-col sm:flex-1 sm:min-h-[400px]">
-            <MobileRouteMap v-if="isMobile" :shipment="shipment" />
-            <ShipmentRouteMap v-else :shipment="shipment" height="100%" />
+        <div class="mt-4 rounded-xl overflow-hidden border border-white/10 min-w-0 flex flex-col h-[clamp(380px,62svh,540px)] sm:h-auto sm:flex-1 sm:min-h-[400px]">
+            <ShipmentRouteMap :shipment="shipment" :mobile="isMobile" height="100%" />
         </div>
     </div>
 </template>

@@ -12,6 +12,8 @@ import {
 } from '@/Utils/routePathGenerator';
 import { normalizeLng, unwrapLongitudeSequence } from '@/Utils/nauticalCorridors';
 import { get3DVehicleMarkerHtml, getModeVisualMeta } from '@/Utils/vehicleMarkers3d';
+import { feature } from 'topojson-client';
+import landTopology from 'world-atlas/land-110m.json';
 
 const props = defineProps({
     shipment: {
@@ -27,6 +29,10 @@ const props = defineProps({
         default: false,
     },
     compact: {
+        type: Boolean,
+        default: false,
+    },
+    mobile: {
         type: Boolean,
         default: false,
     },
@@ -49,7 +55,7 @@ const updateSvgRoute = () => {
     }).join(' ');
 };
 
-const mapMode = ref('satellite'); // 'satellite' (default) or 'dark'
+const mapMode = ref(props.mobile ? 'dark' : 'satellite');
 const mapFallback = ref(false);
 const hasValidCoordinates = ref(true);
 const activeWaypoint = ref(null);
@@ -132,9 +138,20 @@ const fetchLiveWeatherForWaypoints = async (wps) => {
 // ==========================================
 // MapLibre Raster Styles (No API key needed)
 // ==========================================
+const offlineLand = feature(landTopology, landTopology.objects.land);
+const OFFLINE_SOURCES = {
+    'offline-land': { type: 'geojson', data: offlineLand },
+};
+const OFFLINE_LAYERS = [
+    { id: 'offline-ocean', type: 'background', paint: { 'background-color': '#142a39' } },
+    { id: 'offline-land-fill', type: 'fill', source: 'offline-land', paint: { 'fill-color': '#34565b', 'fill-opacity': 1 } },
+    { id: 'offline-coastline', type: 'line', source: 'offline-land', paint: { 'line-color': '#8ba8a9', 'line-width': 0.7, 'line-opacity': 0.7 } },
+];
+const OFFLINE_STYLE = { version: 8, sources: OFFLINE_SOURCES, layers: OFFLINE_LAYERS };
 const SATELLITE_STYLE = {
     version: 8,
     sources: {
+        ...OFFLINE_SOURCES,
         'esri-imagery': {
             type: 'raster',
             tiles: [
@@ -152,6 +169,7 @@ const SATELLITE_STYLE = {
         },
     },
     layers: [
+        ...OFFLINE_LAYERS,
         {
             id: 'esri-imagery-layer',
             type: 'raster',
@@ -172,6 +190,7 @@ const SATELLITE_STYLE = {
 const DARK_STYLE = {
     version: 8,
     sources: {
+        ...OFFLINE_SOURCES,
         'esri-dark': {
             type: 'raster',
             tiles: [
@@ -189,6 +208,7 @@ const DARK_STYLE = {
         },
     },
     layers: [
+        ...OFFLINE_LAYERS,
         {
             id: 'esri-dark-layer',
             type: 'raster',
@@ -209,6 +229,7 @@ const DARK_STYLE = {
 const FALLBACK_STYLE = {
     version: 8,
     sources: {
+        ...OFFLINE_SOURCES,
         'osm-tiles': {
             type: 'raster',
             tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
@@ -216,7 +237,7 @@ const FALLBACK_STYLE = {
             attribution: '&copy; OpenStreetMap contributors',
         },
     },
-    layers: [{ id: 'osm-layer', type: 'raster', source: 'osm-tiles' }],
+    layers: [...OFFLINE_LAYERS, { id: 'osm-layer', type: 'raster', source: 'osm-tiles' }],
 };
 
 // ==========================================
@@ -344,7 +365,7 @@ const setMapMode = (mode) => {
     mapMode.value = mode;
     mapFallback.value = false;
 
-    map.setStyle(mode === 'satellite' ? SATELLITE_STYLE : DARK_STYLE);
+    map.setStyle(mode === 'satellite' ? SATELLITE_STYLE : (props.mobile ? OFFLINE_STYLE : DARK_STYLE));
     map.once('style.load', () => {
         renderRouteLayers();
     });
@@ -458,7 +479,7 @@ const initMap = () => {
 
     map = new maplibregl.Map({
         container: mapContainer.value,
-        style: mapMode.value === 'satellite' ? SATELLITE_STYLE : DARK_STYLE,
+        style: mapMode.value === 'satellite' ? SATELLITE_STYLE : (props.mobile ? OFFLINE_STYLE : DARK_STYLE),
         center: initView.center,
         zoom: initView.zoom,
         pitch: 15, // Subtle 3D perspective
@@ -469,7 +490,8 @@ const initMap = () => {
     map.on('error', (event) => {
         if (!map || mapFallback.value || !event.sourceId || !event.sourceId.startsWith('esri-')) return;
         mapFallback.value = true;
-        map.setStyle(FALLBACK_STYLE);
+        if (props.mobile) mapMode.value = 'dark';
+        map.setStyle(props.mobile ? OFFLINE_STYLE : FALLBACK_STYLE);
         map.once('style.load', renderRouteLayers);
     });
 
@@ -786,6 +808,11 @@ watch(
     { deep: true }
 );
 
+watch(() => props.mobile, (mobile) => {
+    mapMode.value = mobile ? 'dark' : 'satellite';
+    nextTick(initMap);
+});
+
 let mapResizeObserver = null;
 
 onMounted(() => {
@@ -868,10 +895,10 @@ defineExpose({
                             'px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5',
                             mapMode === 'dark' ? 'bg-[#F43F5E] text-white shadow-xs' : 'text-[#B8D0DE] hover:text-white'
                         ]"
-                        title="Mode Peta Gelap Minimalis"
+                        :title="mobile ? 'Peta vektor lokal' : 'Mode Peta Gelap Minimalis'"
                     >
                         <i class="bi bi-moon-stars-fill"></i>
-                        <span>Gelap</span>
+                        <span>{{ mobile ? 'Peta' : 'Gelap' }}</span>
                     </button>
                 </div>
 
@@ -934,7 +961,7 @@ defineExpose({
             <div ref="mapContainer" class="absolute inset-0 w-full h-full z-10"></div>
 
             <div v-if="mapFallback" class="absolute top-2 left-2 z-20 max-w-[calc(100%-4rem)] rounded-lg bg-[#101820]/90 px-2 py-1 text-[10px] text-white pointer-events-none">
-                Peta dasar OpenStreetMap
+                {{ mobile ? 'Peta vektor lokal' : 'Peta dasar OpenStreetMap' }}
             </div>
 
             <!-- Dynamic Hardware-Accelerated SVG Nautical/Transit Line Overlay -->

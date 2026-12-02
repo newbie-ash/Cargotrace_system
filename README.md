@@ -41,7 +41,7 @@
 ---
 
 ### 4. Customer Interactive Cargo Tracking Portal
-*Streamlined customer workspace featuring role-isolated shipment counts, 30s live telemetry auto-sync, searchable cargo list, chronological checkpoint timeline, and full-height MapLibre GL route simulation with 3D transport icons.*
+*Streamlined customer workspace featuring role-isolated shipment counts, 30s live telemetry auto-sync, searchable cargo list, chronological checkpoint timeline, and responsive MapLibre GL route simulation with 3D transport icons. The mobile map defaults to a locally bundled vector land layer; satellite imagery remains optional when external tiles are available.*
 
 ![CargoTrace Customer Tracking Dashboard](docs/screenshots/customer_dashboard_preview.png)
 
@@ -89,6 +89,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - **Air Freight (`AIR`):** Shortest spherical Great-Circle flight arcs across the Pacific/polar corridors with monotonic longitude unwrapping (`unwrapLongitudeSequence`).
 - **Overland Trucking (`LAND`):** Live driving road geometry fetched from OSRM (`router.project-osrm.org`) with curated Trans-Java toll fallback (`IDJKT` ↔ `IDSUB`) and strict cross-ocean validation in both `Shipments/Create.vue` and `ShipmentRequest.php` rejecting ocean-separated `LAND` routes (e.g., Korea → USA).
 - **3D Mode-Specific Markers & Simulation:** Custom top-down rotated 3D ship, cargo aircraft, and box-truck markers (`vehicleMarkers3d.js`) gliding smoothly across unwrapped MapLibre camera bounds (`computeUnwrappedView`).
+- **Mobile Map Resilience:** Customer desktop and mobile views share `ShipmentRouteMap.vue` and MapLibre GL. Mobile starts with the bundled `world-atlas` land geometry in a dark vector style, so coastlines and routes remain visible without raster tile access. Satellite mode uses Esri imagery; tile errors return mobile users to the local vector style. The map container has a bounded mobile height to initialize at a measurable size.
 
 ### 2.3 Append-Only Chronological Tracking Engine
 - Non-decreasing timestamp validation in `TrackingService`: checkpoints cannot be inserted earlier than the latest recorded event.
@@ -130,7 +131,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 ### 3.2 Geospatial, Atmospheric & Motion Tools
 | Tool / Library | Role in CargoTrace |
 |---|---|
-| **MapLibre GL (`6.20`)** | Satellite & dark vector canvas rendering unwrapped global sea/air/land routes, 3D markers, and custom bounds framing. |
+| **MapLibre GL (`6.20`) + `world-atlas`** | Shared customer desktop/mobile route renderer with satellite tiles, a locally bundled mobile vector basemap, unwrapped sea/air/land routes, 3D markers, and custom bounds framing. |
 | **Globe.gl (`2.46`) + `topojson-client`** | Interactive 3D landing-page Digital Twin Earth with continuously rotating (`autoRotate`) trade arcs and port pins. |
 | **GSAP (`3.15`) + `ScrollTrigger`** | GPU-friendly entrance, container switch, KPI count-up, and viewport-safe scroll reveals (`ctx.revert()` cleanup). |
 | **Open-Meteo API** | Cached (`/api/weather`) port temperature, wind velocity, WMO weather codes, and maritime safety badges. |
@@ -140,6 +141,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ### 3.3 Engineering Skills & Agent Rules
 Project coding standards and automation guardrails are codified in repository skills and instruction manifests:
+- **Development assistants:** Codex is used for repository changes, responsive UI debugging, build verification, and documentation updates. Antigravity is used for project planning, implementation assistance, and maintaining the project workflow. Their output is reviewed against the codebase and tested before release.
 - **Domain & Architecture Skill ([`SKILL.md`](SKILL.md)):** Enforces Service-Layer separation, FSM state machine validation, append-only `TrackingEvent` chronology, and external API resilience.
 - **Repository `.claude/skills/`:**
   - `laravel-best-practices` — Eloquent query optimization (N+1 prevention), FormRequests, DB transactions, security & config hygiene.
