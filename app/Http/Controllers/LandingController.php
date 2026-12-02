@@ -114,10 +114,8 @@ class LandingController extends Controller
                     'id' => $e->id,
                     'status' => $e->status,
                     'event_type' => $e->event_type,
-                    'description' => $e->description,
                     'occurred_at' => $e->occurred_at?->toISOString(),
                     'location' => $e->location,
-                    'weather_snapshot' => $e->weather_snapshot,
                 ]),
             ],
         ]);

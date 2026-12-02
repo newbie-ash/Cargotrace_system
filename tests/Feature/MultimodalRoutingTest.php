@@ -81,6 +81,24 @@ class MultimodalRoutingTest extends TestCase
         $response->assertSessionHasErrors(['carrier_id']);
     }
 
+    public function test_api_rejects_cross_ocean_land_shipment_with_422(): void
+    {
+        $token = $this->admin->createToken('routing-test')->plainTextToken;
+
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/shipments', [
+                'customer_id' => $this->customer->id,
+                'carrier_id' => $this->landCarrier->id,
+                'origin_location_id' => $this->krpus->id,
+                'destination_location_id' => $this->uslax->id,
+                'cargo_type' => 'Container FCL',
+                'expected_departure' => now()->toDateTimeString(),
+                'expected_arrival' => now()->addDays(10)->toDateTimeString(),
+            ])->assertUnprocessable()->assertJsonPath('status', 'error');
+
+        $this->assertDatabaseCount('shipments', 0);
+    }
+
     public function test_land_shipment_succeeds_for_connected_overland_hubs_like_jakarta_to_surabaya(): void
     {
         $this->actingAs($this->admin);

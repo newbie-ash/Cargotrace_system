@@ -19,7 +19,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Logistics Operator\",\n    \"email\": \"operator@cargotrace.app\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\",\n    \"role\": \"operator\"\n}"
+							"raw": "{\n    \"name\": \"New Customer\",\n    \"email\": \"new.customer@cargotrace.app\",\n    \"password\": \"password123\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/register",

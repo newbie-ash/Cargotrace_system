@@ -26,6 +26,11 @@ let resizeTimer = null;
 let lastWidth = 0;
 let lastHeight = 0;
 
+const onResize = () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderWave, 100);
+};
+
 // Deterministic PRNG so telemetry geometry stays stable across renders
 const mulberry32 = (seed) => {
     let a = seed;
@@ -278,21 +283,16 @@ onMounted(() => {
     renderWave();
     requestAnimationFrame(renderWave);
 
-    window.addEventListener('resize', () => {
-        if (resizeTimer) clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(renderWave, 100);
-    });
+    window.addEventListener('resize', onResize);
 
     if (typeof ResizeObserver !== 'undefined' && canvasRef.value?.parentElement) {
-        resizeObserver = new ResizeObserver(() => {
-            if (resizeTimer) clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(renderWave, 100);
-        });
+        resizeObserver = new ResizeObserver(onResize);
         resizeObserver.observe(canvasRef.value.parentElement);
     }
 });
 
 onUnmounted(() => {
+    window.removeEventListener('resize', onResize);
     if (resizeObserver) resizeObserver.disconnect();
     if (resizeTimer) clearTimeout(resizeTimer);
 });

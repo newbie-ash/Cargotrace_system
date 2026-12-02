@@ -1,8 +1,38 @@
 <script setup>
-import { defineAsyncComponent } from 'vue';
+import { ref, onMounted, onUnmounted, defineAsyncComponent } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import HeroBathymetry from '@/Components/Landing/HeroBathymetry.vue';
 import { useI18n } from '@/Utils/i18n';
 
 const { t } = useI18n();
+const heroRoot = ref(null);
+const contours = ref(null);
+let media;
+gsap.registerPlugin(ScrollTrigger);
+
+onMounted(() => {
+    media = gsap.matchMedia();
+    media.add({ normal: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 768px)' }, (context) => {
+        if (!context.conditions.normal) return;
+        const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
+        timeline.from('.hero-title-line', {
+            yPercent: 102, opacity: 0.55, duration: 0.9, stagger: 0.16,
+            clearProps: 'transform,opacity',
+        }).from('.hero-description', {
+            opacity: 0, filter: `blur(${context.conditions.desktop ? 3 : 2}px)`,
+            duration: 0.7, clearProps: 'filter,opacity',
+        }, 0.38);
+    }, heroRoot.value);
+    media.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(contours.value, { y: -10 }, {
+            y: 10,
+            ease: 'none',
+            scrollTrigger: { trigger: heroRoot.value, start: 'top top', end: 'bottom top', scrub: 0.8 },
+        });
+    }, heroRoot.value);
+});
+onUnmounted(() => media?.revert());
 
 const HeroGlobe3D = defineAsyncComponent(() =>
     import('@/Components/Landing/HeroGlobe3D.vue')
@@ -20,9 +50,11 @@ defineEmits(['scrollToTrack']);
 
 <template>
     <section
+        ref="heroRoot"
         aria-label="Hero Section Delixie"
         class="relative min-h-[85vh] lg:min-h-[90vh] overflow-hidden bg-transparent text-[#F0F5F7] pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-16 flex flex-col justify-center"
     >
+        <div ref="contours" class="absolute inset-0 z-0 pointer-events-none"><HeroBathymetry /></div>
         <!-- Main Content Grid -->
         <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
             <!-- Left Column: Typography & CTAs (Apple / Brickwise style) -->
@@ -34,15 +66,13 @@ defineEmits(['scrollToTrack']);
                 </div>
 
                 <!-- Headline -->
-                <h1 class="gsap-hero text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-tight leading-[1.08] text-[#F0F5F7]">
-                    {{ t('hero.title_prefix') }}
-                    <span class="block font-semibold text-[#B8D0DE]">
-                        {{ t('hero.title_highlight') }}
-                    </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-tight leading-[1.08] text-[#F0F5F7]">
+                    <span class="block overflow-hidden pb-[0.08em]"><span class="hero-title-line block">{{ t('hero.title_prefix') }}</span></span>
+                    <span class="block overflow-hidden pb-[0.08em]"><span class="hero-title-line block font-semibold text-[#B8D0DE]">{{ t('hero.title_highlight') }}</span></span>
                 </h1>
 
                 <!-- Sub-Headline -->
-                <p class="gsap-hero text-base sm:text-lg text-[#B8D0DE] font-normal leading-relaxed max-w-xl">
+                <p class="hero-description text-base sm:text-lg text-[#B8D0DE] font-normal leading-relaxed max-w-xl">
                     {{ t('hero.subtitle') }}
                 </p>
 
@@ -82,7 +112,7 @@ defineEmits(['scrollToTrack']);
                                 <span class="text-xs font-semibold text-[#F0F5F7]">{{ t('hero.active_route') }}</span>
                             </div>
                             <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                21.4 KTS
+                                Ilustrasi
                             </span>
                         </div>
                         <div class="mt-2.5 flex items-center justify-between text-xs">

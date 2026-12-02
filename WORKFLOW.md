@@ -27,7 +27,7 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 
 ### Phase 0: Discovery, Repo Audit & Group Scenario Alignment (Days 1–2 | Milestone P8)
 - [ ] Inspect existing repository (`inventory_system_elektronik`) and decide cleanup/reuse strategy.
-- [ ] Confirm **Unique Group Scenario** parameters (Route, Delay Threshold, Primary Exception, Primary KPI).
+- [x] Confirm individual global scenario: selectable worldwide hubs, 6-hour delay alert, all six exception types, and multiple dashboard KPIs.
 - [ ] Finalize Entity Relationship Diagram (ERD) and Data Dictionary for the 9 mandatory tables.
 - [ ] Configure `.env.example` and `config/cargotrace.php`.
 
@@ -62,11 +62,17 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 - [ ] Implement In-App Notifications (and optional Email notifications) for status updates, delays, and exceptions.
 
 ### Phase 6: Security Hardening, Realistic Seeders & Full Test Suite (Days 25–27 | Milestone P14)
-- [x] Build `DatabaseSeeder` with realistic, consistent synthetic data tailored to the Group Scenario (including accounts for Admin, Operator, and Customer).
+- [x] Build `DatabaseSeeder` with realistic, consistent global demo data (including accounts for Admin, Operator, and Customer).
 - [x] Perform Security Audit (Backend authorization on all routes, FormRequest validation, CSRF, XSS, SQLi, Mass Assignment protection, zero secrets in Git).
-- [x] Run full automated test suite (`php artisan test`) and document test evidence (124 tests / 813 assertions passing).
+- [x] Run full automated test suite (132 tests / 844 assertions passing; verified through direct PHPUnit bootstrap on this OneDrive workspace).
 
 ### Phase 7: Cloud Deployment, English Documentation & Interview Prep (Days 28–30 | Milestone P15)
+- [x] Gunakan `TelemetryWaveBg` varian landing pada login/register, semua peran, error dan maintenance; terapkan liquid glass ringan pada panel serta navigasi dengan fallback solid.
+- [x] Tambahkan Pengaturan Akun untuk admin, operator, dan customer: edit profil pribadi, konfirmasi sandi saat mengganti email, dan ganti kata sandi dengan audit aman; akses melalui navigasi akun.
+- [x] Selaraskan animasi masuk pada halaman admin, operator, customer, login, dan register; rapikan layout operasional dan form autentikasi dengan permukaan solid dan efek yang lebih tenang.
+- [x] Implementasikan hero bertema peta batimetri: SVG kontur dekoratif, parallax ringan pada desktop, masking text tanpa highlight, dan fallback reduced motion.
+- [x] Tambahkan page transition singkat melalui `usePageEntrance` untuk layout admin/customer dan guest tanpa animasi masuk ganda.
+- [ ] Uji visual desktop/mobile, back/forward, dan login di browser setelah deployment manual.
 - [x] Build production UI (`Welcome.vue`, `HeroFleetShowcase.vue`, Role Dashboards, MapLibre + Globe.gl + GSAP motion system).
 - [x] Write & sync English documentation (`README.md`, `ARCHITECTURE.md`, `PRD.md`, `SKILL.md`, `desain.md`) with fresh Puppeteer UI screenshots.
 - [ ] Conduct final **Mock Code Ownership Interview** rehearsal.

@@ -18,6 +18,7 @@
 ### 1.2 CargoTrace Solution
 - Unified management for shipments, manifests, carriers, strategic hubs, tariffs, and chronological events.
 - Mode-specific global routing engine (`SEA` weighted ocean corridors including North Pacific & Panama Canal, `AIR` shortest Great-Circle arcs, `LAND` OSRM roads + ocean-separation guard).
+- Individual project scenario: origin and destination are selected from global hubs rather than restricted to one group route; six exception types and multiple operational KPIs remain available.
 - Interactive MapLibre GL + Three.js (`Globe.gl`) geospatial visualization with Open-Meteo weather telemetry.
 - Deterministic delay detection, GLEC carbon accounting, DomPDF e-Bill of Lading export, and Gemini AI Copilot (`Fixie`).
 
@@ -30,10 +31,11 @@
 - Append-only historical tracking timeline & MapLibre GL visualization (`SEA`, `AIR`, `LAND`, 3D vehicle icons, `180°` unwrapped Pacific routing).
 - Cross-ocean `LAND` trucking prevention (`RoutePathService` + `ShipmentRequest` + frontend UI warning).
 - Deterministic ETA vs. Expected Arrival delay classification and exception lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`).
+- Configurable delay alert at 6 hours by default; an unknown delay cause is not automatically classified as weather.
 - Server-side RBAC for `admin`, `operator`, and `customer`, plus customer self-registration (`/register`).
 - Sanctum RESTful API, Open-Meteo weather integration (`/api/weather`), Chart.js analytics dashboard, DomPDF e-B/L export, and Google Gemini Copilot (`Fixie`).
 - GSAP 3.15 UI motion system scoped cleanly to scroll reveals, container switches, KPI counters, and card content staggers.
-- 124 automated PHPUnit feature tests (`813` assertions).
+- 132 automated PHPUnit tests (`844` assertions); public tracking now omits free-text event descriptions and weather snapshots.
 
 ### 2.2 Out-of-Scope
 - Direct commercial EDI contracts with live customs agencies or real payment billing gateways.

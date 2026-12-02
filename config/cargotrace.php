@@ -16,18 +16,7 @@ return [
     'delay_thresholds' => [
         'low_max_hours'    => (int) env('CARGOTRACE_DELAY_LOW_MAX', 6),
         'medium_max_hours' => (int) env('CARGOTRACE_DELAY_MEDIUM_MAX', 24),
-        'group_threshold'  => (int) env('CARGOTRACE_GROUP_DELAY_THRESHOLD', 6),
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Unique Scenario: Global Trade Lane
-    |--------------------------------------------------------------------------
-    */
-    'primary_route' => [
-        'origin'      => env('CARGOTRACE_PRIMARY_ORIGIN', 'Tanjung Priok, Jakarta (IDTPP)'),
-        'destination' => env('CARGOTRACE_PRIMARY_DESTINATION', 'Port of Rotterdam, Netherlands (NLRTM)'),
-        'focus_corridor' => 'Intercontinental Maritime & Air Cargo',
+        'alert_hours' => (float) env('CARGOTRACE_DELAY_ALERT_HOURS', 6),
     ],
 
     /*

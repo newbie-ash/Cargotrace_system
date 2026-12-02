@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Carrier;
+use App\Models\Location;
 use App\Models\Shipment;
 use App\Models\ShipmentItem;
 use App\Models\User;
@@ -53,6 +55,15 @@ class ShipmentService
      */
     public function createShipment(array $data, array $items = [], ?int $creatorId = null): Shipment
     {
+        $carrier = Carrier::find($data['carrier_id']);
+        if ($carrier?->transport_mode === 'LAND') {
+            $origin = Location::find($data['origin_location_id']);
+            $destination = Location::find($data['destination_location_id']);
+            if (! app(RoutePathService::class)->isOverlandConnected($origin, $destination)) {
+                throw new DomainException('Rute terpisah lautan tidak dapat dilayani carrier LAND.');
+            }
+        }
+
         return DB::transaction(function () use ($data, $items, $creatorId) {
             $data['shipment_number'] = $data['shipment_number'] ?? $this->generateShipmentNumber();
             $data['created_by'] = $creatorId ?? auth()->id();
@@ -120,6 +131,21 @@ class ShipmentService
             $this->auditLogService->log('shipment.created', $shipment, null, $shipment->toArray());
 
             return $shipment->load(['items', 'trackingEvents', 'carrier', 'originLocation', 'destinationLocation']);
+        });
+    }
+
+    public function updateShipment(Shipment $shipment, array $data): Shipment
+    {
+        if (in_array($shipment->current_status, ['DELIVERED', 'CANCELLED'], true)) {
+            throw new DomainException("Terminal shipment {$shipment->shipment_number} cannot be edited.");
+        }
+
+        return DB::transaction(function () use ($shipment, $data) {
+            $oldValues = $shipment->toArray();
+            $shipment->update($data);
+            $this->auditLogService->log('shipment.updated', $shipment, $oldValues, $shipment->fresh()->toArray());
+
+            return $shipment;
         });
     }
 

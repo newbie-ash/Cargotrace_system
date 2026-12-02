@@ -167,6 +167,8 @@ class MissionControlActionQueueTest extends TestCase
 
     public function test_operator_can_append_quick_checkpoint_from_dashboard(): void
     {
+        app(ShipmentService::class)->transitionStatus($this->shipment, 'BOOKED');
+
         $this->actingAs($this->operator)
             ->post("/shipments/{$this->shipment->id}/tracking", [
                 'location_id' => $this->origin->id,

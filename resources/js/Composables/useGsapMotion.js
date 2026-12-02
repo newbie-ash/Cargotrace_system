@@ -1,5 +1,5 @@
-import { watch, nextTick, onMounted, onUnmounted } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { nextTick, onMounted, onUnmounted } from 'vue';
+import { router } from '@inertiajs/vue3';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -35,39 +35,36 @@ export function useStaggerEntrance(rootRef, selector, opts = {}) {
  * Automatically animates page sections inside AuthenticatedLayout <main>
  * across all Inertia routes without duplicating logic in every page file.
  */
-export function usePageEntrance(mainRef) {
-    const page = usePage();
+export function usePageEntrance(mainRef, { splitColumns = false } = {}) {
     let ctx = null;
+    let removeNavigationListener = null;
 
     const runAnimation = () => {
         if (!mainRef.value || prefersReducedMotion()) return;
         ctx?.revert();
         ctx = gsap.context(() => {
-            const rootChildren = Array.from(mainRef.value.children);
-            const blocks =
-                rootChildren.length === 1 && rootChildren[0].children.length > 1
-                    ? Array.from(rootChildren[0].children)
-                    : rootChildren;
-
-            const targets = blocks.filter(
-                (el) => !el.querySelector?.('.bento-kpi-card, .analytics-card')
-            );
-            if (!targets.length) return;
-
+            const columns = splitColumns ? Array.from(mainRef.value.firstElementChild?.children || []) : [];
+            const targets = columns.length === 2 ? columns : mainRef.value;
             gsap.from(targets, {
-                y: 10,
+                y: 6,
                 opacity: 0,
-                duration: 0.36,
-                stagger: 0.045,
-                ease: 'power3.out',
+                duration: 0.4,
+                stagger: splitColumns ? 0.08 : 0,
+                ease: 'power2.out',
                 clearProps: 'transform,opacity',
             });
         }, mainRef.value);
     };
 
-    onMounted(runAnimation);
-    watch(() => page.url, () => nextTick(runAnimation));
-    onUnmounted(() => ctx?.revert());
+    onMounted(() => {
+        runAnimation();
+        // A successful visit (including back/forward) animates once after Vue renders new content.
+        removeNavigationListener = router.on('navigate', () => nextTick(runAnimation));
+    });
+    onUnmounted(() => {
+        removeNavigationListener?.();
+        ctx?.revert();
+    });
 }
 
 export function useScrollReveal(rootRef, selector, opts = {}) {

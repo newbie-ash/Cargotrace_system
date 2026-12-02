@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed realistic multimodal demo data and unique group scenarios.
+     * Seed realistic multimodal demo data across global trade lanes.
      */
     public function run(): void
     {
@@ -213,7 +213,6 @@ class DatabaseSeeder extends Seeder
 
         // 4. Seed System Settings
         $settings = [
-            ['key' => 'cargotrace_delay_threshold_hours', 'value' => '24', 'type' => 'integer', 'description' => 'Threshold to mark shipment as DELAYED in hours'],
             ['key' => 'cargotrace_geocoding_provider', 'value' => 'nominatim', 'type' => 'string', 'description' => 'Geocoding service provider'],
             ['key' => 'cargotrace_weather_provider', 'value' => 'open-meteo', 'type' => 'string', 'description' => 'Weather snapshot provider'],
         ];

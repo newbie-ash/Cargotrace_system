@@ -168,7 +168,7 @@ class ShipmentApiController extends Controller
     /**
      * Update an existing shipment (Admin/Operator only).
      */
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, string $id, ShipmentService $shipmentService): JsonResponse
     {
         if ($request->user()->isCustomer()) {
             abort(403, 'Customer tidak memiliki otorisasi untuk mengubah shipment.');
@@ -185,7 +185,11 @@ class ShipmentApiController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
-        $shipment->update(array_filter($validated, fn ($val) => $val !== null));
+        try {
+            $shipmentService->updateShipment($shipment, array_filter($validated, fn ($val) => $val !== null));
+        } catch (DomainException $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 422);
+        }
         $shipment->load(['carrier', 'originLocation', 'destinationLocation', 'customer']);
 
         return (new ShipmentResource($shipment))
@@ -204,14 +208,14 @@ class ShipmentApiController extends Controller
 
         $shipment = $this->resolveShipment($id);
 
-        if ($shipment->current_status === 'DELIVERED') {
+        try {
+            $shipmentService->transitionStatus($shipment, 'CANCELLED');
+        } catch (DomainException $e) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Shipment yang telah berstatus DELIVERED tidak dapat dihapus/dibatalkan.',
+                'message' => $e->getMessage(),
             ], 422);
         }
-
-        $shipment->update(['current_status' => 'CANCELLED']);
 
         return response()->json([
             'status' => 'success',

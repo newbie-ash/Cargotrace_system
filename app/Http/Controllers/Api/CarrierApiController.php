@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CarrierRequest;
 use App\Http\Resources\CarrierResource;
 use App\Models\Carrier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Validation\Rule;
 
 class CarrierApiController extends Controller
 {
@@ -45,22 +45,11 @@ class CarrierApiController extends Controller
     }
 
     /**
-     * Create a new carrier (Admin/Operator only).
+     * Create a new carrier (Admin only).
      */
-    public function store(Request $request): JsonResponse
+    public function store(CarrierRequest $request): JsonResponse
     {
-        if ($request->user()->isCustomer()) {
-            abort(403, 'Customer tidak memiliki otorisasi untuk menambahkan carrier.');
-        }
-
-        $validated = $request->validate([
-            'code' => ['required', 'string', 'max:20', 'unique:carriers,code'],
-            'name' => ['required', 'string', 'max:255'],
-            'transport_mode' => ['required', 'string', Rule::in(['SEA', 'AIR', 'LAND', 'MULTIMODAL'])],
-            'contact_email' => ['nullable', 'email', 'max:255'],
-            'contact_phone' => ['nullable', 'string', 'max:50'],
-            'is_active' => ['nullable', 'boolean'],
-        ]);
+        $validated = $request->validated();
 
         $carrier = Carrier::create([
             'code' => strtoupper($validated['code']),

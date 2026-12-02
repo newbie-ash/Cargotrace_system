@@ -92,15 +92,17 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ### 2.3 Append-Only Chronological Tracking Engine
 - Non-decreasing timestamp validation in `TrackingService`: checkpoints cannot be inserted earlier than the latest recorded event.
-- Sequential status guard rejecting backward regressions.
+- Shipment state machine rejects skipped, backward, and terminal transitions.
 - Realistic checkpoint simulation (`RoutePathService::interpolateWaypoint`) generating waypoints strictly along the real Pacific/maritime/air corridor rather than naive straight lines.
 
 ### 2.4 Deterministic ETA & Rule-Based Delay Engine
 - Evaluates `estimated_arrival` against `expected_arrival` inside `EtaService`.
+- Marks a shipment delayed at 6 hours by default (`CARGOTRACE_DELAY_ALERT_HOURS`); the threshold is configurable.
 - Configurable severity classification:
-  - `<= 12 hours` (or `low_max_hours` config): `LOW`
-  - `12 to 48 hours`: `MEDIUM`
-  - `> 48 hours`: `HIGH`
+  - `0 < delay <= 6 hours`: `LOW`
+  - `6 < delay <= 24 hours`: `MEDIUM`
+  - `> 24 hours`: `HIGH`
+- A detected delay triggers an alert, not an automatic weather exception; operators record the cause when it is known.
 - Structured exception lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`) covering `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, and `DOCUMENTATION_ISSUE`.
 
 ### 2.5 Green Logistics Carbon Accounting (GLEC Framework)
@@ -134,7 +136,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 | **Open-Meteo API** | Cached (`/api/weather`) port temperature, wind velocity, WMO weather codes, and maritime safety badges. |
 | **OSRM Driving Engine + Nominatim** | Live highway geometry for connected overland `LAND` corridors and location geocoding fallback. |
 | **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards and downloadable PDF waybills. |
-| **Puppeteer + PHPUnit (`12.5`)** | Headless Chromium visual/DOM verification (1280px desktop & mobile drawer) and 124 automated feature tests. |
+| **Puppeteer + PHPUnit (`12.5`)** | Headless Chromium visual/DOM verification (1280px desktop & mobile drawer) and 132 automated feature tests. |
 
 ### 3.3 Engineering Skills & Agent Rules
 Project coding standards and automation guardrails are codified in repository skills and instruction manifests:
@@ -320,6 +322,12 @@ php artisan test
    Map projections wrapping `-118.27°` next to `+129.04°` draw polylines backwards across Eurasia. `unwrapLongitudeSequence()` and `computeUnwrappedView()` extend Pacific coordinates monotonically (`129° → 180° → 241.73°`) while normalizing display popups and weather queries back to `[-180, 180]`.
 3. **Why is cross-ocean `LAND` trucking blocked on both `ShipmentRequest` and `Shipments/Create.vue`?**  
    Frontend disabling improves UX immediately, while server-side validation in `ShipmentRequest::after()` enforces data integrity against direct API or modified client payloads.
+
+## 12. Known Limitations
+
+- The world map can display shipments between configured hubs worldwide. Detailed maritime corridors are curated for selected trade lanes; other sea pairs use geographic interpolation and should not be presented as verified navigable routes.
+- Weather data supplies context only. An ETA deviation triggers a delay warning without assigning a weather cause; operators record a specific exception once verified.
+- Deployment availability depends on configuring the production database and application key. The repository's Render configuration alone does not prove that a live instance is running.
 
 ---
 

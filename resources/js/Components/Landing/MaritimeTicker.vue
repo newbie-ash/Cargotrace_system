@@ -95,7 +95,7 @@ const dotColorClass = (type) => {
 <template>
     <section
         role="region"
-        aria-label="Status Telemetri Jalur Maritim Global"
+        aria-label="Contoh koridor logistik global"
         class="w-full relative z-20 py-2 sm:py-2.5 overflow-hidden border-y border-[#B8D0DE]/15 bg-[#101820]/65 backdrop-blur-[12px]"
         @mouseenter="isPaused = true"
         @mouseleave="isPaused = false"
@@ -108,7 +108,7 @@ const dotColorClass = (type) => {
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F43F5E]"></span>
                 </span>
                 <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#F0F5F7] uppercase flex items-center gap-1.5 whitespace-nowrap">
-                    <span>BOTTLENECK WATCH</span>
+                    <span>CONTOH KORIDOR</span>
                 </span>
             </div>
 
@@ -136,11 +136,11 @@ const dotColorClass = (type) => {
                             ]"
                         >
                             <span :class="['w-1.5 h-1.5 rounded-full', dotColorClass(item.statusType)]"></span>
-                            <span>{{ item.status }}</span>
+                            <span>ILUSTRASI</span>
                         </span>
 
                         <span class="font-mono text-[10px] sm:text-[11px] text-[#B8D0DE]">
-                            {{ item.metrics }}
+                            Data contoh, bukan status operasional langsung
                         </span>
 
                         <span class="text-[#F43F5E] ml-2" aria-hidden="true">&bull;</span>
@@ -165,11 +165,11 @@ const dotColorClass = (type) => {
                             ]"
                         >
                             <span :class="['w-1.5 h-1.5 rounded-full', dotColorClass(item.statusType)]"></span>
-                            <span>{{ item.status }}</span>
+                            <span>ILUSTRASI</span>
                         </span>
 
                         <span class="font-mono text-[10px] sm:text-[11px] text-[#B8D0DE]">
-                            {{ item.metrics }}
+                            Data contoh, bukan status operasional langsung
                         </span>
 
                         <span class="text-[#F43F5E] ml-2">&bull;</span>

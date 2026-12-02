@@ -17,60 +17,96 @@ defineProps({
 const emit = defineEmits(['scrollTo']);
 
 const isScrolled = ref(false);
+const navRef = ref(null);
+const manuallyExpanded = ref(false);
+let expandedAtScroll = 0;
 let ticking = false;
+
+const updateScrollState = () => {
+    const currentScroll = window.scrollY || document.documentElement.scrollTop;
+    if (currentScroll < 35 || (manuallyExpanded.value && Math.abs(currentScroll - expandedAtScroll) > 48)) {
+        manuallyExpanded.value = false;
+    }
+    if (manuallyExpanded.value) {
+        isScrolled.value = false;
+    } else if (currentScroll > 75) {
+        isScrolled.value = true;
+    } else if (currentScroll < 35) {
+        isScrolled.value = false;
+    }
+};
 
 const onScroll = () => {
     if (!ticking) {
         window.requestAnimationFrame(() => {
-            const currentScroll = window.scrollY || document.documentElement.scrollTop;
-            if (currentScroll > 75 && !isScrolled.value) {
-                isScrolled.value = true;
-            } else if (currentScroll < 35 && isScrolled.value) {
-                isScrolled.value = false;
-            }
+            updateScrollState();
             ticking = false;
         });
         ticking = true;
     }
 };
 
-const scrollToTop = (e) => {
+const onLogoClick = () => {
     if (isScrolled.value) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        expandedAtScroll = window.scrollY || document.documentElement.scrollTop;
+        manuallyExpanded.value = true;
+        isScrolled.value = false;
+    } else if (window.scrollY > 35) {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+};
+
+const closeOnOutsideClick = (event) => {
+    if (manuallyExpanded.value && !navRef.value?.contains(event.target)) {
+        manuallyExpanded.value = false;
+        updateScrollState();
+    }
+};
+
+const closeOnEscape = (event) => {
+    if (event.key === 'Escape' && manuallyExpanded.value) {
+        manuallyExpanded.value = false;
+        updateScrollState();
+        navRef.value?.querySelector('button')?.focus();
     }
 };
 
 onMounted(() => {
-    onScroll();
+    updateScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
 });
 
 onUnmounted(() => {
     window.removeEventListener('scroll', onScroll);
+    document.removeEventListener('pointerdown', closeOnOutsideClick);
+    document.removeEventListener('keydown', closeOnEscape);
 });
 </script>
 
 <template>
     <header
-        class="fixed inset-x-0 top-4 z-50 flex justify-center px-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
+        class="fixed inset-x-0 top-4 z-50 flex justify-center px-4 pointer-events-none motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out"
         :class="isScrolled ? 'translate-y-[-2px]' : 'translate-y-0'"
     >
         <nav
+            ref="navRef"
             aria-label="Navigasi Utama"
-            class="pointer-events-auto rounded-full flex items-center transition-all duration-300 relative overflow-hidden bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7]"
+            class="pointer-events-auto max-w-4xl rounded-full flex items-center motion-safe:transition-[width,height,padding,box-shadow] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] relative overflow-hidden bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7]"
             :class="[
                 isScrolled
-                    ? 'w-12 h-12 justify-center p-0 shadow-md hover:scale-105 cursor-pointer'
+                    ? 'w-12 h-12 justify-center p-0 shadow-md'
                     : 'w-full max-w-4xl h-14 justify-between py-2 px-4 sm:px-6 gap-3 sm:gap-6'
             ]"
         >
             <!-- Logo Delixie -->
-            <Link
-                href="/"
-                @click="scrollToTop"
-                :title="isScrolled ? 'Kembali ke atas' : 'Delixie Platform'"
-                class="flex items-center justify-center hover:opacity-90 transition-opacity duration-200 group shrink-0"
+            <button
+                type="button"
+                @click="onLogoClick"
+                :aria-label="isScrolled ? 'Buka navigasi' : 'Kembali ke atas'"
+                :aria-expanded="!isScrolled"
+                class="flex items-center justify-center hover:opacity-90 transition-opacity duration-200 group shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E]"
                 :class="isScrolled ? 'w-full h-full' : ''"
             >
                 <DelixieLogo
@@ -78,15 +114,17 @@ onUnmounted(() => {
                     :show-wordmark="!isScrolled"
                     wordmark-class="font-bold tracking-tight text-[#F0F5F7] text-base"
                 />
-            </Link>
+            </button>
 
             <!-- Nav Links & Auth CTA (Brickwise & BloomFi Style) -->
             <div
-                class="flex items-center justify-end md:justify-between flex-1 gap-3 sm:gap-6 transition-all duration-200 overflow-hidden whitespace-nowrap"
+                :inert="isScrolled ? '' : null"
+                :aria-hidden="isScrolled"
+                class="flex items-center justify-end md:justify-between flex-1 gap-3 sm:gap-6 motion-safe:transition-[opacity,max-width] motion-safe:duration-300 overflow-hidden whitespace-nowrap"
                 :class="[
                     isScrolled
                         ? 'opacity-0 max-w-0 pointer-events-none'
-                        : 'opacity-100 max-w-full'
+                        : 'opacity-100 max-w-full motion-safe:delay-100'
                 ]"
             >
                 <!-- Nav Links -->

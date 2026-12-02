@@ -11,14 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class TrackingService
 {
-    public const STATUS_RANKS = [
-        'CREATED' => 1,
-        'BOOKED' => 2,
-        'PICKED_UP' => 3,
-        'IN_TRANSIT' => 4,
-        'DELIVERED' => 5,
-    ];
-
     public function __construct(
         protected ShipmentService $shipmentService,
         protected AuditLogService $auditLogService,
@@ -50,23 +42,18 @@ class TrackingService
 
             $eventStatus = $data['status'] ?? $shipment->current_status;
 
-            // Sequential Status Validation: Reject backward status regressions or actions on terminal states
+            // Use the same state machine as direct status changes.
+            if (in_array($shipment->current_status, ['DELIVERED', 'CANCELLED'], true)) {
+                throw new DomainException(
+                    "Terminal state violation: Cannot append events to shipment {$shipment->shipment_number} in '{$shipment->current_status}'."
+                );
+            }
+
             if ($eventStatus !== $shipment->current_status) {
-                if (in_array($shipment->current_status, ['DELIVERED', 'CANCELLED'], true)) {
+                if (! $this->shipmentService->canTransition($shipment->current_status, $eventStatus)) {
                     throw new DomainException(
-                        "Terminal state violation: Cannot transition shipment {$shipment->shipment_number} from terminal status '{$shipment->current_status}'."
+                        "Status sequence violation: Invalid transition from '{$shipment->current_status}' to '{$eventStatus}'."
                     );
-                }
-
-                if ($eventStatus !== 'CANCELLED') {
-                    $currentRank = self::STATUS_RANKS[$shipment->current_status] ?? 0;
-                    $targetRank = self::STATUS_RANKS[$eventStatus] ?? 0;
-
-                    if ($targetRank < $currentRank) {
-                        throw new DomainException(
-                            "Status sequence violation: Cannot regress shipment status from '{$shipment->current_status}' to '{$eventStatus}'. Status progression must be monotonic."
-                        );
-                    }
                 }
             }
 
@@ -157,8 +144,14 @@ class TrackingService
         $nextLat = $pt['lat'];
         $nextLng = $pt['lng'];
 
-        if ($fraction >= 1.0) {
-            $nextStatus = 'DELIVERED';
+        $nextStatus = match ($shipment->current_status) {
+            'CREATED' => 'BOOKED',
+            'BOOKED' => 'PICKED_UP',
+            'PICKED_UP' => 'IN_TRANSIT',
+            default => $fraction >= 1.0 ? 'DELIVERED' : 'IN_TRANSIT',
+        };
+
+        if ($nextStatus === 'DELIVERED') {
             $nextLat = $destLat;
             $nextLng = $destLng;
             $locationId = $dest?->id;
@@ -169,7 +162,6 @@ class TrackingService
                 default => "Simulasi Selesai: Kapal kontainer {$carrierName} bersandar dan dibongkar di pelabuhan tujuan {$destLabel}.",
             };
         } else {
-            $nextStatus = 'IN_TRANSIT';
             $locationId = null;
             $desc = match ($mode) {
                 'AIR' => "Simulasi Waypoint #{$stepIndex}: Pesawat kargo {$carrierName} melintasi jalur penerbangan udara. Telemetri transmisi normal.",

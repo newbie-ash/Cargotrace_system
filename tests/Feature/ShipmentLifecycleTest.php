@@ -235,6 +235,33 @@ class ShipmentLifecycleTest extends TestCase
         $shipmentService->transitionStatus($shipment, 'DELIVERED');
     }
 
+    public function test_tracking_cannot_skip_from_created_to_delivered(): void
+    {
+        $shipment = app(ShipmentService::class)->createShipment([
+            'customer_id' => $this->customerA->id,
+            'carrier_id' => $this->carrier->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'cargo_type' => 'Container FCL',
+            'expected_departure' => now(),
+            'expected_arrival' => now()->addDays(10),
+        ], creatorId: $this->admin->id);
+
+        try {
+            app(TrackingService::class)->appendEvent($shipment, [
+                'status' => 'DELIVERED',
+                'description' => 'Invalid direct arrival',
+                'occurred_at' => now()->addMinute(),
+            ], creatorId: $this->admin->id);
+            $this->fail('Skipping status transitions must be rejected.');
+        } catch (DomainException $e) {
+            $this->assertStringContainsString('Status sequence violation', $e->getMessage());
+        }
+
+        $this->assertDatabaseHas('shipments', ['id' => $shipment->id, 'current_status' => 'CREATED']);
+        $this->assertSame(1, $shipment->trackingEvents()->count());
+    }
+
     public function test_append_only_chronological_tracking_engine(): void
     {
         $shipmentService = app(ShipmentService::class);

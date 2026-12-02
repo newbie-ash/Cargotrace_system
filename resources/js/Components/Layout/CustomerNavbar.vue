@@ -36,7 +36,7 @@ const logout = () => {
 
 <template>
     <div class="w-full relative z-40">
-        <header class="w-full rounded-2xl sm:rounded-full px-3.5 sm:px-6 py-2.5 bg-[#101820]/75 backdrop-blur-[14px] border border-[#B8D0DE]/15 shadow-xl flex items-center justify-between gap-2 sm:gap-3 text-[#F0F5F7] transition">
+        <header class="app-glass w-full rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-3 text-[#F0F5F7]">
             <!-- Left: Mobile Toggle + Brand Logo -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <button
@@ -61,7 +61,7 @@ const logout = () => {
                     :class="[
                         'flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200',
                         isCurrent(item.href)
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_15px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white'
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -76,9 +76,12 @@ const logout = () => {
                 <NotificationBell />
 
                 <div class="flex items-center gap-2 pl-1.5 sm:pl-2 border-l border-[#B8D0DE]/15">
-                    <div class="w-8 h-8 rounded-full bg-[#F43F5E] text-white font-bold text-xs flex items-center justify-center font-mono shadow-[0_0_10px_rgba(244,63,94,0.4)] shrink-0">
+                    <div class="w-8 h-8 rounded-full bg-[#F43F5E] text-white font-semibold text-xs flex items-center justify-center font-mono shrink-0">
                         {{ initials }}
                     </div>
+                    <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="w-7 h-7 rounded-xl bg-white/5 hover:bg-white/10 text-[#B8D0DE] flex items-center justify-center transition-colors shrink-0">
+                        <i class="bi bi-gear text-xs" aria-hidden="true"></i>
+                    </Link>
                     <button
                         type="button"
                         @click="logout"
@@ -94,7 +97,7 @@ const logout = () => {
         <!-- Mobile Dropdown Navigation -->
         <nav
             v-if="mobileMenuOpen"
-            class="lg:hidden mt-2 rounded-2xl bg-[#101820]/95 backdrop-blur-xl border border-[#B8D0DE]/20 shadow-2xl p-2 space-y-1 text-xs font-semibold"
+            class="app-glass lg:hidden mt-2 rounded-2xl p-2 space-y-1 text-xs font-semibold"
         >
             <Link
                 v-for="item in navItems"
@@ -104,7 +107,7 @@ const logout = () => {
                 :class="[
                     'flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200',
                     isCurrent(item.href)
-                        ? 'bg-[#F43F5E] text-white shadow-[0_0_15px_rgba(244,63,94,0.4)]'
+                        ? 'bg-[#F43F5E] text-white'
                         : 'text-[#F0F5F7]/80 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                 ]"
             >

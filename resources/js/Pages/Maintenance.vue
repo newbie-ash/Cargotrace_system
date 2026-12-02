@@ -52,7 +52,7 @@ const checkStatus = () => {
 
 <template>
     <div class="min-h-screen bg-canvas text-text-main font-sans selection:bg-accent selection:text-white relative overflow-hidden flex flex-col items-center justify-center p-4 sm:p-6">
-        <TelemetryWaveBg variant="auth" :fixed="true" />
+        <TelemetryWaveBg variant="landing" :fixed="true" />
         <Head title="Pemeliharaan Sistem — CargoTrace Delixie" />
 
         <div ref="maintRoot" class="relative z-10 w-full max-w-xl text-center space-y-6">

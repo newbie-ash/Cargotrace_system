@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Shipment;
-use App\Models\ShipmentException;
 use App\Models\User;
 use App\Notifications\ShipmentEventNotification;
 use App\Services\EtaService;
@@ -133,7 +132,32 @@ class EtaDelayDetectionTest extends TestCase
         $this->assertDatabaseCount('shipment_exceptions', 0);
     }
 
-    public function test_deviation_exceeding_six_hours_auto_flags_delay_creates_exception_and_notifies_customer(): void
+    public function test_six_hour_boundary_is_configurable_without_creating_a_weather_incident(): void
+    {
+        $expectedArrival = Carbon::now()->addDays(5)->startOfHour();
+        $shipment = Shipment::create([
+            'shipment_number' => 'CT-BOUNDARY-006',
+            'customer_id' => $this->customer->id,
+            'carrier_id' => $this->carrier->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'created_by' => $this->operator->id,
+            'cargo_type' => 'General cargo',
+            'expected_departure' => $expectedArrival->copy()->subDays(2),
+            'expected_arrival' => $expectedArrival,
+            'estimated_arrival' => $expectedArrival->copy()->addHours(6),
+            'current_status' => 'IN_TRANSIT',
+        ]);
+
+        config()->set('cargotrace.delay_thresholds.alert_hours', 12);
+        $this->assertFalse($this->etaService->evaluateDelay($shipment)->is_delayed);
+
+        config()->set('cargotrace.delay_thresholds.alert_hours', 6);
+        $this->assertTrue($this->etaService->evaluateDelay($shipment)->is_delayed);
+        $this->assertDatabaseCount('shipment_exceptions', 0);
+    }
+
+    public function test_deviation_exceeding_six_hours_flags_delay_without_guessing_exception_cause(): void
     {
         Notification::fake();
 
@@ -162,13 +186,7 @@ class EtaDelayDetectionTest extends TestCase
         $this->assertEquals('MEDIUM', $evaluated->delay_severity);
         $this->assertNotNull($evaluated->delay_reason);
 
-        // Verify automated ShipmentException creation in Mission Control Queue
-        $this->assertDatabaseHas('shipment_exceptions', [
-            'shipment_id' => $shipment->id,
-            'exception_type' => 'WEATHER_DELAY',
-            'severity' => 'MEDIUM',
-            'status' => 'OPEN',
-        ]);
+        $this->assertDatabaseCount('shipment_exceptions', 0);
 
         // Verify customer notification dispatch
         Notification::assertSentTo(
@@ -239,10 +257,7 @@ class EtaDelayDetectionTest extends TestCase
 
         $this->assertTrue($shipment->is_delayed);
         $this->assertGreaterThanOrEqual(10.0, (float) $shipment->delay_duration_hours);
-        $this->assertDatabaseHas('shipment_exceptions', [
-            'shipment_id' => $shipment->id,
-            'exception_type' => 'WEATHER_DELAY',
-        ]);
+        $this->assertDatabaseCount('shipment_exceptions', 0);
     }
 
     public function test_artisan_command_check_delays_evaluates_active_shipments_in_batch(): void

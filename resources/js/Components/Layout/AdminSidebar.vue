@@ -40,7 +40,7 @@ const isCurrent = (path) => {
 
     <aside
         :class="[
-            'fixed inset-y-3 left-3 z-50 w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto lg:static lg:inset-auto lg:w-64 lg:shrink-0 lg:overflow-visible rounded-3xl bg-[#101820]/95 lg:bg-[#101820]/75 backdrop-blur-xl border border-[#B8D0DE]/15 shadow-2xl lg:shadow-xl p-4 flex flex-col justify-between text-[#F0F5F7] font-sans transition-transform duration-300 ease-out',
+            'app-glass fixed inset-y-3 left-3 z-50 w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto lg:static lg:inset-auto lg:w-64 lg:shrink-0 lg:overflow-visible rounded-2xl p-4 flex flex-col justify-between text-[#F0F5F7] font-sans motion-safe:transition-transform motion-safe:duration-300 ease-out',
             mobileOpen ? 'translate-x-0' : '-translate-x-[120%] lg:translate-x-0'
         ]"
     >
@@ -71,7 +71,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/dashboard')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white'
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >

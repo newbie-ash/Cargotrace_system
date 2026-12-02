@@ -59,6 +59,39 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Shared landing backdrop remains visible behind authentication and workspace panels. */
+
+.app-glass,
+.workspace-content [class~="bg-white/[0.04]"],
+.workspace-content :is(.bento-kpi-card, .analytics-card) {
+    background-color: rgba(24, 38, 52, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(184, 208, 222, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.app-glass {
+    border: 1px solid rgba(184, 208, 222, 0.18);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .app-glass,
+    .workspace-content [class~="bg-white/[0.04]"],
+    .workspace-content :is(.bento-kpi-card, .analytics-card) {
+        background-color: rgba(24, 38, 52, 0.9);
+    }
+}
+
+@media (max-width: 640px) {
+    .app-glass,
+    .workspace-content [class~="bg-white/[0.04]"],
+    .workspace-content :is(.bento-kpi-card, .analytics-card) {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+}
+
 /* 1. Landing Page & Hero Section (Full Ambient Glow) */
 .bg-delixie-hero {
     background-color: #101820;

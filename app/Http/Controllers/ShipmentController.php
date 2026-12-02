@@ -177,9 +177,11 @@ class ShipmentController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
-        $old = $shipment->toArray();
-        $shipment->update($validated);
-        $this->auditLogService->log('shipment.updated', $shipment, $old, $shipment->fresh()->toArray());
+        try {
+            $this->shipmentService->updateShipment($shipment, $validated);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()->route('shipments.show', $shipment)
             ->with('success', "Shipment {$shipment->shipment_number} updated successfully.");

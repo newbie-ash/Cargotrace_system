@@ -74,7 +74,7 @@ const reloadPage = () => {
     <Head :title="`${status} - ${errorDetails.title} | Delixie`" />
 
     <div class="min-h-screen bg-canvas text-text-main flex flex-col justify-between p-6 relative overflow-hidden font-sans selection:bg-accent selection:text-text-main">
-        <TelemetryWaveBg variant="auth" :fixed="true" />
+        <TelemetryWaveBg variant="landing" :fixed="true" />
         <!-- Top Header Navigation -->
         <header class="relative z-10 max-w-5xl mx-auto w-full flex items-center justify-between pt-4">
             <Link href="/" class="hover:opacity-90 transition group">

@@ -62,7 +62,8 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
 
 ### 3.4 `EtaService`
 - Compares `estimated_arrival` against `expected_arrival`: `delay_hours = max(0, (eta - expected) / 3600)`.
-- Applies configurable delay severity (`LOW`, `MEDIUM`, `HIGH`) backed by `config/cargotrace.php` / `system_settings`.
+- Uses the configured 6-hour alert threshold and configurable severity bands (`LOW`, `MEDIUM`, `HIGH`) from `config/cargotrace.php`.
+- Reports unknown-cause delays without creating a misleading `WEATHER_DELAY` exception.
 
 ### 3.5 `ExceptionService`
 - Manages `ShipmentException` lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`) across 6 exception categories (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`).
@@ -107,4 +108,4 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
 8. **`shipping_tariffs`** — `id`, `transport_mode`, `service_name`, `base_fee_usd`, `rate_per_kg_usd`, `rate_per_km_usd`, `min_weight_kg`, `avg_speed_kmh`, `handling_hours`, `is_active`
 9. **`notifications`** — Laravel UUID notification records linked to `User`
 10. **`audit_logs`** — `id`, `user_id`, `action`, `auditable_type`, `auditable_id`, `old_values`, `new_values`, `ip_address`, `user_agent`
-11. **`system_settings`** — Dynamic operational configuration parameters (`cargotrace_delay_threshold_hours`, geocoding/weather providers)
+11. **`system_settings`** — Dynamic operational configuration parameters (geocoding/weather providers)

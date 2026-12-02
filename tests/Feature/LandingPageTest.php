@@ -151,7 +151,7 @@ class LandingPageTest extends TestCase
                 'created_by' => $this->operator->id,
                 'status' => 'IN_TRANSIT',
                 'event_type' => 'NORMAL',
-                'description' => "Checkpoint event #{$i}",
+                'description' => "Internal contact john.doe.secret@example.com, checkpoint #{$i}",
                 'occurred_at' => Carbon::now()->subHours($i * 6),
                 'weather_snapshot' => ['temperature' => 30.5, 'condition' => 'Clear'],
             ]);
@@ -168,7 +168,7 @@ class LandingPageTest extends TestCase
             ->assertJsonPath('shipment.origin.code', 'IDJKT')
             ->assertJsonPath('shipment.destination.code', 'SGSIN')
             ->assertJsonCount(3, 'shipment.recent_events')
-            ->assertJsonPath('shipment.recent_events.0.description', 'Checkpoint event #1');
+            ->assertJsonPath('shipment.recent_events.0.status', 'IN_TRANSIT');
 
         // Verify Strict Privacy Sanitization: sensitive customer PII & internal notes MUST be absent
         $responseData = $response->json('shipment');
@@ -177,6 +177,8 @@ class LandingPageTest extends TestCase
         $this->assertArrayNotHasKey('notes', $responseData);
         $this->assertArrayNotHasKey('declared_value', $responseData);
         $this->assertArrayNotHasKey('items', $responseData);
+        $this->assertArrayNotHasKey('description', $responseData['recent_events'][0]);
+        $this->assertArrayNotHasKey('weather_snapshot', $responseData['recent_events'][0]);
         $this->assertStringNotContainsString('john.doe.secret@example.com', $response->getContent());
         $this->assertStringNotContainsString('Vault Code 8831', $response->getContent());
     }

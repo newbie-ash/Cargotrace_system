@@ -259,16 +259,49 @@ class RubricApiEndpointsTest extends TestCase
             ->assertJsonPath('data.status', 'RESOLVED')
             ->assertJsonPath('data.resolution_notes', 'Storm cleared, vessel resumed voyage at 18 knots.');
 
-        // 9. DELETE /api/shipments/{id}
+        // 9. Active in-transit shipments cannot be cancelled.
         $deleteResponse = $this->withHeader('Authorization', "Bearer {$token}")
             ->deleteJson("/api/shipments/{$shipmentId}");
 
-        $deleteResponse->assertStatus(200)
-            ->assertJsonPath('status', 'success');
+        $deleteResponse->assertStatus(422)
+            ->assertJsonPath('status', 'error');
 
         $this->assertDatabaseHas('shipments', [
             'id' => $shipmentId,
+            'current_status' => 'IN_TRANSIT',
+        ]);
+    }
+
+    public function test_api_can_cancel_created_shipment_and_cannot_edit_terminal_status(): void
+    {
+        $shipment = app(\App\Services\ShipmentService::class)->createShipment([
+            'customer_id' => $this->customer->id,
+            'carrier_id' => $this->carrier->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'cargo_type' => 'Test cargo',
+            'expected_departure' => now()->addDay(),
+            'expected_arrival' => now()->addDays(3),
+        ], creatorId: $this->operator->id);
+
+        $token = $this->operator->createToken('cancel-test')->plainTextToken;
+
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->deleteJson("/api/shipments/{$shipment->id}")
+            ->assertOk()->assertJsonPath('status', 'success');
+
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->patchJson("/api/shipments/{$shipment->id}", ['cargo_type' => 'Changed cargo'])
+            ->assertUnprocessable();
+
+        $this->assertDatabaseHas('shipments', [
+            'id' => $shipment->id,
             'current_status' => 'CANCELLED',
+            'cargo_type' => 'Test cargo',
+        ]);
+        $this->assertDatabaseHas('audit_logs', [
+            'auditable_id' => $shipment->id,
+            'action' => 'shipment.status_changed',
         ]);
     }
 }

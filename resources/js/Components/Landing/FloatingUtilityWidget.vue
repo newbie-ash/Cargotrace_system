@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useI18n } from '@/Utils/i18n';
+import AnimatedCount from '@/Components/AnimatedCount.vue';
 
 const { t } = useI18n();
 
@@ -25,31 +26,7 @@ const props = defineProps({
 
 const activeTab = ref('track'); // 'track' | 'tariff' | 'hubs'
 
-// Animated Stat Counters
-const displayShipments = ref(0);
-const displayCarriers = ref(0);
-const displayLocations = ref(0);
-
-const animateCounter = (targetRef, endValue, duration = 800) => {
-    const start = 0;
-    const startTime = performance.now();
-    const step = (now) => {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        targetRef.value = Math.round(start + (endValue - start) * eased);
-        if (progress < 1) {
-            requestAnimationFrame(step);
-        }
-    };
-    requestAnimationFrame(step);
-};
-
 onMounted(() => {
-    animateCounter(displayShipments, props.stats?.total_shipments ?? 8, 800);
-    animateCounter(displayCarriers, props.stats?.active_carriers ?? 7, 800);
-    animateCounter(displayLocations, props.stats?.total_locations ?? 8, 800);
-
     if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
         const trackParam = params.get('track') || params.get('number');
@@ -72,6 +49,7 @@ const lastPublicSyncAt = ref(new Date());
 const publicTimeAgo = ref('baru saja');
 let publicPollTimer = null;
 let publicTimeAgoTimer = null;
+let latestPublicRequest = 0;
 
 const updatePublicTimeAgo = () => {
     if (!lastPublicSyncAt.value) return;
@@ -87,7 +65,7 @@ const updatePublicTimeAgo = () => {
 };
 
 const syncPublicTracking = async (silent = false) => {
-    const code = trackingResult.value?.shipment_number || trackingResult.value?.tracking_number || trackingInput.value.trim();
+    const code = trackingResult.value?.shipment_number || trackingInput.value.trim();
     if (!code) return;
 
     if (!silent) publicSyncing.value = true;
@@ -98,12 +76,16 @@ const syncPublicTracking = async (silent = false) => {
         });
         const data = await res.json();
         if (res.ok && data.found) {
+            if (trackingResult.value?.shipment_number !== code) return;
             trackingResult.value = data.shipment;
+            if (!silent) trackingError.value = '';
             lastPublicSyncAt.value = new Date();
             updatePublicTimeAgo();
+        } else if (!silent) {
+            trackingError.value = data.message || 'Gagal memperbarui status pengiriman.';
         }
     } catch {
-        // Keep existing snapshot on network hiccup
+        if (!silent) trackingError.value = 'Gagal menghubungi server. Data terakhir tetap ditampilkan.';
     } finally {
         if (!silent) publicSyncing.value = false;
     }
@@ -134,6 +116,16 @@ const togglePublicPolling = () => {
     }
 };
 
+const manualRefreshPublic = () => syncPublicTracking();
+
+const lifecycleSteps = ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED'];
+const trackingProgressPercent = computed(() => {
+    const status = trackingResult.value?.current_status;
+    if (status === 'CANCELLED') return 0;
+    const index = lifecycleSteps.indexOf(status);
+    return index < 0 ? 0 : Math.round((index / (lifecycleSteps.length - 1)) * 100);
+});
+
 const runPublicTrack = async (customCode = null) => {
     const code = (customCode ?? trackingInput.value).trim();
     if (!code) {
@@ -145,6 +137,8 @@ const runPublicTrack = async (customCode = null) => {
         trackingInput.value = customCode;
     }
 
+    const requestId = ++latestPublicRequest;
+    stopPublicPolling();
     trackingLoading.value = true;
     trackingError.value = '';
     trackingResult.value = null;
@@ -154,6 +148,7 @@ const runPublicTrack = async (customCode = null) => {
             headers: { Accept: 'application/json' },
         });
         const data = await res.json();
+        if (requestId !== latestPublicRequest) return;
 
         if (!res.ok || !data.found) {
             trackingError.value = data.message || 'Nomor resi tidak ditemukan dalam sistem Delixie.';
@@ -165,10 +160,11 @@ const runPublicTrack = async (customCode = null) => {
             startPublicPolling();
         }
     } catch {
+        if (requestId !== latestPublicRequest) return;
         trackingError.value = 'Gagal menghubungi server pelacakan. Silakan coba lagi.';
         stopPublicPolling();
     } finally {
-        trackingLoading.value = false;
+        if (requestId === latestPublicRequest) trackingLoading.value = false;
     }
 };
 
@@ -184,12 +180,21 @@ onUnmounted(() => {
     }
 });
 
-const lifecycleSteps = ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED'];
 const isStepReached = (stepName, currentStatus) => {
     if (currentStatus === 'CANCELLED') return false;
     const currentIndex = lifecycleSteps.indexOf(currentStatus);
     const stepIndex = lifecycleSteps.indexOf(stepName);
     return stepIndex !== -1 && currentIndex >= stepIndex;
+};
+
+const formatPublicDate = (value) => {
+    if (!value) return 'Belum tersedia';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Belum tersedia';
+    return new Intl.DateTimeFormat('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+    }).format(date);
 };
 
 // Tab 2: Tariff & ETA Estimator
@@ -419,7 +424,7 @@ defineExpose({
                                     >
                                         <span v-if="isPublicPolling" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                                         <span v-else class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                                        <span>{{ isPublicPolling ? 'LIVE SYNC (30s)' : 'SYNC PAUSED' }}</span>
+                                        <span>{{ isPublicPolling ? 'AUTO REFRESH (30 dtk)' : 'REFRESH DIJEDA' }}</span>
                                     </button>
                                     <button
                                         type="button"
@@ -432,12 +437,31 @@ defineExpose({
                                     </button>
                                 </div>
                                 <div class="text-base font-extrabold font-mono text-[#F0F5F7]">
-                                    {{ trackingResult.tracking_number }}
+                                    {{ trackingResult.shipment_number }}
                                 </div>
+                                <div class="mt-1 text-[11px] text-[#B8D0DE]">Diperbarui {{ publicTimeAgo }}</div>
                             </div>
                             <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F43F5E] text-[#F0F5F7]">
-                                {{ trackingResult.status?.replace('_', ' ') }}
+                                {{ trackingResult.current_status?.replaceAll('_', ' ') }}
                             </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-[#B8D0DE]/15 p-4 text-sm">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wide text-[#B8D0DE]">Asal</span>
+                                <strong class="text-[#F0F5F7]">{{ trackingResult.origin?.city || trackingResult.origin?.name || 'Belum tersedia' }}</strong>
+                                <span class="block text-xs text-[#B8D0DE]">{{ trackingResult.origin?.code }}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wide text-[#B8D0DE]">Tujuan</span>
+                                <strong class="text-[#F0F5F7]">{{ trackingResult.destination?.city || trackingResult.destination?.name || 'Belum tersedia' }}</strong>
+                                <span class="block text-xs text-[#B8D0DE]">{{ trackingResult.destination?.code }}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wide text-[#B8D0DE]">Perkiraan tiba</span>
+                                <strong class="text-[#F0F5F7]">{{ formatPublicDate(trackingResult.estimated_arrival) }}</strong>
+                                <span v-if="trackingResult.is_delayed" class="block text-xs text-amber-300">Terlambat sekitar {{ trackingResult.delay_duration_hours }} jam</span>
+                            </div>
                         </div>
 
                         <!-- Progress Step Minimalist -->
@@ -453,33 +477,46 @@ defineExpose({
                                 ></div>
                             </div>
 
-                            <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="grid grid-cols-5 gap-2 text-center">
                                 <div
-                                    v-for="step in ['Draft', 'Booked', 'In Transit', 'Delivered']"
-                                    :key="step"
+                                    v-for="step in [{ status: 'CREATED', label: 'Draft' }, { status: 'BOOKED', label: 'Booked' }, { status: 'PICKED_UP', label: 'Picked Up' }, { status: 'IN_TRANSIT', label: 'In Transit' }, { status: 'DELIVERED', label: 'Delivered' }]"
+                                    :key="step.status"
                                     class="flex flex-col items-center gap-1 font-mono"
                                 >
                                     <div
                                         :class="[
                                             'w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all',
-                                            isStepReached(step, trackingResult.status)
+                                            isStepReached(step.status, trackingResult.current_status)
                                                 ? 'bg-[#F43F5E] text-[#F0F5F7]'
                                                 : 'bg-[#354B60] text-[#B8D0DE]/40 border border-[#B8D0DE]/20'
                                         ]"
                                     >
-                                        <i v-if="isStepReached(step, trackingResult.status)" class="bi bi-check-lg" aria-hidden="true"></i>
+                                        <i v-if="isStepReached(step.status, trackingResult.current_status)" class="bi bi-check-lg" aria-hidden="true"></i>
                                         <span v-else class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
                                     </div>
                                     <span
                                         :class="[
-                                            'text-[10px] hidden sm:block',
-                                            isStepReached(step, trackingResult.status) ? 'text-[#F0F5F7] font-semibold' : 'text-[#B8D0DE]/70'
+                                            'text-[9px] sm:text-[10px] leading-tight',
+                                            isStepReached(step.status, trackingResult.current_status) ? 'text-[#F0F5F7] font-semibold' : 'text-[#B8D0DE]/70'
                                         ]"
                                     >
-                                        {{ step }}
+                                        {{ step.label }}
                                     </span>
                                 </div>
                             </div>
+                        </div>
+
+                        <div v-if="trackingResult.recent_events?.length" class="rounded-2xl border border-[#B8D0DE]/15 p-4">
+                            <h3 class="text-sm font-semibold text-[#F0F5F7] mb-3">Pembaruan terbaru</h3>
+                            <ol class="space-y-3">
+                                <li v-for="event in trackingResult.recent_events" :key="event.id" class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3 text-xs">
+                                    <div>
+                                        <strong class="text-[#F0F5F7]">{{ event.status?.replaceAll('_', ' ') }}</strong>
+                                        <span class="block text-[#B8D0DE]">{{ event.location?.city || event.location?.name || 'Lokasi belum tersedia' }}</span>
+                                    </div>
+                                    <time class="shrink-0 text-[#B8D0DE]" :datetime="event.occurred_at">{{ formatPublicDate(event.occurred_at) }}</time>
+                                </li>
+                            </ol>
                         </div>
                     </div>
                 </Transition>
@@ -663,7 +700,7 @@ defineExpose({
         <div class="mt-12 p-6 sm:p-8 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
                 <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    {{ displayShipments }}<span class="text-[#F43F5E]">+</span>
+                    <AnimatedCount :value="Number(stats?.total_shipments ?? 0)" />
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
                     {{ t('utility.active_shipments') }}
@@ -671,7 +708,7 @@ defineExpose({
             </div>
             <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
                 <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    {{ displayCarriers }}
+                    <AnimatedCount :value="Number(stats?.active_carriers ?? 0)" />
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
                     {{ t('utility.fleet_partners') }}
@@ -679,7 +716,7 @@ defineExpose({
             </div>
             <div>
                 <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    {{ displayLocations }}
+                    <AnimatedCount :value="Number(stats?.total_locations ?? 0)" />
                 </div>
                 <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
                     {{ t('utility.ports_hubs') }}

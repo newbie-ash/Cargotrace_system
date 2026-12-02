@@ -1,5 +1,19 @@
 # Desain UI & Motion System — CargoTrace (Delixie)
 
+## Hero Batimetri & Transisi Halaman (Implementasi Lokal)
+
+- **Latar aplikasi:** Semua halaman memakai `TelemetryWaveBg` varian `landing` yang sama dengan halaman utama (alur gelombang dan telemetri). Login/register, admin, operator, customer, error, dan maintenance menggunakan canvas serta vignette yang sama. Panel utama memakai liquid glass gelap dengan blur terbatas agar latar terlihat; input dan tabel tetap terbaca, dengan fallback solid bila backdrop blur tidak didukung.
+
+- **Arah yang disetujui:** Pertahankan globe 3D dan tipografi hero; tambahkan parallax halus saat scroll pada lapisan dekoratif hero. Count-up tetap dipakai; highlight teks dihapus.
+- **Tema disetujui — Peta Batimetri:** Garis kontur kedalaman samudera berwarna biru es redup, beberapa titik hub dan jalur laut tipis, serta aksen coral terbatas. Komposisi lebih tenang di belakang judul dan lebih detail dekat globe. Garis kontur bersifat ilustrasi, bukan data navigasi atau telemetri langsung.
+- **Masking text hero:** Dua baris judul muncul berurutan dari balik wadah berklip dengan gerak vertikal pendek dan sedikit perubahan opacity. Teks tetap utuh agar terjemahan ID/EN, seleksi, dan pembaca layar berfungsi; deskripsi memakai blur-in singkat.
+- **Page transition:** Navigasi Inertia menampilkan konten halaman baru melalui `usePageEntrance` dalam 400 ms pada layout admin/customer dan guest. Navigasi back/forward mengikuti event `navigate`; pergantian tab internal tidak memicu transisi halaman.
+- **Floating pill:** Klik logo saat pill mengecil membuka navigasi di posisi scroll sekarang. Interaksi di luar, tombol Escape, atau scroll berikutnya mengembalikannya ke mode ringkas; logo pada pill terbuka tetap bisa menggulir ke atas. Ukuran dan konten pill memakai easing yang lebih lembut, dengan fallback tanpa animasi untuk reduced motion.
+- **Rencana gerak:** GSAP ScrollTrigger menggeser satu lapisan dekoratif sekitar 12–20 px sepanjang hero saat scroll, tanpa mengubah posisi teks/tombol atau rotasi globe. Batasi ke layar yang cukup lebar, hormati `prefers-reduced-motion`, dan bersihkan ScrollTrigger saat komponen dilepas.
+- **Pemeriksaan tersisa:** Verifikasi browser pada desktop/mobile, keterbacaan teks, kelancaran scroll, transisi navigasi, serta fallback statis saat reduced motion sebelum deploy. Build produksi sudah lulus. Background Vanta/video tidak termasuk implementasi ini.
+
+---
+
 ## 0. Implementasi Terkini (`Delixie Obsidian v2.0` — Shipped)
 
 Desain final yang sudah diterapkan di seluruh platform menggunakan sistem visual **Obsidian Telemetry** yang bersih, modular (`< 300` baris per file), dan bebas noise (*no box-inside-box*):

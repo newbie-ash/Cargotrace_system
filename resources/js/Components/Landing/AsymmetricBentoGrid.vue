@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import * as maplibregl from 'maplibre-gl';
+import '@/Utils/maplibreWorker';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useI18n } from '@/Utils/i18n';
 
@@ -559,7 +560,7 @@ onUnmounted(() => {
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             {{ t('bento.telemetry_connected') }}
                         </span>
-                        <span class="text-[11px] font-bold text-emerald-400">100% Uptime</span>
+                        <span class="text-[11px] font-bold text-emerald-400">{{ carriers.length }} Carrier</span>
                     </div>
                 </div>
             </div>

@@ -24,9 +24,9 @@ const submit = () => {
     <GuestLayout>
         <Head title="Registrasi Akun Customer - Delixie CargoTrace" />
 
-        <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center relative z-10">
+        <div class="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center relative z-10">
             <!-- Left Column: Brand & Editorial Headline -->
-            <div class="lg:col-span-6 flex flex-col justify-center space-y-8 py-6 lg:py-16">
+            <div class="lg:col-span-6 flex flex-col justify-center space-y-10 py-2 lg:py-12">
                 <div class="flex items-center justify-between">
                     <Link href="/" class="inline-flex items-center gap-2 hover:opacity-90 transition group">
                         <DelixieLogo
@@ -38,7 +38,7 @@ const submit = () => {
 
                     <Link
                         href="/"
-                        class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#F0F5F7]/80 hover:text-[#F0F5F7] transition px-4 py-2 rounded-full bg-[#101820]/80 hover:bg-[#354B60]/50 border border-[#B8D0DE]/20 hover:border-[#F43F5E] backdrop-blur-md shadow-xs"
+                        class="inline-flex items-center gap-2 text-xs font-medium text-[#B8D0DE] hover:text-[#F0F5F7] transition-colors"
                     >
                         <i class="bi bi-arrow-left text-xs" aria-hidden="true"></i>
                         <span>Kembali ke Beranda</span>
@@ -46,14 +46,14 @@ const submit = () => {
                 </div>
 
                 <div class="space-y-6 max-w-xl">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#F43F5E]/15 text-[#F43F5E] border border-[#F43F5E]/30">
-                        <span class="w-2 h-2 rounded-full bg-[#F43F5E] animate-ping"></span>
+                    <span class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#B8D0DE]">
+                        <span class="w-2 h-2 rounded-full bg-[#F43F5E]"></span>
                         PORTAL REGISTRASI CUSTOMER
                     </span>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#F0F5F7]">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-[#F0F5F7]">
                         Pantau kargo Anda
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#F0F5F7] via-[#B8D0DE] to-[#F43F5E]">dengan visibilitas penuh.</span>
+                        <span class="block text-[#B8D0DE]">dengan visibilitas penuh.</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-[#B8D0DE] font-normal leading-relaxed">
@@ -62,20 +62,13 @@ const submit = () => {
                 </div>
             </div>
 
-            <!-- Right Column: Liquid Glassmorphic Register Card -->
+            <!-- Registration form -->
             <div class="lg:col-span-6 relative">
-                <!-- Ambient Liquid Backlight Orbs -->
-                <div class="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-[#F43F5E]/20 blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-16 -left-16 w-72 h-72 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
-
-                <!-- Card Body -->
-                <div class="relative rounded-[36px] bg-gradient-to-b from-white/[0.08] to-white/[0.02] bg-[#101820]/45 backdrop-blur-2xl border border-white/15 p-8 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(244,63,94,0.15)] overflow-hidden text-[#F0F5F7]">
-                    <!-- Specular Glass Refraction Highlight -->
-                    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+                <div class="app-glass relative rounded-2xl p-6 sm:p-8 text-[#F0F5F7]">
 
                     <!-- Header -->
                     <div class="mb-6">
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                        <h2 class="text-2xl font-semibold tracking-tight text-white">
                             Buat Akun Customer
                         </h2>
                         <p class="text-xs font-semibold text-[#B8D0DE] mt-1.5 leading-relaxed">
@@ -99,7 +92,7 @@ const submit = () => {
                                     required
                                     autofocus
                                     autocomplete="name"
-                                    class="w-full h-11 pl-11 pr-4 bg-white/5 backdrop-blur-md border border-white/15 text-[#F0F5F7] rounded-2xl text-xs sm:text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
+                                    class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
                                     placeholder="Contoh: Alexander Wright"
                                 />
                             </div>
@@ -122,7 +115,7 @@ const submit = () => {
                                     type="email"
                                     required
                                     autocomplete="username"
-                                    class="w-full h-11 pl-11 pr-4 bg-white/5 backdrop-blur-md border border-white/15 text-[#F0F5F7] rounded-2xl text-xs sm:text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
+                                    class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
                                     placeholder="email@perusahaan.com"
                                 />
                             </div>
@@ -145,7 +138,7 @@ const submit = () => {
                                     :type="showPassword ? 'text' : 'password'"
                                     required
                                     autocomplete="new-password"
-                                    class="w-full h-11 pl-11 pr-11 bg-white/5 backdrop-blur-md border border-white/15 text-[#F0F5F7] rounded-2xl text-xs sm:text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
+                                    class="w-full h-11 pl-11 pr-11 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
                                     placeholder="Minimal 6 karakter"
                                 />
                                 <button
@@ -176,7 +169,7 @@ const submit = () => {
                                     :type="showPassword ? 'text' : 'password'"
                                     required
                                     autocomplete="new-password"
-                                    class="w-full h-11 pl-11 pr-4 bg-white/5 backdrop-blur-md border border-white/15 text-[#F0F5F7] rounded-2xl text-xs sm:text-sm font-semibold placeholder-[#B8D0DE]/40 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] shadow-inner transition duration-200"
+                                    class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
                                     placeholder="Ulangi kata sandi"
                                 />
                             </div>
@@ -187,7 +180,7 @@ const submit = () => {
                             <button
                                 type="submit"
                                 :disabled="form.processing"
-                                class="w-full h-12 bg-gradient-to-r from-[#F43F5E] to-[#E11D48] hover:from-[#E11D48] hover:to-[#BE123C] text-white font-bold text-sm rounded-2xl transition-all duration-300 shadow-[0_0_25px_rgba(244,63,94,0.45)] hover:shadow-[0_0_35px_rgba(244,63,94,0.7)] hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                                class="w-full h-12 bg-[#F43F5E] hover:bg-[#E11D48] text-white font-semibold text-sm rounded-xl transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                             >
                                 <span v-if="form.processing" class="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
                                 <span v-else class="flex items-center gap-2">

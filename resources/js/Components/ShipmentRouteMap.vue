@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import * as maplibregl from 'maplibre-gl';
+import '@/Utils/maplibreWorker';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
     calculateBearing,

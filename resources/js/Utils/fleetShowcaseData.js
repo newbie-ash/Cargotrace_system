@@ -6,11 +6,11 @@ export function getFleetModeSpecs(t, isId) {
             id: 'SEA',
             tabLabel: t('fleet.tab_sea'),
             icon: 'bi-water',
-            badge: 'MARITIME • AIS-9811',
+            badge: 'MARITIME • ILUSTRASI',
             title: isId ? 'Kapal Kontainer Samudera' : 'Ocean Container Vessel',
             desc: isId
-                ? 'Angkutan antarbenua berkapasitas tinggi melintasi jalur pelayaran utama dengan pantauan AIS serta cuaca laut.'
-                : 'High-capacity intercontinental freight along primary sea lanes with live AIS telemetry and marine weather checks.',
+                ? 'Contoh angkutan antarbenua melalui jalur pelayaran utama. Kecepatan dan kapasitas yang tampil adalah ilustrasi.'
+                : 'Sample intercontinental freight corridor. Displayed speed and capacity are illustrative.',
             image: '/images/transports/sea_freight_ship.png',
             alt: 'Ocean Container Ship',
             glowClass: 'bg-[#F43F5E]/20',
@@ -28,11 +28,11 @@ export function getFleetModeSpecs(t, isId) {
             id: 'AIR',
             tabLabel: t('fleet.tab_air'),
             icon: 'bi-airplane',
-            badge: 'AIR EXPRESS • ADS-B LIVE',
+            badge: 'AIR EXPRESS • ILUSTRASI',
             title: isId ? 'Pesawat Kargo Freighter' : 'Wide-Body Air Freighter',
             desc: isId
-                ? 'Pengiriman ekspres prioritas tinggi antarkawasan melalui koridor penerbangan kargo internasional terverifikasi.'
-                : 'Priority intercontinental airlift routed through verified international air freight hubs with live arrival estimates.',
+                ? 'Contoh pengiriman ekspres antarkawasan melalui hub kargo internasional.'
+                : 'Sample intercontinental air freight corridor through international cargo hubs.',
             image: '/images/transports/air_freight_plane.png',
             alt: 'Cargo Aircraft Freighter',
             glowClass: 'bg-sky-400/20',
@@ -50,7 +50,7 @@ export function getFleetModeSpecs(t, isId) {
             id: 'LAND',
             tabLabel: t('fleet.tab_land'),
             icon: 'bi-truck',
-            badge: 'OVERLAND • GPS FLEET',
+            badge: 'OVERLAND • ILUSTRASI',
             title: isId ? 'Truk Box Logistik' : 'Overland Box Freight',
             desc: isId
                 ? 'Distribusi darat jalur tol terhubung langsung dari gudang manufaktur menuju terminal pelabuhan tujuan.'

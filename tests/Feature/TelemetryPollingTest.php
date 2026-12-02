@@ -163,6 +163,10 @@ class TelemetryPollingTest extends TestCase
 
     public function test_public_tracking_endpoint_reflects_new_tracking_event_immediately(): void
     {
+        $shipmentService = app(ShipmentService::class);
+        $shipmentService->transitionStatus($this->shipment, 'BOOKED');
+        $shipmentService->transitionStatus($this->shipment, 'PICKED_UP');
+
         // Advance shipment to IN_TRANSIT with a new maritime coordinate
         $this->trackingService->appendEvent($this->shipment, [
             'status' => 'IN_TRANSIT',
@@ -178,7 +182,7 @@ class TelemetryPollingTest extends TestCase
             ->assertJsonPath('found', true)
             ->assertJsonPath('shipment.current_status', 'IN_TRANSIT')
             ->assertJsonPath('shipment.recent_events.0.status', 'IN_TRANSIT')
-            ->assertJsonPath('shipment.recent_events.0.description', 'Vessel transiting Singapore Strait fairway.');
+            ->assertJsonMissingPath('shipment.recent_events.0.description');
     }
 
     public function test_public_tracking_returns_404_on_unknown_consignment(): void

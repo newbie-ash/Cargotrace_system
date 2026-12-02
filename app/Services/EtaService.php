@@ -3,19 +3,12 @@
 namespace App\Services;
 
 use App\Models\Shipment;
-use App\Models\ShipmentException;
 use App\Notifications\ShipmentEventNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class EtaService
 {
-    /**
-     * Auto-detection delay threshold in hours.
-     * Deviations exceeding this threshold trigger automated alerts and incident creation.
-     */
-    public const AUTO_DELAY_THRESHOLD_HOURS = 6.0;
-
     public function __construct(
         protected AuditLogService $auditLogService
     ) {}
@@ -92,13 +85,13 @@ class EtaService
     }
 
     /**
-     * Evaluate shipment delay risk, update shipment record, auto-generate exception if threshold reached.
+     * Evaluate delay risk and notify the customer without guessing its cause.
      */
     public function evaluateDelay(Shipment $shipment, ?string $reason = null): Shipment
     {
         return DB::transaction(function () use ($shipment, $reason) {
             $delayHours = $this->calculateDelayHours($shipment);
-            $isDelayed = $delayHours >= self::AUTO_DELAY_THRESHOLD_HOURS;
+            $isDelayed = $delayHours >= (float) config('cargotrace.delay_thresholds.alert_hours', 6);
             $severity = $this->determineSeverity($delayHours);
 
             $wasDelayed = (bool) $shipment->is_delayed;
@@ -122,25 +115,9 @@ class EtaService
 
             $shipment->update($updateData);
 
-            // If newly delayed, trigger auto-incident and alert
+            // An ETA deviation does not identify the cause of an exception.
             if ($isDelayed && ! $wasDelayed) {
                 $this->auditLogService->log('shipment.delay_detected', $shipment, $oldValues, $updateData);
-
-                // Check if active exception exists
-                $hasActiveException = $shipment->exceptions()
-                    ->whereIn('status', ['OPEN', 'INVESTIGATING'])
-                    ->exists();
-
-                if (! $hasActiveException) {
-                    $shipment->exceptions()->create([
-                        'reported_by' => auth()->id() ?? $shipment->created_by,
-                        'exception_type' => 'WEATHER_DELAY',
-                        'severity' => $severity ?? 'MEDIUM',
-                        'status' => 'OPEN',
-                        'description' => "Peringatan Otomatis: Kargo terdeteksi mengalami keterlambatan {$delayHours} jam.",
-                        'detected_at' => now(),
-                    ]);
-                }
 
                 // Dispatch Customer In-App Notification
                 $shipment->customer?->notify(new ShipmentEventNotification(
