@@ -40,7 +40,6 @@ const formatDate = (dateStr) => {
         <div class="lg:col-span-7 rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 sm:p-6 text-[#F0F5F7]">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                     <h3 class="text-sm font-semibold text-[#F0F5F7]">Tiket Exception</h3>
                     <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/25 tabular-nums">
                         {{ exceptions.length }}

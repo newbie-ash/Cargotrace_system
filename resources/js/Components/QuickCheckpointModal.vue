@@ -43,10 +43,10 @@ const form = useForm({
 
 watch(() => props.show, (isOpen) => {
     if (isOpen) {
-        form.shipment_id = props.shipment?.id || (props.shipmentsList[0]?.id ?? '');
+        form.shipment_id = props.shipment?.id ?? '';
         form.status = props.shipment?.current_status || 'IN_TRANSIT';
         form.occurred_at = getNowLocalDateTime();
-        form.description = 'Kapal/armada kargo tiba di titik pos pemeriksaan dan melanjutkan pelayaran.';
+        form.description = '';
     }
 });
 
@@ -62,7 +62,6 @@ const onLocationChange = () => {
     if (selectedLoc) {
         form.latitude = selectedLoc.latitude;
         form.longitude = selectedLoc.longitude;
-        form.description = `Kargo tiba di ${selectedLoc.name} (${selectedLoc.code}), ${selectedLoc.city}.`;
     }
 };
 

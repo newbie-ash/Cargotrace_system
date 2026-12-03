@@ -245,7 +245,6 @@ const FALLBACK_STYLE = {
 // ==========================================
 const isSimulating = ref(false);
 const simProgress = ref(0); // 0 to 100%
-const simSpeedLabel = ref('');
 let simInterval = null;
 let vehicleMarker = null;
 let densePathCoordinates = []; // [{ lat, lng }]
@@ -509,16 +508,7 @@ const initMap = () => {
         renderRouteLayers();
         updateSvgRoute();
 
-        // Place initial 3D vehicle marker at active route position
-        if (densePathCoordinates.length > 0) {
-            const initIdx = status === 'DELIVERED'
-                ? densePathCoordinates.length - 1
-                : (events.length > 0 ? Math.floor(densePathCoordinates.length * 0.5) : 0);
-            const currPt = densePathCoordinates[initIdx];
-            const nextPt = densePathCoordinates[Math.min(initIdx + 1, densePathCoordinates.length - 1)];
-            const initHeading = calculateBearing(currPt.lat, currPt.lng, nextPt.lat, nextPt.lng);
-            placeOrMoveVehicleMarker(currPt.lng, currPt.lat, initHeading);
-        }
+        placeCheckpointVehicle();
 
         fitUnwrappedBounds(rawRouteCoordinates, 800);
 
@@ -532,11 +522,6 @@ const initMap = () => {
                 rawRouteCoordinates = roadFull.map((w) => [w.lng, w.lat]);
                 renderRouteLayers();
                 updateSvgRoute();
-                if (densePathCoordinates.length > 1) {
-                    const c = densePathCoordinates[0];
-                    const n = densePathCoordinates[1];
-                    placeOrMoveVehicleMarker(c.lng, c.lat, calculateBearing(c.lat, c.lng, n.lat, n.lng));
-                }
             });
         }
     });
@@ -583,7 +568,6 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-9 h-9">
                     ${weatherBadgeHtml}
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#F43F5E] opacity-75 animate-ping"></span>
                     <div class="relative w-8 h-8 rounded-full bg-[#101820] border-2 border-[#F43F5E] flex items-center justify-center text-[#F43F5E] font-extrabold shadow-[0_0_18px_#F43F5E]">
                         <span class="text-[10px] font-mono">${wp.sequence || '•'}</span>
                     </div>
@@ -691,8 +675,6 @@ const startSimulation = () => {
     const secondPoint = densePathCoordinates[Math.min(simCurrentIndex + 1, densePathCoordinates.length - 1)] || startPoint;
     placeOrMoveVehicleMarker(startPoint.lng, startPoint.lat, calculateBearing(startPoint.lat, startPoint.lng, secondPoint.lat, secondPoint.lng));
 
-    simSpeedLabel.value = modeVisual.value.speedLabel;
-
     simInterval = setInterval(() => {
         if (simCurrentIndex >= densePathCoordinates.length - 1) {
             simCurrentIndex = densePathCoordinates.length - 1;
@@ -724,18 +706,16 @@ const pauseSimulation = () => {
     }
 };
 
+const placeCheckpointVehicle = () => {
+    const checkpoint = activeWaypoint.value;
+    if (checkpoint) placeOrMoveVehicleMarker(checkpoint.lng, checkpoint.lat, 0);
+};
+
 const resetSimulation = () => {
     pauseSimulation();
     simCurrentIndex = 0;
     simProgress.value = 0;
-    if (vehicleMarker && densePathCoordinates.length > 0) {
-        const startPoint = densePathCoordinates[0];
-        vehicleMarker.setLngLat([startPoint.lng, startPoint.lat]);
-        const iconBox = vehicleMarker.getElement().querySelector('.vehicle-icon-box');
-        if (iconBox) {
-            iconBox.innerHTML = getVehicleSvg(transportMode.value, 0);
-        }
-    }
+    placeCheckpointVehicle();
 };
 
 const stopSimulation = () => {
@@ -907,13 +887,13 @@ defineExpose({
                     type="button"
                     @click="isSimulating ? pauseSimulation() : startSimulation()"
                     :class="[
-                        'min-h-9 px-3 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm',
-                        isSimulating ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        'min-h-11 px-3 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm',
+                        'bg-white/10 hover:bg-white/15 text-white'
                     ]"
                     :title="isSimulating ? 'Jeda Simulasi Pergerakan' : 'Mulai Simulasi Kargo Bergerak'"
                 >
                     <i :class="isSimulating ? 'bi bi-pause-fill' : 'bi bi-play-fill'" class="text-sm"></i>
-                    <span>{{ isSimulating ? 'Jeda' : (simProgress > 0 && simProgress < 100 ? 'Lanjutkan' : 'Putar Simulasi') }}</span>
+                    <span>{{ isSimulating ? 'Jeda' : (simProgress > 0 && simProgress < 100 ? 'Lanjutkan' : 'Putar rute') }}</span>
                 </button>
 
                 <!-- Reset Simulation Button (Only visible if progress > 0) -->
@@ -921,8 +901,8 @@ defineExpose({
                     v-if="simProgress > 0"
                     type="button"
                     @click="resetSimulation"
-                    class="px-2 py-1.5 text-xs font-semibold bg-[#354B60] hover:bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-[#F0F5F7] inline-flex items-center gap-1 transition cursor-pointer"
-                    title="Ulangi Simulasi dari Awal"
+                    class="min-h-11 min-w-11 justify-center px-2 py-1.5 text-xs font-semibold bg-[#354B60] hover:bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-[#F0F5F7] inline-flex items-center gap-1 transition cursor-pointer"
+                    aria-label="Akhiri pratinjau rute" title="Akhiri pratinjau rute"
                 >
                     <i class="bi bi-arrow-counterclockwise text-xs"></i>
                 </button>
@@ -942,10 +922,8 @@ defineExpose({
         <!-- Simulation Progress & Live Telemetry Bar -->
         <div v-if="isSimulating || simProgress > 0" class="px-3 sm:px-4 py-2 bg-[#101820] border-b border-[#B8D0DE]/15 flex flex-wrap items-center gap-2 text-xs font-mono">
             <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span class="text-emerald-400 font-bold uppercase truncate">Simulasi {{ transportMode }}:</span>
+                <span class="font-semibold">Pratinjau rute</span>
                 <span class="text-[#F0F5F7] font-extrabold">{{ simProgress }}%</span>
-                <span class="text-[#B8D0DE] hidden sm:inline">&bull; Kecepatan: {{ simSpeedLabel }}</span>
             </div>
             <div class="flex-1 min-w-16 sm:max-w-44 bg-[#354B60] h-1.5 rounded-full overflow-hidden">
                 <div class="bg-[#F43F5E] h-full transition-all duration-75" :style="{ width: `${simProgress}%` }"></div>
@@ -966,19 +944,10 @@ defineExpose({
 
             <!-- Dynamic Hardware-Accelerated SVG Nautical/Transit Line Overlay -->
             <svg v-if="svgRoutePath" class="absolute inset-0 w-full h-full pointer-events-none z-15">
-                <defs>
-                    <filter id="route-neon-glow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feGaussianBlur stdDeviation="3.5" result="blur" />
-                        <feMerge>
-                            <feMergeNode in="blur" />
-                            <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                    </filter>
-                </defs>
                 <!-- Outer Dark Boundary Shadow -->
                 <path :d="svgRoutePath" fill="none" stroke="#101820" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
                 <!-- Mode-Colored Primary Transit Line -->
-                <path :d="svgRoutePath" fill="none" :stroke="modeVisual.color" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#route-neon-glow)" />
+                <path :d="svgRoutePath" fill="none" :stroke="modeVisual.color" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
                 <!-- Inner Navigation Dash Track -->
                 <path
                     :d="svgRoutePath"
@@ -988,7 +957,6 @@ defineExpose({
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     :stroke-dasharray="transportMode === 'LAND' ? 'none' : '8 6'"
-                    :class="transportMode === 'LAND' ? '' : 'route-flow-dash'"
                     :opacity="transportMode === 'LAND' ? 0.35 : 0.9"
                 />
             </svg>
@@ -1004,8 +972,7 @@ defineExpose({
                     </div>
                     <div class="min-w-0">
                         <div class="text-[10px] font-mono text-[#B8D0DE] uppercase tracking-wider font-bold flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span>Posisi Terkini &bull; {{ activeWaypoint.type }}</span>
+                            <span>{{ activeWaypoint.type === 'ORIGIN' ? 'Lokasi asal' : activeWaypoint.type === 'DESTINATION' ? 'Lokasi tujuan' : 'Checkpoint terakhir' }}</span>
                         </div>
                         <div class="text-xs sm:text-sm font-extrabold truncate text-white">
                             {{ activeWaypoint.name }}
@@ -1130,19 +1097,7 @@ defineExpose({
     color: #B8D0DE !important;
 }
 
-@keyframes routeFlowDash {
-    to {
-        stroke-dashoffset: -28;
-    }
-}
 
-.route-flow-dash {
-    animation: routeFlowDash 1.4s linear infinite;
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .route-flow-dash {
-        animation: none;
-    }
-}
+
 </style>

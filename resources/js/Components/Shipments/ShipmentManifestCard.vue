@@ -1,7 +1,8 @@
 <script setup>
+import { formatEmissionEstimate } from '@/Utils/carbonCalculator';
 defineProps({
     shipment: { type: Object, required: true },
-    carbon: { type: Object, required: true },
+    carbon: { type: Object, default: null },
 });
 
 const emit = defineEmits(['openBol']);
@@ -82,8 +83,8 @@ const emit = defineEmits(['openBol']);
                     <span>{{ shipment.cargo_type }}</span>
                 </div>
                 <div class="flex justify-between py-1 border-b border-white/10">
-                    <span class="text-[#B8D0DE]/70">Emisi Karbon</span>
-                    <span class="font-mono text-emerald-300 tabular-nums">{{ carbon.emissionsKg }} kg CO₂e</span>
+                    <span class="text-[#B8D0DE]/70">Estimasi emisi</span>
+                    <span class="font-mono text-[#F0F5F7] tabular-nums">{{ formatEmissionEstimate(carbon) }}</span>
                 </div>
                 <div class="flex justify-between py-1">
                     <span class="text-[#B8D0DE]/70">Dibuat Oleh</span>

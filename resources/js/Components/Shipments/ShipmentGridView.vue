@@ -2,7 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import EmptyState from '@/Components/EmptyState.vue';
 import VehicleGraphic from '@/Components/VehicleGraphic.vue';
-import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
+import { estimateCarbonFootprint, formatEmissionEstimate } from '@/Utils/carbonCalculator';
 
 defineProps({
     shipments: { type: Array, default: () => [] },
@@ -46,7 +46,7 @@ const emit = defineEmits(['copyLink', 'openBol', 'reset']);
                 <!-- Route & Carbon Strip (Open Horizontal, No Nested Boxes) -->
                 <div class="flex items-center justify-between text-xs font-mono py-2 border-t border-white/10">
                     <span class="text-[#F0F5F7]">{{ s.origin_location?.code }} &rarr; {{ s.destination_location?.code }}</span>
-                    <span class="text-emerald-300 tabular-nums">{{ estimateCarbonFootprint(s).emissionsKg }} kg CO₂</span>
+                    <span class="text-[#F0F5F7] tabular-nums">{{ formatEmissionEstimate(estimateCarbonFootprint(s)) }}</span>
                 </div>
             </div>
 

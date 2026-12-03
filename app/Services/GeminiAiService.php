@@ -50,7 +50,7 @@ class GeminiAiService
                 'shipment_number' => $s->shipment_number,
                 'status' => $s->current_status,
                 'carrier' => $s->carrier?->name ?? 'N/A',
-                'mode' => $s->carrier?->transport_mode ?? 'SEA',
+                'mode' => $s->carrier?->transport_mode,
                 'origin' => ($s->originLocation?->city ?? 'Origin') . " ({$s->originLocation?->code})",
                 'destination' => ($s->destinationLocation?->city ?? 'Dest') . " ({$s->destinationLocation?->code})",
                 'eta' => $etaStr,
@@ -78,7 +78,7 @@ PANDUAN JAWABAN:
 1. Jawab secara ringkas, profesional, berbasis fakta logistik maritim/udara nyata, menggunakan Markdown tebal/miring yang rapi.
 2. Selalu gunakan data kargo di atas jika pengguna menanyakan status, delay, resi, rute, atau muatan.
 3. JANGAN mengarang nomor resi atau status di luar data di atas. Jika data tidak ada, sampaikan dengan sopan bahwa resi tersebut tidak terdaftar pada akun pengguna.
-4. Jika ditanya cuaca maritim atau rute, berikan analisis angin dan gelombang (seperti koridor Selat Malaka, Laut Jawa, Samudra Hindia).
+4. Gunakan data yang tersedia. Jika tidak ada koordinat atau data cuaca, nyatakan bahwa data tersebut belum tersedia. Jangan membuat posisi, cuaca, tarif, atau jadwal.
 5. Pada baris paling akhir dari jawaban, sertakan baris berformat: `SUGGESTIONS: Saran 1 | Saran 2 | Saran 3` (maksimal 3 saran singkat untuk tombol quick reply).";
 
         try {

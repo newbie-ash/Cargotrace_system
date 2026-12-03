@@ -1,33 +1,25 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import CalculatorResultCard from '@/Components/Calculator/CalculatorResultCard.vue';
 
-const props = defineProps({
+defineProps({
     locations: { type: Array, default: () => [] },
     tariffs: { type: Array, default: () => [] },
 });
 
 const form = ref({
-    origin_id: props.locations[0]?.id || '',
-    destination_id: props.locations[1]?.id || '',
+    origin_id: '',
+    destination_id: '',
     transport_mode: 'SEA',
-    weight_kg: 2500,
+    weight_kg: '',
 });
 
 const isCalculating = ref(false);
 const result = ref(null);
 const errorMessage = ref('');
 const copiedEstimate = ref(false);
-
-const emissionFactor = computed(() => {
-    switch (form.value.transport_mode) {
-        case 'AIR': return 0.500;
-        case 'LAND': return 0.095;
-        default: return 0.015;
-    }
-});
 
 const calculate = async () => {
     if (!form.value.origin_id || !form.value.destination_id) {
@@ -39,7 +31,13 @@ const calculate = async () => {
         return;
     }
 
+    if (!Number.isFinite(Number(form.value.weight_kg)) || Number(form.value.weight_kg) < 1) {
+        errorMessage.value = 'Masukkan berat minimal 1 kg';
+        return;
+    }
+
     errorMessage.value = '';
+    result.value = null;
     isCalculating.value = true;
 
     try {
@@ -56,15 +54,7 @@ const calculate = async () => {
         const data = await response.json();
 
         if (response.ok && data.success) {
-            const dist = data.data.distance_km || 1500;
-            const weightTonnes = Math.max(0.1, Number(form.value.weight_kg) / 1000);
-            const carbonKg = Math.round(dist * weightTonnes * emissionFactor.value * 10) / 10;
-
-            result.value = {
-                ...data.data,
-                carbon_kg: carbonKg,
-                carbon_rating: form.value.transport_mode === 'AIR' ? 'Express Air' : (carbonKg < 300 ? 'GLEC Eco-Efficient' : 'Standard Maritime'),
-            };
+            result.value = data.data;
         } else {
             errorMessage.value = data.message || 'Gagal menghitung tarif';
         }
@@ -77,7 +67,7 @@ const calculate = async () => {
 
 const copyEstimate = () => {
     if (!result.value) return;
-    const summary = `DELIXIE ESTIMASI:\nModa: ${result.value.transport_mode}\nRute: ${result.value.origin.code} -> ${result.value.destination.code}\nJarak: ${result.value.distance_km} km\nBerat: ${form.value.weight_kg} kg\nTransit: ${result.value.estimated_transit_days} hari\nBiaya: $${result.value.total_cost_usd} (Rp ${result.value.total_cost_idr?.toLocaleString()})\nEmisi: ${result.value.carbon_kg} kg CO2e`;
+    const summary = `DELIXIE ESTIMASI:\nModa: ${result.value.transport_mode}\nRute: ${result.value.origin.code} -> ${result.value.destination.code}\nJarak: ${result.value.distance_km} km\nBerat: ${result.value.input_weight_kg} kg\nTransit: ${result.value.estimated_transit_days} hari\nBiaya: $${result.value.total_cost_usd} (Rp ${result.value.total_cost_idr?.toLocaleString()})\nEmisi: ${result.value.carbon ? result.value.carbon.emissions_kg + ' kg CO2e' : 'Belum tersedia'}`;
     if (navigator.clipboard) {
         navigator.clipboard.writeText(summary).then(() => {
             copiedEstimate.value = true;
@@ -86,7 +76,6 @@ const copyEstimate = () => {
     }
 };
 
-calculate();
 </script>
 
 <template>
@@ -122,7 +111,7 @@ calculate();
                                     v-for="m in [{ id: 'SEA', icon: 'bi-water', label: 'Laut' }, { id: 'AIR', icon: 'bi-airplane', label: 'Udara' }, { id: 'LAND', icon: 'bi-truck', label: 'Darat' }]"
                                     :key="m.id"
                                     type="button"
-                                    @click="form.transport_mode = m.id; calculate();"
+                                    @click="form.transport_mode = m.id"
                                     :class="[
                                         'p-3 rounded-xl border text-center transition-colors cursor-pointer flex flex-col items-center gap-1',
                                         form.transport_mode === m.id
@@ -137,57 +126,41 @@ calculate();
                         </div>
 
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Pelabuhan Asal</label>
-                            <select v-model="form.origin_id" @change="calculate" required class="w-full h-10 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7]">
+                            <label for="origin" class="block text-[#B8D0DE] font-medium mb-1">Lokasi asal</label>
+                            <select id="origin" v-model="form.origin_id" required class="w-full min-h-11 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7]">
+                                <option value="" disabled>Pilih lokasi</option>
                                 <option v-for="l in locations" :key="l.id" :value="l.id">{{ l.code }} &middot; {{ l.name }}</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Pelabuhan Tujuan</label>
-                            <select v-model="form.destination_id" @change="calculate" required class="w-full h-10 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7]">
+                            <label for="destination" class="block text-[#B8D0DE] font-medium mb-1">Lokasi tujuan</label>
+                            <select id="destination" v-model="form.destination_id" required class="w-full min-h-11 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7]">
+                                <option value="" disabled>Pilih lokasi</option>
                                 <option v-for="l in locations" :key="l.id" :value="l.id">{{ l.code }} &middot; {{ l.name }}</option>
                             </select>
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between mb-1">
-                                <label class="font-medium text-[#B8D0DE]">Berat Muatan (kg)</label>
-                                <span class="font-mono text-[#F0F5F7] tabular-nums">{{ Number(form.weight_kg).toLocaleString() }} kg</span>
-                            </div>
+                            <label for="weight" class="mb-1 block font-medium text-[#B8D0DE]">Berat muatan (kg)</label>
                             <input
+                                id="weight"
                                 v-model.number="form.weight_kg"
-                                @input="calculate"
                                 type="number"
                                 min="1"
                                 max="500000"
-                                step="50"
+                                step="any"
                                 required
-                                class="w-full h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl font-mono text-[#F0F5F7] tabular-nums"
+                                class="w-full min-h-11 px-3 bg-white/[0.05] border border-white/10 rounded-xl font-mono text-[#F0F5F7] tabular-nums"
                             />
-                            <div class="flex gap-2 mt-2">
-                                <button
-                                    v-for="w in [500, 1500, 2500, 10000]"
-                                    :key="w"
-                                    type="button"
-                                    @click="form.weight_kg = w; calculate();"
-                                    class="flex-1 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[#B8D0DE] text-[11px] font-mono tabular-nums transition-colors cursor-pointer"
-                                >
-                                    {{ w >= 1000 ? `${w/1000}t` : `${w}kg` }}
-                                </button>
-                            </div>
                         </div>
                     </div>
 
                     <div class="mt-auto pt-4 border-t border-white/10 space-y-3">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-[#B8D0DE]/75 tabular-nums">
-                            <span>Faktor GLEC ({{ form.transport_mode }})</span>
-                            <span class="text-emerald-300">{{ emissionFactor }} kg CO₂/t·km</span>
-                        </div>
                         <button
                             type="submit"
                             :disabled="isCalculating"
-                            class="w-full h-10 bg-[#F43F5E] hover:bg-[#E11D48] text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                            class="w-full min-h-11 bg-[#F43F5E] hover:bg-[#E11D48] text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                             <i :class="['bi', isCalculating ? 'bi-arrow-clockwise animate-spin' : 'bi-calculator']"></i>
                             <span>{{ isCalculating ? 'Menghitung...' : 'Hitung Estimasi' }}</span>
@@ -198,7 +171,6 @@ calculate();
 
             <div class="lg:col-span-7 flex flex-col">
                 <CalculatorResultCard
-                    :transport-mode="form.transport_mode"
                     :result="result"
                     :copied-estimate="copiedEstimate"
                     @copy-estimate="copyEstimate"

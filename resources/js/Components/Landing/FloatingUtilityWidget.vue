@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useI18n } from '@/Utils/i18n';
-import AnimatedCount from '@/Components/AnimatedCount.vue';
 
 const { t } = useI18n();
 
@@ -9,18 +8,6 @@ const props = defineProps({
     locations: {
         type: Array,
         default: () => [],
-    },
-    sampleShipments: {
-        type: Array,
-        default: () => [],
-    },
-    stats: {
-        type: Object,
-        default: () => ({
-            total_shipments: 8,
-            active_carriers: 7,
-            total_locations: 8,
-        }),
     },
 });
 
@@ -38,14 +25,14 @@ onMounted(() => {
 });
 
 // Tab 1: Public Tracking
-const trackingInput = ref(props.sampleShipments[0] || '');
+const trackingInput = ref('');
 const trackingLoading = ref(false);
 const trackingError = ref('');
 const trackingResult = ref(null);
 
 const isPublicPolling = ref(true);
 const publicSyncing = ref(false);
-const lastPublicSyncAt = ref(new Date());
+const lastPublicSyncAt = ref(null);
 const publicTimeAgo = ref('baru saja');
 let publicPollTimer = null;
 let publicTimeAgoTimer = null;
@@ -118,14 +105,6 @@ const togglePublicPolling = () => {
 
 const manualRefreshPublic = () => syncPublicTracking();
 
-const lifecycleSteps = ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED'];
-const trackingProgressPercent = computed(() => {
-    const status = trackingResult.value?.current_status;
-    if (status === 'CANCELLED') return 0;
-    const index = lifecycleSteps.indexOf(status);
-    return index < 0 ? 0 : Math.round((index / (lifecycleSteps.length - 1)) * 100);
-});
-
 const runPublicTrack = async (customCode = null) => {
     const code = (customCode ?? trackingInput.value).trim();
     if (!code) {
@@ -180,13 +159,6 @@ onUnmounted(() => {
     }
 });
 
-const isStepReached = (stepName, currentStatus) => {
-    if (currentStatus === 'CANCELLED') return false;
-    const currentIndex = lifecycleSteps.indexOf(currentStatus);
-    const stepIndex = lifecycleSteps.indexOf(stepName);
-    return stepIndex !== -1 && currentIndex >= stepIndex;
-};
-
 const formatPublicDate = (value) => {
     if (!value) return 'Belum tersedia';
     const date = new Date(value);
@@ -198,10 +170,10 @@ const formatPublicDate = (value) => {
 };
 
 // Tab 2: Tariff & ETA Estimator
-const calcOriginId = ref(props.locations[0]?.id || '');
-const calcDestId = ref(props.locations[1]?.id || '');
+const calcOriginId = ref('');
+const calcDestId = ref('');
 const calcMode = ref('SEA');
-const calcWeight = ref(250);
+const calcWeight = ref('');
 const calcLoading = ref(false);
 const calcError = ref('');
 const calcResult = ref(null);
@@ -213,6 +185,11 @@ const runTariffEstimate = async () => {
     }
     if (calcOriginId.value === calcDestId.value) {
         calcError.value = 'Lokasi asal dan tujuan tidak boleh sama.';
+        return;
+    }
+
+    if (!Number.isFinite(Number(calcWeight.value)) || Number(calcWeight.value) < 1) {
+        calcError.value = 'Masukkan berat minimal 1 kg.';
         return;
     }
 
@@ -245,27 +222,7 @@ const runTariffEstimate = async () => {
     }
 };
 
-// GLEC Carbon Computation with Fallback
-const calcCarbon = computed(() => {
-    if (!calcResult.value) return null;
-    if (calcResult.value.carbon) {
-        return calcResult.value.carbon;
-    }
-    const mode = calcMode.value || 'SEA';
-    const factor = mode === 'AIR' ? 0.500 : (mode === 'LAND' ? 0.095 : 0.015);
-    const dist = calcResult.value.distance_km || 1000;
-    const weightTonnes = (calcResult.value.effective_weight_kg || calcWeight.value || 250) / 1000;
-    const emissions = Math.round(dist * weightTonnes * factor * 10) / 10;
-    return {
-        emissions_kg: emissions,
-        factor_g_tkm: Math.round(factor * 1000),
-        eco_rating: mode === 'AIR' ? 'High-Speed Express' : (mode === 'LAND' ? 'Standard Intermodal' : 'Efisiensi Maritim Tinggi'),
-        trees_equivalent: Math.max(1, Math.round(emissions / 21)),
-        comparison_note: mode === 'AIR'
-            ? 'Emisi kargo udara ~33x lipat lebih tinggi dari armada kapal laut.'
-            : (mode === 'LAND' ? 'Emisi jalan raya ~6x lipat lebih tinggi dari armada kapal laut.' : 'Moda paling ramah lingkungan: hemat hingga 97% emisi karbon.'),
-    };
-});
+const calcCarbon = computed(() => calcResult.value?.carbon);
 
 // Tab 3: Hub Search
 const hubQuery = ref('');
@@ -292,59 +249,55 @@ defineExpose({
     setActiveTab: (tabName) => {
         activeTab.value = tabName;
     },
-    triggerTrack: (code) => {
-        activeTab.value = 'track';
-        runPublicTrack(code);
-    },
 });
 </script>
 
 <template>
     <!-- SECTION 2: STRUCTURED TRACKING COMMAND BAR & KEY STATS -->
-    <section id="utility-hub" aria-label="Tracking Command Bar" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <section id="utility-hub" aria-label="Tracking Command Bar" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 scroll-mt-4 py-3 sm:py-6">
         <!-- Main Tabbed Command Bar -->
-        <div class="rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] text-[#F0F5F7] p-6 sm:p-10 shadow-lg border border-[#B8D0DE]/15 relative overflow-hidden">
+        <div class="rounded-2xl bg-[#182634] text-[#F0F5F7] p-3 sm:p-5 border border-[#B8D0DE]/15 relative overflow-hidden">
             <!-- 3-Tab Selector Bar -->
-            <div class="flex flex-wrap gap-2 p-1.5 bg-[#101820]/80 backdrop-blur-[12px] rounded-2xl mb-8 border border-[#B8D0DE]/15 relative z-10">
+            <div class="grid grid-cols-3 gap-1 p-1 bg-[#101820]/80 rounded-2xl mb-4 border border-[#B8D0DE]/15 relative z-10">
                 <button
                     type="button"
                     @click="activeTab = 'track'"
+                    :aria-pressed="activeTab === 'track'"
                     :class="[
-                        'flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
+                        'min-h-11 min-w-0 px-1 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'track'
-                            ? 'bg-[#F43F5E] text-[#F0F5F7] shadow-sm'
+                            ? 'bg-white/10 text-[#F0F5F7] ring-1 ring-inset ring-white/25'
                             : 'text-[#B8D0DE] hover:text-[#F0F5F7] hover:bg-[#354B60]/40'
                     ]"
                 >
-                    <i class="bi bi-search" aria-hidden="true"></i>
                     <span>{{ t('utility.tab_track') }}</span>
                 </button>
 
                 <button
                     type="button"
                     @click="activeTab = 'tariff'"
+                    :aria-pressed="activeTab === 'tariff'"
                     :class="[
-                        'flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
+                        'min-h-11 min-w-0 px-1 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'tariff'
-                            ? 'bg-[#F43F5E] text-[#F0F5F7] shadow-sm'
+                            ? 'bg-white/10 text-[#F0F5F7] ring-1 ring-inset ring-white/25'
                             : 'text-[#B8D0DE] hover:text-[#F0F5F7] hover:bg-[#354B60]/40'
                     ]"
                 >
-                    <i class="bi bi-calculator" aria-hidden="true"></i>
                     <span>{{ t('utility.tab_tariff') }}</span>
                 </button>
 
                 <button
                     type="button"
                     @click="activeTab = 'hubs'"
+                    :aria-pressed="activeTab === 'hubs'"
                     :class="[
-                        'flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
+                        'min-h-11 min-w-0 px-1 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer',
                         activeTab === 'hubs'
-                            ? 'bg-[#F43F5E] text-[#F0F5F7] shadow-sm'
+                            ? 'bg-white/10 text-[#F0F5F7] ring-1 ring-inset ring-white/25'
                             : 'text-[#B8D0DE] hover:text-[#F0F5F7] hover:bg-[#354B60]/40'
                     ]"
                 >
-                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
                     <span>{{ t('utility.tab_hubs') }} ({{ locations.length }})</span>
                 </button>
             </div>
@@ -381,20 +334,6 @@ defineExpose({
                         </button>
                     </div>
 
-                    <!-- Sample Quick Pills -->
-                    <div v-if="sampleShipments.length" class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="text-[#B8D0DE] text-[11px] font-mono font-medium">{{ t('utility.sample_label') }}</span>
-                        <button
-                            v-for="code in sampleShipments"
-                            :key="code"
-                            type="button"
-                            @click="runPublicTrack(code)"
-                            class="px-3 py-1 rounded-full bg-[#101820] border border-[#B8D0DE]/20 hover:bg-slate-200 text-[#F0F5F7] text-[11px] font-mono transition cursor-pointer font-medium"
-                        >
-                            {{ code }}
-                        </button>
-                    </div>
-
                     <!-- Error Alert -->
                     <div v-if="trackingError" class="mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2.5">
                         <i class="bi bi-exclamation-triangle-fill text-rose-600 text-base" aria-hidden="true"></i>
@@ -409,7 +348,7 @@ defineExpose({
                     enter-to-class="opacity-100 translate-y-0"
                 >
                     <div v-if="trackingResult" class="mt-6 pt-6 border-t border-[#B8D0DE]/15 space-y-4">
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-sm">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#182634] border border-[#B8D0DE]/15 shadow-sm">
                             <div>
                                 <div class="flex items-center gap-2 mb-1">
                                     <span class="text-[10px] uppercase font-mono tracking-wider text-[#B8D0DE] font-semibold block">HASIL PELACAKAN RESI</span>
@@ -417,20 +356,20 @@ defineExpose({
                                         type="button"
                                         @click="togglePublicPolling"
                                         :class="[
-                                            'px-2 py-0.5 rounded text-[9px] font-mono font-bold inline-flex items-center gap-1 transition cursor-pointer',
-                                            isPublicPolling ? 'bg-[#F43F5E] text-[#F0F5F7]' : 'bg-slate-200 text-[#B8D0DE]'
+                                            'min-h-11 px-2 rounded text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer',
+                                            isPublicPolling ? 'bg-white/10 text-[#F0F5F7]' : 'border border-white/15 text-[#B8D0DE]'
                                         ]"
                                         :title="isPublicPolling ? 'Klik untuk jeda auto-sync' : 'Klik untuk aktifkan auto-sync'"
                                     >
-                                        <span v-if="isPublicPolling" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                        <span v-else class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+
                                         <span>{{ isPublicPolling ? 'AUTO REFRESH (30 dtk)' : 'REFRESH DIJEDA' }}</span>
                                     </button>
                                     <button
                                         type="button"
                                         @click="manualRefreshPublic"
                                         :disabled="publicSyncing"
-                                        class="p-1 rounded hover:bg-slate-200 text-[#B8D0DE] transition cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
+                                        aria-label="Perbarui pelacakan"
+                                        class="min-h-11 min-w-11 justify-center rounded hover:bg-white/10 text-[#B8D0DE] transition cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
                                         title="Sinkronisasi sekarang"
                                     >
                                         <i :class="['bi bi-arrow-clockwise text-xs', publicSyncing ? 'animate-spin text-[#F43F5E]' : 'text-[#B8D0DE]']"></i>
@@ -441,7 +380,7 @@ defineExpose({
                                 </div>
                                 <div class="mt-1 text-[11px] text-[#B8D0DE]">Diperbarui {{ publicTimeAgo }}</div>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F43F5E] text-[#F0F5F7]">
+                            <span class="rounded-md border border-white/20 px-2 py-1 text-xs font-semibold text-[#F0F5F7]">
                                 {{ trackingResult.current_status?.replaceAll('_', ' ') }}
                             </span>
                         </div>
@@ -461,48 +400,6 @@ defineExpose({
                                 <span class="block text-[10px] uppercase tracking-wide text-[#B8D0DE]">Perkiraan tiba</span>
                                 <strong class="text-[#F0F5F7]">{{ formatPublicDate(trackingResult.estimated_arrival) }}</strong>
                                 <span v-if="trackingResult.is_delayed" class="block text-xs text-amber-300">Terlambat sekitar {{ trackingResult.delay_duration_hours }} jam</span>
-                            </div>
-                        </div>
-
-                        <!-- Progress Step Minimalist -->
-                        <div class="p-4 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7]/80 shadow-xs">
-                            <div class="flex items-center justify-between text-xs text-[#B8D0DE] mb-2 font-mono">
-                                <span>Timeline Progres</span>
-                                <span class="font-bold text-[#F0F5F7]">{{ trackingProgressPercent }}%</span>
-                            </div>
-                            <div class="w-full h-2 rounded-full bg-[#101820] overflow-hidden mb-4">
-                                <div
-                                    class="h-full bg-[#F43F5E] rounded-full transition-all duration-500"
-                                    :style="{ width: `${trackingProgressPercent}%` }"
-                                ></div>
-                            </div>
-
-                            <div class="grid grid-cols-5 gap-2 text-center">
-                                <div
-                                    v-for="step in [{ status: 'CREATED', label: 'Draft' }, { status: 'BOOKED', label: 'Booked' }, { status: 'PICKED_UP', label: 'Picked Up' }, { status: 'IN_TRANSIT', label: 'In Transit' }, { status: 'DELIVERED', label: 'Delivered' }]"
-                                    :key="step.status"
-                                    class="flex flex-col items-center gap-1 font-mono"
-                                >
-                                    <div
-                                        :class="[
-                                            'w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all',
-                                            isStepReached(step.status, trackingResult.current_status)
-                                                ? 'bg-[#F43F5E] text-[#F0F5F7]'
-                                                : 'bg-[#354B60] text-[#B8D0DE]/40 border border-[#B8D0DE]/20'
-                                        ]"
-                                    >
-                                        <i v-if="isStepReached(step.status, trackingResult.current_status)" class="bi bi-check-lg" aria-hidden="true"></i>
-                                        <span v-else class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-                                    </div>
-                                    <span
-                                        :class="[
-                                            'text-[9px] sm:text-[10px] leading-tight',
-                                            isStepReached(step.status, trackingResult.current_status) ? 'text-[#F0F5F7] font-semibold' : 'text-[#B8D0DE]/70'
-                                        ]"
-                                    >
-                                        {{ step.label }}
-                                    </span>
-                                </div>
                             </div>
                         </div>
 
@@ -528,6 +425,7 @@ defineExpose({
                     <div>
                         <label for="origin-select" class="block font-semibold text-[#F0F5F7] mb-1.5">Pelabuhan / Hub Asal</label>
                         <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs">
+                            <option value="" disabled>Pilih lokasi</option>
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
                             </option>
@@ -537,6 +435,7 @@ defineExpose({
                     <div>
                         <label for="dest-select" class="block font-semibold text-[#F0F5F7] mb-1.5">Pelabuhan / Hub Tujuan</label>
                         <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs">
+                            <option value="" disabled>Pilih lokasi</option>
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
                             </option>
@@ -560,7 +459,7 @@ defineExpose({
                             type="number"
                             min="1"
                             class="w-full h-11 px-3.5 bg-[#101820] border border-[#B8D0DE]/22 text-[#F0F5F7] rounded-xl text-[#F0F5F7] font-medium focus:outline-none focus:ring-2 focus:ring-[#F43F5E] shadow-xs"
-                            placeholder="Contoh: 250"
+                            placeholder="Berat dalam kg"
                         />
                     </div>
                 </div>
@@ -589,7 +488,7 @@ defineExpose({
                     enter-from-class="opacity-0 -translate-y-2"
                     enter-to-class="opacity-100 translate-y-0"
                 >
-                    <div v-if="calcResult" class="p-5 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 text-[#F0F5F7] space-y-3 text-xs shadow-sm">
+                    <div v-if="calcResult" class="p-5 rounded-2xl bg-[#182634] border border-[#B8D0DE]/15 text-[#F0F5F7] space-y-3 text-xs shadow-sm">
                         <div class="flex items-center justify-between pb-3 border-b border-[#B8D0DE]/15">
                             <div>
                                 <span class="text-[10px] text-[#B8D0DE] font-mono font-semibold block">KORIDOR RUTE</span>
@@ -603,7 +502,7 @@ defineExpose({
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 py-1">
-                            <div class="p-4 rounded-xl bg-[#101820]/60 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between">
+                            <div class="p-4 rounded-xl bg-[#101820]/60 border border-[#B8D0DE]/15 flex flex-col justify-between">
                                 <div>
                                     <span class="text-[10px] text-[#B8D0DE] block font-mono font-semibold">ESTIMASI BIAYA</span>
                                     <div class="text-lg font-extrabold font-mono text-[#F0F5F7] mt-0.5">
@@ -613,49 +512,24 @@ defineExpose({
                                         &asymp; ${{ Number(calcResult.total_cost_usd).toFixed(2) }} USD
                                     </span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/15 text-[10px] text-[#B8D0DE] flex items-center gap-1">
-                                    <i class="bi bi-shield-check text-emerald-400 shrink-0" aria-hidden="true"></i>
-                                    <span class="truncate">Tarif dasar terverifikasi</span>
-                                </div>
                             </div>
 
-                            <div class="p-4 rounded-xl bg-[#101820]/60 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between">
+                            <div class="p-4 rounded-xl bg-[#101820]/60 border border-[#B8D0DE]/15 flex flex-col justify-between">
                                 <div>
                                     <span class="text-[10px] text-[#B8D0DE] block font-mono font-semibold">ESTIMASI TRANSIT</span>
                                     <div class="text-lg font-extrabold font-mono text-[#F0F5F7] mt-0.5">
-                                        {{ calcResult.transit_days }} Hari
+                                        {{ calcResult.estimated_transit_days }} Hari
                                     </div>
                                     <span class="text-[11px] font-mono text-[#B8D0DE]">
                                         Moda: {{ calcResult.transport_mode }}
                                     </span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/15 text-[10px] text-[#B8D0DE] flex items-center gap-1">
-                                    <i class="bi bi-speedometer2 text-blue-400 shrink-0" aria-hidden="true"></i>
-                                    <span class="truncate">Termasuk buffer pelabuhan</span>
-                                </div>
                             </div>
 
-                            <div class="p-4 rounded-xl bg-[#101820]/60 backdrop-blur-[12px] border border-[#B8D0DE]/15 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-[10px] text-[#B8D0DE] font-mono font-semibold">JEJAK KARBON (GLEC)</span>
-                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#101820] text-emerald-400 border border-[#B8D0DE]/15">
-                                            {{ calcCarbon?.tier }}
-                                        </span>
-                                    </div>
-                                    <div class="text-lg font-extrabold font-mono text-[#F0F5F7] mt-0.5 flex items-baseline gap-1.5">
-                                        <span>{{ calcCarbon?.emissions_kg }}</span>
-                                        <span class="text-xs font-semibold text-[#B8D0DE]">kg CO&#8322;e</span>
-                                    </div>
-                                    <span class="text-[11px] font-mono text-[#B8D0DE] flex items-center gap-1 mt-0.5">
-                                        <i class="bi bi-tree-fill text-emerald-400" aria-hidden="true"></i>
-                                        <span>&asymp; {{ calcCarbon?.trees_equivalent }} pohon/thn offset</span>
-                                    </span>
-                                </div>
-                                <div class="mt-2.5 pt-2 border-t border-[#B8D0DE]/15 text-[10px] text-[#B8D0DE] flex items-center gap-1">
-                                    <i class="bi bi-info-circle text-[#B8D0DE] shrink-0" aria-hidden="true"></i>
-                                    <span class="truncate" :title="calcCarbon?.comparison_note">{{ calcCarbon?.comparison_note }}</span>
-                                </div>
+                            <div v-if="calcCarbon" class="rounded-xl border border-white/15 p-4">
+                                <p class="text-[#B8D0DE]">Estimasi emisi</p>
+                                <p class="mt-1 text-lg font-bold">{{ calcCarbon.emissions_kg }} kg CO&#8322;e</p>
+                                <p class="text-[#B8D0DE]">{{ calcCarbon.factor_g_tkm }} g CO&#8322;e/tkm</p>
                             </div>
                         </div>
                     </div>
@@ -678,7 +552,7 @@ defineExpose({
                     <div
                         v-for="hub in filteredHubs"
                         :key="hub.id"
-                        class="p-3.5 rounded-xl bg-[#101820]/60 hover:bg-[#354B60]/40 backdrop-blur-[12px] border border-[#B8D0DE]/15 hover:border-[#F43F5E]/50 transition flex items-start justify-between gap-2 shadow-xs"
+                        class="p-3.5 rounded-xl bg-[#101820]/60 hover:bg-[#354B60]/40 border border-[#B8D0DE]/15 hover:border-[#F43F5E]/50 transition flex items-start justify-between gap-2 shadow-xs"
                     >
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
@@ -696,32 +570,5 @@ defineExpose({
             </div>
         </div>
 
-        <!-- 3 KEY STATS: HORIZONTALLY IN A SINGLE MINIMAL ROW DIRECTLY BENEATH IT (BRICKWISE / BLOOMFI STYLE) -->
-        <div class="mt-12 p-6 sm:p-8 rounded-2xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
-                <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    <AnimatedCount :value="Number(stats?.total_shipments ?? 0)" />
-                </div>
-                <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
-                    {{ t('utility.active_shipments') }}
-                </div>
-            </div>
-            <div class="sm:border-r border-[#B8D0DE]/15 sm:pr-4">
-                <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    <AnimatedCount :value="Number(stats?.active_carriers ?? 0)" />
-                </div>
-                <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
-                    {{ t('utility.fleet_partners') }}
-                </div>
-            </div>
-            <div>
-                <div class="text-3xl sm:text-4xl font-extrabold text-[#F0F5F7] tracking-tight font-mono">
-                    <AnimatedCount :value="Number(stats?.total_locations ?? 0)" />
-                </div>
-                <div class="text-xs font-medium text-[#B8D0DE] mt-1.5 uppercase tracking-wider">
-                    {{ t('utility.ports_hubs') }}
-                </div>
-            </div>
-        </div>
     </section>
 </template>

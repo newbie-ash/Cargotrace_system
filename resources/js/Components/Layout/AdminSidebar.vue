@@ -94,7 +94,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/documents')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -117,7 +117,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/shipments')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -127,9 +127,6 @@ const isCurrent = (path) => {
                         </svg>
                         <span>Shipments</span>
                     </div>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#F43F5E]/20 text-[#F43F5E] border border-[#F43F5E]/30">
-                        Active
-                    </span>
                 </Link>
 
                 <Link
@@ -138,7 +135,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/carriers')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -154,7 +151,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/locations')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -171,7 +168,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/calculator')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -194,7 +191,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/audit-logs')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >
@@ -211,7 +208,7 @@ const isCurrent = (path) => {
                     :class="[
                         'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200',
                         isCurrent('/users')
-                            ? 'bg-[#F43F5E] text-white shadow-[0_0_18px_rgba(244,63,94,0.45)]'
+                            ? 'bg-[#F43F5E] text-white '
                             : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
                     ]"
                 >

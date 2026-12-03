@@ -20,10 +20,9 @@ const form = useForm({
     resolution_notes: '',
 });
 
-watch(() => props.exception, (newEx) => {
-    if (newEx) {
-        form.resolution_notes = `Verifikasi dokumen dan inspeksi telah tuntas. Kargo ${newEx.shipment?.shipment_number || ''} diizinkan melanjutkan pelayaran.`;
-    }
+watch(() => [props.show, props.exception?.id], () => {
+    form.reset();
+    form.clearErrors();
 });
 
 const submitResolve = () => {

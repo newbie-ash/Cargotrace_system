@@ -10,23 +10,22 @@ const props = defineProps({
     customers: { type: Array, required: true },
 });
 
-const defaultDeparture = new Date().toISOString().slice(0, 16);
-const defaultArrival = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16);
+const emptyItem = () => ({ sku: '', description: '', quantity: 1, weight_kg: '', volume_cbm: '', declared_value: '' });
 
 const form = useForm({
     customer_id: '',
     carrier_id: '',
     origin_location_id: '',
     destination_location_id: '',
-    cargo_type: 'Electronics & Tech',
-    expected_departure: defaultDeparture,
-    expected_arrival: defaultArrival,
+    cargo_type: '',
+    expected_departure: '',
+    expected_arrival: '',
     reference_number: '',
     notes: '',
-    items: [{ sku: 'SKU-MICRO-01', description: 'Automotive Microcontroller Units', quantity: 100, weight_kg: 15.5, volume_cbm: 0.12, declared_value: 15000 }],
+    items: [emptyItem()],
 });
 
-const addItem = () => form.items.push({ sku: `SKU-${form.items.length + 1}00`, description: '', quantity: 1, weight_kg: 0, volume_cbm: 0, declared_value: 0 });
+const addItem = () => form.items.push(emptyItem());
 const removeItem = (index) => { if (form.items.length > 1) form.items.splice(index, 1); };
 
 const totalWeight = computed(() => form.items.reduce((sum, item) => sum + (Number(item.weight_kg) || 0) * (Number(item.quantity) || 0), 0));

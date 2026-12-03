@@ -1,7 +1,7 @@
 <script setup>
 import { defineAsyncComponent } from 'vue';
 import { Link } from '@inertiajs/vue3';
-import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
+import { estimateCarbonFootprint, formatEmissionEstimate } from '@/Utils/carbonCalculator';
 
 const ShipmentRouteMap = defineAsyncComponent(() => import('@/Components/ShipmentRouteMap.vue'));
 
@@ -132,7 +132,7 @@ const emit = defineEmits(['select', 'openBol']);
                     </div>
                     <div>
                         <span class="text-[11px] font-sans text-[#B8D0DE]/60 block">Emisi</span>
-                        <strong class="text-emerald-300 tabular-nums">{{ estimateCarbonFootprint(selectedShipment).emissionsKg }} kg CO₂</strong>
+                        <strong class="text-[#F0F5F7] tabular-nums">{{ formatEmissionEstimate(estimateCarbonFootprint(selectedShipment)) }}</strong>
                     </div>
                 </div>
             </div>

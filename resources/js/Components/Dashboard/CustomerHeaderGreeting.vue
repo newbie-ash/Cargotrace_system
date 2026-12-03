@@ -37,8 +37,7 @@ const currentDate = computed(() => {
                     Pelacakan Kargo, {{ user?.name || 'Customer' }}
                 </h1>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono text-[#B8D0DE] tabular-nums">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    Live 30s
+                    Perbarui tiap 30 detik
                 </span>
             </div>
             <p class="text-xs sm:text-sm text-[#B8D0DE]/70 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">

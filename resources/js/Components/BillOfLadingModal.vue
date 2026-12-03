@@ -23,21 +23,17 @@ const carbon = computed(() => {
 
 const trackingUrl = computed(() => {
     if (!props.shipment?.shipment_number) return '';
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://cargotrace.app';
-    return `${origin}/?track=${props.shipment.shipment_number}`;
+    if (typeof window === 'undefined') return '';
+    const origin = window.location.origin;
+    return `${origin}/?track=${encodeURIComponent(props.shipment.shipment_number)}`;
 });
 
 const qrSvg = computed(() => {
     return trackingUrl.value ? generateQrSvg(trackingUrl.value, 72) : '';
 });
 
-const digitalHash = computed(() => {
-    if (!props.shipment) return '8F4A19B2E129';
-    const raw = `${props.shipment.shipment_number}-${props.shipment.carrier?.code}-${props.shipment.created_at}`;
-    let hash = 0;
-    for (let i = 0; i < raw.length; i++) hash = ((hash << 5) - hash) + raw.charCodeAt(i);
-    return Math.abs(hash).toString(16).padStart(12, '0').toUpperCase();
-});
+const amount = (value, decimals, unit) =>
+    value == null || value === '' ? '—' : Number(value).toFixed(decimals) + ' ' + unit;
 
 const printDocument = () => {
     window.print();
@@ -55,11 +51,8 @@ const printDocument = () => {
                     </div>
                     <div>
                         <h3 class="text-xs font-bold uppercase tracking-wider text-[#F0F5F7]">
-                            Dokumen Resmi &bull; Electronic Bill of Lading (e-B/L)
+                            Electronic Bill of Lading (e-B/L)
                         </h3>
-                        <p class="text-[11px] font-semibold text-[#B8D0DE]">
-                            Standar Regulasi Maritim Internasional ISO 28000
-                        </p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
@@ -75,7 +68,7 @@ const printDocument = () => {
                         type="button"
                         @click="emit('close')"
                         aria-label="Tutup"
-                        class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#354B60] text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
+                        class="size-11 flex items-center justify-center rounded-xl bg-[#354B60] text-[#F0F5F7] hover:bg-[#101820] hover:text-[#F0F5F7] border border-[#B8D0DE]/18 transition cursor-pointer"
                     >
                         <i class="bi bi-x-lg text-xs"></i>
                     </button>
@@ -96,9 +89,6 @@ const printDocument = () => {
                         <div class="text-[10px] text-[#B8D0DE] uppercase tracking-widest font-mono">
                             Non-Negotiable Electronic Sea Waybill / Air Waybill
                         </div>
-                        <div class="text-[11px] text-[#B8D0DE] mt-1">
-                            Global Intermodal Logistics System &bull; ISO 28000 Certified
-                        </div>
                     </div>
 
                     <div class="text-left sm:text-right font-mono">
@@ -107,8 +97,8 @@ const printDocument = () => {
                         <div v-if="shipment.reference_number" class="text-[10px] text-[#B8D0DE]">
                             Ref: {{ shipment.reference_number }}
                         </div>
-                        <div class="text-[10px] text-[#B8D0DE]/70 mt-0.5">
-                            Tanggal Terbit: {{ new Date(shipment.created_at || Date.now()).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }) }}
+                        <div v-if="shipment.created_at" class="text-[10px] text-[#B8D0DE]/70 mt-0.5">
+                            Tanggal pencatatan: {{ new Date(shipment.created_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }) }}
                         </div>
                     </div>
                 </div>
@@ -117,18 +107,17 @@ const printDocument = () => {
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border border-[#B8D0DE]/18 rounded-lg p-4 bg-[#101820]/40">
                     <div>
                         <div class="text-[10px] font-mono font-bold uppercase text-[#B8D0DE] mb-0.5">Pengirim (Shipper / Consignor)</div>
-                        <div class="font-extrabold text-[#F0F5F7] text-sm">{{ shipment.customer?.name || 'Customer' }}</div>
-                        <div class="text-[#B8D0DE] text-[11px]">{{ shipment.customer?.company_name || 'Client Corporation Ltd.' }}</div>
+                        <div class="font-extrabold text-[#F0F5F7] text-sm">{{ shipment.customer?.name || '—' }}</div>
+                        <div v-if="shipment.customer?.company_name" class="text-[#B8D0DE] text-[11px]">{{ shipment.customer.company_name }}</div>
                         <div class="text-[#B8D0DE]/70 text-[10px] font-mono mt-0.5">Email: {{ shipment.customer?.email || '-' }}</div>
                         <div class="text-[10px] text-[#B8D0DE]/70 font-mono">Customer ID: #{{ shipment.customer_id }}</div>
                     </div>
 
                     <div>
-                        <div class="text-[10px] font-mono font-bold uppercase text-[#B8D0DE] mb-0.5">Penerima (Consignee / Destination Hub)</div>
-                        <div class="font-extrabold text-[#F0F5F7] text-sm">{{ shipment.destination_location?.name || 'Destination Terminal' }}</div>
+                        <div class="text-[10px] font-mono font-bold uppercase text-[#B8D0DE] mb-0.5">Hub tujuan</div>
+                        <div class="font-extrabold text-[#F0F5F7] text-sm">{{ shipment.destination_location?.name || '—' }}</div>
                         <div class="text-[#B8D0DE] text-[11px]">{{ shipment.destination_location?.city }}, {{ shipment.destination_location?.country }}</div>
                         <div class="text-[#B8D0DE]/70 text-[10px] font-mono mt-0.5">Port/Hub Code: {{ shipment.destination_location?.code }}</div>
-                        <div class="text-[10px] text-emerald-800 font-semibold">Status: Verified Destination</div>
                     </div>
                 </div>
 
@@ -136,7 +125,7 @@ const printDocument = () => {
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 border border-[#B8D0DE]/18 rounded-lg p-3 text-[11px]">
                     <div>
                         <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Carrier / Armada</span>
-                        <strong class="text-[#F0F5F7]">{{ shipment.carrier?.name || 'Carrier' }}</strong>
+                        <strong class="text-[#F0F5F7]">{{ shipment.carrier?.name || '—' }}</strong>
                         <div class="text-[10px] font-mono text-[#B8D0DE] uppercase">{{ shipment.carrier?.transport_mode }} FREIGHT</div>
                     </div>
                     <div>
@@ -146,15 +135,15 @@ const printDocument = () => {
                     </div>
                     <div>
                         <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Pelabuhan Bongkar</span>
-                        <strong class="text-emerald-800">{{ shipment.destination_location?.code }}</strong>
+                        <strong class="text-[#F0F5F7]">{{ shipment.destination_location?.code }}</strong>
                         <div class="text-[10px] text-[#B8D0DE] truncate">{{ shipment.destination_location?.city }}</div>
                     </div>
                     <div>
-                        <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">Estimasi Tiba (ETA)</span>
+                        <span class="text-[10px] text-[#B8D0DE]/70 font-mono uppercase block">{{ shipment.actual_arrival ? 'Tiba' : 'Estimasi tiba (ETA)' }}</span>
                         <strong class="text-[#F0F5F7] font-mono">
                             {{ (shipment.actual_arrival || shipment.estimated_arrival || shipment.expected_arrival) ? new Date(shipment.actual_arrival || shipment.estimated_arrival || shipment.expected_arrival).toLocaleDateString() : '-' }}
                         </strong>
-                        <div class="text-[10px] text-[#B8D0DE]">{{ shipment.is_delayed ? 'Kondisi: Penyesuaian Jadwal' : 'Kondisi: Tepat Waktu' }}</div>
+                        <div class="text-[10px] text-[#B8D0DE]">{{ shipment.is_delayed ? 'Keterlambatan tercatat' : 'Tidak ada keterlambatan tercatat' }}</div>
                     </div>
                 </div>
 
@@ -162,7 +151,7 @@ const printDocument = () => {
                 <div>
                     <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#F0F5F7] mb-2 flex items-center justify-between">
                         <span>Rincian Muatan Kargo</span>
-                        <span class="text-[#B8D0DE] font-normal">Klasifikasi: {{ shipment.cargo_type || 'General Cargo' }}</span>
+                        <span class="text-[#B8D0DE] font-normal">Klasifikasi: {{ shipment.cargo_type || '—' }}</span>
                     </div>
 
                     <div class="max-w-full overflow-x-auto delixie-scrollbar">
@@ -182,65 +171,34 @@ const printDocument = () => {
                                 <td class="p-2 font-mono font-bold text-[#B8D0DE]">{{ item.sku || '-' }}</td>
                                 <td class="p-2 text-[#F0F5F7] font-medium">{{ item.description }}</td>
                                 <td class="p-2 text-center font-mono font-bold">{{ item.quantity }}</td>
-                                <td class="p-2 text-right font-mono">{{ Number(item.weight_kg).toFixed(1) }} kg</td>
-                                <td class="p-2 text-right font-mono">{{ Number(item.volume_cbm).toFixed(2) }} CBM</td>
-                                <td class="p-2 text-right font-mono font-bold text-emerald-900">${{ Number(item.declared_value).toLocaleString() }}</td>
+                                <td class="p-2 text-right font-mono">{{ amount(item.weight_kg, 1, 'kg') }}</td>
+                                <td class="p-2 text-right font-mono">{{ amount(item.volume_cbm, 2, 'CBM') }}</td>
+                                <td class="p-2 text-right font-mono font-bold text-[#F0F5F7]">{{ item.declared_value == null ? '—' : '$' + Number(item.declared_value).toLocaleString() }}</td>
                             </tr>
-                            <tr v-if="!(shipment.items && shipment.items.length)">
-                                <td class="p-2 font-mono font-bold text-[#B8D0DE]">{{ shipment.reference_number || 'GEN-01' }}</td>
-                                <td class="p-2 text-[#F0F5F7] font-medium">{{ shipment.cargo_type || 'Containerized General Freight' }}</td>
-                                <td class="p-2 text-center font-mono font-bold">1 Lot</td>
-                                <td class="p-2 text-right font-mono">{{ Number(shipment.total_weight_kg || shipment.weight_kg || 2500).toFixed(1) }} kg</td>
-                                <td class="p-2 text-right font-mono">{{ Number(shipment.total_volume_cbm || 12.5).toFixed(2) }} CBM</td>
-                                <td class="p-2 text-right font-mono font-bold text-emerald-900">$25,000</td>
+                            <tr v-if="!shipment.items?.length">
+                                <td colspan="6" class="p-2 text-[#B8D0DE]">Belum ada rincian barang.</td>
                             </tr>
                         </tbody>
                         <tfoot>
                             <tr class="bg-[#101820]/30 font-bold border-t-2 border-[#B8D0DE]/18">
                                 <td colspan="3" class="p-2 text-right uppercase text-[10px] font-mono text-[#B8D0DE]">Total Akumulasi:</td>
-                                <td class="p-2 text-right font-mono text-[#F0F5F7]">{{ Number(shipment.total_weight_kg || shipment.weight_kg || 2500).toFixed(1) }} kg</td>
-                                <td class="p-2 text-right font-mono text-[#F0F5F7]">{{ Number(shipment.total_volume_cbm || 12.5).toFixed(2) }} CBM</td>
-                                <td class="p-2 text-right font-mono text-emerald-900">-</td>
+                                <td class="p-2 text-right font-mono text-[#F0F5F7]">{{ amount(shipment.total_weight_kg ?? shipment.weight_kg, 1, 'kg') }}</td>
+                                <td class="p-2 text-right font-mono text-[#F0F5F7]">{{ amount(shipment.total_volume_cbm, 2, 'CBM') }}</td>
+                                <td class="p-2 text-right font-mono text-[#F0F5F7]">-</td>
                             </tr>
                         </tfoot>
                     </table>
                     </div>
                 </div>
 
-                <!-- Green Logistics & Carbon Footprint Statement -->
-                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                    <div class="flex items-center gap-2">
-                        <i class="bi bi-tree text-emerald-700 text-lg"></i>
-                        <div>
-                            <span class="font-bold text-emerald-900 block">Jejak Karbon Kargo (GLEC Standard Compliance)</span>
-                            <span class="text-[11px] text-emerald-800">
-                                Estimasi emisi rute berlayar: <strong>{{ carbon.emissionsKg }} kg CO₂e</strong> &bull; Efisiensi: {{ carbon.ecoRating }}
-                            </span>
-                        </div>
+                <div class="flex flex-wrap items-start justify-between gap-4 border-t border-white/15 pt-4">
+                    <div v-if="carbon" class="space-y-1">
+                        <p class="font-semibold">Estimasi emisi</p>
+                        <p>{{ carbon.emissionsKg }} kg CO₂e · {{ carbon.factorLabel }}</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded bg-emerald-600 text-white font-mono text-[10px] font-bold self-start sm:self-auto">
-                        {{ carbon.factorLabel }}
-                    </span>
-                </div>
-
-                <!-- Legal Clause & Verification Footer -->
-                <div class="pt-4 border-t border-[#B8D0DE]/18 grid grid-cols-1 sm:grid-cols-3 gap-4 text-[10px] text-[#B8D0DE]">
-                    <div class="sm:col-span-2 space-y-1">
-                        <strong class="text-[#F0F5F7] block">Ketentuan Pengangkutan (Terms of Carriage):</strong>
-                        <p class="leading-relaxed">
-                            Muatan diterima dalam kondisi prima yang tampak untuk diangkut sesuai jadwal dan ketentuan standar Delixie CargoTrace Platform. Dokumen elektronik ini sah secara hukum sesuai UNCITRAL Model Law on Electronic Transferable Records (MLETR).
-                        </p>
-                    </div>
-
-                    <!-- Digital Verification Hash & Live QR Code -->
-                    <div class="text-right flex flex-col items-end justify-center border-l sm:border-[#B8D0DE]/18 pl-3">
-                        <div class="w-[76px] h-[76px] border border-[#B8D0DE]/30 rounded-lg bg-white p-1 flex items-center justify-center mb-1 shadow-xs overflow-hidden" v-html="qrSvg"></div>
-                        <span class="font-mono text-[9px] text-[#B8D0DE]/90 font-bold">SHA256: {{ digitalHash }}</span>
-                        <span class="font-bold text-emerald-400 text-[10px] flex items-center gap-1 mt-0.5">
-                            <i class="bi bi-patch-check-fill text-xs"></i>
-                            <span>VERIFIED DIGITAL SEAL</span>
-                        </span>
-                        <span class="text-[8px] text-[#B8D0DE]/60 font-mono mt-0.5">Scan via Smartphone Camera</span>
+                    <div v-if="qrSvg" class="flex items-center gap-2 text-[#B8D0DE]">
+                        <div class="size-[76px] shrink-0 rounded-lg bg-white p-1" v-html="qrSvg"></div>
+                        <span>Pindai untuk melacak pengiriman</span>
                     </div>
                 </div>
             </div>

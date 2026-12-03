@@ -36,23 +36,23 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
 
         <div
             class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border backdrop-blur-xl p-5 transition-colors flex flex-col justify-between text-[#F0F5F7]"
-            :class="totalExceptions > 0 ? 'border-amber-400/40' : 'border-white/10 hover:border-white/20'"
+            :class="totalExceptions > 0 ? 'border-white/10' : 'border-white/10 hover:border-white/20'"
         >
-            <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-400/25 flex items-center justify-center text-amber-300 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F0F5F7] mb-3">
                 <i class="bi bi-exclamation-triangle text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-amber-300 font-mono tracking-tight tabular-nums">{{ totalExceptions }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ totalExceptions }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Menunggu Review</p>
             </div>
         </div>
 
         <div class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 hover:border-white/20 transition-colors flex flex-col justify-between text-[#F0F5F7]">
-            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-300 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F0F5F7] mb-3">
                 <i class="bi bi-water text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-sky-300 font-mono tracking-tight tabular-nums">{{ stats.in_transit ?? 0 }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.in_transit ?? 0 }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Dalam Perjalanan</p>
             </div>
         </div>
@@ -68,11 +68,11 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
         </div>
 
         <div class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 hover:border-white/20 transition-colors flex flex-col justify-between text-[#F0F5F7]">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F0F5F7] mb-3">
                 <i class="bi bi-graph-up-arrow text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-emerald-300 font-mono tracking-tight tabular-nums">{{ onTimeRate }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ onTimeRate }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Kargo Tanpa Keterlambatan</p>
             </div>
         </div>
@@ -88,11 +88,11 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
         </div>
 
         <div class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 hover:border-white/20 transition-colors flex flex-col justify-between text-[#F0F5F7]">
-            <div class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center justify-center text-rose-300 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F0F5F7] mb-3">
                 <i class="bi bi-clock-history text-base"></i>
             </div>
             <div>
-                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-rose-300 font-mono tracking-tight tabular-nums">{{ stats.delayed || 0 }}</p>
+                <p class="kpi-number text-2xl sm:text-3xl font-semibold text-[#F0F5F7] font-mono tracking-tight tabular-nums">{{ stats.delayed || 0 }}</p>
                 <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">Kargo Terlambat ({{ stats.delay_rate ?? 0 }}%)</p>
             </div>
         </div>

@@ -15,15 +15,15 @@ const { locale, setLocale } = useI18n();
     <div
         role="group"
         aria-label="Pilihan Bahasa / Language Selection"
-        class="inline-flex items-center p-0.5 rounded-full bg-[#101820]/80 backdrop-blur-[12px] border border-[#B8D0DE]/18 text-xs font-mono shadow-xs select-none"
+        class="inline-flex items-center p-0.5 rounded-lg bg-[#101820] border border-[#B8D0DE]/18 text-xs font-mono shadow-xs select-none"
     >
         <button
             type="button"
             @click="setLocale('id')"
             :class="[
-                'px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer flex items-center gap-1 font-bold',
+                'min-h-11 min-w-11 justify-center px-2 rounded-md transition-all duration-200 cursor-pointer flex items-center gap-1 font-bold',
                 locale === 'id'
-                    ? 'bg-[#F43F5E] text-white shadow-xs'
+                    ? 'bg-white/10 text-white'
                     : 'text-[#B8D0DE]/80 hover:text-white hover:bg-[#354B60]/40'
             ]"
             :aria-pressed="locale === 'id'"
@@ -36,9 +36,9 @@ const { locale, setLocale } = useI18n();
             type="button"
             @click="setLocale('en')"
             :class="[
-                'px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer flex items-center gap-1 font-bold',
+                'min-h-11 min-w-11 justify-center px-2 rounded-md transition-all duration-200 cursor-pointer flex items-center gap-1 font-bold',
                 locale === 'en'
-                    ? 'bg-[#F43F5E] text-white shadow-xs'
+                    ? 'bg-white/10 text-white'
                     : 'text-[#B8D0DE]/80 hover:text-white hover:bg-[#354B60]/40'
             ]"
             :aria-pressed="locale === 'en'"

@@ -1,17 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 
-const props = defineProps({
-    sampleShipments: {
-        type: Array,
-        default: () => [],
-    },
-});
-
-const emit = defineEmits(['triggerTrack']);
-
 const isOpen = ref(false);
-const quickSearchCode = ref('');
 
 const messages = ref([
     {
@@ -21,11 +11,7 @@ const messages = ref([
     },
 ]);
 
-const suggestions = ref([
-    '⚡ Cek Kargo Terlambat',
-    '📦 Ringkasan Operasional',
-    '🌊 Analisis Risiko Cuaca',
-]);
+const suggestions = ref(['Cara cek resi', 'Ringkasan pengiriman']);
 
 const userInput = ref('');
 const isThinking = ref(false);
@@ -200,13 +186,6 @@ const scrollToBottom = () => {
     });
 };
 
-const handleQuickTrack = (code) => {
-    const trackingCode = (code || quickSearchCode.value).trim();
-    if (!trackingCode) return;
-    emit('triggerTrack', trackingCode);
-    sendQuery(`Lacak kargo ${trackingCode}`);
-};
-
 const sendQuery = async (queryText = null) => {
     const q = (queryText || userInput.value).trim();
     if (!q || isThinking.value) return;
@@ -248,7 +227,7 @@ const sendQuery = async (queryText = null) => {
     } catch {
         messages.value.push({
             sender: 'ai',
-            text: '⚠️ Terjadi gangguan koneksi ke layanan AI. Pastikan server aktif dan coba lagi.',
+            text: 'Koneksi gagal. Coba lagi.',
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         });
     } finally {
@@ -287,13 +266,6 @@ onMounted(() => {
     window.addEventListener('resize', handleWindowResize);
     window.addEventListener('keydown', handleKeydown);
 
-    if (props.sampleShipments && props.sampleShipments.length > 0) {
-        suggestions.value = [
-            `⚡ Lacak ${props.sampleShipments[0]}`,
-            '📦 Fitur Utama Delixie',
-            '🌊 Analisis Risiko Cuaca',
-        ];
-    }
 });
 
 onUnmounted(() => {
@@ -319,15 +291,11 @@ onUnmounted(() => {
                 @pointermove="onPointerMove"
                 @pointerup="onPointerUp"
                 @pointercancel="onPointerUp"
-                class="w-13 h-13 rounded-full bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-white/25 [touch-action:none] select-none"
+                class="w-13 h-13 rounded-xl bg-[#182634] hover:bg-[#354B60] text-[#F0F5F7] shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-white/25 [touch-action:none] select-none"
                 title="Asisten AI Fixie (Bisa digeser)"
                 aria-label="Asisten AI Fixie"
                 :class="{ 'ring-2 ring-[#B8D0DE]': isOpen }"
             >
-                <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5 pointer-events-none">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border border-white"></span>
-                </span>
 
                 <i v-if="isOpen" class="bi bi-chevron-down text-lg text-white pointer-events-none" aria-hidden="true"></i>
                 <svg v-else viewBox="0 0 24 24" class="w-6 h-6 fill-white transition-transform group-hover:scale-105 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
@@ -348,7 +316,7 @@ onUnmounted(() => {
             <div
                 v-if="isOpen"
                 :style="chatWindowStyle"
-                class="bg-[#101820]/95 backdrop-blur-[16px] border border-[#B8D0DE]/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F0F5F7]"
+                class="bg-[#101820] border border-[#B8D0DE]/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F0F5F7]"
             >
                 <!-- Chat Window Header -->
                 <div class="px-4 py-3 bg-[#101820] text-[#F0F5F7] flex items-center justify-between border-b border-[#B8D0DE]/18 shrink-0">
@@ -360,17 +328,15 @@ onUnmounted(() => {
                         </div>
                         <div>
                             <div class="font-bold text-xs tracking-tight text-white flex items-center gap-1.5">
-                                <span>Fixie &bull; Asisten AI Delixie</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span>Asisten Fixie</span>
                             </div>
-                            <span class="text-[9px] font-mono text-[#B8D0DE] block">Logistics Intelligence &bull; Standby</span>
                         </div>
                     </div>
 
                     <button
                         type="button"
                         @click="closeChat"
-                        class="w-7 h-7 rounded-lg hover:bg-[#354B60]/50 text-[#B8D0DE] hover:text-white flex items-center justify-center transition cursor-pointer"
+                        class="size-11 rounded-lg hover:bg-[#354B60]/50 text-[#B8D0DE] hover:text-white flex items-center justify-center transition cursor-pointer"
                         title="Tutup Chat Fixie"
                     >
                         <i class="bi bi-x-lg text-xs"></i>
@@ -406,10 +372,7 @@ onUnmounted(() => {
 
                     <!-- Typing indicator -->
                     <div v-if="isThinking" class="flex items-center gap-1.5 bg-[#354B60] border border-[#B8D0DE]/18 px-3 py-2 rounded-2xl w-fit shadow-2xs">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#F43F5E] animate-bounce"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#F43F5E] animate-bounce [animation-delay:0.2s]"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#F43F5E] animate-bounce [animation-delay:0.4s]"></span>
-                        <span class="text-[10px] text-[#B8D0DE] font-mono ml-1">Menganalisis data...</span>
+                        <span class="text-[10px] text-[#B8D0DE] font-mono ml-1">Menunggu jawaban…</span>
                     </div>
                 </div>
 
@@ -420,7 +383,7 @@ onUnmounted(() => {
                         :key="sIdx"
                         type="button"
                         @click="sendQuery(sug)"
-                        class="whitespace-nowrap px-2.5 py-1 rounded-full bg-[#354B60]/60 hover:bg-[#354B60] hover:text-white border border-[#B8D0DE]/18 text-[10px] font-medium text-[#F0F5F7] transition cursor-pointer shadow-2xs shrink-0"
+                        class="min-h-11 whitespace-nowrap px-3 rounded-lg bg-[#354B60]/60 hover:bg-[#354B60] hover:text-white border border-[#B8D0DE]/18 text-[10px] font-medium text-[#F0F5F7] transition cursor-pointer shadow-2xs shrink-0"
                     >
                         {{ sug }}
                     </button>

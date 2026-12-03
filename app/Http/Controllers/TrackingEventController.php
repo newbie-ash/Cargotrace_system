@@ -34,6 +34,8 @@ class TrackingEventController extends Controller
      */
     public function simulate(Shipment $shipment)
     {
+        abort_unless(app()->environment('local', 'testing'), 404);
+
         $user = auth()->user();
         if (! $user || (! $user->isAdmin() && ! $user->isOperator())) {
             abort(403, 'Unauthorized. Checkpoint simulation requires administrator or operator privileges.');

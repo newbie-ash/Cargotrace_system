@@ -24,10 +24,10 @@ const submit = () => {
     <GuestLayout>
         <Head title="Registrasi Akun Customer - Delixie CargoTrace" />
 
-        <div class="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center relative z-10">
+        <div class="relative mx-auto grid w-full max-w-[30rem] gap-4">
             <!-- Left Column: Brand & Editorial Headline -->
-            <div class="lg:col-span-6 flex flex-col justify-center space-y-10 py-2 lg:py-12">
-                <div class="flex items-center justify-between">
+            <div>
+                <div class="flex items-center justify-between gap-2">
                     <Link href="/" class="inline-flex items-center gap-2 hover:opacity-90 transition group">
                         <DelixieLogo
                             size-class="w-9 h-9"
@@ -38,42 +38,24 @@ const submit = () => {
 
                     <Link
                         href="/"
-                        class="inline-flex items-center gap-2 text-xs font-medium text-[#B8D0DE] hover:text-[#F0F5F7] transition-colors"
+                        class="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-[#B8D0DE] hover:text-[#F0F5F7]"
                     >
                         <i class="bi bi-arrow-left text-xs" aria-hidden="true"></i>
                         <span>Kembali ke Beranda</span>
                     </Link>
                 </div>
 
-                <div class="space-y-6 max-w-xl">
-                    <span class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#B8D0DE]">
-                        <span class="w-2 h-2 rounded-full bg-[#F43F5E]"></span>
-                        PORTAL REGISTRASI CUSTOMER
-                    </span>
-
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-[#F0F5F7]">
-                        Pantau kargo Anda
-                        <span class="block text-[#B8D0DE]">dengan visibilitas penuh.</span>
-                    </h1>
-
-                    <p class="text-base sm:text-lg text-[#B8D0DE] font-normal leading-relaxed">
-                        Daftarkan akun pelanggan Anda sekarang untuk memantau pergerakan kontainer maritim, rute logistik, estimasi tiba akurat, dan unduh e-Bill of Lading resmi.
-                    </p>
-                </div>
             </div>
 
             <!-- Registration form -->
-            <div class="lg:col-span-6 relative">
-                <div class="app-glass relative rounded-2xl p-6 sm:p-8 text-[#F0F5F7]">
+            <div>
+                <div class="app-glass relative rounded-2xl p-4 sm:p-6 text-[#F0F5F7]">
 
                     <!-- Header -->
                     <div class="mb-6">
-                        <h2 class="text-2xl font-semibold tracking-tight text-white">
-                            Buat Akun Customer
-                        </h2>
-                        <p class="text-xs font-semibold text-[#B8D0DE] mt-1.5 leading-relaxed">
-                            Akses mandiri pelacakan kargo Anda 24/7 di seluruh rute global.
-                        </p>
+                        <h1 class="text-2xl font-semibold tracking-tight text-white">
+                            Buat akun pelanggan
+                        </h1>
                     </div>
 
                     <!-- Form -->
@@ -93,7 +75,7 @@ const submit = () => {
                                     autofocus
                                     autocomplete="name"
                                     class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
-                                    placeholder="Contoh: Alexander Wright"
+                                    placeholder="Nama lengkap atau perusahaan"
                                 />
                             </div>
                             <div v-if="form.errors.name" class="text-xs text-rose-400 mt-1 font-semibold flex items-center gap-1">

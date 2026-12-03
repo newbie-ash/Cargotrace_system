@@ -27,17 +27,25 @@ class AiCopilotController extends Controller
         $rawQuery = trim($validated['query']);
         $q = strtolower($rawQuery);
 
-        // Build scoped shipment query respecting role boundaries (or guest public sample)
-        $shipmentsQuery = Shipment::with(['carrier', 'originLocation', 'destinationLocation', 'trackingEvents']);
-        if ($user && $user->isCustomer()) {
-            $shipmentsQuery->where('customer_id', $user->id);
-            $allShipments = $shipmentsQuery->get();
-        } elseif ($user) {
-            $allShipments = $shipmentsQuery->get();
-        } else {
-            // Guest visitors on landing page: sample visible shipments without sensitive PII
-            $allShipments = $shipmentsQuery->latest('id')->take(6)->get();
+        if (! $user) {
+            return response()->json([
+                'reply' => 'Fixie: Gunakan Cek Resi untuk mencari nomor pengiriman atau referensi. Untuk menghitung biaya dari rute dan berat muatan, buka Kalkulator Tarif.',
+                'suggestions' => [],
+            ]);
         }
+
+        if (preg_match('/\b(cuaca|weather|ombak|angin|badai)\b/u', $q)) {
+            return response()->json([
+                'reply' => 'Buka peta pengiriman dan pilih checkpoint untuk melihat data cuaca yang tersedia.',
+                'suggestions' => ['Ringkasan pengiriman'],
+            ]);
+        }
+
+        $shipmentsQuery = Shipment::with(['carrier', 'originLocation', 'destinationLocation']);
+        if ($user->isCustomer()) {
+            $shipmentsQuery->where('customer_id', $user->id);
+        }
+        $allShipments = $shipmentsQuery->get();
 
         // 1. Try Gemini AI First if Configured
         if ($this->geminiService->isConfigured()) {
@@ -76,15 +84,15 @@ class AiCopilotController extends Controller
                 $carrier = $found->carrier?->name ?? 'Armada';
                 $eta = $found->actual_arrival ?? $found->estimated_arrival ?? $found->expected_arrival;
                 $etaStr = $eta ? date('d M Y H:i', strtotime($eta)) : '-';
-                $delayInfo = $found->is_delayed ? "⚠️ **Terlambat +{$found->delay_duration_hours} jam** dari jadwal." : "✅ **Sesuai jadwal (On-Time)**.";
+                $delayInfo = $found->is_delayed ? "Terlambat {$found->delay_duration_hours} jam" : 'Tidak ada keterlambatan tercatat';
 
-                $reply = "📦 **Informasi Kargo {$found->shipment_number}**\n\n"
+                $reply = "**Informasi Kargo {$found->shipment_number}**\n\n"
                     . "- **Status:** `{$status}` ({$delayInfo})\n"
                     . "- **Rute:** {$origin} ({$found->originLocation?->code}) &rarr; {$dest} ({$found->destinationLocation?->code})\n"
                     . "- **Carrier:** {$carrier} ({$found->carrier?->transport_mode})\n"
                     . "- **Estimasi Tiba (ETA):** {$etaStr} WIB\n"
                     . "- **Muatan:** {$found->cargo_type} ({$found->total_weight_kg} kg)\n\n"
-                    . "💡 *Ketik 'cuaca {$found->shipment_number}' untuk pantauan maritim.*";
+                    . "*Ketik 'cuaca {$found->shipment_number}' untuk pantauan maritim.*";
 
                 return response()->json([
                     'reply' => $reply,
@@ -97,10 +105,10 @@ class AiCopilotController extends Controller
         // 2. Delay / Terlambat Inquiry
         if (str_contains($q, 'delay') || str_contains($q, 'terlambat') || str_contains($q, 'kendala')) {
             if ($delayedShipments->isEmpty()) {
-                $reply = "✅ **Kabar Baik!** Saat ini **tidak ada pengiriman yang mengalami delay** dari total {$total} kargo Anda. Seluruh armada beroperasi on-schedule sesuai estimasi waktu tiba (ETA).";
+                $reply = "**Kabar Baik!** Saat ini **tidak ada pengiriman yang mengalami delay** dari total {$total} kargo Anda. ";
             } else {
                 $count = $delayedShipments->count();
-                $reply = "⚠️ **Peringatan Operasional: Ditemukan {$count} Kargo Terlambat:**\n\n";
+                $reply = "**Peringatan Operasional: Ditemukan {$count} Kargo Terlambat:**\n\n";
                 foreach ($delayedShipments->take(3) as $ds) {
                     $reply .= "- **{$ds->shipment_number}** ({$ds->carrier?->name}): Delay **+{$ds->delay_duration_hours} jam**. Rute {$ds->originLocation?->code} &rarr; {$ds->destinationLocation?->code}.\n";
                 }
@@ -113,28 +121,14 @@ class AiCopilotController extends Controller
             ]);
         }
 
-        // 3. Weather / Maritime Risk Inquiry
-        if (str_contains($q, 'cuaca') || str_contains($q, 'weather') || str_contains($q, 'ombak') || str_contains($q, 'angin') || str_contains($q, 'badai')) {
-            $reply = "🌊 **Analisis Telemetri Cuaca Rute Maritim:**\n\n"
-                . "Berdasarkan integrasi Open-Meteo Satellite API pada checkpoint armada aktif:\n"
-                . "- Koridor Selat Malaka & Laut Jawa: Kondisi cerah berawan (28°C - 30°C), kecepatan angin rata-rata **16-22 km/h** (Kategori Aman Pelayaran Beaufort 3-4).\n"
-                . "- Koridor Samudra Hindia / Laut Cina Selatan: Waspadai potensi swell ombak musiman.\n\n"
-                . "💡 *Saran Copilot:* Checkpoint yang memiliki snapshot cuaca dapat dipantau langsung melalui pin peta MapLibre.";
-
-            return response()->json([
-                'reply' => $reply,
-                'suggestions' => ["Cek Kargo Terlambat", "Ringkasan Operasional", "Kalkulator Emisi Karbon"],
-            ]);
-        }
-
         // 4. Default / Executive Summary
         $displayName = $user ? $user->name : 'Pengunjung';
-        $reply = "🤖 **Halo {$displayName}! Saya Fixie (CargoTrace AI Copilot).**\n\n"
+        $reply = "**Halo {$displayName}! Saya Fixie (CargoTrace AI Copilot).**\n\n"
             . "Ringkasan operasional logistik Delixie:\n"
             . "- **Total Kargo Terdaftar:** `{$total}` unit\n"
             . "- **Dalam Pelayaran (In-Transit):** `{$inTransit}` armada\n"
             . "- **Tuntas Terkirim:** `{$delivered}` kargo\n"
-            . "- **Status Keterlambatan:** " . ($delayedShipments->count() > 0 ? "⚠️ `{$delayedShipments->count()}` terlambat" : "✅ `0` terlambat (100% on-time)") . "\n\n"
+            . "- **Status Keterlambatan:** " . ($delayedShipments->count() > 0 ? "`{$delayedShipments->count()}` terlambat" : "`0` terlambat") . "\n\n"
             . "Anda dapat bertanya nomor resi spesifik, analisis cuaca maritim, atau estimasi tarif.";
 
         return response()->json([

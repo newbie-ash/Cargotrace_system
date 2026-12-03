@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import BillOfLadingModal from '@/Components/BillOfLadingModal.vue';
-import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
+import { estimateCarbonFootprint, formatEmissionEstimate } from '@/Utils/carbonCalculator';
 
 const props = defineProps({
     documents: {
@@ -54,7 +54,7 @@ const openDocument = (shipment) => {
                         </span>
                     </div>
                     <p class="text-xs sm:text-sm text-[#B8D0DE]/80 max-w-2xl font-light">
-                        Pusat arsip sertifikat legal pengapalan, manifest kargo, dan Electronic Sea/Air Waybill resmi berstempel QR digital.
+                        Cari dokumen e-B/L dan rincian muatan dari pengiriman yang tercatat.
                     </p>
                 </div>
 
@@ -93,10 +93,6 @@ const openDocument = (shipment) => {
                             <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#B8D0DE] text-[10px] font-mono font-bold uppercase">
                                 {{ s.carrier?.transport_mode }} FREIGHT
                             </span>
-                            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-medium font-mono">
-                                <i class="bi bi-shield-check text-xs"></i>
-                                <span>Verified Seal</span>
-                            </span>
                         </div>
 
                         <div>
@@ -124,11 +120,11 @@ const openDocument = (shipment) => {
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] uppercase text-[#B8D0DE]/60 block font-bold">Berat &amp; Vol</span>
-                            <strong class="text-white block font-bold text-sm mt-0.5">{{ Number(s.total_weight_kg || 2500).toFixed(0) }} kg &bull; {{ Number(s.total_volume_cbm || 12).toFixed(1) }} CBM</strong>
+                            <strong class="text-white block font-bold text-sm mt-0.5">{{ s.total_weight_kg == null ? '—' : Number(s.total_weight_kg).toFixed(0) + ' kg' }} · {{ s.total_volume_cbm == null ? '—' : Number(s.total_volume_cbm).toFixed(1) + ' CBM' }}</strong>
                         </div>
                         <div class="min-w-0">
-                            <span class="text-[10px] uppercase text-emerald-400/80 block font-bold">Emisi Karbon</span>
-                            <strong class="text-emerald-300 block font-bold text-sm mt-0.5">{{ estimateCarbonFootprint(s).emissionsKg }} kg CO₂</strong>
+                            <span class="text-[10px] uppercase text-emerald-400/80 block font-bold">Estimasi emisi</span>
+                            <strong class="text-[#F0F5F7] block font-bold text-sm mt-0.5">{{ formatEmissionEstimate(estimateCarbonFootprint(s)) }}</strong>
                         </div>
                     </div>
 

@@ -59,7 +59,7 @@ onUnmounted(() => {
             <i class="bi bi-bell text-sm"></i>
             <span
                 v-if="notifications.unread_count > 0"
-                class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-[#F43F5E] text-white font-mono text-[9px] font-extrabold shadow-[0_0_8px_rgba(244,63,94,0.7)] animate-pulse"
+                class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-[#F43F5E] text-white font-mono text-[9px] font-extrabold"
             >
                 {{ notifications.unread_count > 9 ? '9+' : notifications.unread_count }}
             </span>
@@ -106,7 +106,7 @@ onUnmounted(() => {
                     :class="['p-4 hover:bg-white/[0.04] cursor-pointer transition flex items-start gap-3', !item.read ? 'bg-[#F43F5E]/5' : 'bg-transparent']"
                 >
                     <div class="mt-1 shrink-0">
-                        <span v-if="!item.read" class="w-2.5 h-2.5 rounded-full bg-[#F43F5E] block shadow-[0_0_6px_rgba(244,63,94,0.6)]"></span>
+                        <span v-if="!item.read" class="shrink-0 text-[10px] font-semibold text-[#F0F5F7]">Baru</span>
                         <span v-else class="w-2.5 h-2.5 rounded-full bg-[#B8D0DE]/30 block"></span>
                     </div>
 

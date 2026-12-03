@@ -1,9 +1,10 @@
 <script setup>
+import { formatEmissionEstimate } from '@/Utils/carbonCalculator';
 import VehicleGraphic from '@/Components/VehicleGraphic.vue';
 
 defineProps({
     shipment: { type: Object, required: true },
-    carbon: { type: Object, required: true },
+    carbon: { type: Object, default: null },
 });
 </script>
 
@@ -35,8 +36,7 @@ defineProps({
             <div class="lg:col-span-3 space-y-4 text-xs">
                 <div>
                     <span class="text-[11px] text-emerald-300/80 block">Jejak Karbon</span>
-                    <div class="font-semibold text-emerald-300 text-sm font-mono tabular-nums mt-0.5">{{ carbon.emissionsKg }} kg CO₂e</div>
-                    <div class="text-[11px] text-[#B8D0DE]/70">{{ carbon.ecoRating }}</div>
+                    <div class="font-semibold text-[#F0F5F7] text-sm font-mono tabular-nums mt-0.5">{{ formatEmissionEstimate(carbon) }}</div>
                 </div>
                 <div class="pt-3 border-t border-white/10">
                     <span class="text-[11px] text-[#B8D0DE]/60 block">Referensi PO</span>

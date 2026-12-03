@@ -25,23 +25,23 @@ const cards = computed(() => [
         label: 'Dalam Perjalanan',
         value: props.stats.in_transit ?? 0,
         icon: 'bi bi-water',
-        valueClass: 'text-sky-300',
-        iconClass: 'text-sky-300 bg-sky-500/10 border-sky-400/20',
+        valueClass: 'text-[#F0F5F7]',
+        iconClass: 'text-[#F0F5F7] bg-white/5 border-white/10',
     },
     {
         label: 'Tuntas Terkirim',
         value: props.stats.delivered ?? 0,
         icon: 'bi bi-check2-circle',
-        valueClass: 'text-emerald-300',
-        iconClass: 'text-emerald-300 bg-emerald-500/10 border-emerald-400/20',
+        valueClass: 'text-[#F0F5F7]',
+        iconClass: 'text-[#F0F5F7] bg-white/5 border-white/10',
     },
     {
         label: 'Keterlambatan',
         value: props.stats.delayed ?? 0,
         badge: Number(props.stats.delay_rate || 0) > 0 ? `${props.stats.delay_rate}% delay` : null,
         icon: 'bi bi-clock-history',
-        valueClass: Number(props.stats.delayed || 0) > 0 ? 'text-rose-300' : 'text-[#F0F5F7]',
-        iconClass: 'text-rose-300 bg-rose-500/10 border-rose-400/20',
+        valueClass: 'text-[#F0F5F7]',
+        iconClass: 'text-[#F0F5F7] bg-white/5 border-white/10',
     },
 ]);
 </script>
@@ -59,7 +59,7 @@ const cards = computed(() => [
                 </div>
                 <span
                     v-if="card.badge"
-                    class="text-[11px] font-mono text-rose-300 bg-rose-500/10 border border-rose-400/20 px-2 py-0.5 rounded-lg tabular-nums"
+                    class="text-[11px] font-mono text-[#F0F5F7] bg-white/5 border border-white/10 px-2 py-0.5 rounded-lg tabular-nums"
                 >
                     {{ card.badge }}
                 </span>

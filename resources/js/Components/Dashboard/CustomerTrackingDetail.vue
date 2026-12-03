@@ -1,7 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue';
 import { Link } from '@inertiajs/vue3';
-import { estimateCarbonFootprint } from '@/Utils/carbonCalculator';
+import { estimateCarbonFootprint, formatEmissionEstimate } from '@/Utils/carbonCalculator';
 
 const ShipmentRouteMap = defineAsyncComponent(() => import('@/Components/ShipmentRouteMap.vue'));
 const isMobile = ref(typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
@@ -104,8 +104,8 @@ const formattedEta = computed(() => {
                 <p class="font-medium text-[#B8D0DE] mt-0.5 font-mono tabular-nums">{{ formattedEta }}</p>
             </div>
             <div class="min-w-0">
-                <p class="text-[#B8D0DE]/60 text-[11px]">Emisi Karbon</p>
-                <p class="font-medium text-emerald-300 mt-0.5 font-mono tabular-nums">{{ selectedCarbon.emissionsKg }} kg CO₂</p>
+                <p class="text-[#B8D0DE]/60 text-[11px]">Estimasi emisi</p>
+                <p class="font-medium text-[#F0F5F7] mt-0.5 font-mono tabular-nums">{{ formatEmissionEstimate(selectedCarbon) }}</p>
             </div>
         </div>
 

@@ -111,15 +111,11 @@ class LandingPageTest extends TestCase
         $response->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Welcome')
-                ->has('stats')
-                ->has('stats.total_shipments')
-                ->has('stats.active_carriers')
-                ->has('stats.total_locations')
-                ->has('stats.on_time_rate')
-                ->has('carriers')
-                ->has('locations')
-                ->has('tariffs')
-                ->has('sampleShipments')
+                ->has('carriers', 2)
+                ->has('locations', 2)
+                ->missing('stats')
+                ->missing('tariffs')
+                ->missing('sampleShipments')
             );
     }
 

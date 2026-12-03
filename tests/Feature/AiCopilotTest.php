@@ -8,6 +8,7 @@ use App\Models\Shipment;
 use App\Models\User;
 use App\Services\ShipmentService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class AiCopilotTest extends TestCase
@@ -24,6 +25,9 @@ class AiCopilotTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Http::preventStrayRequests();
+        config(['services.gemini.api_key' => null]);
 
         $this->admin = User::create([
             'name' => 'Admin Logistics',
@@ -197,7 +201,7 @@ class AiCopilotTest extends TestCase
         $this->assertStringContainsString('+14', $reply);
     }
 
-    public function test_weather_inquiry_returns_maritime_telemetry_analysis(): void
+    public function test_weather_inquiry_points_to_checkpoint_data(): void
     {
         $this->actingAs($this->admin);
 
@@ -207,16 +211,17 @@ class AiCopilotTest extends TestCase
 
         $response->assertOk();
         $reply = $response->json('reply');
-        $this->assertStringContainsString('Open-Meteo', $reply);
-        $this->assertStringContainsString('Selat Malaka', $reply);
+        $this->assertStringContainsString('pilih checkpoint', $reply);
+        $this->assertStringNotContainsString('Selat Malaka', $reply);
     }
 
     public function test_gemini_api_integration_returns_live_ai_response_when_successful(): void
     {
         $this->actingAs($this->admin);
 
-        \Illuminate\Support\Facades\Http::fake([
-            'https://generativelanguage.googleapis.com/*' => \Illuminate\Support\Facades\Http::response([
+        config(['services.gemini.api_key' => 'test-key']);
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
                 'candidates' => [
                     [
                         'content' => [
@@ -245,8 +250,9 @@ class AiCopilotTest extends TestCase
     {
         $this->actingAs($this->admin);
 
-        \Illuminate\Support\Facades\Http::fake([
-            'https://generativelanguage.googleapis.com/*' => \Illuminate\Support\Facades\Http::response([
+        config(['services.gemini.api_key' => 'test-key']);
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
                 'error' => ['message' => 'Service Unavailable']
             ], 503),
         ]);

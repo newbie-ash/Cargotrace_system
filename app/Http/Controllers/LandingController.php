@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Shipment;
-use App\Models\ShippingTariff;
 use App\Services\TariffEstimatorService;
 use DomainException;
 use Illuminate\Http\JsonResponse;
@@ -27,38 +26,11 @@ class LandingController extends Controller
         return Inertia::render('Maintenance');
     }
 
-    /**
-     * Render the public CargoTrace landing page with live database statistics.
-     */
     public function index(): Response
     {
-        $totalShipments = Shipment::count();
-        $delayedCount = Shipment::where('is_delayed', true)->count();
-        $onTimeRate = $totalShipments > 0
-            ? (int) round((($totalShipments - $delayedCount) / $totalShipments) * 100)
-            : 100;
-
-        $stats = [
-            'total_shipments' => $totalShipments,
-            'active_carriers' => Carrier::active()->count(),
-            'total_locations' => Location::count(),
-            'delivered_count' => Shipment::where('current_status', 'DELIVERED')->count(),
-            'on_time_rate' => $onTimeRate,
-        ];
-
-        $carriers = Carrier::active()->orderBy('name')->get(['id', 'code', 'name', 'transport_mode']);
-        $locations = Location::orderBy('name')->get(['id', 'code', 'name', 'city', 'country', 'type', 'latitude', 'longitude']);
-        $tariffs = ShippingTariff::active()->get();
-
-        // Sample shipment numbers for 1-click test chips
-        $sampleShipments = Shipment::latest('id')->take(3)->pluck('shipment_number')->toArray();
-
         return Inertia::render('Welcome', [
-            'stats' => $stats,
-            'carriers' => $carriers,
-            'locations' => $locations,
-            'tariffs' => $tariffs,
-            'sampleShipments' => $sampleShipments,
+            'carriers' => Carrier::active()->orderBy('name')->get(['id', 'code', 'name', 'transport_mode']),
+            'locations' => Location::orderBy('name')->get(['id', 'code', 'name', 'city', 'country', 'type', 'latitude', 'longitude']),
         ]);
     }
 

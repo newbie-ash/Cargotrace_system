@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
-import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 import { useStaggerEntrance } from '@/Composables/useGsapMotion';
 
 const errorRoot = ref(null);
@@ -74,7 +73,6 @@ const reloadPage = () => {
     <Head :title="`${status} - ${errorDetails.title} | Delixie`" />
 
     <div class="min-h-screen bg-canvas text-text-main flex flex-col justify-between p-6 relative overflow-hidden font-sans selection:bg-accent selection:text-text-main">
-        <TelemetryWaveBg variant="landing" :fixed="true" />
         <!-- Top Header Navigation -->
         <header class="relative z-10 max-w-5xl mx-auto w-full flex items-center justify-between pt-4">
             <Link href="/" class="hover:opacity-90 transition group">
@@ -82,7 +80,6 @@ const reloadPage = () => {
             </Link>
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-text-muted/20 text-[11px] font-mono font-bold text-text-main shadow-xs">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     TELEMETRY STATUS: MONITORING
                 </span>
             </div>

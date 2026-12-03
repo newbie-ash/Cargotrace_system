@@ -45,7 +45,6 @@ const config = computed(() => {
             return {
                 icon: 'bi-exclamation-triangle-fill',
                 iconColor: 'text-amber-600',
-                haloBg: 'bg-amber-500/20',
                 btnBg: 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20',
                 badgeBg: 'bg-amber-500/15 text-amber-900 border-amber-500/30',
             };
@@ -53,7 +52,6 @@ const config = computed(() => {
             return {
                 icon: 'bi-info-circle-fill',
                 iconColor: 'text-[#B8D0DE]',
-                haloBg: 'bg-[#F43F5E]/25',
                 btnBg: 'bg-[#101820] hover:bg-[#101820] text-white shadow-sm',
                 badgeBg: 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20',
             };
@@ -62,7 +60,6 @@ const config = computed(() => {
             return {
                 icon: 'bi-trash3-fill',
                 iconColor: 'text-rose-600',
-                haloBg: 'bg-rose-500/20',
                 btnBg: 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/25',
                 badgeBg: 'bg-rose-500/15 text-rose-900 border-rose-500/30',
             };
@@ -73,9 +70,7 @@ const config = computed(() => {
 <template>
     <Modal :show="show" max-width="md" @close="emit('close')">
         <div class="text-center flex flex-col items-center">
-            <!-- Pulsing Halo Icon Bubble -->
             <div class="relative flex items-center justify-center mb-4">
-                <span :class="['absolute w-14 h-14 rounded-full animate-ping opacity-60 pointer-events-none', config.haloBg]"></span>
                 <div class="relative w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/20 flex items-center justify-center shadow-sm">
                     <i :class="['bi text-xl', config.icon, config.iconColor]" aria-hidden="true"></i>
                 </div>

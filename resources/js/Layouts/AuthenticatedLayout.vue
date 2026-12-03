@@ -2,7 +2,6 @@
 import { ref, computed, defineAsyncComponent } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
-import TelemetryWaveBg from '@/Components/TelemetryWaveBg.vue';
 import AdminSidebar from '@/Components/Layout/AdminSidebar.vue';
 import AdminTopNavPill from '@/Components/Layout/AdminTopNavPill.vue';
 import CustomerNavbar from '@/Components/Layout/CustomerNavbar.vue';
@@ -24,7 +23,6 @@ useStaggerEntrance(shellRef, '.workspace-nav', { y: 8, duration: 0.5 });
 
 <template>
     <div ref="shellRef" :class="['min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col font-sans selection:bg-[#F43F5E] selection:text-white relative', isCustomer ? 'overflow-x-hidden' : 'overflow-x-clip']">
-        <TelemetryWaveBg variant="landing" :fixed="true" />
 
         <!-- Dynamic Island Flash Notification -->
         <DynamicIslandToast />

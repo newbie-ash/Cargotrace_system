@@ -25,21 +25,11 @@ const showCheckpointModal = ref(false);
 const showTransitionModal = ref(false);
 const showBolModal = ref(false);
 const copiedLink = ref(false);
-const isSimulating = ref(false);
 const routeMapRef = ref(null);
 const activeEventId = ref(null);
 const isAutoSync = ref(true);
 const isSyncing = ref(false);
 let pollTimer = null;
-
-const simulateCheckpoint = () => {
-    if (isSimulating.value) return;
-    isSimulating.value = true;
-    router.post(`/shipments/${props.shipment.id}/simulate-checkpoint`, {}, {
-        preserveScroll: true,
-        onFinish: () => { isSimulating.value = false; },
-    });
-};
 
 const syncLive = () => {
     if (isSyncing.value) return;
@@ -190,14 +180,6 @@ const statusBadgeClass = (st) => {
                 </button>
 
                 <template v-if="isAdmin || isOperator">
-                    <button
-                        type="button"
-                        @click="simulateCheckpoint"
-                        :disabled="isSimulating || shipment.current_status === 'DELIVERED' || shipment.current_status === 'CANCELLED'"
-                        class="px-3.5 py-2 bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-[#F0F5F7] text-xs font-medium rounded-xl transition-colors cursor-pointer disabled:opacity-40"
-                    >
-                        {{ isSimulating ? 'Simulasi...' : 'Simulasi' }}
-                    </button>
                     <button type="button" @click="showCheckpointModal = true" class="px-4 py-2 bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer">
                         Catat Checkpoint
                     </button>
