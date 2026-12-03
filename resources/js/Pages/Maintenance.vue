@@ -76,7 +76,7 @@ const checkStatus = () => {
                     </div>
 
                     <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-text-main">
-                        Sistem Sedang Ditingkatkan
+                        Sistem Lagi di Maintenance Bos, SABAR AJA...
                     </h1>
 
                     <p class="text-sm text-text-muted leading-relaxed max-w-md mx-auto">
@@ -87,7 +87,7 @@ const checkStatus = () => {
                 <!-- 2. Countdown Timer -->
                 <div class="space-y-3">
                     <div class="text-[11px] font-mono font-bold tracking-wider uppercase text-text-muted/70">
-                        Estimasi Waktu Selesai
+                        Kemungkinan Selesai
                     </div>
 
                     <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto">

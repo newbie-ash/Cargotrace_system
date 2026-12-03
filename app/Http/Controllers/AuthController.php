@@ -3,15 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -123,51 +123,47 @@ class AuthController extends Controller
     /**
      * Show forgot password request form.
      */
-    public function showForgotPasswordForm(): View|RedirectResponse
+    public function showForgotPasswordForm(Request $request): Response
     {
-        if (Auth::check()) {
-            return redirect()->route('dashboard');
-        }
-
-        return view('auth.forgot-password');
+        return Inertia::render('Auth/ForgotPassword', [
+            'status' => $request->session()->get('status'),
+            'demoResetUrl' => app()->environment('local') ? $request->session()->get('demo_reset_url') : null,
+        ]);
     }
 
     /**
-     * Send password reset link / simulation.
+     * Send a reset email, or expose a local-only demo link.
      */
     public function sendResetLinkEmail(Request $request): RedirectResponse
     {
-        $request->validate([
-            'email' => ['required', 'email', 'exists:users,email'],
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:255'],
         ], [
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'email.exists' => 'Akun dengan email ini tidak ditemukan di sistem.',
         ]);
 
-        $token = Str::random(60);
+        $email = Str::lower(trim($validated['email']));
+        $demoResetUrl = null;
+        $callback = app()->environment('local')
+            ? function (User $user, string $token) use (&$demoResetUrl): void {
+                $demoResetUrl = route('password.reset', ['token' => $token, 'email' => $user->email]);
+            }
+            : null;
 
-        DB::table('password_reset_tokens')->updateOrInsert(
-            ['email' => strtolower($request->email)],
-            [
-                'token' => Hash::make($token),
-                'created_at' => now(),
-            ]
-        );
+        PasswordBroker::sendResetLink(['email' => $email], $callback);
 
-        $resetUrl = route('password.reset', ['token' => $token, 'email' => $request->email]);
+        $response = back()->with('status', 'Jika email terdaftar, tautan reset kata sandi telah disiapkan.');
 
-        // Simpan demo link di session agar penguji UTS dapat langsung klik tanpa setup SMTP fisik
-        return back()->with('status', 'Tautan instruksi reset kata sandi telah dibuat.')
-            ->with('demo_reset_url', $resetUrl);
+        return $demoResetUrl ? $response->with('demo_reset_url', $demoResetUrl) : $response;
     }
 
     /**
      * Show reset password form.
      */
-    public function showResetPasswordForm(Request $request, string $token): View
+    public function showResetPasswordForm(Request $request, string $token): Response
     {
-        return view('auth.reset-password', [
+        return Inertia::render('Auth/ResetPassword', [
             'token' => $token,
             'email' => $request->query('email', ''),
         ]);
@@ -178,9 +174,9 @@ class AuthController extends Controller
      */
     public function resetPassword(Request $request): RedirectResponse
     {
-        $request->validate([
-            'token' => ['required'],
-            'email' => ['required', 'email', 'exists:users,email'],
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email'],
             'password' => ['required', 'string', 'confirmed', Password::min(6)],
         ], [
             'email.required' => 'Email wajib diisi.',
@@ -188,20 +184,18 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
         ]);
 
-        $record = DB::table('password_reset_tokens')
-            ->where('email', strtolower($request->email))
-            ->first();
+        $validated['email'] = Str::lower(trim($validated['email']));
+        $status = PasswordBroker::reset($validated, function (User $user, string $password): void {
+            $user->forceFill([
+                'password' => Hash::make($password),
+                'remember_token' => Str::random(60),
+            ])->save();
+            event(new PasswordReset($user));
+        });
 
-        if (! $record || ! Hash::check($request->token, $record->token)) {
+        if ($status !== PasswordBroker::PASSWORD_RESET) {
             return back()->withErrors(['email' => 'Token reset kata sandi tidak valid atau telah kedaluwarsa.']);
         }
-
-        $user = User::where('email', strtolower($request->email))->firstOrFail();
-        $user->forceFill([
-            'password' => Hash::make($request->password),
-        ])->save();
-
-        DB::table('password_reset_tokens')->where('email', strtolower($request->email))->delete();
 
         return redirect()->route('login')->with('success', 'Kata sandi Anda berhasil diperbarui. Silakan login.');
     }

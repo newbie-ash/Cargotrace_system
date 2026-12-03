@@ -24,6 +24,10 @@
 |:---:|:---:|
 | ![CargoTrace Landing Hero](docs/screenshots/landing_page_preview.png) | ![Multimodal Fleet Showcase](docs/screenshots/landing_fleet_showcase.png) |
 
+**Interactive route map on the landing page**
+
+![CargoTrace Intercontinental Route Map](docs/screenshots/landing_route_map_preview.png)
+
 ---
 
 ### 2. Administrator Operational Command Dashboard
@@ -124,12 +128,9 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ## 3. AI Agents, Developer Tools & Engineering Skills
 
-### 3.1 In-App AI Copilot Agent (`Fixie`) & AI Agent 
+### 3.1 In-App AI Copilot Agent (`Fixie`)
 - **Backend Engine (`app/Services/GeminiAiService.php` & `AiCopilotController`):** Powered by Google Gemini (`gemini-3.5-flash-lite` via `services.gemini.api_key`), grounded exclusively with tenant-scoped active shipment telemetry (`origin`, `destination`, `status`, `ETA`, `delay_hours`, `cargo_type`). Includes deterministic offline fallback responses if no API key is configured.
 - **Frontend Interface (`DraggableAiCopilot.vue` & `FixieAssistantFab.vue`):** Repositionable pointer/touch-draggable floating copilot supporting delay diagnosis, tracking queries, and tariff advice scoped to the user's RBAC role.
-- **Agent & Models (`Antigravity & Codex`):** Using Antigravity & Codex with Models Gemini-flash 4.8, Gpt 6.2 Astra, Gpt 6 Sol
-
-
 ### 3.2 Geospatial, Atmospheric & Motion Tools
 | Tool / Library | Role in CargoTrace |
 |---|---|
@@ -143,7 +144,8 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ### 3.3 Engineering Skills & Agent Rules
 Project coding standards and automation guardrails are codified in repository skills and instruction manifests:
-- **Development assistants:** Codex is used for repository changes, responsive UI debugging, build verification, and documentation updates. Antigravity is used for project planning, implementation assistance, and maintaining the project workflow. Their output is reviewed against the codebase and tested before release.
+- **Development assistants:** Antigravity and Codex were used to help build and maintain this website. Antigravity supported planning, implementation, and project workflow; Codex supported repository changes, responsive UI debugging, build verification, and documentation. Their output was reviewed against the codebase and tested.
+- **Models used during development:** Antigravity — Gemini Flash 4.8; Codex — GPT 6.2 Astra and GPT 6 Sol. These are development assistants; the in-app Fixie copilot uses the separately documented Gemini model in section 3.1.
 - **Domain & Architecture Skill ([`SKILL.md`](SKILL.md)):** Enforces Service-Layer separation, FSM state machine validation, append-only `TrackingEvent` chronology, and external API resilience.
 - **Repository `.claude/skills/`:**
   - `laravel-best-practices` — Eloquent query optimization (N+1 prevention), FormRequests, DB transactions, security & config hygiene.
