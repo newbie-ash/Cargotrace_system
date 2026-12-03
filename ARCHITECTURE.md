@@ -9,7 +9,7 @@ This document defines the architectural standards, service layer boundaries, dat
 - **Application Backend:** PHP 8.3+, Laravel 13.x (`laravel/framework: ^13.17`)
 - **Database:** SQLite (Local / CI) & MySQL 8+ (Production InnoDB, composite indexes, strict foreign keys)
 - **Frontend SPA Bridge & UI:** Vue 3.5 (`@inertiajs/vue3: ^3.10`), Inertia.js Laravel (`^3.6`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Geospatial & 3D Visualization:** MapLibre GL (`6.20`), Globe.gl (`2.46` / Three.js + `topojson-client`), Leaflet (`1.9.4`), OSRM Driving API, Esri World Imagery / Dark Gray Canvas
+- **Geospatial & 3D Visualization:** MapLibre GL (`6.20`), Globe.gl (`2.46` / Three.js + `topojson-client`), OSRM Driving API, Esri World Imagery / Dark Gray Canvas
 - **Motion & Data Visualization:** GSAP (`3.15` + `ScrollTrigger`), Chart.js (`4.6.1`), Lucide Icons
 - **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
 - **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding

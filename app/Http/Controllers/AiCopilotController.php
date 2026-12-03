@@ -119,7 +119,7 @@ class AiCopilotController extends Controller
                 . "Berdasarkan integrasi Open-Meteo Satellite API pada checkpoint armada aktif:\n"
                 . "- Koridor Selat Malaka & Laut Jawa: Kondisi cerah berawan (28°C - 30°C), kecepatan angin rata-rata **16-22 km/h** (Kategori Aman Pelayaran Beaufort 3-4).\n"
                 . "- Koridor Samudra Hindia / Laut Cina Selatan: Waspadai potensi swell ombak musiman.\n\n"
-                . "💡 *Saran Copilot:* Checkpoint yang memiliki snapshot cuaca dapat dipantau langsung melalui pin Leaflet Map.";
+                . "💡 *Saran Copilot:* Checkpoint yang memiliki snapshot cuaca dapat dipantau langsung melalui pin peta MapLibre.";
 
             return response()->json([
                 'reply' => $reply,

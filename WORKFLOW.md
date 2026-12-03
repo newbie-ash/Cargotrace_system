@@ -49,9 +49,9 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 - [ ] Integrate delay badges, reason display, and Exception Management modals/forms into the Shipment UI.
 - [ ] Write Unit/Feature Tests for ETA delay rules and exception lifecycle.
 
-### Phase 4: REST API, Leaflet Map & External API Integration (Days 16–20 | Milestone P11–P12)
+### Phase 4: REST API, MapLibre Map & External API Integration (Days 16-20 | Milestone P11-P12)
 - [ ] Implement all mandatory REST API endpoints with Laravel Sanctum, API Resources, server-side pagination, and consistent JSON error handling.
-- [ ] Integrate **Leaflet.js + OpenStreetMap** on the Shipment Detail page (Origin, Destination, Tracking markers, route polyline, popups, attribution).
+- [x] Integrate **MapLibre GL** on the Shipment Detail page (Origin, Destination, Tracking markers, route polyline, popups, attribution).
 - [ ] Build `ExternalIntegrationService` using Laravel HTTP Client (Geocoding API + Weather API) with caching, timeouts, and graceful error fallbacks.
 - [ ] Export and verify the **Postman Collection**.
 
@@ -106,6 +106,6 @@ To satisfy the **Anti-Copy-Paste Policy** and prove organic engineering progress
 - `feat(tracking): enforce append-only chronological events in TrackingService`
 - `feat(eta): add configurable delay threshold and severity calculation`
 - `feat(api): add sanctum endpoints for shipments, tracking, and exceptions`
-- `feat(map): integrate leaflet.js route map and open-meteo weather client`
+- `feat(map): integrate MapLibre route map and open-meteo weather client`
 - `test(shipment): add feature tests for rbac isolation and invalid transitions`
 - `docs(readme): add english technical documentation, erd, and setup guide`

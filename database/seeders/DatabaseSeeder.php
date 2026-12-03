@@ -22,6 +22,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new \LogicException('Demo data with public credentials cannot be seeded in production.');
+        }
+
         // 1. Seed Core RBAC Users (Demo accounts for Code Ownership Interview)
         $admin = User::firstOrCreate(
             ['email' => 'admin@cargotrace.app'],

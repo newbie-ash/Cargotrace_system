@@ -197,38 +197,3 @@ body {
 .delixie-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(184, 208, 222, 0.45);
 }
-
-/* Global Leaflet Minimal Canvas */
-.leaflet-container {
-    background: #101820 !important;
-    font-family: var(--font-sans) !important;
-}
-
-.leaflet-popup-content-wrapper {
-    background: #354B60 !important;
-    border: 1px solid rgba(184, 208, 222, 0.25) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
-    color: #F0F5F7 !important;
-}
-
-.leaflet-popup-tip {
-    background: #354B60 !important;
-    border: 1px solid rgba(184, 208, 222, 0.25) !important;
-}
-
-.custom-leaflet-pin {
-    background: transparent !important;
-    border: none !important;
-}
-
-.leaflet-bar a {
-    background-color: #354B60 !important;
-    border-color: rgba(184, 208, 222, 0.22) !important;
-    color: #F0F5F7 !important;
-}
-
-.leaflet-bar a:hover {
-    background-color: #F43F5E !important;
-    color: #F0F5F7 !important;
-}

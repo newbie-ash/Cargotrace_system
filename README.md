@@ -286,9 +286,18 @@ php artisan serve
 
 Access the application at `http://127.0.0.1:8000`.
 
+### Production deployment (Render)
+
+1. Set `APP_KEY` as a persistent service secret. Generate it locally with `php artisan key:generate --show`, then copy the full `base64:...` value to Render **Environment**. Keep the same value across deploys; changing it invalidates encrypted data and sessions.
+2. Configure `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` for the production MySQL database in Render **Environment** (`DB_PORT` too, if it differs from 3306). Set `APP_URL` to the public HTTPS URL. The `render.yaml` placeholders prompt only when creating a new Blueprint; add them manually to an existing service.
+3. Deploy with `AUTO_MIGRATE=true`. The container runs `php artisan migrate --force` before starting the web server and stops if the key, migrations, or cache build fail. Review the deploy logs if startup stops.
+4. Never run `php artisan migrate:fresh --seed` or `php artisan db:seed` on production: `DatabaseSeeder` deliberately rejects production because the sample accounts use public passwords. The local quickstart above is for development only. Provision real users separately through the application registration or an authorized administration flow.
+
 ---
 
 ## 9. Default Demonstration Credentials
+
+These accounts exist only after running the demo seeder outside production.
 
 | Role | Email Address | Password | Intended Portal |
 |---|---|---|---|

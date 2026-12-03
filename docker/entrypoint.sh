@@ -16,22 +16,22 @@ mkdir -p /var/www/html/bootstrap/cache
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Generate app key if missing
-if [ -z "$APP_KEY" ]; then
-    echo "[CargoTrace] Warning: APP_KEY is not set. Generating temporary key..."
-    php artisan key:generate --force
+# Encryption keys must survive deploys so sessions and encrypted data remain readable.
+if [ -z "${APP_KEY:-}" ]; then
+    echo "[CargoTrace] APP_KEY is required. Set a persistent secret before starting." >&2
+    exit 1
 fi
 
-# Optimize configuration, routes, and views for production performance
-echo "[CargoTrace] Optimizing Laravel cache for production..."
-php artisan optimize || true
-php artisan view:cache || true
+php -r '$key = getenv("APP_KEY"); if (str_starts_with($key, "base64:")) { $key = base64_decode(substr($key, 7), true); } if (!is_string($key) || strlen($key) !== 32) { fwrite(STDERR, "[CargoTrace] APP_KEY must be a valid 32-byte key (php artisan key:generate --show).\n"); exit(1); }'
 
 # Run database migrations if AUTO_MIGRATE is set to true
 if [ "$AUTO_MIGRATE" = "true" ]; then
     echo "[CargoTrace] Running database migrations..."
-    php artisan migrate --force || true
+    php artisan migrate --force
 fi
+
+echo "[CargoTrace] Optimizing Laravel cache for production..."
+php artisan optimize
 
 echo "[CargoTrace] Starting PHP-FPM..."
 php-fpm -D
