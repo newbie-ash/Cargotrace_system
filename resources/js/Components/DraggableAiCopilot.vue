@@ -42,13 +42,21 @@ let initialPosY = 0;
 let dragDistance = 0;
 let isPointerActive = false;
 
+const maxButtonY = (margin = 12) => {
+    const nav = document.getElementById('mobile-bottom-nav');
+    const bottomEdge = window.innerWidth < 1024 && nav
+        ? nav.getBoundingClientRect().top - 12
+        : window.innerHeight - margin;
+    return Math.max(margin, bottomEdge - 52);
+};
+
 const initPosition = () => {
     if (typeof window === 'undefined') return;
     const btnSize = 52;
     const margin = 16;
-    // Position comfortably at bottom-right, clearing mobile bottom bars (76px above bottom)
+    // Keep the assistant above mobile navigation and device safe areas.
     const defaultX = Math.max(margin, window.innerWidth - btnSize - margin);
-    const defaultY = Math.max(margin, window.innerHeight - btnSize - 76);
+    const defaultY = Math.min(window.innerHeight - btnSize - 76, maxButtonY(margin));
     position.value = { x: defaultX, y: defaultY };
     isPositionInitialized.value = true;
 };
@@ -58,7 +66,7 @@ const handleWindowResize = () => {
     const btnSize = 52;
     const margin = 12;
     const maxX = window.innerWidth - btnSize - margin;
-    const maxY = window.innerHeight - btnSize - margin;
+    const maxY = maxButtonY(margin);
     position.value.x = Math.min(Math.max(margin, position.value.x), maxX);
     position.value.y = Math.min(Math.max(margin, position.value.y), maxY);
 };
@@ -98,7 +106,7 @@ const onPointerMove = (e) => {
         const btnSize = 52;
         const margin = 12;
         const maxX = window.innerWidth - btnSize - margin;
-        const maxY = window.innerHeight - btnSize - margin;
+        const maxY = maxButtonY(margin);
 
         position.value.x = Math.min(Math.max(margin, initialPosX + dx), maxX);
         position.value.y = Math.min(Math.max(margin, initialPosY + dy), maxY);
@@ -134,14 +142,16 @@ const chatWindowStyle = computed(() => {
 
     // Mobile viewport (< 640px): fixed modal bottom sheet
     if (window.innerWidth < 640) {
+        const mobileNav = document.getElementById('mobile-bottom-nav');
+        const bottomOffset = mobileNav ? window.innerHeight - mobileNav.getBoundingClientRect().top + 12 : 16;
         return {
             position: 'fixed',
             left: '12px',
             right: '12px',
-            bottom: '16px',
+            bottom: `${bottomOffset}px`,
             maxWidth: 'calc(100vw - 24px)',
             height: '490px',
-            maxHeight: 'calc(100vh - 32px)',
+            maxHeight: `calc(100dvh - ${bottomOffset + 16}px - env(safe-area-inset-top))`,
             zIndex: 60,
         };
     }

@@ -47,13 +47,13 @@ const cards = computed(() => [
 </script>
 
 <template>
-    <div ref="gridRef" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div ref="gridRef" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <div
             v-for="card in cards"
             :key="card.label"
-            class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 flex flex-col justify-between transition-colors hover:border-white/20"
+            class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-3.5 sm:p-5 flex flex-col justify-between transition-colors hover:border-white/20 min-w-0"
         >
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-2 sm:mb-4">
                 <div class="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0" :class="card.iconClass">
                     <i :class="[card.icon, 'text-base']"></i>
                 </div>
@@ -69,7 +69,7 @@ const cards = computed(() => [
                 <p class="kpi-number text-2xl sm:text-3xl font-semibold font-mono tracking-tight tabular-nums" :class="card.valueClass">
                     {{ card.value }}
                 </p>
-                <p class="text-xs font-medium text-[#B8D0DE]/80 mt-1">
+                <p class="text-[11px] sm:text-xs font-medium text-[#B8D0DE]/80 mt-1 break-words">
                     {{ card.label }}
                 </p>
             </div>

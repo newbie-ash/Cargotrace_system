@@ -53,7 +53,7 @@ const currentDate = computed(() => {
         <div class="flex flex-wrap items-center gap-2.5">
             <Link
                 href="/documents"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-[#F0F5F7] bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-colors"
+                class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-[#F0F5F7] bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-colors"
             >
                 <i class="bi bi-file-earmark-text text-[#B8D0DE]"></i>
                 <span>Arsip e-B/L</span>

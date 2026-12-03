@@ -110,7 +110,7 @@ const formattedEta = computed(() => {
         </div>
 
         <!-- Live Route Map -->
-        <div class="mt-4 rounded-xl overflow-hidden border border-white/10 min-w-0 flex flex-col h-[clamp(380px,62svh,540px)] sm:h-auto sm:flex-1 sm:min-h-[400px]">
+        <div class="mt-4 rounded-xl overflow-hidden border border-white/10 min-w-0 flex flex-col h-[clamp(320px,52svh,460px)] sm:h-auto sm:flex-1 sm:min-h-[400px]">
             <ShipmentRouteMap :shipment="shipment" :mobile="isMobile" height="100%" />
         </div>
     </div>

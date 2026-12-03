@@ -24,7 +24,8 @@ const isOperator = computed(() => user.value.role === 'operator');
 const isCustomer = computed(() => user.value.role === 'customer');
 
 const savedViewMode = typeof window !== 'undefined' ? localStorage.getItem('cargotrace_shipments_view_mode') : null;
-const viewMode = ref(savedViewMode || (isCustomer.value ? 'grid' : 'split'));
+const mobileViewport = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
+const viewMode = ref(mobileViewport ? 'grid' : (savedViewMode || (isCustomer.value ? 'grid' : 'split')));
 
 const setViewMode = (mode) => {
     viewMode.value = mode;

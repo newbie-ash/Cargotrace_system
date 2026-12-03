@@ -45,11 +45,11 @@ const printDocument = () => {
 </script>
 
 <template>
-    <Modal :show="show" max-width="3xl" @close="emit('close')">
-        <div v-if="shipment" class="p-5 sm:p-6 bg-[#354B60] text-[#F0F5F7] rounded-3xl border border-[#B8D0DE]/20 shadow-2xl print:p-0 print:bg-white print:border-none">
+    <Modal :show="show" max-width="2xl" printable @close="emit('close')">
+        <div v-if="shipment" class="p-4 sm:p-5 bg-[#354B60] text-[#F0F5F7] rounded-3xl border border-[#B8D0DE]/20 shadow-2xl print:p-0 print:bg-white print:border-none">
             <!-- Modal Header (Screen Only) -->
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#B8D0DE]/18 print:hidden">
-                <div class="flex items-center gap-2.5">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#B8D0DE]/18 print:hidden">
+                <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-8 h-8 rounded-xl bg-[#101820]/65 backdrop-blur-[12px] border border-[#B8D0DE]/15 shadow-lg text-[#F0F5F7] text-[#F43F5E] flex items-center justify-center text-sm shadow-2xs">
                         <i class="bi bi-file-earmark-text-fill"></i>
                     </div>
@@ -62,7 +62,7 @@ const printDocument = () => {
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
                     <button
                         type="button"
                         @click="printDocument"
@@ -83,7 +83,7 @@ const printDocument = () => {
             </div>
 
             <!-- Printable Bill of Lading Document Container -->
-            <div id="printable-bill-of-lading" class="border border-[#B8D0DE]/18 rounded-2xl p-5 sm:p-6 bg-[#354B60] space-y-5 text-xs font-sans shadow-xs">
+            <div id="printable-bill-of-lading" class="border border-[#B8D0DE]/18 rounded-2xl p-4 sm:p-5 bg-[#354B60] space-y-5 text-xs font-sans shadow-xs">
                 <!-- Top Brand & Header -->
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b-2 border-[#B8D0DE]/20">
                     <div>
@@ -165,7 +165,8 @@ const printDocument = () => {
                         <span class="text-[#B8D0DE] font-normal">Klasifikasi: {{ shipment.cargo_type || 'General Cargo' }}</span>
                     </div>
 
-                    <table class="w-full border-collapse border border-[#B8D0DE]/18 text-xs">
+                    <div class="max-w-full overflow-x-auto delixie-scrollbar">
+                    <table class="w-full min-w-[560px] border-collapse border border-[#B8D0DE]/18 text-xs">
                         <thead>
                             <tr class="bg-[#354B60] border-b border-[#B8D0DE]/18 text-[#F0F5F7] font-mono uppercase text-[10px]">
                                 <th class="p-2 text-left">SKU / Kode</th>
@@ -203,6 +204,7 @@ const printDocument = () => {
                             </tr>
                         </tfoot>
                     </table>
+                    </div>
                 </div>
 
                 <!-- Green Logistics & Carbon Footprint Statement -->
@@ -247,28 +249,82 @@ const printDocument = () => {
 </template>
 
 <style>
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
 @media print {
-    body * {
-        visibility: hidden !important;
-    }
-    #printable-bill-of-lading,
-    #printable-bill-of-lading * {
-        visibility: visible !important;
-    }
-    #printable-bill-of-lading {
-        position: absolute !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
+    body:has(#printable-bill-of-lading) {
         background: white !important;
         color: #101820 !important;
-        border: none !important;
+    }
+
+    body:has(#printable-bill-of-lading) > *:not(.printable-modal-overlay) {
+        display: none !important;
+    }
+
+    body:has(#printable-bill-of-lading) .printable-modal-overlay,
+    body:has(#printable-bill-of-lading) .printable-modal-panel {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
         box-shadow: none !important;
+        backdrop-filter: none !important;
+        transform: none !important;
+        background: white !important;
+    }
+
+    body:has(#printable-bill-of-lading) .printable-modal-overlay > div:first-child,
+    body:has(#printable-bill-of-lading) .printable-modal-panel > div:first-child {
+        display: none !important;
+    }
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading {
+        width: 100% !important;
+        break-inside: auto;
         padding: 0 !important;
     }
-    #printable-bill-of-lading table th,
-    #printable-bill-of-lading table td {
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading,
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading * {
+        background: transparent !important;
         color: #101820 !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading .overflow-x-auto {
+        overflow: visible !important;
+    }
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed;
+    }
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading th,
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading td {
+        padding: 5px 3px !important;
+        font-size: 9px !important;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading thead {
+        display: table-header-group;
+    }
+
+    body:has(#printable-bill-of-lading) #printable-bill-of-lading tr {
+        break-inside: avoid;
     }
 }
 </style>

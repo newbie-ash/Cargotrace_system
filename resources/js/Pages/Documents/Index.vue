@@ -117,16 +117,16 @@ const openDocument = (shipment) => {
                     </div>
 
                     <!-- Center: Open Clean Spec Metrics (No Box-Inside-Box Noise) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs font-mono py-3 px-4 sm:px-5 rounded-2xl bg-white/[0.03] border border-white/5 flex-1 max-w-lg">
-                        <div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 text-xs font-mono py-3 px-4 sm:px-5 rounded-2xl bg-white/[0.03] border border-white/5 flex-1 max-w-lg min-w-0">
+                        <div class="col-span-2 sm:col-span-1 min-w-0">
                             <span class="text-[10px] uppercase text-[#B8D0DE]/60 block font-bold">Armada</span>
                             <strong class="text-white truncate block font-bold text-sm mt-0.5">{{ s.carrier?.name || '-' }}</strong>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-[10px] uppercase text-[#B8D0DE]/60 block font-bold">Berat &amp; Vol</span>
                             <strong class="text-white block font-bold text-sm mt-0.5">{{ Number(s.total_weight_kg || 2500).toFixed(0) }} kg &bull; {{ Number(s.total_volume_cbm || 12).toFixed(1) }} CBM</strong>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-[10px] uppercase text-emerald-400/80 block font-bold">Emisi Karbon</span>
                             <strong class="text-emerald-300 block font-bold text-sm mt-0.5">{{ estimateCarbonFootprint(s).emissionsKg }} kg CO₂</strong>
                         </div>

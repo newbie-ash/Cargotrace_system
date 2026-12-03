@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import NotificationBell from '@/Components/NotificationBell.vue';
@@ -8,7 +8,8 @@ import LanguageToggle from '@/Components/LanguageToggle.vue';
 const page = usePage();
 const url = computed(() => page.url);
 const user = computed(() => page.props.auth?.user || {});
-const mobileMenuOpen = ref(false);
+const accountMenuOpen = ref(false);
+const accountMenuRef = ref(null);
 
 const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: 'bi bi-grid-1x2-fill' },
@@ -30,26 +31,36 @@ const initials = (user.value.name || 'Customer')
     .toUpperCase();
 
 const logout = () => {
+    accountMenuOpen.value = false;
     router.post('/logout');
 };
+
+const closeAccountMenu = (event) => {
+    if (!accountMenuRef.value?.contains(event.target)) accountMenuOpen.value = false;
+};
+
+const onEscape = (event) => {
+    if (event.key === 'Escape') accountMenuOpen.value = false;
+};
+
+watch(url, () => { accountMenuOpen.value = false; });
+onMounted(() => {
+    document.addEventListener('pointerdown', closeAccountMenu);
+    document.addEventListener('keydown', onEscape);
+});
+onUnmounted(() => {
+    document.removeEventListener('pointerdown', closeAccountMenu);
+    document.removeEventListener('keydown', onEscape);
+});
 </script>
 
 <template>
     <div class="w-full relative z-40">
         <header class="app-glass w-full rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-3 text-[#F0F5F7]">
-            <!-- Left: Mobile Toggle + Brand Logo -->
+            <!-- Left: Brand Logo -->
             <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                <button
-                    type="button"
-                    @click="mobileMenuOpen = !mobileMenuOpen"
-                    :aria-expanded="mobileMenuOpen"
-                    aria-label="Menu Navigasi"
-                    class="lg:hidden w-10 h-10 shrink-0 rounded-xl bg-[#354B60]/40 hover:bg-[#354B60]/70 border border-[#B8D0DE]/20 text-[#F0F5F7] flex items-center justify-center cursor-pointer transition"
-                >
-                    <i :class="[mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list', 'text-sm']"></i>
-                </button>
                 <Link href="/dashboard" class="flex items-center min-w-0 hover:opacity-90 transition" aria-label="Delixie Dashboard">
-                    <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-sm sm:text-lg tracking-tight text-[#F0F5F7] hidden min-[400px]:inline" />
+                    <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-sm sm:text-lg tracking-tight text-[#F0F5F7]" />
                 </Link>
             </div>
 
@@ -76,10 +87,19 @@ const logout = () => {
                 <div class="hidden lg:block"><LanguageToggle /></div>
                 <NotificationBell />
 
-                <div class="flex items-center gap-2 lg:pl-2 lg:border-l lg:border-[#B8D0DE]/15">
-                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="w-9 h-9 rounded-full bg-[#F43F5E] text-white font-semibold text-xs flex items-center justify-center font-mono shrink-0">
+                <div ref="accountMenuRef" class="relative flex items-center gap-2 lg:pl-2 lg:border-l lg:border-[#B8D0DE]/15">
+                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden w-9 h-9 rounded-full bg-[#F43F5E] text-white font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer">
+                        {{ initials }}
+                    </button>
+                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="hidden lg:flex w-9 h-9 rounded-full bg-[#F43F5E] text-white font-semibold text-xs items-center justify-center font-mono shrink-0">
                         {{ initials }}
                     </Link>
+                    <div v-if="accountMenuOpen" class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-[#B8D0DE]/20 bg-[#101820] shadow-2xl lg:hidden">
+                        <p class="text-xs font-semibold truncate px-2 mb-3">{{ user.name || 'Customer' }}</p>
+                        <div class="px-2 mb-3"><LanguageToggle /></div>
+                        <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-white/10"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
+                        <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-white/10 cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
+                    </div>
                     <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="hidden lg:flex w-7 h-7 rounded-xl bg-white/5 hover:bg-white/10 text-[#B8D0DE] items-center justify-center transition-colors shrink-0">
                         <i class="bi bi-gear text-xs" aria-hidden="true"></i>
                     </Link>
@@ -95,34 +115,5 @@ const logout = () => {
             </div>
         </header>
 
-        <!-- Mobile Dropdown Navigation -->
-        <nav
-            v-if="mobileMenuOpen"
-            class="app-glass lg:hidden mt-2 rounded-2xl p-2 space-y-1 text-xs font-semibold"
-            aria-label="Navigasi mobile"
-        >
-            <Link
-                v-for="item in navItems"
-                :key="item.href"
-                :href="item.href"
-                @click="mobileMenuOpen = false"
-                :class="[
-                    'flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200',
-                    isCurrent(item.href)
-                        ? 'bg-[#F43F5E] text-white'
-                        : 'text-[#F0F5F7]/80 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
-                ]"
-            >
-                <i :class="[item.icon, 'text-xs']"></i>
-                <span>{{ item.label }}</span>
-            </Link>
-            <div class="border-t border-white/10 mt-2 pt-2 px-2 flex items-center justify-between gap-2">
-                <LanguageToggle />
-                <div class="flex items-center gap-2">
-                    <Link href="/account/settings" @click="mobileMenuOpen = false" class="min-w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center" aria-label="Pengaturan Akun"><i class="bi bi-gear"></i></Link>
-                    <button type="button" @click="logout" class="min-w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center" aria-label="Keluar"><i class="bi bi-box-arrow-right"></i></button>
-                </div>
-            </div>
-        </nav>
     </div>
 </template>

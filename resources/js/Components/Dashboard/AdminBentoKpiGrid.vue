@@ -23,7 +23,7 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
 </script>
 
 <template>
-    <div ref="gridRef" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div ref="gridRef" class="admin-kpi-grid grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-6">
         <div class="bento-kpi-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 hover:border-white/20 transition-colors flex flex-col justify-between text-[#F0F5F7]">
             <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#B8D0DE] mb-3">
                 <i class="bi bi-truck text-base"></i>
@@ -108,3 +108,20 @@ const totalExceptions = computed(() => Number(props.stats.open_exceptions || 0))
         </div>
     </div>
 </template>
+
+<style scoped>
+@media (max-width: 639px) {
+    .admin-kpi-grid .bento-kpi-card {
+        min-width: 0;
+        padding: 0.875rem;
+    }
+
+    .admin-kpi-grid .bento-kpi-card > div:first-child {
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-kpi-grid .bento-kpi-card p {
+        overflow-wrap: anywhere;
+    }
+}
+</style>

@@ -36,14 +36,14 @@ const quickTabs = [
     <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-4 mb-5 space-y-3 text-[#F0F5F7]">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <!-- Quick Status Tabs -->
-            <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+            <div class="flex flex-nowrap overflow-x-auto min-w-0 max-w-full items-center gap-1.5 pb-1 text-xs font-medium delixie-scrollbar">
                 <button
                     v-for="tab in quickTabs"
                     :key="tab.key || 'ALL'"
                     type="button"
                     @click="emit('quickStatus', tab.key)"
                     :class="[
-                        'px-3 py-1.5 rounded-xl border transition-colors cursor-pointer',
+                        'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border transition-colors cursor-pointer',
                         (tab.key === 'DELAYED' ? delay === 'delayed' : (status === tab.key && delay !== 'delayed'))
                             ? (tab.key === 'DELAYED' ? 'bg-rose-500/20 text-rose-300 border-rose-400/40' : 'bg-[#F43F5E] text-white border-[#F43F5E]')
                             : 'bg-white/[0.04] border-white/10 text-[#B8D0DE]/80 hover:bg-white/[0.08] hover:text-[#F0F5F7]'

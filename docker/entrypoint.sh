@@ -30,6 +30,12 @@ if [ "$AUTO_MIGRATE" = "true" ]; then
     php artisan migrate --force
 fi
 
+if [ "${BOOTSTRAP_ADMIN:-false}" = "true" ]; then
+    echo "[CargoTrace] Creating the initial administrator if needed..."
+    php artisan cargotrace:bootstrap-admin --from-env
+fi
+unset BOOTSTRAP_ADMIN BOOTSTRAP_ADMIN_NAME BOOTSTRAP_ADMIN_EMAIL BOOTSTRAP_ADMIN_PASSWORD
+
 echo "[CargoTrace] Optimizing Laravel cache for production..."
 php artisan optimize
 

@@ -105,8 +105,8 @@ const statusBadge = (st) => {
         <!-- Interactive Split Tracking Area -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start lg:items-stretch">
             <!-- Left: Minimal Shipment Selector & Checkpoint Timeline -->
-            <div class="lg:col-span-4 space-y-4">
-                <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 text-[#F0F5F7]">
+            <div class="contents lg:block lg:col-span-4 lg:space-y-4">
+                <div class="order-1 rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-4 sm:p-5 text-[#F0F5F7]">
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-xs font-medium text-[#B8D0DE]">Daftar Kargo</h3>
                         <span class="text-xs font-mono text-[#B8D0DE]/70 tabular-nums">{{ filteredShipments.length }}</span>
@@ -160,7 +160,7 @@ const statusBadge = (st) => {
                 </div>
 
                 <!-- Minimal Checkpoint Timeline -->
-                <div v-if="selectedShipment" class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-5 text-[#F0F5F7]">
+                <div v-if="selectedShipment" class="order-3 lg:order-none rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-4 sm:p-5 text-[#F0F5F7]">
                     <h3 class="text-xs font-medium text-[#B8D0DE] mb-3">Rute Checkpoint</h3>
                     <div class="relative pl-4 space-y-3 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-white/15">
                         <div class="relative">
@@ -183,7 +183,7 @@ const statusBadge = (st) => {
             </div>
 
             <!-- Right: Selected Shipment Map & Specs -->
-            <div v-if="selectedShipment" class="lg:col-span-8 flex flex-col">
+            <div v-if="selectedShipment" class="order-2 lg:order-none lg:col-span-8 flex flex-col min-w-0">
                 <CustomerTrackingDetail
                     :shipment="selectedShipment"
                     :copied-link="copiedLink"

@@ -14,6 +14,10 @@ const props = defineProps({
         type: Boolean,
         default: true,
     },
+    printable: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const emit = defineEmits(['close']);
@@ -55,6 +59,7 @@ const maxWidthClass = computed(() => {
         lg: 'sm:max-w-lg',
         xl: 'sm:max-w-xl',
         '2xl': 'sm:max-w-2xl',
+        '3xl': 'sm:max-w-3xl',
     }[props.maxWidth] || 'sm:max-w-md';
 });
 </script>
@@ -64,7 +69,8 @@ const maxWidthClass = computed(() => {
         <Transition leave-active-class="duration-200">
             <div
                 v-show="show"
-                class="fixed inset-0 z-50 overflow-y-auto px-4 py-6 sm:px-0 flex items-center justify-center select-none"
+                class="fixed inset-0 z-50 overflow-y-auto px-4 py-6 sm:px-0 flex justify-center select-none"
+                :class="printable ? 'printable-modal-overlay items-start' : 'items-center'"
                 scroll-region
             >
                 <!-- Backdrop Blur Overlay -->
@@ -96,8 +102,8 @@ const maxWidthClass = computed(() => {
                 >
                     <div
                         v-show="show"
-                        class="relative w-full rounded-3xl p-6 sm:p-7 backdrop-blur-2xl transition-all transform overflow-hidden select-text"
-                        :class="maxWidthClass"
+                        class="relative w-full rounded-3xl backdrop-blur-2xl transition-all transform select-text"
+                        :class="[maxWidthClass, printable ? 'printable-modal-panel max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain p-3 sm:p-4' : 'overflow-hidden p-6 sm:p-7']"
                         style="
                             background: rgba(16, 24, 32, 0.85);
                             backdrop-filter: blur(16px);
