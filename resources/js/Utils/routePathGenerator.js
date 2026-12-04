@@ -5,7 +5,7 @@ import {
     unwrapLongitudeSequence,
     shortestDeltaLng,
     normalizeLng,
-} from '@/Utils/nauticalCorridors';
+} from './nauticalCorridors.js';
 
 /**
  * CargoTrace (Delixie) - Mode-Aware Transport Route Engine

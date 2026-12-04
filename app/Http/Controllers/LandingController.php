@@ -6,6 +6,7 @@ use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Shipment;
 use App\Services\TariffEstimatorService;
+use DateTimeImmutable;
 use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,15 @@ class LandingController extends Controller
      */
     public function maintenance(): Response
     {
-        return Inertia::render('Maintenance');
+        $configuredEnd = (string) config('app.maintenance_end_at');
+        $end = DateTimeImmutable::createFromFormat(DATE_ATOM, trim($configuredEnd));
+
+        return Inertia::render('Maintenance', [
+            'estimatedEndAt' => $end && DateTimeImmutable::getLastErrors() === false
+                ? $end->format(DATE_ATOM)
+                : null,
+            'serverTime' => now()->getTimestampMs(),
+        ]);
     }
 
     public function index(): Response

@@ -124,5 +124,6 @@ return [
     ],
 
     'maintenance_enabled' => env('APP_MAINTENANCE', false),
+    'maintenance_end_at' => env('APP_MAINTENANCE_END_AT'),
 
 ];

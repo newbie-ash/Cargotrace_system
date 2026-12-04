@@ -296,9 +296,41 @@ class LandingPageTest extends TestCase
 
     public function test_maintenance_page_renders_successfully(): void
     {
-        $response = $this->get('/maintenance');
+        config(['app.maintenance_end_at' => null]);
 
-        $response->assertStatus(200);
+        $this->get('/maintenance')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Maintenance')
+                ->where('estimatedEndAt', null)
+                ->has('serverTime')
+            );
+    }
+
+    public function test_maintenance_page_shares_configured_estimate_and_server_time(): void
+    {
+        $this->travelTo(Carbon::parse('2030-01-01T03:00:00+00:00'));
+        config(['app.maintenance_end_at' => '2030-01-01T11:30:00+07:00']);
+
+        $this->get('/maintenance')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Maintenance')
+                ->where('estimatedEndAt', '2030-01-01T11:30:00+07:00')
+                ->where('serverTime', now()->getTimestampMs())
+            );
+    }
+
+    public function test_maintenance_page_omits_an_invalid_estimate(): void
+    {
+        config(['app.maintenance_end_at' => '2030-02-30T11:30:00+07:00']);
+
+        $this->get('/maintenance')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Maintenance')
+                ->where('estimatedEndAt', null)
+            );
     }
 
     public function test_maintenance_mode_redirects_visitors_when_enabled(): void

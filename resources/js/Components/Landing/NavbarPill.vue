@@ -1,35 +1,242 @@
 <script setup>
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { Menu, X } from 'lucide-vue-next';
 import { Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
 import { useI18n } from '@/Utils/i18n';
 
-defineProps({ authUser: { type: Object, default: null } });
-defineEmits(['scrollTo']);
-const { t } = useI18n();
+defineProps({ accountHref: { type: String, required: true } });
+const emit = defineEmits(['scrollTo']);
+const { isId, t } = useI18n();
+const nav = ref(null);
+const logoButton = ref(null);
+const menuOpen = ref(false);
+const menuButton = ref(null);
+const scrolled = ref(false);
+const expandedAt = ref(null);
+const pointerNear = ref(false);
+const compact = computed(() => scrolled.value && expandedAt.value === null && !pointerNear.value);
+let scrollFrame = 0;
+let pointerExitTimer;
+
+function compactWhenScrolled() {
+    const position = window.scrollY;
+    if (position < 36 || (expandedAt.value !== null && Math.abs(position - expandedAt.value) > 48)) {
+        expandedAt.value = null;
+    }
+    if (position > 76) scrolled.value = true;
+    if (position < 36) scrolled.value = false;
+    if (!compact.value) return;
+
+    menuOpen.value = false;
+    if (nav.value?.contains(document.activeElement)) logoButton.value?.focus({ preventScroll: true });
+}
+
+function onScroll() {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        compactWhenScrolled();
+    });
+}
+
+function useLogo() {
+    if (compact.value) {
+        expandedAt.value = window.scrollY;
+        return;
+    }
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function closeExpanded() {
+    window.clearTimeout(pointerExitTimer);
+    pointerNear.value = false;
+    expandedAt.value = null;
+    compactWhenScrolled();
+}
+
+function onPointerApproach(event) {
+    if (event.pointerType !== 'mouse') return;
+    window.clearTimeout(pointerExitTimer);
+    pointerNear.value = true;
+}
+
+function onPointerExit(event) {
+    if (event.pointerType !== 'mouse') return;
+    window.clearTimeout(pointerExitTimer);
+    pointerExitTimer = window.setTimeout(() => {
+        pointerNear.value = false;
+        compactWhenScrolled();
+    }, 180);
+}
+
+function onOutsidePress(event) {
+    if (nav.value?.contains(event.target)) return;
+    menuOpen.value = false;
+    closeExpanded();
+}
+
+function track() {
+    menuOpen.value = false;
+    emit('scrollTo', 'track');
+}
+
+function onEscape() {
+    if (menuOpen.value) {
+        menuOpen.value = false;
+        menuButton.value?.focus({ preventScroll: true });
+        return;
+    }
+    closeExpanded();
+}
+
+onMounted(() => {
+    compactWhenScrolled();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('pointerdown', onOutsidePress);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('scroll', onScroll);
+    document.removeEventListener('pointerdown', onOutsidePress);
+    window.cancelAnimationFrame(scrollFrame);
+    window.clearTimeout(pointerExitTimer);
+});
 </script>
 
 <template>
-    <header class="border-b border-white/10 pt-[env(safe-area-inset-top)]">
-        <nav aria-label="Navigasi utama" class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
-            <Link href="/" aria-label="Delixie" class="inline-flex min-h-11 shrink-0 items-center">
-                <DelixieLogo size-class="size-6" wordmark-class="hidden min-[360px]:inline font-bold text-sm" />
-            </Link>
-            <div class="hidden items-center gap-5 lg:flex">
-                <button type="button" class="min-h-11 cursor-pointer text-sm hover:underline" @click="$emit('scrollTo', 'track')">
-                    {{ t('nav.track_instant') }}
-                </button>
-                <button type="button" class="min-h-11 cursor-pointer text-sm hover:underline" @click="$emit('scrollTo', 'tariff')">
-                    {{ t('nav.tariff_calculator') }}
-                </button>
-                <a href="#bento" class="inline-flex min-h-11 items-center text-sm hover:underline">{{ t('nav.hub_network') }}</a>
+    <header class="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-40" @keydown.esc="onEscape">
+        <nav
+            ref="nav"
+            :aria-label="t('landing.navigation')"
+            class="delixie-pill pointer-events-auto relative mx-auto flex items-center justify-between gap-2 rounded-full text-white"
+            :class="{ 'delixie-pill--compact': compact }"
+            @pointerenter="onPointerApproach"
+            @pointerleave="onPointerExit"
+        >
+            <button
+                ref="logoButton"
+                type="button"
+                class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-base font-bold tracking-tight sm:gap-2"
+                :aria-label="compact ? t('landing.open_menu') : (isId ? 'Delixie, kembali ke atas' : 'Delixie, back to top')"
+                :aria-expanded="compact ? false : undefined"
+                :aria-controls="compact ? 'delixie-nav-links delixie-nav-actions' : undefined"
+                @click="useLogo"
+            >
+                <span class="grid size-7 place-items-center rounded-full bg-white/5 ring-1 ring-white/15">
+                    <DelixieLogo size-class="size-5" :show-wordmark="false" />
+                </span>
+                <span v-if="!compact" class="delixie-pill-content">Delixie</span>
+            </button>
+            <div
+                id="delixie-nav-links"
+                v-show="!compact"
+                :class="menuOpen ? 'flex' : 'hidden'"
+                class="delixie-pill-content absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl bg-[var(--landing-paper)] p-4 text-[var(--landing-ink)] shadow-lg lg:static lg:m-0 lg:flex lg:flex-row lg:items-center lg:gap-4 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-white lg:shadow-none xl:gap-5"
+            >
+                <a href="#tentang" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('landing.about') }}</a>
+                <a href="#layanan" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('landing.services') }}</a>
+                <a href="#transportasi" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('landing.transport') }}</a>
+                <a href="#bento" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('nav.hub_network') }}</a>
+                <button type="button" class="min-h-11 cursor-pointer text-left text-sm hover:underline" @click="track">{{ t('hero.cta_track') }}</button>
+                <div class="lg:hidden"><LanguageToggle /></div>
             </div>
-            <div class="flex items-center gap-2 sm:gap-4">
-                <LanguageToggle />
-                <Link :href="authUser ? '/dashboard' : '/login'" class="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-3 text-sm font-semibold hover:bg-white/10">
-                    {{ t(authUser ? 'nav.dashboard' : 'nav.login') }}
-                </Link>
+            <div id="delixie-nav-actions" v-show="!compact" class="delixie-pill-content flex items-center gap-2 justify-self-end sm:gap-3">
+                <div class="delixie-pill-language hidden lg:block"><LanguageToggle /></div>
+                <button
+                    ref="menuButton"
+                    type="button"
+                    class="grid size-11 shrink-0 place-items-center rounded-full lg:hidden"
+                    :aria-label="t(menuOpen ? 'landing.close_menu' : 'landing.open_menu')"
+                    :aria-expanded="menuOpen"
+                    aria-controls="delixie-nav-links"
+                    @click="menuOpen = !menuOpen"
+                >
+                    <X v-if="menuOpen" :size="21" aria-hidden="true" />
+                    <Menu v-else :size="21" aria-hidden="true" />
+                </button>
+                <Link :href="accountHref" class="landing-action landing-action-primary landing-nav-start whitespace-nowrap">{{ t('landing.start') }}</Link>
             </div>
         </nav>
     </header>
 </template>
+
+<style scoped>
+.delixie-pill {
+    isolation: isolate;
+    width: min(calc(100% - 2rem), 60rem);
+    min-height: 3.125rem;
+    padding: .125rem clamp(.6rem, 1.3vw, .95rem);
+    border: 1px solid rgb(255 255 255 / .24);
+    background: #22232b;
+    box-shadow: 0 10px 26px rgb(12 13 18 / .21), inset 0 1px 0 rgb(255 255 255 / .22);
+    transition: width .42s cubic-bezier(.22, 1, .36, 1), min-height .42s, padding .42s;
+}
+
+.delixie-pill--compact {
+    width: 3rem;
+    min-height: 3rem;
+    justify-content: center;
+    padding: 0;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+    .delixie-pill::before {
+        content: "";
+        position: absolute;
+        inset: -12px;
+        z-index: -1;
+        border-radius: inherit;
+    }
+}
+
+.delixie-pill-language :deep([role="group"]) {
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(12 14 20 / .25);
+}
+
+.delixie-pill-language :deep(button) { border-radius: 999px; }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .delixie-pill {
+        background:
+            linear-gradient(115deg, rgb(255 255 255 / .13), transparent 34%),
+            linear-gradient(180deg, rgb(23 23 30 / .57), rgb(19 19 26 / .70));
+        -webkit-backdrop-filter: blur(16px) saturate(1.35);
+        backdrop-filter: blur(16px) saturate(1.35);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .delixie-pill {
+        background: #22232b;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (min-width: 64rem) {
+    .delixie-pill:not(.delixie-pill--compact) {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .delixie-pill:not(.delixie-pill--compact) .delixie-pill-content {
+        animation: show-pill-content .22s .16s both;
+    }
+}
+
+@keyframes show-pill-content {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .delixie-pill { transition: none; }
+}
+</style>
