@@ -296,12 +296,13 @@ class LandingPageTest extends TestCase
 
     public function test_maintenance_page_renders_successfully(): void
     {
-        config(['app.maintenance_end_at' => null]);
+        config(['app.maintenance_enabled' => false, 'app.maintenance_end_at' => null]);
 
         $this->get('/maintenance')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Maintenance')
+                ->where('maintenanceActive', false)
                 ->where('estimatedEndAt', null)
                 ->has('serverTime')
             );
@@ -339,6 +340,13 @@ class LandingPageTest extends TestCase
 
         $response = $this->get('/');
         $response->assertRedirect('/maintenance');
+
+        $this->get('/maintenance')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Maintenance')
+                ->where('maintenanceActive', true)
+            );
 
         // API receives 503 JSON
         $apiResponse = $this->getJson('/api/public-stats');

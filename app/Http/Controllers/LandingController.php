@@ -22,12 +22,13 @@ class LandingController extends Controller
     /**
      * Render the scheduled maintenance page.
      */
-    public function maintenance(): Response
+    public function maintenance(Request $request): Response
     {
         $configuredEnd = (string) config('app.maintenance_end_at');
         $end = DateTimeImmutable::createFromFormat(DATE_ATOM, trim($configuredEnd));
 
         return Inertia::render('Maintenance', [
+            'maintenanceActive' => $request->attributes->getBoolean('maintenanceActive'),
             'estimatedEndAt' => $end && DateTimeImmutable::getLastErrors() === false
                 ? $end->format(DATE_ATOM)
                 : null,

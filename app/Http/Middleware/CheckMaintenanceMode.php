@@ -18,9 +18,15 @@ class CheckMaintenanceMode
         $isMaintenance = filter_var(config('app.maintenance_enabled', env('APP_MAINTENANCE', false)), FILTER_VALIDATE_BOOLEAN)
             || filter_var(SystemSetting::get('maintenance_mode', false), FILTER_VALIDATE_BOOLEAN);
 
+        if ($request->is('maintenance')) {
+            $request->attributes->set('maintenanceActive', $isMaintenance);
+
+            return $next($request);
+        }
+
         if ($isMaintenance) {
-            // Bypass maintenance page itself, health check, build assets, and favicon
-            if ($request->is('maintenance') || $request->is('up') || $request->is('build/*') || $request->is('favicon.svg')) {
+            // Bypass health check, build assets, and favicon
+            if ($request->is('up') || $request->is('build/*') || $request->is('favicon.svg')) {
                 return $next($request);
             }
 
