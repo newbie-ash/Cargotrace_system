@@ -1,0 +1,117 @@
+.network-map > .map-canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.map-space {
+    z-index: -1;
+}
+
+.network-map--overview {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: inherit;
+}
+
+.network-map--overview .map-space {
+    background:
+        radial-gradient(circle at 9% 32%, #d0daf1 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 23% 17%, #f4f1ff 0 .8px, transparent 1.7px),
+        radial-gradient(circle at 62% 14%, #e5e5fa 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 91% 62%, #b5c7e6 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 36% 83%, #c5d5ef 0 .7px, transparent 1.4px),
+        radial-gradient(ellipse at 78% 22%, #242342 0%, transparent 54%),
+        radial-gradient(ellipse at 28% 80%, #102740 0%, #080c18 73%);
+}
+
+.network-map--overview .map-space::after {
+    opacity: .65;
+    background:
+        radial-gradient(circle at 11px 17px, #becceb 0 .48px, transparent 1.04px) 0 0 / 67px 79px,
+        radial-gradient(circle at 71px 41px, #789abb 0 .52px, transparent 1.1px) 0 0 / 113px 97px,
+        radial-gradient(circle at 23px 61px, #eacbe1 0 .49px, transparent 1.05px) 0 0 / 137px 89px;
+}
+
+.network-map--overview .space-moon { left: 13%; width: clamp(1rem, 4%, 1.6rem); opacity: .72; }
+.network-map--overview .space-planet { right: 11%; width: clamp(.8rem, 3.4%, 1.25rem); opacity: .58; }
+
+.corridor-key {
+    position: absolute;
+    top: .7rem;
+    left: .7rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .55rem;
+    border: 1px solid #ffffff29;
+    border-radius: 999px;
+    background: #101824e8;
+    color: #f1eaf1;
+    font-size: .7rem;
+    pointer-events: none;
+}
+
+.corridor-key::before {
+    width: 1.1rem;
+    border-top: 2px dashed #ff9acd;
+    content: "";
+}
+
+.network-map :deep(.map-pin--active::before) {
+    background: #fff;
+    border-color: #f72a91;
+    box-shadow: 0 0 0 4px #ff87bd80, 0 2px 12px #190d24;
+}
+
+.network-map :deep(.hub-demo-vehicle) {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #34162b;
+    color: #fff;
+    box-shadow: 0 0 0 3px #e6007a65, 0 2px 9px #0009;
+    pointer-events: none;
+}
+
+.network-map :deep(.hub-demo-vehicle svg) { width: 1.45rem; height: 1.45rem; }
+
+.hub-demo {
+    position: absolute;
+    z-index: 1;
+    top: .7rem;
+    left: .7rem;
+    display: grid;
+    max-width: calc(100% - 4rem);
+    gap: .35rem;
+    padding: .4rem .45rem;
+    border: 1px solid #ffffff38;
+    border-radius: .8rem;
+    background: #101824f5;
+    color: #fff;
+}
+
+.hub-demo-route {
+    padding-inline: .2rem;
+    color: #f1dce8;
+    font-size: .73rem;
+}
+
+.hub-demo-controls { display: flex; flex-wrap: wrap; gap: .3rem; }
+
+.hub-demo button {
+    min-height: 2.75rem;
+    border: 1px solid #ffffff29;
+    border-radius: .5rem;
+    background: #a60358;
+    padding-inline: .6rem;
+    font-size: .75rem;
+    color: #fff;
+    font-weight: 650;
+}
+
+.hub-demo button:hover { background: #bd0664; }
+.hub-demo progress { width: 100%; height: .25rem; accent-color: #f477b6; }

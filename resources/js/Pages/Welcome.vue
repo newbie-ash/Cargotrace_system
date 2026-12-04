@@ -3,12 +3,12 @@ import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, 
 import { Head, usePage } from '@inertiajs/vue3';
 import NavbarPill from '@/Components/Landing/NavbarPill.vue';
 import HeroSection from '@/Components/Landing/HeroSection.vue';
-import HubDirectory from '@/Components/Landing/HubDirectory.vue';
+import HubCargoDirectory from '@/Components/Landing/HubCargoDirectory.vue';
 import FloatingUtilityWidget from '@/Components/Landing/FloatingUtilityWidget.vue';
 import FooterSection from '@/Components/Landing/FooterSection.vue';
 import LandingServices from '@/Components/Landing/LandingServices.vue';
 import LandingTransport from '@/Components/Landing/LandingTransport.vue';
-import { shipmentRoute } from '@/Utils/publicShipmentRoute';
+import { hubSimulationRoutes, shipmentRoute } from '@/Utils/publicShipmentRoute';
 import { useI18n } from '@/Utils/i18n';
 import '../../css/delixie-landing.css';
 
@@ -19,7 +19,7 @@ const props = defineProps({
     locations: { type: Array, default: () => [] },
 });
 
-const { t } = useI18n();
+const { isId, t } = useI18n();
 const page = usePage();
 const authUser = computed(() => page.props.auth?.user ?? null);
 const accountHref = computed(() => authUser.value ? '/dashboard' : '/login');
@@ -28,24 +28,74 @@ const trackingSection = ref(null);
 const networkSection = ref(null);
 const hubMapSlot = ref(null);
 const hubMapReady = ref(false);
+const hubSelection = shallowRef(null);
+const hubView = ref('ports');
+const exampleMode = ref(null);
+const examples = computed(() => hubSimulationRoutes(props.locations));
+const exampleRoute = computed(() => hubView.value === 'cargo' ? examples.value[exampleMode.value] ?? null : null);
 const activeTool = ref('track');
-let hubMapObserver;
 const shipment = ref(null);
+const showTrackingPreview = computed(() => activeTool.value === 'track' && !shipment.value);
+const trackingPreviewItems = computed(() => isId.value ? [
+    { icon: 'bi-box-seam', title: 'Status terkini', detail: 'Lihat checkpoint terakhir yang tercatat.' },
+    { icon: 'bi-clock', title: 'Perkiraan tiba', detail: 'Lihat estimasi waktu tiba jika tersedia.' },
+    { icon: 'bi-geo-alt', title: 'Riwayat perjalanan', detail: 'Telusuri checkpoint dan putar simulasi rute.' },
+] : [
+    { icon: 'bi-box-seam', title: 'Latest status', detail: 'See the last recorded checkpoint.' },
+    { icon: 'bi-clock', title: 'Estimated arrival', detail: 'See the estimated arrival time when available.' },
+    { icon: 'bi-geo-alt', title: 'Shipment history', detail: 'Explore checkpoints and play the route simulation.' },
+]);
+let hubMapObserver;
 const countries = computed(() => new Set(props.locations.map(({ country }) => country).filter(Boolean)).size);
 const routeInput = computed(() => {
     if (!shipment.value) return '';
-    const { shipment_number, origin, destination, carrier } = shipment.value;
-    return JSON.stringify([shipment_number, origin?.code, origin?.longitude, origin?.latitude,
-        destination?.code, destination?.longitude, destination?.latitude, carrier?.transport_mode]);
+    const { shipment_number, origin, destination, carrier, current_status, recent_events } = shipment.value;
+    return JSON.stringify([shipment_number, origin, destination, carrier?.transport_mode, current_status, recent_events]);
 });
 const route = shallowRef(null);
-watch(routeInput, () => {
-    route.value = shipmentRoute(shipment.value);
+watch([routeInput, () => props.locations], () => {
+    route.value = shipmentRoute(shipment.value, props.locations);
 });
+const routeCaption = computed(() => {
+    const features = route.value?.line.features ?? [];
+    if (!features.some(feature => feature.properties.recorded)) return 'landing.route_estimated';
+    return features.some(feature => !feature.properties.recorded) ? 'landing.route_caption' : 'landing.route_recorded';
+});
+
+function selectHub(hub) {
+    hubSelection.value = hub ? { hub } : null;
+    if (!hub) return;
+    hubView.value = 'ports';
+    revealHubMap();
+}
+
+function selectExample(mode) {
+    exampleMode.value = mode;
+    hubSelection.value = null;
+    revealHubMap();
+}
+
+function openTrackingExample() {
+    hubView.value = 'cargo';
+    exampleMode.value = examples.value.SEA ? 'SEA' : Object.keys(examples.value)[0];
+    hubSelection.value = null;
+    hubMapReady.value = true;
+}
+
+function revealHubMap() {
+    hubMapReady.value = true;
+    if (window.matchMedia('(max-width: 55.999rem)').matches) {
+        hubMapSlot.value?.scrollIntoView({
+            block: 'nearest',
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+    }
+}
 
 const scrollToUtility = async (tab) => {
     const opensHubDirectory = tab === 'hubs';
-    if (!opensHubDirectory) utilityRef.value?.setActiveTab(tab);
+    if (opensHubDirectory) hubView.value = 'ports';
+    else utilityRef.value?.setActiveTab(tab);
 
     await nextTick();
     const target = { track: 'tracking-main-input', tariff: 'origin-select', hubs: 'hub-search' }[tab];
@@ -98,47 +148,73 @@ onUnmounted(() => hubMapObserver?.disconnect());
             <LandingServices class="landing-section" @open-utility="scrollToUtility" />
             <LandingTransport class="landing-section" @track="scrollToUtility('track')" />
             <section id="bento" ref="networkSection" class="network-section landing-section" aria-labelledby="network-heading">
-                <div class="landing-frame network-layout">
-                    <div class="min-w-0">
+                <div class="landing-frame hub-overview">
+                    <div class="hub-intro min-w-0">
                         <h2 id="network-heading" class="delixie-section-title">{{ t('nav.hub_network') }}</h2>
                         <p class="network-description">{{ t('landing.network_description') }}</p>
-                        <HubDirectory :locations="locations" />
                         <dl class="network-stats">
                             <div v-if="locations.length"><dt>{{ t('landing.hubs_registered') }}</dt><dd>{{ locations.length }}</dd></div>
                             <div v-if="countries"><dt>{{ t('landing.countries') }}</dt><dd>{{ countries }}</dd></div>
                             <div><dt>{{ t('landing.modes') }}</dt><dd>3</dd></div>
                         </dl>
                     </div>
-                    <div ref="hubMapSlot" class="map-slot">
-                        <HubNetwork v-if="hubMapReady" :locations="locations" />
+                    <div ref="hubMapSlot" class="map-slot hub-map-slot">
+                        <HubNetwork v-if="hubMapReady" :locations="locations" :route="exampleRoute" :hub-selection="hubSelection" show-corridors @select-hub="selectHub" />
                     </div>
+                    <HubCargoDirectory
+                        v-model="hubView" class="hub-directory" :locations="locations" :examples="examples"
+                        :selected-code="hubSelection?.hub.code" :selected-mode="exampleMode"
+                        @select-hub="selectHub" @select-cargo="selectExample"
+                    />
                 </div>
             </section>
             <section id="lacak" ref="trackingSection" class="tracking-section landing-section" aria-labelledby="tracking-heading">
-                <div class="landing-frame">
-                    <h2 id="tracking-heading" class="delixie-section-title">
-                        {{ t(activeTool === 'tariff' ? 'nav.tariff_calculator' : 'hero.cta_track') }}
-                    </h2>
-                    <p class="about-description">{{ t(activeTool === 'tariff' ? 'landing.tariff_description' : 'landing.tracking_description') }}</p>
-                    <div class="tracking-layout" :class="{ 'tracking-layout--with-map': route && activeTool === 'track' }">
-                        <div class="min-w-0">
-                            <FloatingUtilityWidget
-                                ref="utilityRef"
-                                :locations="locations"
-                                @tracking-change="shipment = $event"
-                                @tab-change="activeTool = $event"
-                            />
-                            <p v-if="activeTool === 'track' && shipment && !route" class="tracking-caption" role="status">
-                                {{ t('landing.route_missing') }}
-                            </p>
-                        </div>
-                        <div v-if="route && activeTool === 'track'" class="min-w-0">
-                            <div class="map-slot">
-                                <HubNetwork :locations="locations" :route="route" />
+                <div class="landing-frame tracking-shell" :class="{ 'tracking-shell--preview': showTrackingPreview }">
+                    <div class="min-w-0">
+                        <h2 id="tracking-heading" class="delixie-section-title">
+                            {{ t(activeTool === 'tariff' ? 'nav.tariff_calculator' : 'hero.cta_track') }}
+                        </h2>
+                        <p class="about-description">{{ t(activeTool === 'tariff' ? 'landing.tariff_description' : 'landing.tracking_description') }}</p>
+                        <div class="tracking-layout" :class="{ 'tracking-layout--with-map': route && activeTool === 'track' }">
+                            <div class="min-w-0">
+                                <FloatingUtilityWidget
+                                    ref="utilityRef"
+                                    :locations="locations"
+                                    @tracking-change="shipment = $event"
+                                    @tab-change="activeTool = $event"
+                                />
+                                <p v-if="showTrackingPreview" class="tracking-caption">
+                                    {{ isId ? 'Cari nomor resi di bukti pengiriman, atau minta nomor referensi dari pengirim. Pelacakan tersedia tanpa login.' : 'Find the tracking number on your shipping receipt, or ask the sender for a reference. You can track without signing in.' }}
+                                </p>
+                                <p v-if="activeTool === 'track' && shipment && !route" class="tracking-caption" role="status">
+                                    {{ t('landing.route_missing') }}
+                                </p>
                             </div>
-                            <p class="tracking-caption" role="status">{{ t('landing.route_caption') }}</p>
+                            <div v-if="route && activeTool === 'track'" class="min-w-0">
+                                <div class="map-slot">
+                                    <HubNetwork :locations="locations" :route="route" />
+                                </div>
+                                <p class="tracking-caption">{{ t(routeCaption) }}</p>
+                            </div>
                         </div>
                     </div>
+
+                    <aside v-if="showTrackingPreview" class="tracking-preview" aria-labelledby="tracking-preview-title">
+                        <h3 id="tracking-preview-title">{{ isId ? 'Informasi yang tersedia' : 'What you can see' }}</h3>
+                        <ul class="tracking-preview-list">
+                            <li v-for="item in trackingPreviewItems" :key="item.icon">
+                                <span class="tracking-preview-icon"><i :class="['bi', item.icon]" aria-hidden="true"></i></span>
+                                <div>
+                                    <p class="font-semibold">{{ item.title }}</p>
+                                    <p class="tracking-preview-detail">{{ item.detail }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <a v-if="Object.keys(examples).length" href="#bento" class="tracking-preview-link hover:underline" @click="openTrackingExample">
+                            {{ isId ? 'Coba simulasi kargo' : 'Try a cargo simulation' }}
+                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    </aside>
                 </div>
             </section>
         </main>
@@ -147,88 +223,76 @@ onUnmounted(() => hubMapObserver?.disconnect());
     </div>
 </template>
 
+<style scoped src="./Welcome.css"></style>
 <style scoped>
-.landing-contents > .landing-section {
-    --pill-clearance: calc(max(1rem, env(safe-area-inset-top)) + 3.125rem);
-    box-sizing: border-box;
-    min-block-size: 100vh;
-    min-block-size: 100dvh;
-    padding-block: calc(var(--pill-clearance) + clamp(1rem, 2.25vw, 2rem)) clamp(2rem, 5vw, 4rem);
-    scroll-margin-block-start: 0;
+.landing-contents > .tracking-section {
+    min-block-size: auto;
+    padding-block-end: clamp(3rem, 7vw, 6rem);
 }
 
-.landing-section > .network-layout {
-    align-items: start;
-}
-
-.about-section {
-    position: relative;
-    isolation: isolate;
-    background: #19171d;
-    color: #fff;
-}
-
-.about-backdrop {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.about-backdrop img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 62% center;
-}
-
-.about-backdrop::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background:
-        linear-gradient(90deg, rgb(18 16 22 / .86), rgb(18 16 22 / .56) 51%, rgb(18 16 22 / .13) 100%),
-        linear-gradient(0deg, rgb(18 16 22 / .34), transparent 55%);
-}
-
-.about-intro h2 { max-width: 16ch; text-wrap: balance; }
-.about-intro .about-description { color: #f4eef2; }
-
-@media (max-width: 48rem) {
-    .about-backdrop::after {
-        background: linear-gradient(180deg, rgb(18 16 22 / .82), rgb(18 16 22 / .65) 50%, rgb(18 16 22 / .26));
-    }
-}
-
-.tracking-section {
-    background: #f0eeed;
-}
-
-.tracking-layout {
+.tracking-shell {
     display: grid;
-    align-items: start;
-    gap: clamp(1rem, 3vw, 2.5rem);
-    margin-top: 1.4rem;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.tracking-preview {
+    align-self: end;
+    display: grid;
+    gap: 1.25rem;
+    border: 1px solid #35313f;
+    border-radius: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: radial-gradient(ellipse at top right, #302438 0%, #1c202b 65%);
+    color: #f8f7f4;
 }
 
-.tracking-layout :deep(.tracking-wrap) { margin-top: 0; }
-.tracking-caption { margin-top: .65rem; color: var(--landing-muted); font-size: .875rem; }
+.tracking-preview h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.25vw, 2rem);
+    line-height: 1.15;
+}
 
-.map-slot {
-    min-width: 0;
-    aspect-ratio: 1.3;
-    border-radius: 1.7rem;
-    background: #080d19;
+.tracking-preview-list { display: grid; gap: .95rem; }
+
+.tracking-preview-list li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: .8rem;
+    align-items: start;
+}
+
+.tracking-preview-icon {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #ed8ab24d;
+    border-radius: .7rem;
+    background: #ed8ab219;
+    color: #ffc1dc;
+}
+
+.tracking-preview-detail {
+    margin-top: .15rem;
+    color: #cbc8d5;
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+.tracking-preview-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    border-top: 1px solid #ffffff26;
+    color: #ffc1dc;
+    font-size: .875rem;
+    font-weight: 650;
 }
 
 @media (min-width: 56rem) {
-    .tracking-layout--with-map {
-        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    .tracking-shell--preview {
+        grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr);
+        align-items: start;
     }
-}
-
-@media (max-width: 28rem) {
-    .map-slot { aspect-ratio: .99; }
 }
 </style>

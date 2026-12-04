@@ -54,7 +54,7 @@ const { isId, t } = useI18n();
     align-content: center;
     min-block-size: 100vh;
     min-block-size: 100dvh;
-    padding: calc(max(1rem, env(safe-area-inset-top)) + 4.65rem) 0 clamp(2rem, 5vw, 4.5rem);
+    padding: calc(max(1rem, env(safe-area-inset-top)) + 3.85rem) 0 clamp(.9rem, 3.2svh, 2.25rem);
     color: var(--landing-ink);
     background: radial-gradient(ellipse at 100% 0%, #ece0d5, transparent 60%), var(--landing-paper);
 }
@@ -62,8 +62,9 @@ const { isId, t } = useI18n();
 .hero-layout {
     display: grid;
     grid-template-areas: "copy" "visual" "feature";
-    gap: clamp(1.4rem, 3.2vw, 3.7rem);
-    width: min(100% - clamp(2rem, 8vw, 8rem), 94rem);
+    row-gap: clamp(.85rem, 2.7svh, 1.6rem);
+    column-gap: clamp(1.4rem, 3.6vw, 3.4rem);
+    width: min(100% - clamp(2rem, 7vw, 7rem), 88rem);
     min-width: 0;
     margin-inline: auto;
 }
@@ -71,31 +72,32 @@ const { isId, t } = useI18n();
 .hero-copy { grid-area: copy; min-width: 0; align-self: center; }
 
 .hero-headline {
-    max-width: 11.5em;
-    font-size: clamp(2.3rem, 6vw, 6.35rem);
-    line-height: .99;
+    max-width: 19ch;
+    font-size: clamp(1.95rem, min(4.6vw, 8svh), 4.85rem);
+    line-height: 1.02;
     text-wrap: balance;
 }
 
 .hero-headline em { color: #9e0052; }
 
 .hero-copy p {
-    max-width: 38ch;
-    margin-top: clamp(.9rem, 2vw, 1.65rem);
+    max-width: 46ch;
+    margin-top: clamp(.6rem, 1.75svh, 1.15rem);
     color: var(--landing-muted);
-    font-size: clamp(1rem, 1.3vw, 1.125rem);
-    line-height: 1.6;
+    font-size: clamp(.95rem, min(1.25vw, 2.7svh), 1.0625rem);
+    line-height: 1.5;
 }
 
-.hero-cta { margin-top: clamp(1rem, 2.1vw, 1.7rem); }
+.hero-cta { margin-top: clamp(.75rem, 2svh, 1.2rem); }
 
 .hero-visual {
     grid-area: visual;
-    position: relative;
+    align-self: center;
     min-width: 0;
+    width: min(100%, calc(clamp(8rem, 33svh, 23rem) * 1.7767));
     overflow: hidden;
-    aspect-ratio: 16 / 10;
-    border-radius: clamp(1.4rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3rem) clamp(2.2rem, 9vw, 7.5rem);
+    aspect-ratio: 1599 / 900;
+    border-radius: 1.4rem 1.4rem 1.4rem clamp(2rem, 5vw, 4.5rem);
     background: #342924;
 }
 
@@ -106,13 +108,13 @@ const { isId, t } = useI18n();
     object-fit: cover;
 }
 
-.hero-visual img { object-position: 49% 58%; }
+.hero-visual img { object-fit: contain; }
 
 .hero-feature {
     grid-area: feature;
     align-self: end;
     display: block;
-    width: min(100%, 14.25rem);
+    width: min(100%, 12.5rem);
     overflow: hidden;
     border: 1px solid var(--landing-border);
     border-radius: 1rem;
@@ -120,7 +122,7 @@ const { isId, t } = useI18n();
 }
 
 .hero-feature img {
-    height: clamp(4.75rem, 7.2vw, 7.5rem);
+    height: clamp(3rem, 8.3svh, 5.25rem);
     object-position: center;
 }
 
@@ -143,21 +145,16 @@ const { isId, t } = useI18n();
             "copy visual"
             "feature visual";
         grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-        grid-template-rows: 1fr auto;
+        grid-template-rows: auto auto;
     }
 
     .hero-visual {
-        aspect-ratio: auto;
-        min-block-size: 31rem;
-        min-block-size: clamp(29rem, 70dvh, 45rem);
+        justify-self: end;
+        width: min(100%, calc(clamp(10rem, 64svh, 31rem) * 1.7767));
     }
-
-    .hero-visual img { position: absolute; inset: 0; }
 }
 
-@media (max-width: 30rem) {
-    .hero-copy p { max-width: 32ch; }
-    .hero-visual { aspect-ratio: 3 / 2; }
+@media (max-width: 51.999rem), (max-height: 39rem) {
     .hero-feature {
         display: grid;
         grid-template-columns: 4.25rem 1fr;

@@ -1,9 +1,9 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-vue-next';
+import { computed, nextTick, onUnmounted, ref } from 'vue';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-vue-next';
 import { useI18n } from '@/Utils/i18n';
 
-const emit = defineEmits(['track']);
+defineEmits(['track']);
 const { locale, t } = useI18n();
 
 const modes = [
@@ -62,34 +62,136 @@ const copy = computed(() => locale.value === 'id'
 const selected = ref(1);
 const currentMode = computed(() => modes[selected.value]);
 const detailsOpen = ref(false);
+const detailDialog = ref(null);
+const detailScroll = ref(null);
+const detailDirection = ref(1);
 const closeButton = ref(null);
 const cards = [];
 const imagePending = ref(Object.fromEntries(modes.map(({ id }) => [id, true])));
+const swipeDistance = 44;
+const dragOffset = ref(0);
+const dragging = ref(false);
+let gesture = null;
+let suppressClick = false;
+let previousPageOverflow;
 
 function cardPosition(index) {
     const offset = (index - selected.value + modes.length) % modes.length;
     return ['center', 'right', 'left'][offset];
 }
 
-function step(amount) {
-    selected.value = (selected.value + amount + modes.length) % modes.length;
+function selectMode(index, direction = Math.sign(index - selected.value)) {
+    if (index === selected.value) return;
+    detailDirection.value = direction;
+    selected.value = index;
+    if (detailScroll.value) detailScroll.value.scrollTop = 0;
 }
+
+function step(amount) {
+    selectMode((selected.value + amount + modes.length) % modes.length, amount);
+}
+
+function startSwipe(event) {
+    if (gesture || !event.isPrimary || event.button !== 0) return;
+
+    suppressClick = false;
+    gesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+}
+
+function trackSwipe(event) {
+    if (gesture?.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    if (!dragging.value) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+        suppressClick = true;
+        if (Math.abs(dy) >= Math.abs(dx)) {
+            gesture = null;
+            return;
+        }
+
+        dragging.value = true;
+        event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    dragOffset.value = Math.max(-72, Math.min(72, dx * .75));
+}
+
+function resetSwipe(event) {
+    if (gesture?.pointerId !== event.pointerId) return;
+
+    gesture = null;
+    dragging.value = false;
+    dragOffset.value = 0;
+}
+
+function finishSwipe(event) {
+    if (gesture?.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - gesture.x;
+    if (dragging.value && Math.abs(dx) >= swipeDistance) step(dx < 0 ? 1 : -1);
+    resetSwipe(event);
+}
+
+function leaveSwipeArea(event) {
+    if (!dragging.value) resetSwipe(event);
+}
+
+function preventSwipeClick(event) {
+    if (!suppressClick || event.detail === 0) return;
+
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+}
+
+const swipeHandlers = {
+    pointerdown: startSwipe,
+    pointermove: trackSwipe,
+    pointerup: finishSwipe,
+    pointercancel: resetSwipe,
+    pointerleave: leaveSwipeArea,
+    lostpointercapture: (event) => {
+        if (event.target === event.currentTarget) resetSwipe(event);
+    },
+};
 
 async function activateCard(index) {
     if (selected.value !== index) {
-        selected.value = index;
+        selectMode(index);
         return;
     }
+    if (detailsOpen.value) return;
+
     detailsOpen.value = true;
     await nextTick();
+    if (!detailsOpen.value || !detailDialog.value) return;
+
+    detailDialog.value.showModal();
+    previousPageOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    if (detailScroll.value) detailScroll.value.scrollTop = 0;
     closeButton.value?.focus({ preventScroll: true });
 }
 
+function restorePageScroll() {
+    if (previousPageOverflow === undefined) return;
+    document.documentElement.style.overflow = previousPageOverflow;
+    previousPageOverflow = undefined;
+}
+
 async function hideDetails() {
+    if (!detailsOpen.value) return;
     detailsOpen.value = false;
+    if (gesture) resetSwipe(gesture);
+    detailDialog.value?.close();
+    restorePageScroll();
     await nextTick();
     cards[selected.value]?.focus({ preventScroll: true });
 }
+
+onUnmounted(restorePageScroll);
 
 function navigate(event) {
     const change = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
@@ -105,12 +207,19 @@ function navigate(event) {
         id="transportasi"
         class="transport-section scroll-mt-28"
         aria-labelledby="transport-heading"
-        :data-detail="detailsOpen ? currentMode.id : null"
     >
-        <div class="landing-frame">
-            <h2 id="transport-heading" class="delixie-section-title">{{ t('landing.transport') }}</h2>
-            <div class="transport-showcase" @keydown="navigate" @keydown.esc="detailsOpen && hideDetails()">
-                <div v-show="!detailsOpen" class="transport-carousel" role="group" :aria-label="t('landing.modes')">
+        <div class="landing-frame transport-frame">
+            <h2 id="transport-heading" class="delixie-section-title transport-heading">{{ t('landing.transport') }}</h2>
+            <div class="transport-showcase" @keydown="navigate">
+                <div
+                    class="transport-carousel"
+                    :class="{ 'transport-carousel--dragging': dragging }"
+                    :style="{ '--drag-offset': dragOffset + 'px' }"
+                    role="group"
+                    :aria-label="t('landing.modes')"
+                    v-on="swipeHandlers"
+                    @click.capture="preventSwipeClick"
+                >
                     <button
                         v-for="(mode, index) in modes"
                         :key="mode.id"
@@ -131,6 +240,7 @@ function navigate(event) {
                                 alt=""
                                 decoding="async"
                                 loading="lazy"
+                                draggable="false"
                                 @load="imagePending[mode.id] = false"
                                 @error="imagePending[mode.id] = false"
                             />
@@ -145,105 +255,187 @@ function navigate(event) {
                     </button>
                 </div>
 
-                <div id="transport-details" v-show="detailsOpen" class="transport-details" role="region" aria-labelledby="transport-detail-title">
-                    <template v-if="detailsOpen">
-                        <div class="vehicle-art detail-art">
-                            <img
-                                :src="'/images/delixie-fleet/' + currentMode.id + '.png'"
-                                :alt="t('landing.vehicle_' + currentMode.id) + ' Delixie'"
-                                decoding="async"
-                            />
-                        </div>
-                        <div class="transport-detail-copy">
-                            <button ref="closeButton" class="transport-close" type="button" @click="hideDetails">
-                                <X :size="17" aria-hidden="true" /> {{ copy.close }}
-                            </button>
-                            <h3 id="transport-detail-title">{{ t('landing.' + currentMode.key) }}</h3>
-                            <p>{{ t('landing.fleet_' + currentMode.key) }}</p>
-                            <dl>
-                                <div v-for="(detail, index) in currentMode.details[locale]" :key="copy.labels[index]">
-                                    <dt>{{ copy.labels[index] }}</dt>
-                                    <dd>{{ detail }}</dd>
+                <dialog
+                    id="transport-details"
+                    ref="detailDialog"
+                    class="transport-details"
+                    :data-detail="currentMode.id"
+                    aria-labelledby="transport-detail-title"
+                    @cancel.prevent="hideDetails()"
+                >
+                    <div
+                        v-if="detailsOpen"
+                        ref="detailScroll"
+                        class="transport-detail-scroll"
+                        :class="{ 'transport-detail-scroll--dragging': dragging }"
+                        :style="{ '--drag-offset': dragOffset + 'px', '--detail-entry': detailDirection * 24 + 'px' }"
+                        role="region"
+                        aria-labelledby="transport-detail-title"
+                        tabindex="0"
+                        v-on="swipeHandlers"
+                        @click.capture="preventSwipeClick"
+                    >
+                        <div class="transport-detail-slide">
+                            <div :key="currentMode.id" class="transport-detail-page">
+                                <div class="vehicle-art detail-art">
+                                    <img
+                                        :src="'/images/delixie-fleet/' + currentMode.id + '.png'"
+                                        :alt="t('landing.vehicle_' + currentMode.id) + ' Delixie'"
+                                        decoding="async"
+                                        draggable="false"
+                                    />
                                 </div>
-                            </dl>
-                            <button type="button" class="landing-action fleet-link" @click="emit('track')">
-                                {{ t('hero.cta_track') }} <ArrowUpRight :size="16" aria-hidden="true" />
-                            </button>
+                                <div class="transport-detail-copy">
+                                    <h2 id="transport-detail-title">{{ t('landing.' + currentMode.key) }}</h2>
+                                    <p>{{ t('landing.fleet_' + currentMode.key) }}</p>
+                                    <dl>
+                                        <div v-for="(detail, index) in currentMode.details[locale]" :key="copy.labels[index]">
+                                            <dt>{{ copy.labels[index] }}</dt>
+                                            <dd>{{ detail }}</dd>
+                                        </div>
+                                    </dl>
+                                </div>
+                            </div>
                         </div>
-                    </template>
-                </div>
-
-                <div class="transport-navigation">
-                    <button type="button" :aria-label="copy.previous" @click="step(-1)">
-                        <ArrowLeft :size="21" aria-hidden="true" />
-                    </button>
-                    <span aria-live="polite">{{ currentMode.label[locale] }}</span>
-                    <button type="button" :aria-label="copy.next" @click="step(1)">
-                        <ArrowRight :size="21" aria-hidden="true" />
-                    </button>
-                </div>
+                    </div>
+                    <footer v-if="detailsOpen" class="transport-detail-footer">
+                        <div class="transport-detail-controls">
+                            <button ref="closeButton" class="transport-close" type="button" autofocus @click="hideDetails()">
+                                <X :size="16" aria-hidden="true" /> {{ copy.close }}
+                            </button>
+                            <div class="transport-pagination" role="group" :aria-label="t('landing.modes')">
+                                <button type="button" :aria-label="copy.previous" @click="step(-1)">
+                                    <ChevronLeft :size="15" aria-hidden="true" />
+                                </button>
+                                <button
+                                    v-for="(mode, index) in modes"
+                                    :key="mode.id"
+                                    type="button"
+                                    :aria-label="mode.label[locale]"
+                                    :aria-current="selected === index ? 'page' : undefined"
+                                    @click="selectMode(index)"
+                                >
+                                    <span aria-hidden="true"></span>
+                                </button>
+                                <button type="button" :aria-label="copy.next" @click="step(1)">
+                                    <ChevronRight :size="15" aria-hidden="true" />
+                                </button>
+                                <span class="sr-only" aria-live="polite">{{ currentMode.label[locale] }}</span>
+                            </div>
+                        </div>
+                    </footer>
+                </dialog>
             </div>
         </div>
     </section>
 </template>
 
 <style scoped>
-.transport-section {
-    padding-block: clamp(3.5rem, 8vw, 7rem);
-    background: #f0eeed;
-    transition: background-color .3s, color .3s;
+.transport-section,
+.transport-details {
+    --atlas-tint: 9 18 32;
+    --atlas-dim: .17;
+    --atlas-fade: .18;
+    /* The backdrop uses local World Atlas land geometry and illustrative links. */
+    background:
+        linear-gradient(180deg, rgb(9 17 30 / .72), transparent 32%, rgb(9 17 30 / .4)),
+        linear-gradient(90deg, rgb(var(--atlas-tint) / var(--atlas-dim)), rgb(var(--atlas-tint) / var(--atlas-fade))),
+        url('/images/transports/atlas-night.webp') center / cover no-repeat #101c2c;
+    color: #f8f7f4;
 }
 
-.transport-section[data-detail] { color: #fff; }
-.transport-section[data-detail="truck"] { background: #221b28; }
-.transport-section[data-detail="plane"] { background: #192739; }
-.transport-section[data-detail="ship"] { background: #172c32; }
-.transport-showcase { margin-top: clamp(1.8rem, 4vw, 3.5rem); }
+.transport-section {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+    overflow-x: clip;
+}
+
+.transport-details[data-detail] { --atlas-dim: .46; --atlas-fade: .76; }
+.transport-details[data-detail="truck"] { --atlas-tint: 33 18 36; }
+.transport-details[data-detail="plane"] { --atlas-tint: 16 26 42; }
+.transport-details[data-detail="ship"] { --atlas-tint: 13 32 36; }
+.transport-frame { max-width: 59rem; }
+.transport-heading { font-size: clamp(2rem, min(4.25vw, 7svh), 3.35rem); }
+.transport-showcase { margin-top: clamp(.9rem, 2.6svh, 1.5rem); }
 
 .transport-carousel {
     position: relative;
-    min-height: clamp(18rem, 43vw, 31rem);
+    block-size: clamp(13rem, min(40vw, 48svh), 20rem);
     perspective: 1100px;
-    isolation: isolate;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
 }
 
 .transport-card {
     --offset: -50%;
     --angle: 0deg;
     --size: 1;
+    --glass-tint: 158 87 129;
+    --glass-solid: #272537;
     position: absolute;
     left: 50%;
     top: 0;
     display: flex;
     flex-direction: column;
-    width: 50%;
+    width: 43%;
     height: 100%;
     justify-content: space-between;
     align-items: stretch;
-    padding: clamp(.8rem, 2.1vw, 1.6rem);
-    border: 1px solid #ffffff26;
-    border-radius: clamp(1.15rem, 3vw, 2.25rem);
+    padding: clamp(.65rem, 1.65vw, 1.15rem);
+    border: 1px solid rgb(214 231 247 / .28);
+    border-radius: clamp(.9rem, 2.4vw, 1.65rem);
     color: #fff;
-    background: radial-gradient(ellipse at 48% 32%, #5a475e, transparent 72%), #211d2b;
-    box-shadow: 0 16px 34px #17121d35;
+    background: var(--glass-solid);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / .29),
+        inset 0 -1px 0 rgb(255 255 255 / .07),
+        0 16px 34px rgb(2 7 18 / .29);
     text-align: left;
-    transform: translateX(var(--offset)) rotateY(var(--angle)) scale(var(--size));
-    transition: transform .38s ease, opacity .25s;
-    cursor: pointer;
+    transform: translateX(calc(var(--offset) + var(--drag-offset, 0px))) rotateY(var(--angle)) scale(var(--size));
+    transition: transform .38s ease, border-color .2s ease;
+    cursor: grab;
 }
 
-.transport-card[data-mode="plane"] { background: radial-gradient(ellipse at 48% 30%, #576f8f, transparent 72%), #202735; }
-.transport-card[data-mode="ship"] { background: radial-gradient(ellipse at 48% 30%, #476e73, transparent 72%), #1c2a30; }
-.transport-card[data-position="center"] { z-index: 2; }
+.transport-carousel--dragging,
+.transport-carousel--dragging .transport-card {
+    cursor: grabbing;
+}
+
+.transport-carousel--dragging .transport-card { transition: none; }
+
+.transport-card[data-mode="plane"] { --glass-tint: 113 166 210; --glass-solid: #23344a; }
+.transport-card[data-mode="ship"] { --glass-tint: 90 169 173; --glass-solid: #1d363e; }
+.transport-card[data-position="center"] {
+    z-index: 2;
+    border-color: rgb(231 240 250 / .5);
+}
 
 .transport-card[data-position="left"], .transport-card[data-position="right"] {
     --size: .84;
-    opacity: .91;
 }
 
-.transport-card[data-position="left"] { --offset: -110%; --angle: 28deg; }
-.transport-card[data-position="right"] { --offset: 10%; --angle: -28deg; }
+.transport-card[data-position="left"] { --offset: -117%; --angle: 25deg; }
+.transport-card[data-position="right"] { --offset: 17%; --angle: -25deg; }
+.transport-card:hover { border-color: rgb(231 240 250 / .68); }
 .transport-card:focus-visible { z-index: 3; }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .transport-card {
+        background:
+            radial-gradient(ellipse at 14% 0%, rgb(255 255 255 / .16), transparent 59%),
+            linear-gradient(145deg, rgb(var(--glass-tint) / .19), transparent 68%),
+            linear-gradient(180deg, rgb(11 20 33 / .10), rgb(11 20 33 / .21) 58%, rgb(11 20 33 / .88));
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .transport-card {
+        background: var(--glass-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
 
 .vehicle-art {
     position: relative;
@@ -271,67 +463,164 @@ function navigate(event) {
 }
 
 .vehicle-pending img { opacity: 0; }
-.transport-card-caption { display: grid; align-content: end; gap: .28rem; }
-.transport-mode { color: #f9d1e7; font-size: .86rem; }
-.transport-card-caption strong { font-family: Georgia, serif; font-size: clamp(1.25rem, 3vw, 2.65rem); line-height: 1.05; }
-.transport-detail-link { display: inline-flex; align-items: center; gap: .35rem; width: max-content; margin-top: .55rem; font-size: .86rem; }
+.transport-card-caption { display: grid; align-content: end; gap: .28rem; text-shadow: 0 1px 5px #09111b; }
+.transport-mode { color: #f9d1e7; font-size: .8rem; }
+.transport-card-caption strong {
+    font-family: Georgia, serif;
+    font-size: clamp(1.1rem, 2.65vw, 1.95rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+.transport-detail-link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; font-size: .8rem; }
 .transport-card:hover .transport-detail-link { text-decoration: underline; }
 
 .transport-details {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+}
+
+.transport-details[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.transport-details::backdrop { background: #0b111c; }
+
+.transport-detail-scroll {
+    display: grid;
+    align-content: start;
+    align-content: safe center;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: max(clamp(1.25rem, 4svh, 2.75rem), env(safe-area-inset-top)) clamp(1rem, 5vw, 4rem) 1rem;
+    touch-action: pan-y pinch-zoom;
+}
+
+.transport-detail-scroll:focus-visible {
+    outline: 2px solid rgb(255 190 223 / .8);
+    outline-offset: -4px;
+}
+
+.transport-detail-slide {
+    width: min(100%, 66rem);
+    margin-inline: auto;
+    transform: translateX(var(--drag-offset, 0px));
+    transition: transform .23s cubic-bezier(.22, 1, .36, 1);
+}
+
+.transport-detail-scroll--dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.transport-detail-scroll--dragging .transport-detail-slide { transition: none; }
+
+.transport-detail-page {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
     align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    gap: clamp(1rem, 3vw, 2.4rem);
+    animation: detail-slide-in .26s cubic-bezier(.22, 1, .36, 1) both;
 }
 
-.detail-art { aspect-ratio: 1.45; }
+@keyframes detail-slide-in {
+    from { opacity: .55; transform: translateX(var(--detail-entry, 0px)); }
+    to { opacity: 1; transform: translateX(0); }
+}
 
-.transport-detail-copy h3 {
-    margin-top: .7rem;
-    font: 400 clamp(2.25rem, 4.9vw, 4.5rem)/1 Georgia, serif;
+.detail-art {
+    aspect-ratio: 1.45;
+    max-block-size: min(44svh, 29rem);
+    cursor: grab;
+}
+
+.transport-detail-scroll--dragging .detail-art { cursor: grabbing; }
+
+.transport-detail-copy h2 {
+    font: 400 clamp(1.95rem, 4.2vw, 3.25rem)/1 Georgia, serif;
 }
 
 .transport-detail-copy p, .transport-detail-copy dd { margin-top: .45rem; color: #ede7ed; }
-.transport-detail-copy dl { display: grid; gap: .8rem; margin-block: 1.15rem; }
+.transport-detail-copy dl { display: grid; gap: .65rem; margin-block: .9rem; }
 .transport-detail-copy dt { font-weight: 700; }
 .transport-detail-copy dd { font-size: .93rem; }
 
-.transport-navigation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .8rem;
-    margin-top: 1.35rem;
-    font-size: .9rem;
+.transport-detail-footer {
+    padding:
+        .3rem max(clamp(.85rem, 2.5vw, 2.25rem), env(safe-area-inset-right))
+        max(.5rem, env(safe-area-inset-bottom)) max(clamp(.85rem, 2.5vw, 2.25rem), env(safe-area-inset-left));
+    border-top: 1px solid rgb(224 236 252 / .13);
+    background: rgb(8 17 30 / .72);
 }
 
-.transport-navigation span { min-width: 4rem; text-align: center; }
-.transport-navigation button, .transport-close {
+.transport-detail-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: .5rem;
+    align-items: center;
+}
+
+.transport-close,
+.transport-pagination button {
     display: inline-flex;
     min-height: 44px;
-    min-width: 44px;
     align-items: center;
     justify-content: center;
-    gap: .35rem;
-    border: 1px solid currentColor;
-    border-radius: 999px;
+    border-radius: .55rem;
     cursor: pointer;
 }
 
-.transport-navigation button:hover, .transport-close:hover { background: #a08c9d30; }
-.transport-close { padding-inline: .85rem; font-size: .86rem; }
+.transport-close {
+    justify-self: start;
+    gap: .35rem;
+    padding-inline: .3rem;
+    font-size: .86rem;
+}
+
+.transport-pagination { display: flex; align-items: center; }
+.transport-pagination button { width: 2rem; color: #b6c5da; }
+.transport-pagination button:hover,
+.transport-close:hover { color: #fff; background: rgb(220 235 255 / .09); }
+
+.transport-pagination button span {
+    display: block;
+    width: .7rem;
+    height: 3px;
+    border-radius: 999px;
+    background: #8e9db2;
+    transition: width .2s ease, background-color .2s ease;
+}
+
+.transport-pagination button[aria-current="page"] span {
+    width: 1.3rem;
+    background: #fff;
+}
 
 @media (max-width: 48rem) {
-    .transport-carousel { min-height: clamp(15rem, 62vw, 25rem); }
-    .transport-card { width: 57%; }
-    .transport-card[data-position="left"] { --offset: -94%; }
-    .transport-card[data-position="right"] { --offset: -6%; }
+    .transport-carousel { block-size: clamp(12rem, min(52vw, 43svh), 17rem); }
+    .transport-card { width: 54%; }
+    .transport-card[data-position="left"] { --offset: -95%; }
+    .transport-card[data-position="right"] { --offset: -5%; }
     .transport-card[data-position="left"] .transport-card-caption,
     .transport-card[data-position="right"] .transport-card-caption { visibility: hidden; }
-    .transport-details { grid-template-columns: minmax(0, 1fr); }
+    .transport-detail-page { grid-template-columns: minmax(0, 1fr); }
+    .detail-art { max-block-size: min(31svh, 15rem); }
+    .transport-detail-controls { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .transport-section, .transport-card { transition: none; }
+    .transport-card,
+    .transport-detail-slide,
+    .transport-pagination button span { transition: none; }
+    .transport-detail-page { animation: none; }
 }
 </style>
