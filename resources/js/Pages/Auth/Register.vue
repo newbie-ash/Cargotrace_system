@@ -2,16 +2,20 @@
 import { ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import DelixieLogo from '@/Components/DelixieLogo.vue';
+
+defineProps({ passwordMinLength: { type: Number, required: true } });
 
 const form = useForm({
     name: '',
     email: '',
+    phone: '',
+    company_name: '',
     password: '',
     password_confirmation: '',
 });
 
 const showPassword = ref(false);
+const showPasswordConfirmation = ref(false);
 
 const submit = () => {
     form.post('/register', {
@@ -21,169 +25,118 @@ const submit = () => {
 </script>
 
 <template>
-    <GuestLayout>
-        <Head title="Registrasi Akun Customer - Delixie CargoTrace" />
-
-        <div class="relative mx-auto grid w-full max-w-[30rem] gap-4">
-            <!-- Left Column: Brand & Editorial Headline -->
-            <div>
-                <div class="flex items-center justify-between gap-2">
-                    <Link href="/" class="inline-flex items-center gap-2 hover:opacity-90 transition group">
-                        <DelixieLogo
-                            size-class="w-9 h-9"
-                            wordmark-class="font-extrabold text-2xl sm:text-3xl tracking-tight text-[#F0F5F7]"
-                            wordmark-text="Delixie"
+    <GuestLayout editorial class="register-stage">
+        <Head title="Daftar Akun Delixie" />
+        <h1 class="auth-heading">Buat akun pelanggan</h1>
+        <div class="@container">
+            <form class="register-form grid grid-cols-1 gap-x-3 gap-y-3 @min-[22rem]:grid-cols-2" @submit.prevent="submit">
+                <div class="col-span-full">
+                    <label for="reg-name" class="mb-1.5 block text-sm font-semibold">Nama lengkap</label>
+                    <input
+                        id="reg-name" v-model="form.name" type="text" required autocomplete="name" class="auth-input"
+                        :aria-invalid="!!form.errors.name" :aria-describedby="form.errors.name ? 'reg-name-error' : undefined"
+                    />
+                    <p v-if="form.errors.name" id="reg-name-error" class="auth-error" role="alert">{{ form.errors.name }}</p>
+                </div>
+                <div>
+                    <label for="reg-email" class="mb-1.5 block text-sm font-semibold">Alamat email</label>
+                    <input
+                        id="reg-email" v-model="form.email" type="email" required autocomplete="username"
+                        class="auth-input" placeholder="nama@email.com"
+                        :aria-invalid="!!form.errors.email" :aria-describedby="form.errors.email ? 'reg-email-error' : undefined"
+                    />
+                    <p v-if="form.errors.email" id="reg-email-error" class="auth-error" role="alert">{{ form.errors.email }}</p>
+                </div>
+                <div>
+                    <label for="reg-phone" class="mb-1.5 block text-sm font-semibold">Nomor telepon</label>
+                    <input
+                        id="reg-phone" v-model="form.phone" type="tel" required autocomplete="tel" maxlength="30"
+                        class="auth-input" placeholder="+62 812 3456 7890"
+                        :aria-invalid="!!form.errors.phone" :aria-describedby="form.errors.phone ? 'reg-phone-error' : undefined"
+                    />
+                    <p v-if="form.errors.phone" id="reg-phone-error" class="auth-error" role="alert">{{ form.errors.phone }}</p>
+                </div>
+                <div class="col-span-full">
+                    <label for="reg-company" class="mb-1.5 block text-sm font-semibold">
+                        Nama PT / organisasi <span class="font-normal text-[#5e5260]">(opsional)</span>
+                    </label>
+                    <input
+                        id="reg-company" v-model="form.company_name" type="text" autocomplete="organization" maxlength="150"
+                        class="auth-input" placeholder="Contoh: PT Delixie Logistik"
+                        :aria-invalid="!!form.errors.company_name" :aria-describedby="form.errors.company_name ? 'reg-company-error' : undefined"
+                    />
+                    <p v-if="form.errors.company_name" id="reg-company-error" class="auth-error" role="alert">{{ form.errors.company_name }}</p>
+                </div>
+                <div>
+                    <label for="reg-password" class="mb-1.5 block text-sm font-semibold">Kata sandi</label>
+                    <div class="relative">
+                        <input
+                            id="reg-password" v-model="form.password" :type="showPassword ? 'text' : 'password'"
+                            required :minlength="passwordMinLength" autocomplete="new-password" class="auth-input auth-input--password"
+                            :placeholder="`Minimal ${passwordMinLength} karakter`"
+                            :aria-invalid="!!form.errors.password"
+                            :aria-describedby="form.errors.password ? 'reg-password-hint reg-password-error' : 'reg-password-hint'"
                         />
-                    </Link>
-
-                    <Link
-                        href="/"
-                        class="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-[#B8D0DE] hover:text-[#F0F5F7]"
-                    >
-                        <i class="bi bi-arrow-left text-xs" aria-hidden="true"></i>
-                        <span>Kembali ke Beranda</span>
-                    </Link>
-                </div>
-
-            </div>
-
-            <!-- Registration form -->
-            <div>
-                <div class="app-glass relative rounded-2xl p-4 sm:p-6 text-[#F0F5F7]">
-
-                    <!-- Header -->
-                    <div class="mb-6">
-                        <h1 class="text-2xl font-semibold tracking-tight text-white">
-                            Buat akun pelanggan
-                        </h1>
+                        <button
+                            type="button" class="absolute inset-y-0 right-1 grid w-11 place-items-center rounded-lg text-[#665968] hover:text-[#9a0054]"
+                            :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                            @click="showPassword = !showPassword"
+                        >
+                            <i :class="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'" aria-hidden="true"></i>
+                        </button>
                     </div>
-
-                    <!-- Form -->
-                    <form @submit.prevent="submit" class="space-y-4">
-                        <!-- Name Input -->
-                        <div>
-                            <label for="reg-name" class="block text-xs font-bold text-[#F0F5F7] mb-1.5">
-                                Nama Lengkap / Perusahaan
-                            </label>
-                            <div class="relative">
-                                <i class="bi bi-person absolute left-4 top-3 text-[#B8D0DE]/60 text-base" aria-hidden="true"></i>
-                                <input
-                                    id="reg-name"
-                                    v-model="form.name"
-                                    type="text"
-                                    required
-                                    autofocus
-                                    autocomplete="name"
-                                    class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
-                                    placeholder="Nama lengkap atau perusahaan"
-                                />
-                            </div>
-                            <div v-if="form.errors.name" class="text-xs text-rose-400 mt-1 font-semibold flex items-center gap-1">
-                                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                                <span>{{ form.errors.name }}</span>
-                            </div>
-                        </div>
-
-                        <!-- Email Input -->
-                        <div>
-                            <label for="reg-email" class="block text-xs font-bold text-[#F0F5F7] mb-1.5">
-                                Alamat Email
-                            </label>
-                            <div class="relative">
-                                <i class="bi bi-envelope absolute left-4 top-3 text-[#B8D0DE]/60 text-base" aria-hidden="true"></i>
-                                <input
-                                    id="reg-email"
-                                    v-model="form.email"
-                                    type="email"
-                                    required
-                                    autocomplete="username"
-                                    class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
-                                    placeholder="email@perusahaan.com"
-                                />
-                            </div>
-                            <div v-if="form.errors.email" class="text-xs text-rose-400 mt-1 font-semibold flex items-center gap-1">
-                                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                                <span>{{ form.errors.email }}</span>
-                            </div>
-                        </div>
-
-                        <!-- Password Input -->
-                        <div>
-                            <label for="reg-password" class="block text-xs font-bold text-[#F0F5F7] mb-1.5">
-                                Kata Sandi
-                            </label>
-                            <div class="relative">
-                                <i class="bi bi-lock absolute left-4 top-3 text-[#B8D0DE]/60 text-base" aria-hidden="true"></i>
-                                <input
-                                    id="reg-password"
-                                    v-model="form.password"
-                                    :type="showPassword ? 'text' : 'password'"
-                                    required
-                                    autocomplete="new-password"
-                                    class="w-full h-11 pl-11 pr-11 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
-                                    placeholder="Minimal 6 karakter"
-                                />
-                                <button
-                                    type="button"
-                                    @click="showPassword = !showPassword"
-                                    class="absolute right-4 top-3 text-[#B8D0DE]/60 hover:text-white transition cursor-pointer"
-                                    aria-label="Toggle password visibility"
-                                >
-                                    <i :class="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'" class="text-base" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <div v-if="form.errors.password" class="text-xs text-rose-400 mt-1 font-semibold flex items-center gap-1">
-                                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                                <span>{{ form.errors.password }}</span>
-                            </div>
-                        </div>
-
-                        <!-- Password Confirmation Input -->
-                        <div>
-                            <label for="reg-password-confirm" class="block text-xs font-bold text-[#F0F5F7] mb-1.5">
-                                Konfirmasi Kata Sandi
-                            </label>
-                            <div class="relative">
-                                <i class="bi bi-shield-lock absolute left-4 top-3 text-[#B8D0DE]/60 text-base" aria-hidden="true"></i>
-                                <input
-                                    id="reg-password-confirm"
-                                    v-model="form.password_confirmation"
-                                    :type="showPassword ? 'text' : 'password'"
-                                    required
-                                    autocomplete="new-password"
-                                    class="w-full h-11 pl-11 pr-4 bg-[#101820] border border-[#B8D0DE]/20 text-[#F0F5F7] rounded-xl text-sm placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-2 focus:ring-[#F43F5E]/30 focus:border-[#F43F5E] transition-colors duration-200"
-                                    placeholder="Ulangi kata sandi"
-                                />
-                            </div>
-                        </div>
-
-                        <!-- Submit CTA -->
-                        <div class="pt-3">
-                            <button
-                                type="submit"
-                                :disabled="form.processing"
-                                class="w-full h-12 bg-[#F43F5E] hover:bg-[#E11D48] text-white font-semibold text-sm rounded-xl transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
-                            >
-                                <span v-if="form.processing" class="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
-                                <span v-else class="flex items-center gap-2">
-                                    <span>Daftar Akun Customer</span>
-                                    <i class="bi bi-arrow-right text-xs" aria-hidden="true"></i>
-                                </span>
-                            </button>
-                        </div>
-
-                        <!-- Login Link -->
-                        <div class="text-center pt-2">
-                            <p class="text-xs text-[#B8D0DE]">
-                                Sudah memiliki akun?
-                                <Link href="/login" class="text-[#F43F5E] font-bold hover:underline ml-1">
-                                    Masuk ke Portal
-                                </Link>
-                            </p>
-                        </div>
-                    </form>
+                    <p id="reg-password-hint" class="sr-only">Minimal {{ passwordMinLength }} karakter.</p>
+                    <p v-if="form.errors.password" id="reg-password-error" class="auth-error" role="alert">{{ form.errors.password }}</p>
                 </div>
-            </div>
+                <div>
+                    <label for="reg-password-confirm" class="mb-1.5 block text-sm font-semibold">Konfirmasi kata sandi</label>
+                    <div class="relative">
+                        <input
+                            id="reg-password-confirm" v-model="form.password_confirmation" :type="showPasswordConfirmation ? 'text' : 'password'"
+                            required :minlength="passwordMinLength" autocomplete="new-password" class="auth-input auth-input--password"
+                            placeholder="Ulangi kata sandi"
+                            :aria-invalid="!!form.errors.password_confirmation"
+                            :aria-describedby="form.errors.password_confirmation ? 'reg-confirm-error' : undefined"
+                        />
+                        <button
+                            type="button" class="absolute inset-y-0 right-1 grid w-11 place-items-center rounded-lg text-[#665968] hover:text-[#9a0054]"
+                            :aria-label="showPasswordConfirmation ? 'Sembunyikan konfirmasi kata sandi' : 'Tampilkan konfirmasi kata sandi'"
+                            @click="showPasswordConfirmation = !showPasswordConfirmation"
+                        >
+                            <i :class="showPasswordConfirmation ? 'bi bi-eye-slash' : 'bi bi-eye'" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p v-if="form.errors.password_confirmation" id="reg-confirm-error" class="auth-error" role="alert">{{ form.errors.password_confirmation }}</p>
+                </div>
+                <button type="submit" :disabled="form.processing" class="auth-submit col-span-full">
+                    {{ form.processing ? 'Sedang mendaftar…' : 'Daftar akun' }}
+                    <i v-if="!form.processing" class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
         </div>
+        <p class="mt-3 text-center text-sm text-[#5e5260]">
+            Sudah punya akun? <Link href="/login" class="auth-text-link">Masuk</Link>
+        </p>
     </GuestLayout>
 </template>
+
+<style scoped>
+.register-stage.auth-stage { padding-block: clamp(.75rem, 2vh, 1.5rem); }
+.register-stage :deep(.auth-panel) { padding-block: clamp(.85rem, 3vh, 1.75rem); }
+.register-stage :deep(.auth-back) { margin-bottom: .4rem; }
+
+.register-stage .auth-heading {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 3.6vw, 2.55rem);
+    line-height: 1.06;
+}
+
+.register-form label { margin-bottom: .25rem; font-size: .8125rem; }
+.register-form .auth-input { min-height: 2.75rem; padding-block: .45rem; }
+.register-form .auth-submit { min-height: 2.75rem; }
+
+@media (min-width: 48rem) {
+    .register-stage :deep(.auth-art) { min-height: min(36rem, 76svh); }
+    .register-form .auth-input { font-size: .9375rem; }
+}
+</style>

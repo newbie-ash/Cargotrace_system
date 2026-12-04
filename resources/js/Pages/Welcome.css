@@ -8,9 +8,20 @@
 }
 
 .landing-contents > .network-section {
+    --hub-backdrop-shade: linear-gradient(105deg, #101925b3 0%, #10192550 45%, #0a122100 80%);
+    --hub-backdrop-position: center;
     display: grid;
     align-content: center;
-    background: radial-gradient(ellipse at 76% 38%, #18283b, #101923 66%);
+    background:
+        var(--hub-backdrop-shade),
+        url('../../images/hub-starfield.webp') var(--hub-backdrop-position) / cover no-repeat #101925;
+}
+
+@media (max-width: 55.999rem) {
+    .landing-contents > .network-section {
+        --hub-backdrop-shade: linear-gradient(180deg, #10192585 0%, #10192522 48%, #101925a6 100%);
+        --hub-backdrop-position: 68% center;
+    }
 }
 
 .hub-overview {
@@ -33,8 +44,16 @@
     position: relative;
     aspect-ratio: 1.45;
     border-radius: 1.25rem;
+    background: transparent;
     scroll-margin-block-start: var(--pill-clearance);
 }
+
+.hub-map-slot :deep(.network-map--overview) {
+    background: transparent;
+    border-color: transparent;
+}
+
+.hub-map-slot :deep(.map-space) { display: none; }
 
 @media (min-width: 56rem) {
     .hub-overview {

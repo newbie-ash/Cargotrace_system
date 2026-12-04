@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\WebRegisterRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
@@ -86,29 +87,23 @@ class AuthController extends Controller
             return redirect()->route('dashboard');
         }
 
-        return Inertia::render('Auth/Register');
+        return Inertia::render('Auth/Register', [
+            'passwordMinLength' => WebRegisterRequest::MIN_PASSWORD_LENGTH,
+        ]);
     }
 
     /**
      * Handle user registration.
      */
-    public function register(Request $request): RedirectResponse
+    public function register(WebRegisterRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'confirmed', Password::min(6)],
-        ], [
-            'name.required' => 'Nama lengkap wajib diisi.',
-            'email.required' => 'Email wajib diisi.',
-            'email.unique' => 'Email ini sudah terdaftar. Silakan gunakan email lain atau login.',
-            'password.required' => 'Password wajib diisi.',
-            'password.confirmed' => 'Konfirmasi password tidak cocok.',
-        ]);
+        $validated = $request->validated();
 
         $user = User::create([
             'name' => $validated['name'],
             'email' => strtolower($validated['email']),
+            'phone' => $validated['phone'],
+            'company_name' => $validated['company_name'] ?? null,
             'password' => Hash::make($validated['password']),
             'role' => 'customer',
         ]);

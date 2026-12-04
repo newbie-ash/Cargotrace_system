@@ -34,6 +34,23 @@ const services = [
         },
     },
 ];
+
+function movePhoto(event) {
+    if (event.pointerType !== 'mouse') return;
+
+    const photo = event.currentTarget;
+    const { left, top, width, height } = photo.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, 2 * (event.clientX - left) / width - 1));
+    const y = Math.max(-1, Math.min(1, 2 * (event.clientY - top) / height - 1));
+
+    photo.style.setProperty('--magnet-x', x);
+    photo.style.setProperty('--magnet-y', y);
+}
+
+function resetPhoto(event) {
+    event.currentTarget.style.removeProperty('--magnet-x');
+    event.currentTarget.style.removeProperty('--magnet-y');
+}
 </script>
 
 <template>
@@ -42,23 +59,32 @@ const services = [
             <h2 id="services-heading" class="delixie-section-title">{{ t('landing.services') }}</h2>
             <ul class="service-list">
                 <li v-for="service in services" :key="service.tool" class="service-item">
-                    <div class="service-photo" :data-tool="service.tool" aria-hidden="true">
-                        <img
-                            src="/images/delixie-hero/services.webp"
-                            alt=""
-                            width="1536"
-                            height="1024"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </div>
+                    <button
+                        type="button"
+                        class="service-photo"
+                        :data-tool="service.tool"
+                        :aria-label="t(service.action)"
+                        @pointermove="movePhoto"
+                        @pointerleave="resetPhoto"
+                        @pointercancel="resetPhoto"
+                        @click="emit('openUtility', service.tool)"
+                    >
+                        <span class="service-image-frame" aria-hidden="true">
+                            <img
+                                src="/images/delixie-hero/services.webp"
+                                alt=""
+                                width="1536"
+                                height="1024"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </span>
+                        <span class="service-cue" aria-hidden="true"><ArrowUpRight :size="19" /></span>
+                        <span class="service-popover" aria-hidden="true">{{ t(service.action) }}</span>
+                    </button>
                     <div class="service-copy">
                         <h3>{{ service.title[locale] }}</h3>
                         <p>{{ service.description[locale] }}</p>
-                        <button type="button" class="service-action" @click="emit('openUtility', service.tool)">
-                            {{ t(service.action) }}
-                            <ArrowUpRight :size="17" aria-hidden="true" />
-                        </button>
                     </div>
                 </li>
             </ul>
@@ -89,9 +115,17 @@ const services = [
 .service-photo {
     position: relative;
     overflow: hidden;
+    width: 100%;
     aspect-ratio: 8 / 5;
     border-radius: 1.25rem;
     background: var(--landing-ink);
+    cursor: pointer;
+}
+
+.service-image-frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
 }
 
 .service-photo img {
@@ -105,6 +139,59 @@ const services = [
 
 .service-photo[data-tool="tariff"] { --photo-x: -100%; --photo-y: 42%; }
 .service-photo[data-tool="hubs"] { --photo-x: -200%; --photo-y: 53%; }
+
+.service-cue, .service-popover {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    color: #fff;
+    pointer-events: none;
+}
+
+.service-cue {
+    top: .75rem;
+    right: .75rem;
+    justify-content: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #16131dd9;
+}
+
+.service-popover {
+    bottom: .9rem;
+    left: .9rem;
+    max-width: calc(100% - 1.8rem);
+    padding: .55rem .8rem;
+    border: 1px solid #ffffff50;
+    border-radius: .7rem;
+    background: #24172cf2;
+    opacity: 0;
+    font-size: .875rem;
+    font-weight: 650;
+}
+
+.service-photo:is(:hover, :focus-visible) .service-popover { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .service-image-frame, .service-cue, .service-popover {
+        transition: transform .25s ease-out, opacity .18s ease;
+    }
+
+    .service-photo:hover .service-image-frame {
+        transform: translate(calc(var(--magnet-x, 0) * 6px), calc(var(--magnet-y, 0) * 4px)) scale(1.075);
+    }
+
+    .service-photo:hover .service-cue {
+        transform: translate(calc(var(--magnet-x, 0) * 8px), calc(var(--magnet-y, 0) * 6px));
+    }
+
+    .service-popover { transform: translateY(6px); }
+    .service-photo:is(:hover, :focus-visible) .service-popover {
+        transform: translate(calc(var(--magnet-x, 0) * 8px), calc(var(--magnet-y, 0) * 5px));
+    }
+}
 
 .service-copy {
     display: flex;
@@ -124,17 +211,4 @@ const services = [
     line-height: 1.65;
 }
 
-.service-action {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: .45rem;
-    margin-top: auto;
-    color: var(--landing-accent-hover);
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-}
-
-.service-action:hover { text-decoration: underline; }
 </style>

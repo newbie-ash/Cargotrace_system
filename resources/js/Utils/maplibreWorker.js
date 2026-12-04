@@ -1,6 +1,5 @@
-import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import * as maplibregl from 'maplibre-gl';
 
-// MapLibre's default worker URL is relative to its module. Vite bundles that
-// module into app assets, so supply the emitted worker asset explicitly.
+// Emit a .js worker so the production static server serves it as JavaScript.
 maplibregl.setWorkerUrl(maplibreWorkerUrl);

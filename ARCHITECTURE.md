@@ -9,7 +9,7 @@ This document defines the architectural standards, service layer boundaries, dat
 - **Application Backend:** PHP 8.3+, Laravel 13.x (`laravel/framework: ^13.17`)
 - **Database:** SQLite (Local / CI) & MySQL 8+ (Production InnoDB, composite indexes, strict foreign keys)
 - **Frontend SPA Bridge & UI:** Vue 3.5 (`@inertiajs/vue3: ^3.10`), Inertia.js Laravel (`^3.6`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Geospatial & 3D Visualization:** MapLibre GL (`6.20`), Globe.gl (`2.46` / Three.js + `topojson-client`), OSRM Driving API, Esri World Imagery / Dark Gray Canvas
+- **Geospatial & 3D Visualization:** MapLibre GL (6.20) handles globe and flat projections. World Atlas and topojson-client provide local land geometry. OSRM provides driving routes, and Esri provides satellite imagery.
 - **Motion & Data Visualization:** GSAP (`3.15` + `ScrollTrigger`), Chart.js (`4.6.1`), Lucide Icons
 - **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
 - **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding
@@ -92,7 +92,7 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
   - `routePathGenerator.js` (`157` lines): Great-Circle `AIR` arcs, `SEA` corridors, OSRM `LAND` fetching, antimeridian-safe `calculateBearing` & `buildDenseRoute`.
   - `vehicleMarkers3d.js` (`152` lines): Top-down 3D shaded SVG vessel, plane, and truck markers rotated dynamically by heading.
 - **Role-Based Portals & Landing (`resources/js/Pages/`, `resources/js/Components/`):**
-  - Modular subcomponents strictly below 300 lines (`HeroSection.vue`, `HeroFleetShowcase.vue`, `HeroGlobe3D.vue`, `ShipmentSplitView.vue`, `AdminBentoKpiGrid.vue`, `CustomerDashboardView.vue`).
+  - Modular subcomponents include HeroSection.vue, HubNetwork.vue, ShipmentSplitView.vue, and AdminBentoKpiGrid.vue.
 
 ---
 

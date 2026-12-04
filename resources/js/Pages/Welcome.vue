@@ -159,7 +159,8 @@ onUnmounted(() => hubMapObserver?.disconnect());
                         </dl>
                     </div>
                     <div ref="hubMapSlot" class="map-slot hub-map-slot">
-                        <HubNetwork v-if="hubMapReady" :locations="locations" :route="exampleRoute" :hub-selection="hubSelection" show-corridors @select-hub="selectHub" />
+                        <HubNetwork v-if="hubMapReady" :locations="locations" :route="exampleRoute"
+                            :hub-selection="hubSelection" :auto-rotate="hubView === 'ports'" show-corridors @select-hub="selectHub" />
                     </div>
                     <HubCargoDirectory
                         v-model="hubView" class="hub-directory" :locations="locations" :examples="examples"
@@ -227,36 +228,42 @@ onUnmounted(() => hubMapObserver?.disconnect());
 <style scoped>
 .landing-contents > .tracking-section {
     min-block-size: auto;
-    padding-block-end: clamp(3rem, 7vw, 6rem);
+    padding-block: calc(var(--pill-clearance) + clamp(.75rem, 2vh, 1.5rem)) clamp(1.75rem, 4vh, 3rem);
 }
 
 .tracking-shell {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    width: min(100%, 72rem);
+    gap: clamp(1rem, 3vw, 2.25rem);
 }
+.tracking-shell .delixie-section-title { font-size: clamp(2.25rem, 4.25vw, 3.6rem); }
+.tracking-shell .about-description { margin-top: .75rem; font-size: 1rem; line-height: 1.55; }
+.tracking-shell .tracking-layout { margin-top: 1rem; }
+.tracking-shell :deep(.landing-track-inputs > div) { min-inline-size: 0; }
+.tracking-shell :deep(.landing-track-inputs > button) { padding-inline: 1rem; white-space: normal; }
 .tracking-preview {
     align-self: end;
     display: grid;
-    gap: 1.25rem;
+    gap: .9rem;
     border: 1px solid #35313f;
     border-radius: 1.5rem;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1rem, 2vw, 1.5rem);
     background: radial-gradient(ellipse at top right, #302438 0%, #1c202b 65%);
     color: #f8f7f4;
 }
 
 .tracking-preview h3 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.5rem, 2.25vw, 2rem);
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
     line-height: 1.15;
 }
 
-.tracking-preview-list { display: grid; gap: .95rem; }
+.tracking-preview-list { display: grid; gap: .65rem; }
 
 .tracking-preview-list li {
     display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    gap: .8rem;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: .6rem;
     align-items: start;
 }
 

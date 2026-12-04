@@ -59,6 +59,50 @@ class AuthAndRbacTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->component('Auth/Login'));
     }
 
+    public function test_register_screen_exposes_the_password_minimum(): void
+    {
+        $this->get('/register')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Auth/Register')
+                ->where('passwordMinLength', 8));
+    }
+
+    public function test_web_registration_requires_a_phone_and_eight_character_password(): void
+    {
+        $this->from('/register')->post('/register', [
+            'name' => 'Pelanggan Baru',
+            'email' => 'new.customer@example.test',
+            'password' => 'sandi12',
+            'password_confirmation' => 'sandi12',
+        ])->assertRedirect('/register')
+            ->assertSessionHasErrors(['phone', 'password']);
+
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'new.customer@example.test']);
+    }
+
+    public function test_web_registration_accepts_an_optional_company_and_always_creates_a_customer(): void
+    {
+        foreach (['signup.one@example.test' => null, 'signup.two@example.test' => 'PT Contoh Logistik'] as $email => $company) {
+            $this->post('/register', [
+                'name' => 'Pelanggan Baru',
+                'email' => $email,
+                'phone' => '+62 812 3456 7890',
+                'company_name' => $company,
+                'password' => 'Sandi123',
+                'password_confirmation' => 'Sandi123',
+                'role' => 'admin',
+            ])->assertRedirect(route('dashboard'));
+
+            $customer = User::where('email', $email)->firstOrFail();
+            $this->assertAuthenticatedAs($customer);
+            $this->assertSame('customer', $customer->role);
+            $this->assertSame('+62 812 3456 7890', $customer->phone);
+            $this->assertSame($company, $customer->company_name);
+            $this->post('/logout')->assertRedirect();
+        }
+    }
+
     public function test_dashboard_renders_inertia_component_with_props(): void
     {
         $this->actingAs($this->admin);

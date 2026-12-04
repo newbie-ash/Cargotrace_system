@@ -16,7 +16,9 @@ const menuButton = ref(null);
 const scrolled = ref(false);
 const expandedAt = ref(null);
 const pointerNear = ref(false);
-const compact = computed(() => scrolled.value && expandedAt.value === null && !pointerNear.value);
+const focusInside = ref(false);
+const compact = computed(() => scrolled.value && expandedAt.value === null
+    && !pointerNear.value && !focusInside.value && !menuOpen.value);
 let scrollFrame = 0;
 let pointerExitTimer;
 
@@ -44,6 +46,7 @@ function onScroll() {
 function useLogo() {
     if (compact.value) {
         expandedAt.value = window.scrollY;
+        if (window.matchMedia('(max-width: 63.999rem)').matches) menuOpen.value = true;
         return;
     }
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -53,7 +56,21 @@ function closeExpanded() {
     window.clearTimeout(pointerExitTimer);
     pointerNear.value = false;
     expandedAt.value = null;
+    focusInside.value = false;
+    menuOpen.value = false;
     compactWhenScrolled();
+}
+
+function onFocusIn(event) {
+    focusInside.value = event.target !== logoButton.value;
+}
+
+function onFocusOut(event) {
+    if (!nav.value?.contains(event.relatedTarget)) {
+        focusInside.value = false;
+        expandedAt.value = null;
+        menuOpen.value = false;
+    }
 }
 
 function onPointerApproach(event) {
@@ -78,7 +95,7 @@ function onOutsidePress(event) {
 }
 
 function track() {
-    menuOpen.value = false;
+    closeExpanded();
     emit('scrollTo', 'track');
 }
 
@@ -114,18 +131,20 @@ onUnmounted(() => {
             :class="{ 'delixie-pill--compact': compact }"
             @pointerenter="onPointerApproach"
             @pointerleave="onPointerExit"
+            @focusin="onFocusIn"
+            @focusout="onFocusOut"
         >
             <button
                 ref="logoButton"
                 type="button"
-                class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-base font-bold tracking-tight sm:gap-2"
+                class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-sm font-bold tracking-tight"
                 :aria-label="compact ? t('landing.open_menu') : (isId ? 'Delixie, kembali ke atas' : 'Delixie, back to top')"
                 :aria-expanded="compact ? false : undefined"
                 :aria-controls="compact ? 'delixie-nav-links delixie-nav-actions' : undefined"
                 @click="useLogo"
             >
-                <span class="grid size-7 place-items-center rounded-full bg-white/5 ring-1 ring-white/15">
-                    <DelixieLogo size-class="size-5" :show-wordmark="false" />
+                <span class="grid size-6 place-items-center rounded-full bg-white/5 ring-1 ring-white/15">
+                    <DelixieLogo size-class="size-4" :show-wordmark="false" />
                 </span>
                 <span v-if="!compact" class="delixie-pill-content">Delixie</span>
             </button>
@@ -133,16 +152,16 @@ onUnmounted(() => {
                 id="delixie-nav-links"
                 v-show="!compact"
                 :class="menuOpen ? 'flex' : 'hidden'"
-                class="delixie-pill-content absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl bg-[var(--landing-paper)] p-4 text-[var(--landing-ink)] shadow-lg lg:static lg:m-0 lg:flex lg:flex-row lg:items-center lg:gap-4 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-white lg:shadow-none xl:gap-5"
+                class="delixie-pill-content absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl bg-[var(--landing-paper)] p-3 text-[var(--landing-ink)] shadow-lg lg:static lg:m-0 lg:flex lg:flex-row lg:items-center lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-white lg:shadow-none xl:gap-4"
             >
-                <a href="#tentang" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('landing.about') }}</a>
-                <a href="#layanan" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('landing.services') }}</a>
-                <a href="#transportasi" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('landing.transport') }}</a>
-                <a href="#bento" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="menuOpen = false">{{ t('nav.hub_network') }}</a>
+                <a href="#tentang" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('landing.about') }}</a>
+                <a href="#layanan" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('landing.services') }}</a>
+                <a href="#transportasi" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('landing.transport') }}</a>
+                <a href="#bento" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('nav.hub_network') }}</a>
                 <button type="button" class="min-h-11 cursor-pointer text-left text-sm hover:underline" @click="track">{{ t('hero.cta_track') }}</button>
                 <div class="lg:hidden"><LanguageToggle /></div>
             </div>
-            <div id="delixie-nav-actions" v-show="!compact" class="delixie-pill-content flex items-center gap-2 justify-self-end sm:gap-3">
+            <div id="delixie-nav-actions" v-show="!compact" class="delixie-pill-content flex items-center gap-2 justify-self-end">
                 <div class="delixie-pill-language hidden lg:block"><LanguageToggle /></div>
                 <button
                     ref="menuButton"
@@ -153,8 +172,8 @@ onUnmounted(() => {
                     aria-controls="delixie-nav-links"
                     @click="menuOpen = !menuOpen"
                 >
-                    <X v-if="menuOpen" :size="21" aria-hidden="true" />
-                    <Menu v-else :size="21" aria-hidden="true" />
+                    <X v-if="menuOpen" :size="18" aria-hidden="true" />
+                    <Menu v-else :size="18" aria-hidden="true" />
                 </button>
                 <Link :href="accountHref" class="landing-action landing-action-primary landing-nav-start whitespace-nowrap">{{ t('landing.start') }}</Link>
             </div>
@@ -198,7 +217,28 @@ onUnmounted(() => {
     background: rgb(12 14 20 / .25);
 }
 
-.delixie-pill-language :deep(button) { border-radius: 999px; }
+.delixie-pill-language :deep(button) {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    padding-inline: .3rem;
+    border-radius: 999px;
+}
+
+.delixie-pill-language :deep(button span) { font-size: .625rem; }
+#delixie-nav-links > :is(a, button) { font-size: .8rem; }
+.delixie-pill .landing-nav-start { padding: .25rem .6rem; font-size: .7rem; }
+
+@media (min-width: 64rem) {
+    .delixie-pill .landing-nav-start { min-height: 1.75rem; }
+}
+
+@media (max-width: 63.999rem) {
+    .delixie-pill .landing-nav-start {
+        min-height: 2.75rem;
+        border-block-width: .375rem;
+        background-clip: padding-box;
+    }
+}
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .delixie-pill {

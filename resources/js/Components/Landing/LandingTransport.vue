@@ -606,6 +606,8 @@ function navigate(event) {
 }
 
 @media (max-width: 48rem) {
+    .transport-section { display: grid; align-content: center; }
+    .transport-heading { text-align: center; }
     .transport-carousel { block-size: clamp(12rem, min(52vw, 43svh), 17rem); }
     .transport-card { width: 54%; }
     .transport-card[data-position="left"] { --offset: -95%; }

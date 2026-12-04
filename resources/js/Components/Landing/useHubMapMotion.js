@@ -11,8 +11,7 @@ const dashFrames = [
 ];
 const demoDuration = 14000;
 
-export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, animateOverview }) {
-    const rotating = ref(animateOverview);
+export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, autoRotate, animateOverview }) {
     const playing = ref(false);
     const progress = ref(0);
     let frame;
@@ -23,6 +22,8 @@ export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, animateOvervi
     let vehicle;
     let samplePosition;
     let motionPreference;
+    let inputListeners;
+    const heldPointers = new Set();
 
     function pause() {
         playing.value = false;
@@ -50,7 +51,7 @@ export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, animateOvervi
 
         const map = getMap();
         if (!map) return;
-        if (rotating.value && !motionPreference.matches && !isFlat.value && !map.isMoving()) {
+        if (delta > 0 && autoRotate() && !motionPreference.matches && !isFlat.value && !heldPointers.size && !map.isMoving()) {
             const { lng, lat } = map.getCenter();
             map.setCenter([(lng + Math.min(delta, 80) * 0.004 + 540) % 360 - 180, lat]);
         }
@@ -81,6 +82,13 @@ export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, animateOvervi
 
     function connect(container) {
         motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        inputListeners = new AbortController();
+        const options = { passive: true, capture: true, signal: inputListeners.signal };
+        const releasePointer = event => heldPointers.delete(event.pointerId);
+        container.addEventListener('pointerdown', event => heldPointers.add(event.pointerId), options);
+        window.addEventListener('pointerup', releasePointer, options);
+        window.addEventListener('pointercancel', releasePointer, options);
+        window.addEventListener('blur', () => heldPointers.clear(), options);
         if (!('IntersectionObserver' in window)) {
             frame = requestAnimationFrame(tick);
             return;
@@ -111,7 +119,6 @@ export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, animateOvervi
             icon.innerHTML = get3DVehicleMarkerHtml(mode.value);
             vehicle = new Marker({ element: icon }).setLngLat(point).addTo(map);
         }
-        rotating.value = false;
         map.setCenter(point);
         playing.value = true;
     }
@@ -120,10 +127,12 @@ export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, animateOvervi
     watch(isFlat, flat => { if (!flat) pause(); });
 
     function disconnect() {
+        inputListeners?.abort();
+        heldPointers.clear();
         observer?.disconnect();
         stopFrames();
         reset();
     }
 
-    return { rotating, playing, progress, pause, reset, toggle, connect, disconnect };
+    return { playing, progress, pause, reset, toggle, connect, disconnect };
 }

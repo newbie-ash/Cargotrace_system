@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { LngLatBounds, Map, Marker, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl';
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import { LngLatBounds, Map, Marker, NavigationControl, Popup } from 'maplibre-gl';
+import '@/Utils/maplibreWorker';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { feature } from 'topojson-client';
 import topology from 'world-atlas/land-110m.json';
@@ -14,6 +14,7 @@ const props = defineProps({
     locations: { type: Array, required: true },
     route: { type: Object, default: null },
     showCorridors: { type: Boolean, default: false },
+    autoRotate: { type: Boolean, default: false },
     hubSelection: { type: Object, default: null },
 });
 const emit = defineEmits(['select-hub']);
@@ -22,7 +23,7 @@ const { t } = useI18n();
 const container = ref(null);
 const available = ref(true);
 const overview = { center: [105, 3], zoom: 0.95, bearing: 0, pitch: 0 };
-const flatZoom = 6;
+let flatZoom = 6;
 const isFlat = ref(false);
 const { route: activeRoute, lockGeometry } = useLandingRoadRoute(() => props.route);
 const mode = computed(() => activeRoute.value?.mode);
@@ -31,8 +32,10 @@ const corridorData = computed(() => ({
     type: 'FeatureCollection',
     features: props.showCorridors && !props.route ? hubCorridorFeatures(props.locations) : [],
 }));
+
 const style = {
     version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     projection: {
         type: ['interpolate', ['linear'], ['zoom'], 5, 'vertical-perspective', flatZoom, 'mercator'],
     },
@@ -40,6 +43,7 @@ const style = {
         land: { type: 'geojson', data: feature(topology, topology.objects.land) },
         'shipment-route': { type: 'geojson', data: emptyRoute },
         'network-corridors': { type: 'geojson', data: emptyRoute },
+        'geographic-labels': { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
         imagery: {
             type: 'raster',
             tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
@@ -80,6 +84,20 @@ const style = {
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: { 'line-color': '#ffb6d9', 'line-width': 3, 'line-dasharray': [2, 2] },
         },
+        ...[
+            { id: 'continents', sourceLayer: 'place', classes: ['continent'], minzoom: 0, maxzoom: 4, size: 12, color: '#fff' },
+            { id: 'oceans', sourceLayer: 'water_name', classes: ['ocean', 'sea'], minzoom: 0, maxzoom: 10, size: 11, color: '#c3e5ff' },
+            { id: 'countries', sourceLayer: 'place', classes: ['country'], minzoom: 2, maxzoom: 11, size: 13, color: '#fff' },
+            { id: 'cities', sourceLayer: 'place', classes: ['city', 'town', 'village'], minzoom: 5, maxzoom: 24, size: 12, color: '#f4f6fa' },
+        ].map(({ id, sourceLayer, classes, minzoom, maxzoom, size, color }) => ({
+            id, type: 'symbol', source: 'geographic-labels', 'source-layer': sourceLayer, minzoom, maxzoom,
+            filter: ['in', ['get', 'class'], ['literal', classes]],
+            layout: {
+                'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name'], ''],
+                'text-font': ['Noto Sans Regular'], 'text-size': size, 'text-padding': 4,
+            },
+            paint: { 'text-color': color, 'text-halo-color': '#101820', 'text-halo-width': 1.35 },
+        })),
     ],
 };
 
@@ -102,6 +120,7 @@ const motion = useHubMapMotion({
     isFlat,
     demoRoute: activeRoute,
     mode,
+    autoRotate: () => props.autoRotate,
     animateOverview: props.showCorridors,
 });
 const { playing, progress } = motion;
@@ -119,7 +138,7 @@ function routeBounds(route) {
 
 function focusRoute() {
     if (!map || !activeRoute.value) return;
-    stopMotion();
+    motion.pause();
     const { clientWidth, clientHeight } = map.getContainer();
     const padding = Math.round(Math.min(55, clientWidth * 0.15, clientHeight * 0.15));
 
@@ -130,16 +149,10 @@ function showWorld() {
     if (!map) return;
     motion.reset();
     if (props.showCorridors && !props.route) {
-        motion.rotating.value = true;
         emit('select-hub', null);
     }
     const center = activeRoute.value ? routeBounds(activeRoute.value).getCenter() : overview.center;
     travel({ ...overview, center });
-}
-
-function stopMotion() {
-    motion.rotating.value = false;
-    motion.pause();
 }
 
 function updateZoomMode() {
@@ -161,7 +174,7 @@ function updateSelection() {
 
     const point = hubWaypoint(hub);
     if (!map || !point) return;
-    stopMotion();
+    motion.pause();
     travel({
         center: [point.lng, point.lat],
         zoom: isFlat.value ? Math.max(map.getZoom(), 10) : Math.max(map.getZoom(), 2.3),
@@ -185,11 +198,9 @@ function updateMarkers() {
     markers.forEach((marker) => marker.remove());
     markers = [];
     for (const hub of props.locations) {
-        const { latitude, longitude } = hub;
-        if ([latitude, longitude].some((value) => value == null || value === '')) continue;
-        const lat = Number(latitude);
-        const lng = Number(longitude);
-        if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) continue;
+        const point = hubWaypoint(hub);
+        if (!point) continue;
+        const { lat, lng } = point;
 
         const pin = document.createElement('button');
         pin.type = 'button';
@@ -208,12 +219,16 @@ function updateMarkers() {
 
 onMounted(() => {
     try {
-        setWorkerUrl(workerUrl);
         const mapStyle = props.showCorridors ? networkStyle : style;
         const mobile = window.matchMedia('(max-width: 47.999rem)').matches;
+        if (mobile) flatZoom = 4.5;
         map = new Map({
             ...overview, container: container.value, minZoom: 0, maxZoom: 17,
-            style: mobile ? { ...mapStyle, layers: mapStyle.layers.filter(layer => layer.id !== 'satellite') } : mapStyle,
+            style: mobile ? {
+                ...mapStyle,
+                projection: { type: ['interpolate', ['linear'], ['zoom'], 3, 'vertical-perspective', flatZoom, 'mercator'] },
+                layers: mapStyle.layers.filter(layer => layer.id !== 'satellite'),
+            } : mapStyle,
             maxPitch: 0, cooperativeGestures: true,
             ...(props.showCorridors ? {
                 attributionControl: { compact: true }, dragRotate: false, touchPitch: false,
@@ -263,11 +278,8 @@ onBeforeUnmount(() => {
         <div
             ref="container" class="map-canvas" role="region"
             :aria-label="t(route ? 'landing.tracking_map' : 'landing.map_label')"
-            @pointerdown="stopMotion" @wheel.passive="stopMotion" @keydown="stopMotion"
+            @pointerdown="motion.pause" @wheel.passive="motion.pause" @keydown="motion.pause"
         ></div>
-        <p v-if="available && corridorData.features.length && !route" class="corridor-key">
-            {{ t('landing.hub_corridors') }}
-        </p>
         <div v-if="available" class="map-actions">
             <button type="button" @click="showWorld">{{ t('landing.show_world') }}</button>
             <button v-if="route" type="button" @click="focusRoute">{{ t('landing.focus_route') }}</button>

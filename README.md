@@ -18,7 +18,7 @@
 ## Platform Interface & Screenshots
 
 ### 1. Public Landing Page, 3D Globe & Multimodal Fleet Showcase
-*Interactive Three.js / Globe.gl 3D Digital Twin with preserved native rotation, bilingual toggle (ID/EN), scroll-triggered GSAP reveals, live Maritime Bottleneck Ticker, Ocean/Air/Overland fleet showcase (`#fleet`), public shipment tracker, tariff & CO₂ calculator, and interactive world map.*
+*Interactive MapLibre globe and flat map, bilingual toggle (ID/EN), scroll-triggered GSAP reveals, ocean, air and overland transport showcase, public shipment tracking, and tariff and carbon calculator.*
 
 | Hero & 3D Globe (`/`) | Multimodal Fleet Showcase (`/#fleet`) |
 |:---:|:---:|
@@ -122,7 +122,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ### 2.7 Modular Architecture (`< 300` Lines) & GSAP Motion System
 - Decoupled Vue 3 micro-components kept strictly under 300 lines per file (`HeroFleetShowcase.vue`, `ShipmentSplitView.vue`, `useGsapMotion.js`, `nauticalCorridors.js`, `routePathGenerator.js`).
-- Centralized GSAP 3.15 motion (`useGsapMotion.js`) scoped cleanly to scroll reveals (`ScrollTrigger`), container switches, and card content staggers while honoring `prefers-reduced-motion` and preserving native `HeroGlobe3D` 3D rotation.
+- Centralized GSAP 3.15 motion handles scroll reveals, container switches, and card content staggers. The landing globe resumes rotation after gestures and respects reduced-motion preferences.
 
 ---
 
@@ -135,7 +135,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 | Tool / Library | Role in CargoTrace |
 |---|---|
 | **MapLibre GL (`6.20`) + `world-atlas`** | Shared customer desktop/mobile route renderer with satellite tiles, a locally bundled mobile vector basemap, unwrapped sea/air/land routes, 3D markers, and custom bounds framing. |
-| **Globe.gl (`2.46`) + `topojson-client`** | Interactive 3D landing-page Digital Twin Earth with continuously rotating (`autoRotate`) trade arcs and port pins. |
+| **MapLibre GL + topojson-client** | The landing page shares port pins and routes across globe and flat projections. Auto-rotation resumes after gestures in globe view. |
 | **GSAP (`3.15`) + `ScrollTrigger`** | GPU-friendly entrance, container switch, KPI count-up, and viewport-safe scroll reveals (`ctx.revert()` cleanup). |
 | **Open-Meteo API** | Cached (`/api/weather`) port temperature, wind velocity, WMO weather codes, and maritime safety badges. |
 | **OSRM Driving Engine + Nominatim** | Live highway geometry for connected overland `LAND` corridors and location geocoding fallback. |

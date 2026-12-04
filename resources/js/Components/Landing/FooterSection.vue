@@ -17,17 +17,17 @@ const navigation = [
 
 <template>
     <footer class="border-t border-white/10 bg-[#101820] text-[var(--landing-paper)]">
-        <div class="landing-frame pt-12 pb-7 sm:pt-16 lg:pt-20">
-            <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
-                <div class="sm:col-span-2 lg:col-span-1">
-                    <a href="/" class="group inline-flex min-h-11 items-center">
+        <div class="landing-frame pt-6 pb-4 lg:pt-8">
+            <div class="grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-[2fr_1fr_1fr]">
+                <div class="col-span-2 lg:col-span-1">
+                    <a href="/" class="group inline-flex min-h-11 items-center lg:min-h-8">
                         <DelixieLogo
-                            size-class="h-8 w-8"
-                            wordmark-class="text-2xl font-extrabold tracking-tight text-[var(--landing-paper)]"
+                            size-class="size-6"
+                            wordmark-class="text-lg font-extrabold tracking-tight text-[var(--landing-paper)]"
                         />
                     </a>
-                    <p class="mt-3 max-w-[28rem] text-sm leading-7 text-slate-300 sm:text-base">
-                        {{ t('landing.about_description') }}
+                    <p class="mt-1 max-w-[22rem] text-sm leading-5 text-slate-300">
+                        {{ t('hero.title') }}
                     </p>
                 </div>
 
@@ -68,7 +68,7 @@ const navigation = [
                 </nav>
             </div>
 
-            <div class="mt-10 border-t border-white/10 pt-6 text-sm text-slate-400 sm:mt-14">
+            <div class="mt-4 border-t border-white/10 pt-3 text-xs text-slate-400">
                 <p>&copy; {{ new Date().getFullYear() }} Delixie. {{ isId ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.' }}</p>
             </div>
         </div>
@@ -77,7 +77,7 @@ const navigation = [
 
 <style scoped>
 .footer-heading {
-    margin-bottom: .65rem;
+    margin-bottom: .3rem;
     color: #a8bece;
     font-size: .75rem;
     font-weight: 700;
@@ -90,8 +90,12 @@ const navigation = [
     min-height: 2.75rem;
     align-items: center;
     color: #cbd5e1;
-    font-size: .9375rem;
+    font-size: .8125rem;
     text-align: left;
+}
+
+@media (min-width: 64rem) {
+    .footer-link { min-height: 1.85rem; }
 }
 
 button.footer-link { cursor: pointer; }
