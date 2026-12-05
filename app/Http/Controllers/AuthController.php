@@ -233,6 +233,7 @@ class AuthController extends Controller
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        Inertia::clearHistory();
 
         return redirect()->route('landing')->with('success', 'Anda telah berhasil keluar dari sistem.');
     }

@@ -13,36 +13,36 @@ useCountUp(statsRef, '.kpi-number');
 
 <template>
     <div ref="statsRef" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-        <div class="audit-stat-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 text-[#F0F5F7]">
-            <div class="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 text-[#B8D0DE] flex items-center justify-center mb-3">
+        <div class="audit-stat-card rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 text-workspace-ink">
+            <div class="w-8 h-8 rounded-xl bg-workspace-subtle border border-workspace-line text-workspace-muted flex items-center justify-center mb-3">
                 <i class="bi bi-journal-text text-sm"></i>
             </div>
             <div class="kpi-number text-2xl font-semibold font-mono tabular-nums">{{ stats.total_logs }}</div>
-            <div class="text-xs text-[#B8D0DE]/75 mt-1">Total Log</div>
+            <div class="text-xs text-workspace-muted mt-1">Total Log</div>
         </div>
 
-        <div class="audit-stat-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 text-[#F0F5F7]">
-            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 flex items-center justify-center mb-3">
+        <div class="audit-stat-card rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 text-workspace-ink">
+            <div class="w-8 h-8 rounded-xl bg-workspace-subtle border border-workspace-taupe text-workspace-ink flex items-center justify-center mb-3">
                 <i class="bi bi-calendar-check text-sm"></i>
             </div>
-            <div class="kpi-number text-2xl font-semibold font-mono text-emerald-300 tabular-nums">{{ stats.total_mutations_today }}</div>
-            <div class="text-xs text-[#B8D0DE]/75 mt-1">Mutasi Hari Ini</div>
+            <div class="kpi-number text-2xl font-semibold font-mono text-workspace-ink tabular-nums">{{ stats.total_mutations_today }}</div>
+            <div class="text-xs text-workspace-muted mt-1">Mutasi Hari Ini</div>
         </div>
 
-        <div class="audit-stat-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 text-[#F0F5F7]">
-            <div class="w-8 h-8 rounded-xl bg-[#F43F5E]/10 border border-[#F43F5E]/20 text-[#F43F5E] flex items-center justify-center mb-3">
+        <div class="audit-stat-card rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 text-workspace-ink">
+            <div class="w-8 h-8 rounded-xl bg-workspace-action/12 border border-workspace-action/42 text-workspace-ink flex items-center justify-center mb-3">
                 <i class="bi bi-people text-sm"></i>
             </div>
             <div class="kpi-number text-2xl font-semibold font-mono tabular-nums">{{ stats.unique_actors_count }}</div>
-            <div class="text-xs text-[#B8D0DE]/75 mt-1">Aktor Aktif</div>
+            <div class="text-xs text-workspace-muted mt-1">Aktor Aktif</div>
         </div>
 
-        <div class="audit-stat-card rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 text-[#F0F5F7]">
-            <div class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-400/20 text-amber-300 flex items-center justify-center mb-3">
+        <div class="audit-stat-card rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 text-workspace-ink">
+            <div class="w-8 h-8 rounded-xl bg-workspace-hover border border-workspace-taupe text-workspace-ink flex items-center justify-center mb-3">
                 <i class="bi bi-exclamation-triangle text-sm"></i>
             </div>
-            <div class="kpi-number text-2xl font-semibold font-mono text-amber-300 tabular-nums">{{ stats.critical_exceptions_count }}</div>
-            <div class="text-xs text-[#B8D0DE]/75 mt-1">Insiden Audit</div>
+            <div class="kpi-number text-2xl font-semibold font-mono text-workspace-ink tabular-nums">{{ stats.critical_exceptions_count }}</div>
+            <div class="text-xs text-workspace-muted mt-1">Insiden Audit</div>
         </div>
     </div>
 </template>

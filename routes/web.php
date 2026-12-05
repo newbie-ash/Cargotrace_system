@@ -110,3 +110,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('users', UserController::class);
     });
 });
+
+Route::fallback(fn () => abort(404))
+    ->where('fallbackPlaceholder', '(?!api(?:/|$)).*');

@@ -33,17 +33,17 @@ const currentDate = computed(() => {
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <div class="flex flex-wrap items-center gap-2.5">
-                <h1 class="text-2xl sm:text-3xl font-semibold text-[#F0F5F7] tracking-tight">
+                <h1 class="workspace-heading text-workspace-ink tracking-tight">
                     Pelacakan Kargo, {{ user?.name || 'Customer' }}
                 </h1>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono text-[#B8D0DE] tabular-nums">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-workspace-subtle border border-workspace-line text-[11px] font-mono text-workspace-muted tabular-nums">
                     Perbarui tiap 30 detik
                 </span>
             </div>
-            <p class="text-xs sm:text-sm text-[#B8D0DE]/70 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p class="text-xs sm:text-sm text-workspace-muted mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span>{{ currentDate }}</span>
                 <span class="hidden sm:inline">&middot;</span>
-                <span class="tabular-nums text-[#B8D0DE]">
+                <span class="tabular-nums text-workspace-muted">
                     {{ inTransitCount }} kargo dalam perjalanan
                 </span>
             </p>
@@ -52,9 +52,9 @@ const currentDate = computed(() => {
         <div class="flex flex-wrap items-center gap-2.5">
             <Link
                 href="/documents"
-                class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-[#F0F5F7] bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-colors"
+                class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-workspace-ink bg-workspace-subtle hover:bg-workspace-hover border border-workspace-line transition-colors"
             >
-                <i class="bi bi-file-earmark-text text-[#B8D0DE]"></i>
+                <i class="bi bi-file-earmark-text text-workspace-muted"></i>
                 <span>Arsip e-B/L</span>
             </Link>
 
@@ -62,7 +62,7 @@ const currentDate = computed(() => {
                 type="button"
                 @click="emit('syncLive')"
                 :disabled="isSyncing"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-white bg-[#F43F5E] hover:bg-[#E11D48] transition-colors disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-workspace-paper bg-workspace-action hover:bg-workspace-action-hover transition-colors disabled:opacity-50 cursor-pointer"
             >
                 <i class="bi bi-arrow-clockwise" :class="isSyncing ? 'animate-spin' : ''"></i>
                 <span>{{ isSyncing ? 'Menyinkronkan' : 'Perbarui' }}</span>

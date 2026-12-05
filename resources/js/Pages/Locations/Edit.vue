@@ -56,82 +56,82 @@ const submit = () => form.put(`/locations/${props.location.id}`);
         <Head :title="`Edit Lokasi ${location.name}`" />
 
         <div class="max-w-2xl mx-auto space-y-5">
-            <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 text-workspace-ink flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h1 class="text-xl font-semibold tracking-tight">Edit {{ location.name }}</h1>
-                    <p class="text-xs text-[#B8D0DE]/70 mt-0.5">Perbarui koordinat geografis atau metadata hub</p>
+                    <p class="text-xs text-workspace-muted mt-0.5">Perbarui koordinat geografis atau metadata hub</p>
                 </div>
-                <Link href="/locations" class="self-start sm:self-auto px-3.5 py-2 border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-xs font-medium rounded-xl text-[#F0F5F7] transition-colors inline-flex items-center gap-1.5">
+                <Link href="/locations" class="self-start sm:self-auto px-3.5 py-2 border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium rounded-xl text-workspace-ink transition-colors inline-flex items-center gap-1.5">
                     <i class="bi bi-arrow-left"></i>
                     <span>Kembali</span>
                 </Link>
             </div>
 
-            <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 text-[#F0F5F7] p-5 sm:p-6">
+            <div class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line text-workspace-ink p-5 sm:p-6">
                 <form @submit.prevent="submit" class="space-y-4 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">UN/LOCODE *</label>
-                            <input v-model="form.code" type="text" required class="w-full h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl font-mono uppercase text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]" />
-                            <div v-if="form.errors.code" class="text-rose-400 mt-1">{{ form.errors.code }}</div>
+                            <label class="block text-workspace-muted font-medium mb-1">UN/LOCODE *</label>
+                            <input v-model="form.code" type="text" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl font-mono uppercase text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <div v-if="form.errors.code" class="text-workspace-ink mt-1">{{ form.errors.code }}</div>
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Nama Fasilitas *</label>
+                            <label class="block text-workspace-muted font-medium mb-1">Nama Fasilitas *</label>
                             <div class="flex gap-2">
-                                <input v-model="form.name" type="text" required class="flex-1 h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]" />
-                                <button type="button" @click="lookupCoordinates" :disabled="isSearching" class="px-3.5 h-10 bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 rounded-xl text-[#F0F5F7] transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60">
-                                    <span v-if="isSearching" class="inline-block w-3 h-3 border-2 border-white/20 border-t-[#F43F5E] rounded-full animate-spin"></span>
+                                <input v-model="form.name" type="text" required class="flex-1 h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                                <button type="button" @click="lookupCoordinates" :disabled="isSearching" class="px-3.5 h-10 bg-workspace-subtle hover:bg-workspace-hover border border-workspace-line rounded-xl text-workspace-ink transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60">
+                                    <span v-if="isSearching" class="inline-block w-3 h-3 border-2 border-workspace-line border-t-workspace-action rounded-full animate-spin"></span>
                                     <i v-else class="bi bi-geo-alt"></i>
                                     <span>Cari GPS</span>
                                 </button>
                             </div>
-                            <div v-if="searchFeedback" class="text-[11px] text-emerald-300 mt-1">{{ searchFeedback }}</div>
-                            <div v-if="form.errors.name" class="text-rose-400 mt-1">{{ form.errors.name }}</div>
+                            <div v-if="searchFeedback" class="text-[11px] text-workspace-ink mt-1">{{ searchFeedback }}</div>
+                            <div v-if="form.errors.name" class="text-workspace-ink mt-1">{{ form.errors.name }}</div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Kota *</label>
-                            <input v-model="form.city" type="text" required class="w-full h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]" />
-                            <div v-if="form.errors.city" class="text-rose-400 mt-1">{{ form.errors.city }}</div>
+                            <label class="block text-workspace-muted font-medium mb-1">Kota *</label>
+                            <input v-model="form.city" type="text" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <div v-if="form.errors.city" class="text-workspace-ink mt-1">{{ form.errors.city }}</div>
                         </div>
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Negara *</label>
-                            <input v-model="form.country" type="text" required class="w-full h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]" />
-                            <div v-if="form.errors.country" class="text-rose-400 mt-1">{{ form.errors.country }}</div>
+                            <label class="block text-workspace-muted font-medium mb-1">Negara *</label>
+                            <input v-model="form.country" type="text" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <div v-if="form.errors.country" class="text-workspace-ink mt-1">{{ form.errors.country }}</div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Tipe *</label>
-                            <select v-model="form.type" required class="w-full h-10 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]">
+                            <label class="block text-workspace-muted font-medium mb-1">Tipe *</label>
+                            <select v-model="form.type" required class="w-full h-10 px-3 bg-workspace-panel border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action">
                                 <option value="PORT">PORT</option>
                                 <option value="AIRPORT">AIRPORT</option>
                                 <option value="WAREHOUSE">WAREHOUSE</option>
                                 <option value="HUB">HUB</option>
                             </select>
-                            <div v-if="form.errors.type" class="text-rose-400 mt-1">{{ form.errors.type }}</div>
+                            <div v-if="form.errors.type" class="text-workspace-ink mt-1">{{ form.errors.type }}</div>
                         </div>
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Latitude *</label>
-                            <input v-model="form.latitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl font-mono text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]" />
-                            <div v-if="form.errors.latitude" class="text-rose-400 mt-1">{{ form.errors.latitude }}</div>
+                            <label class="block text-workspace-muted font-medium mb-1">Latitude *</label>
+                            <input v-model="form.latitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl font-mono text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <div v-if="form.errors.latitude" class="text-workspace-ink mt-1">{{ form.errors.latitude }}</div>
                         </div>
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1">Longitude *</label>
-                            <input v-model="form.longitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-white/[0.05] border border-white/10 rounded-xl font-mono text-[#F0F5F7] focus:outline-none focus:border-[#F43F5E]" />
-                            <div v-if="form.errors.longitude" class="text-rose-400 mt-1">{{ form.errors.longitude }}</div>
+                            <label class="block text-workspace-muted font-medium mb-1">Longitude *</label>
+                            <input v-model="form.longitude" type="number" step="0.0000001" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl font-mono text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <div v-if="form.errors.longitude" class="text-workspace-ink mt-1">{{ form.errors.longitude }}</div>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-white/10 flex justify-end gap-2">
-                        <Link href="/locations" class="px-4 py-2 border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] font-medium rounded-xl text-[#F0F5F7] transition-colors">
+                    <div class="pt-4 border-t border-workspace-line flex justify-end gap-2">
+                        <Link href="/locations" class="px-4 py-2 border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover font-medium rounded-xl text-workspace-ink transition-colors">
                             Batal
                         </Link>
-                        <button type="submit" :disabled="form.processing" class="px-5 py-2 bg-[#F43F5E] hover:bg-[#E11D48] text-white font-medium rounded-xl transition-colors disabled:opacity-60 cursor-pointer">
+                        <button type="submit" :disabled="form.processing" class="px-5 py-2 bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper font-medium rounded-xl transition-colors disabled:opacity-60 cursor-pointer">
                             Perbarui Lokasi
                         </button>
                     </div>

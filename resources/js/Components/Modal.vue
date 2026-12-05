@@ -69,7 +69,7 @@ const maxWidthClass = computed(() => {
         <Transition leave-active-class="duration-200">
             <div
                 v-show="show"
-                class="fixed inset-0 z-50 overflow-y-auto px-4 py-6 sm:px-0 flex justify-center select-none"
+                class="workspace-theme fixed inset-0 z-50 overflow-y-auto px-4 py-6 sm:px-0 flex justify-center select-none text-workspace-ink"
                 :class="printable ? 'printable-modal-overlay items-start' : 'items-center'"
                 scroll-region
             >
@@ -87,7 +87,7 @@ const maxWidthClass = computed(() => {
                         class="fixed inset-0 transform transition-all"
                         @click="close"
                     >
-                        <div class="absolute inset-0 bg-[#101820]/50 backdrop-blur-sm" />
+                        <div class="absolute inset-0 bg-workspace-ink/45" />
                     </div>
                 </Transition>
 
@@ -102,22 +102,9 @@ const maxWidthClass = computed(() => {
                 >
                     <div
                         v-show="show"
-                        class="relative w-full rounded-3xl backdrop-blur-2xl transition-all transform select-text"
+                        class="relative w-full rounded-3xl border border-workspace-line bg-workspace-panel shadow-xl transition-all transform select-text"
                         :class="[maxWidthClass, printable ? 'printable-modal-panel max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain p-3 sm:p-4' : 'overflow-hidden p-6 sm:p-7']"
-                        style="
-                            background: rgba(16, 24, 32, 0.85);
-                            backdrop-filter: blur(16px);
-                            -webkit-backdrop-filter: blur(16px);
-                            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -12px rgba(0, 0, 0, 0.60);
-                            border: 1px solid rgba(184, 208, 222, 0.20);
-                        "
                     >
-                        <!-- Specular Top Highlight Beam -->
-                        <div
-                            class="absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B8D0DE]/40 to-transparent pointer-events-none"
-                            aria-hidden="true"
-                        ></div>
-
                         <slot v-if="show" />
                     </div>
                 </Transition>

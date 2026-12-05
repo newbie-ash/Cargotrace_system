@@ -83,10 +83,10 @@ const copyTrackingLink = (num) => {
 
 const statusBadge = (st) => {
     switch (st) {
-        case 'IN_TRANSIT': return 'bg-amber-500/15 text-amber-300 border-amber-400/25';
-        case 'DELIVERED': return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25';
-        case 'CANCELLED': return 'bg-rose-500/15 text-rose-300 border-rose-400/25';
-        default: return 'bg-white/[0.06] text-[#B8D0DE] border-white/15';
+        case 'IN_TRANSIT': return 'bg-workspace-hover text-workspace-ink border-workspace-taupe';
+        case 'DELIVERED': return 'bg-workspace-subtle text-workspace-ink border-workspace-taupe';
+        case 'CANCELLED': return 'bg-workspace-greige text-workspace-ink border-workspace-action/42';
+        default: return 'bg-workspace-subtle text-workspace-muted border-workspace-line';
     }
 };
 </script>
@@ -106,17 +106,17 @@ const statusBadge = (st) => {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start lg:items-stretch">
             <!-- Left: Minimal Shipment Selector & Checkpoint Timeline -->
             <div class="contents lg:block lg:col-span-4 lg:space-y-4">
-                <div class="order-1 rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-4 sm:p-5 text-[#F0F5F7]">
+                <div class="order-1 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 sm:p-5 text-workspace-ink">
                     <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-xs font-medium text-[#B8D0DE]">Daftar Kargo</h3>
-                        <span class="text-xs font-mono text-[#B8D0DE]/70 tabular-nums">{{ filteredShipments.length }}</span>
+                        <h3 class="text-xs font-medium text-workspace-muted">Daftar Kargo</h3>
+                        <span class="text-xs font-mono text-workspace-muted tabular-nums">{{ filteredShipments.length }}</span>
                     </div>
 
                     <input
                         v-model="shipmentSearch"
                         type="text"
                         placeholder="Cari resi atau armada"
-                        class="w-full h-9 px-3 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/45 focus:outline-none focus:border-[#F43F5E] transition-colors mb-3"
+                        class="w-full h-9 px-3 rounded-xl bg-workspace-subtle border border-workspace-line text-xs text-workspace-ink placeholder-workspace-muted focus:outline-none focus:border-workspace-action transition-colors mb-3"
                     />
 
                     <div class="flex gap-1.5 overflow-x-auto pb-1 mb-3 text-xs font-medium">
@@ -125,7 +125,7 @@ const statusBadge = (st) => {
                             :key="tab.key"
                             type="button"
                             @click="statusFilterTab = tab.key"
-                            :class="statusFilterTab === tab.key ? 'bg-[#F43F5E] text-white' : 'bg-white/[0.05] text-[#B8D0DE]/80 hover:bg-white/[0.09]'"
+                            :class="statusFilterTab === tab.key ? 'bg-workspace-action text-workspace-paper' : 'bg-workspace-subtle text-workspace-muted hover:bg-workspace-hover'"
                             class="px-3 py-1 rounded-lg whitespace-nowrap transition-colors cursor-pointer"
                         >
                             {{ tab.label }}
@@ -139,44 +139,44 @@ const statusBadge = (st) => {
                             @click="selectedShipmentId = s.id"
                             class="p-3 rounded-xl border transition-colors cursor-pointer"
                             :class="selectedShipmentId === s.id
-                                ? 'bg-[#F43F5E]/15 border-[#F43F5E]/60'
-                                : 'bg-white/[0.03] border-white/10 hover:border-white/20'"
+                                ? 'bg-workspace-action/10 border-workspace-action/30'
+                                : 'bg-workspace-subtle border-workspace-line hover:border-workspace-muted/40'"
                         >
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-mono font-medium text-[#F0F5F7] truncate">{{ s.shipment_number }}</span>
+                                <span class="text-xs font-mono font-medium text-workspace-ink truncate">{{ s.shipment_number }}</span>
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-mono border shrink-0" :class="statusBadge(s.current_status)">
                                     {{ s.current_status }}
                                 </span>
                             </div>
-                            <p class="text-[11px] text-[#B8D0DE]/70 mt-1 truncate">
+                            <p class="text-[11px] text-workspace-muted mt-1 truncate">
                                 {{ s.origin_location?.code || s.origin_location?.name }} &rarr; {{ s.destination_location?.code || s.destination_location?.name }}
                             </p>
                         </div>
 
-                        <p v-if="!filteredShipments.length" class="py-6 text-center text-xs text-[#B8D0DE]/60">
+                        <p v-if="!filteredShipments.length" class="py-6 text-center text-xs text-workspace-muted">
                             Tidak ada kargo ditemukan
                         </p>
                     </div>
                 </div>
 
                 <!-- Minimal Checkpoint Timeline -->
-                <div v-if="selectedShipment" class="order-3 lg:order-none rounded-2xl bg-white/[0.04] bg-[#101820]/50 border border-white/10 backdrop-blur-xl p-4 sm:p-5 text-[#F0F5F7]">
-                    <h3 class="text-xs font-medium text-[#B8D0DE] mb-3">Rute Checkpoint</h3>
-                    <div class="relative pl-4 space-y-3 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-white/15">
+                <div v-if="selectedShipment" class="order-3 lg:order-none rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 sm:p-5 text-workspace-ink">
+                    <h3 class="text-xs font-medium text-workspace-muted mb-3">Rute Checkpoint</h3>
+                    <div class="relative pl-4 space-y-3 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-workspace-line">
                         <div class="relative">
-                            <span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <p class="text-[11px] text-[#B8D0DE]/60">Asal</p>
-                            <p class="text-xs font-medium text-[#F0F5F7] truncate">{{ selectedShipment.origin_location?.name }}</p>
+                            <span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-workspace-subtle"></span>
+                            <p class="text-[11px] text-workspace-muted">Asal</p>
+                            <p class="text-xs font-medium text-workspace-ink truncate">{{ selectedShipment.origin_location?.name }}</p>
                         </div>
                         <div v-for="(evt, idx) in (selectedShipment.tracking_events || []).slice(-3)" :key="idx" class="relative">
-                            <span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-[#F43F5E]"></span>
-                            <p class="text-[11px] text-[#F43F5E] font-mono">{{ evt.status }}</p>
-                            <p class="text-xs text-[#B8D0DE] truncate">{{ evt.location?.name || 'Transit Hub' }}</p>
+                            <span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-workspace-action"></span>
+                            <p class="text-[11px] text-workspace-action font-mono">{{ evt.status }}</p>
+                            <p class="text-xs text-workspace-muted truncate">{{ evt.location?.name || 'Transit Hub' }}</p>
                         </div>
                         <div class="relative">
-                            <span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-white/40"></span>
-                            <p class="text-[11px] text-[#B8D0DE]/60">Tujuan</p>
-                            <p class="text-xs font-medium text-[#F0F5F7] truncate">{{ selectedShipment.destination_location?.name }}</p>
+                            <span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-workspace-muted/55"></span>
+                            <p class="text-[11px] text-workspace-muted">Tujuan</p>
+                            <p class="text-xs font-medium text-workspace-ink truncate">{{ selectedShipment.destination_location?.name }}</p>
                         </div>
                     </div>
                 </div>

@@ -17,31 +17,31 @@ const toastConfig = computed(() => {
         case 'error':
             return {
                 icon: 'bi-x-circle-fill',
-                iconColor: 'text-[#D70015]',
+                iconColor: 'text-[#D70015] workspace:text-workspace-ink',
                 badge: 'Error',
-                badgeBg: 'bg-rose-950/70 text-rose-300 border-rose-500/30',
+                badgeBg: 'bg-rose-950/70 workspace:bg-workspace-greige text-rose-300 workspace:text-workspace-ink border-rose-500/30 workspace:border-workspace-action/42',
             };
         case 'warning':
             return {
                 icon: 'bi-exclamation-triangle-fill',
-                iconColor: 'text-[#B9770E]',
+                iconColor: 'text-[#B9770E] workspace:text-workspace-ink',
                 badge: 'Peringatan',
-                badgeBg: 'bg-amber-950/70 text-amber-300 border-amber-500/30',
+                badgeBg: 'bg-amber-950/70 workspace:bg-workspace-hover text-amber-300 workspace:text-workspace-ink border-amber-500/30 workspace:border-workspace-taupe',
             };
         case 'info':
             return {
                 icon: 'bi-info-circle-fill',
-                iconColor: 'text-[#F43F5E]',
+                iconColor: 'text-[#F43F5E] workspace:text-workspace-ink',
                 badge: 'Info',
-                badgeBg: 'bg-blue-50 text-[#F43F5E] border-blue-200',
+                badgeBg: 'bg-blue-50 workspace:bg-workspace-subtle text-[#F43F5E] workspace:text-workspace-ink border-blue-200 workspace:border-workspace-taupe',
             };
         case 'success':
         default:
             return {
                 icon: 'bi-check-circle-fill',
-                iconColor: 'text-[#1D8348]',
+                iconColor: 'text-[#1D8348] workspace:text-workspace-ink',
                 badge: 'Berhasil',
-                badgeBg: 'bg-emerald-950/70 text-emerald-300 border-emerald-500/30',
+                badgeBg: 'bg-emerald-950/70 workspace:bg-workspace-subtle text-emerald-300 workspace:text-workspace-ink border-emerald-500/30 workspace:border-workspace-taupe',
             };
     }
 });
@@ -114,7 +114,7 @@ onUnmounted(() => {
         >
             <div
                 v-if="visible"
-                class="pointer-events-auto ml-auto w-full bg-[#354B60] border border-[#B8D0DE]/20 text-[#F0F5F7]/90 rounded-2xl shadow-lg p-3.5 flex items-center justify-between gap-3 text-[#F0F5F7]"
+                class="pointer-events-auto ml-auto w-full bg-[#354B60] workspace:bg-workspace-subtle border border-[#B8D0DE]/20 workspace:border-workspace-line text-[#F0F5F7]/90 workspace:text-workspace-ink rounded-2xl shadow-lg p-3.5 flex items-center justify-between gap-3 text-[#F0F5F7]"
             >
                 <!-- Left: Status Icon & Message -->
                 <div class="flex items-center gap-3 min-w-0">
@@ -125,7 +125,7 @@ onUnmounted(() => {
                                 {{ toastConfig.badge }}
                             </span>
                         </div>
-                        <p class="text-xs font-medium text-[#F0F5F7] line-clamp-2 leading-snug">
+                        <p class="text-xs font-medium text-[#F0F5F7] workspace:text-workspace-ink line-clamp-2 leading-snug">
                             {{ currentToast.message }}
                         </p>
                     </div>
@@ -135,7 +135,7 @@ onUnmounted(() => {
                 <button
                     type="button"
                     @click="dismiss"
-                    class="shrink-0 w-7 h-7 rounded-lg text-[#B8D0DE]/70 hover:text-[#F0F5F7] hover:bg-[#101820] flex items-center justify-center transition cursor-pointer"
+                    class="shrink-0 w-7 h-7 rounded-lg text-[#B8D0DE]/70 workspace:text-workspace-muted hover:text-[#F0F5F7] workspace:hover:text-workspace-ink hover:bg-[#101820] workspace:hover:bg-workspace-panel flex items-center justify-center transition cursor-pointer"
                     title="Tutup Notifikasi"
                     aria-label="Tutup Notifikasi"
                 >

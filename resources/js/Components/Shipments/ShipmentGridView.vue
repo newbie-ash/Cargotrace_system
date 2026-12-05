@@ -18,12 +18,12 @@ const emit = defineEmits(['copyLink', 'openBol', 'reset']);
         <div
             v-for="s in shipments"
             :key="s.id"
-            class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 hover:border-white/25 transition-colors p-5 flex flex-col justify-between text-[#F0F5F7]"
+            class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line hover:border-workspace-line transition-colors p-5 flex flex-col justify-between text-workspace-ink"
         >
             <div>
                 <!-- Header Row -->
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[11px] font-mono text-[#B8D0DE]/75">
+                    <span class="text-[11px] font-mono text-workspace-muted">
                         {{ s.carrier?.transport_mode || 'SEA' }}
                     </span>
                     <span :class="['px-2 py-0.5 rounded-md border text-[10px] font-mono', statusBadgeClass(s.current_status)]">
@@ -31,44 +31,44 @@ const emit = defineEmits(['copyLink', 'openBol', 'reset']);
                     </span>
                 </div>
 
-                <Link :href="`/shipments/${s.id}`" class="text-base font-semibold font-mono text-[#F0F5F7] hover:text-[#F43F5E] transition-colors block truncate">
+                <Link :href="`/shipments/${s.id}`" class="text-base font-semibold font-mono text-workspace-ink hover:text-workspace-ink transition-colors block truncate">
                     {{ s.shipment_number }}
                 </Link>
-                <p class="text-xs text-[#B8D0DE]/70 truncate mt-0.5 mb-3">
+                <p class="text-xs text-workspace-muted truncate mt-0.5 mb-3">
                     {{ s.carrier?.name || 'Carrier' }} &middot; {{ s.cargo_type || 'General' }}
                 </p>
 
                 <!-- Clean Vehicle Graphic -->
-                <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3 flex items-center justify-center mb-3">
+                <div class="rounded-xl bg-workspace-subtle border border-workspace-line p-3 flex items-center justify-center mb-3">
                     <VehicleGraphic :mode="s.carrier?.transport_mode" class-name="h-24 w-auto max-w-full" />
                 </div>
 
                 <!-- Route & Carbon Strip (Open Horizontal, No Nested Boxes) -->
-                <div class="flex items-center justify-between text-xs font-mono py-2 border-t border-white/10">
-                    <span class="text-[#F0F5F7]">{{ s.origin_location?.code }} &rarr; {{ s.destination_location?.code }}</span>
-                    <span class="text-[#F0F5F7] tabular-nums">{{ formatEmissionEstimate(estimateCarbonFootprint(s)) }}</span>
+                <div class="flex items-center justify-between text-xs font-mono py-2 border-t border-workspace-line">
+                    <span class="text-workspace-ink">{{ s.origin_location?.code }} &rarr; {{ s.destination_location?.code }}</span>
+                    <span class="text-workspace-ink tabular-nums">{{ formatEmissionEstimate(estimateCarbonFootprint(s)) }}</span>
                 </div>
             </div>
 
             <!-- Action Footer -->
-            <div class="pt-3 border-t border-white/10 flex items-center gap-2 mt-2">
+            <div class="pt-3 border-t border-workspace-line flex items-center gap-2 mt-2">
                 <button
                     type="button"
                     @click="emit('copyLink', s)"
-                    class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] text-xs font-medium text-[#F0F5F7] transition-colors cursor-pointer"
+                    class="px-3 py-1.5 rounded-xl border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium text-workspace-ink transition-colors cursor-pointer"
                 >
                     {{ copiedShipmentId === s.id ? 'Tersalin' : 'Share' }}
                 </button>
                 <button
                     type="button"
                     @click="emit('openBol', s)"
-                    class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] text-xs font-medium text-[#F0F5F7] transition-colors cursor-pointer"
+                    class="px-3 py-1.5 rounded-xl border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium text-workspace-ink transition-colors cursor-pointer"
                 >
                     e-B/L
                 </button>
                 <Link
                     :href="`/shipments/${s.id}`"
-                    class="px-3.5 py-1.5 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-medium transition-colors ml-auto inline-flex items-center gap-1"
+                    class="px-3.5 py-1.5 rounded-xl bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper text-xs font-medium transition-colors ml-auto inline-flex items-center gap-1"
                 >
                     <span>Lacak</span>
                     <i class="bi bi-arrow-right"></i>
@@ -77,7 +77,7 @@ const emit = defineEmits(['copyLink', 'openBol', 'reset']);
         </div>
     </div>
 
-    <div v-else class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-8 text-[#F0F5F7]">
+    <div v-else class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-8 text-workspace-ink">
         <EmptyState
             icon="bi-box-seam"
             title="Tidak Ada Kargo Ditemukan"
@@ -87,7 +87,7 @@ const emit = defineEmits(['copyLink', 'openBol', 'reset']);
                 <button
                     type="button"
                     @click="emit('reset')"
-                    class="px-4 py-1.5 bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                    class="px-4 py-1.5 bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper text-xs font-medium rounded-xl transition-colors cursor-pointer"
                 >
                     Reset Filter
                 </button>

@@ -404,7 +404,7 @@ defineExpose({
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
                         <label for="origin-select" class="block font-semibold text-[var(--landing-ink)] mb-1.5">Pelabuhan / Hub Asal</label>
-                        <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl text-[var(--landing-ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs">
+                        <select id="origin-select" v-model="calcOriginId" class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs">
                             <option value="" disabled>Pilih lokasi</option>
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
@@ -414,7 +414,7 @@ defineExpose({
 
                     <div>
                         <label for="dest-select" class="block font-semibold text-[var(--landing-ink)] mb-1.5">Pelabuhan / Hub Tujuan</label>
-                        <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl text-[var(--landing-ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs">
+                        <select id="dest-select" v-model="calcDestId" class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs">
                             <option value="" disabled>Pilih lokasi</option>
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.code }} - {{ loc.city }}, {{ loc.country }}
@@ -424,7 +424,7 @@ defineExpose({
 
                     <div>
                         <label for="mode-select" class="block font-semibold text-[var(--landing-ink)] mb-1.5">Moda Transportasi</label>
-                        <select id="mode-select" v-model="calcMode" class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl text-[var(--landing-ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs">
+                        <select id="mode-select" v-model="calcMode" class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs">
                             <option value="SEA">Laut (Sea Freight Container)</option>
                             <option value="AIR">Udara (Air Freight Cargo)</option>
                             <option value="LAND">Darat (Intermodal Road / Rail)</option>
@@ -438,7 +438,7 @@ defineExpose({
                             v-model.number="calcWeight"
                             type="number"
                             min="1"
-                            class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl text-[var(--landing-ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs"
+                            class="w-full h-11 px-3.5 bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)] rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-[var(--landing-accent)] shadow-xs"
                             placeholder="Berat dalam kg"
                         />
                     </div>

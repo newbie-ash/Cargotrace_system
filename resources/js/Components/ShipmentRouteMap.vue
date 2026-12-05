@@ -55,7 +55,7 @@ const updateSvgRoute = () => {
     }).join(' ');
 };
 
-const mapMode = ref(props.mobile ? 'dark' : 'satellite');
+const mapMode = ref(props.mobile ? 'light' : 'satellite');
 const mapFallback = ref(false);
 const hasValidCoordinates = ref(true);
 const activeWaypoint = ref(null);
@@ -79,9 +79,9 @@ const getWeatherEmoji = (weather) => {
 };
 
 const getSafetyBadge = (status) => {
-    if (status === 'CAUTION') return { label: 'Waspada Badai', class: 'bg-rose-500/25 text-rose-300 border border-rose-500/40' };
-    if (status === 'MODERATE') return { label: 'Gelombang Sedang', class: 'bg-amber-500/25 text-amber-300 border border-amber-500/40' };
-    return { label: 'Kondisi Aman', class: 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40' };
+    if (status === 'CAUTION') return { label: 'Waspada Badai', class: 'bg-workspace-greige text-workspace-ink border border-workspace-action/42' };
+    if (status === 'MODERATE') return { label: 'Gelombang Sedang', class: 'bg-workspace-hover text-workspace-ink border border-workspace-taupe' };
+    return { label: 'Kondisi Aman', class: 'bg-workspace-subtle text-workspace-ink border border-workspace-taupe' };
 };
 
 const activeWeather = computed(() => {
@@ -102,7 +102,7 @@ const updateMarkerBadgeHtml = (wp) => {
         badgeEl.innerHTML = `
             <span>${emoji}</span>
             <span>${temp}</span>
-            ${wind ? `<span class="text-sky-300 text-[8px] hidden sm:inline">&bull; ${wind}km/h</span>` : ''}
+            ${wind ? `<span class="text-workspace-ink text-[8px] hidden sm:inline">&bull; ${wind}km/h</span>` : ''}
         `;
         badgeEl.classList.remove('opacity-0');
         badgeEl.classList.add('opacity-100');
@@ -143,9 +143,9 @@ const OFFLINE_SOURCES = {
     'offline-land': { type: 'geojson', data: offlineLand },
 };
 const OFFLINE_LAYERS = [
-    { id: 'offline-ocean', type: 'background', paint: { 'background-color': '#142a39' } },
-    { id: 'offline-land-fill', type: 'fill', source: 'offline-land', paint: { 'fill-color': '#34565b', 'fill-opacity': 1 } },
-    { id: 'offline-coastline', type: 'line', source: 'offline-land', paint: { 'line-color': '#8ba8a9', 'line-width': 0.7, 'line-opacity': 0.7 } },
+    { id: 'offline-ocean', type: 'background', paint: { 'background-color': '#eeebe3' } },
+    { id: 'offline-land-fill', type: 'fill', source: 'offline-land', paint: { 'fill-color': '#cfc8be', 'fill-opacity': 1 } },
+    { id: 'offline-coastline', type: 'line', source: 'offline-land', paint: { 'line-color': '#9e9589', 'line-width': 0.7, 'line-opacity': 0.7 } },
 ];
 const OFFLINE_STYLE = { version: 8, sources: OFFLINE_SOURCES, layers: OFFLINE_LAYERS };
 const SATELLITE_STYLE = {
@@ -187,45 +187,6 @@ const SATELLITE_STYLE = {
     ],
 };
 
-const DARK_STYLE = {
-    version: 8,
-    sources: {
-        ...OFFLINE_SOURCES,
-        'esri-dark': {
-            type: 'raster',
-            tiles: [
-                'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-            ],
-            tileSize: 256,
-            attribution: 'Tiles &copy; Esri &mdash; Dark Canvas',
-        },
-        'esri-dark-labels': {
-            type: 'raster',
-            tiles: [
-                'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-            ],
-            tileSize: 256,
-        },
-    },
-    layers: [
-        ...OFFLINE_LAYERS,
-        {
-            id: 'esri-dark-layer',
-            type: 'raster',
-            source: 'esri-dark',
-            minzoom: 0,
-            maxzoom: 16,
-        },
-        {
-            id: 'esri-dark-labels-layer',
-            type: 'raster',
-            source: 'esri-dark-labels',
-            minzoom: 0,
-            maxzoom: 16,
-        },
-    ],
-};
-
 const FALLBACK_STYLE = {
     version: 8,
     sources: {
@@ -257,6 +218,8 @@ const transportMode = computed(() => {
     return (props.shipment.carrier?.transport_mode || 'SEA').toUpperCase();
 });
 
+const routeColor = '#4a4640';
+const routeShadow = 'rgb(74 70 64 / .26)';
 const modeVisual = computed(() => getModeVisualMeta(transportMode.value));
 
 const getVehicleSvg = (mode, heading = 0) => get3DVehicleMarkerHtml(mode, heading);
@@ -268,7 +231,7 @@ const placeOrMoveVehicleMarker = (lng, lat, heading = 0) => {
         vehicleEl.className = 'custom-vehicle-marker pointer-events-none';
         vehicleEl.innerHTML = `
             <div class="relative flex items-center justify-center w-12 h-12">
-                <div class="relative w-11 h-11 rounded-full bg-[#101820]/85 border-2 flex items-center justify-center shadow-xl vehicle-icon-box" style="border-color: ${modeVisual.value.color}; box-shadow: 0 0 18px ${modeVisual.value.glow};">
+                <div class="relative w-11 h-11 rounded-full bg-workspace-panel border-2 flex items-center justify-center shadow-xl vehicle-icon-box" style="border-color: ${routeColor}; box-shadow: 0 0 18px ${routeShadow};">
                     ${getVehicleSvg(transportMode.value, heading)}
                 </div>
             </div>
@@ -280,8 +243,8 @@ const placeOrMoveVehicleMarker = (lng, lat, heading = 0) => {
         vehicleMarker.setLngLat([lng, lat]);
         const iconBox = vehicleMarker.getElement().querySelector('.vehicle-icon-box');
         if (iconBox) {
-            iconBox.style.borderColor = modeVisual.value.color;
-            iconBox.style.boxShadow = `0 0 18px ${modeVisual.value.glow}`;
+            iconBox.style.borderColor = routeColor;
+            iconBox.style.boxShadow = `0 0 18px ${routeShadow}`;
             iconBox.innerHTML = getVehicleSvg(transportMode.value, heading);
         }
     }
@@ -321,7 +284,7 @@ const renderRouteLayers = () => {
             'line-cap': 'round',
         },
         paint: {
-            'line-color': '#101820',
+            'line-color': '#eeebe3',
             'line-width': 8,
             'line-opacity': 0.7,
         },
@@ -336,7 +299,7 @@ const renderRouteLayers = () => {
             'line-cap': 'round',
         },
         paint: {
-            'line-color': modeVisual.value.color,
+            'line-color': routeColor,
             'line-width': 3.5,
             'line-opacity': 0.95,
         },
@@ -351,7 +314,7 @@ const renderRouteLayers = () => {
             'line-cap': 'round',
         },
         paint: {
-            'line-color': '#F0F5F7',
+            'line-color': '#eeebe3',
             'line-width': 1.5,
             'line-dasharray': modeVisual.value.dash || [1, 0],
             'line-opacity': modeVisual.value.dash ? 0.9 : 0.35,
@@ -364,7 +327,7 @@ const setMapMode = (mode) => {
     mapMode.value = mode;
     mapFallback.value = false;
 
-    map.setStyle(mode === 'satellite' ? SATELLITE_STYLE : (props.mobile ? OFFLINE_STYLE : DARK_STYLE));
+    map.setStyle(mode === 'satellite' ? SATELLITE_STYLE : OFFLINE_STYLE);
     map.once('style.load', () => {
         renderRouteLayers();
     });
@@ -478,7 +441,7 @@ const initMap = () => {
 
     map = new maplibregl.Map({
         container: mapContainer.value,
-        style: mapMode.value === 'satellite' ? SATELLITE_STYLE : (props.mobile ? OFFLINE_STYLE : DARK_STYLE),
+        style: mapMode.value === 'satellite' ? SATELLITE_STYLE : OFFLINE_STYLE,
         center: initView.center,
         zoom: initView.zoom,
         pitch: 15, // Subtle 3D perspective
@@ -489,7 +452,7 @@ const initMap = () => {
     map.on('error', (event) => {
         if (!map || mapFallback.value || !event.sourceId || !event.sourceId.startsWith('esri-')) return;
         mapFallback.value = true;
-        if (props.mobile) mapMode.value = 'dark';
+        if (props.mobile) mapMode.value = 'light';
         map.setStyle(props.mobile ? OFFLINE_STYLE : FALLBACK_STYLE);
         map.once('style.load', renderRouteLayers);
     });
@@ -538,10 +501,10 @@ const initMap = () => {
         const initialWind = wp.weather ? (wp.weather.windspeed || wp.weather.wind_speed) : null;
 
         const weatherBadgeHtml = `
-            <div data-weather-key="${weatherKey}" class="weather-badge-container absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded-full bg-[#101820]/95 backdrop-blur-[6px] border border-[#B8D0DE]/30 text-[#F0F5F7] text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none transition-opacity duration-300 ${wp.weather ? 'opacity-100' : 'opacity-0'}">
+            <div data-weather-key="${weatherKey}" class="weather-badge-container absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded-full bg-workspace-panel border border-workspace-line text-workspace-ink text-[8px] font-mono font-bold shadow-md flex items-center gap-1 z-30 pointer-events-none transition-opacity duration-300 ${wp.weather ? 'opacity-100' : 'opacity-0'}">
                 <span>${initialEmoji}</span>
                 <span>${initialTemp}</span>
-                ${initialWind ? `<span class="text-sky-300 text-[8px] hidden sm:inline">&bull; ${initialWind}km/h</span>` : ''}
+                ${initialWind ? `<span class="text-workspace-ink text-[8px] hidden sm:inline">&bull; ${initialWind}km/h</span>` : ''}
             </div>
         `;
 
@@ -550,8 +513,8 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-8 h-8">
                     ${weatherBadgeHtml}
-                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-300 font-extrabold shadow-[0_0_15px_#10B981]">
-                        <svg class="w-4 h-4 fill-emerald-300" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <div class="w-8 h-8 rounded-full bg-workspace-subtle border-2 border-workspace-taupe flex items-center justify-center text-workspace-ink font-extrabold shadow-sm">
+                        <svg class="w-4 h-4 fill-workspace-ink" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                     </div>
                 </div>
             `;
@@ -559,8 +522,8 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-8 h-8">
                     ${weatherBadgeHtml}
-                    <div class="w-8 h-8 rounded-full bg-rose-500/25 border-2 border-rose-500 flex items-center justify-center text-rose-300 font-extrabold shadow-[0_0_15px_#F43F5E]">
-                        <svg class="w-4 h-4 fill-rose-300" viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+                    <div class="w-8 h-8 rounded-full bg-workspace-greige border-2 border-workspace-action flex items-center justify-center text-workspace-ink font-extrabold shadow-sm">
+                        <svg class="w-4 h-4 fill-workspace-ink" viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
                     </div>
                 </div>
             `;
@@ -568,7 +531,7 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-9 h-9">
                     ${weatherBadgeHtml}
-                    <div class="relative w-8 h-8 rounded-full bg-[#101820] border-2 border-[#F43F5E] flex items-center justify-center text-[#F43F5E] font-extrabold shadow-[0_0_18px_#F43F5E]">
+                    <div class="relative w-8 h-8 rounded-full bg-workspace-panel border-2 border-workspace-action flex items-center justify-center text-workspace-ink font-extrabold shadow-sm">
                         <span class="text-[10px] font-mono">${wp.sequence || '•'}</span>
                     </div>
                 </div>
@@ -577,7 +540,7 @@ const initMap = () => {
             iconHtml = `
                 <div class="relative flex items-center justify-center w-7 h-7">
                     ${weatherBadgeHtml}
-                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-[#101820] text-[#F0F5F7] font-black font-mono shadow-[0_0_12px_#101820] border-2 border-[#B8D0DE]/30">
+                    <div class="flex items-center justify-center w-7 h-7 rounded-full bg-workspace-panel text-workspace-ink font-black font-mono shadow-sm border-2 border-workspace-line">
                         <span class="text-[10px]">${wp.sequence || '•'}</span>
                     </div>
                 </div>
@@ -588,39 +551,41 @@ const initMap = () => {
         if (wp.weather) {
             const safety = getSafetyBadge(wp.weather.safety_status);
             weatherHtml = `
-                <div class="mt-2.5 p-2 bg-[#101820]/90 rounded-xl border border-white/15 text-[11px]">
-                    <div class="font-bold text-[#B8D0DE] flex items-center justify-between">
-                        <span class="flex items-center gap-1.5 text-white">
+                <div class="mt-2.5 p-2 bg-workspace-panel rounded-xl border border-workspace-line text-[11px]">
+                    <div class="font-bold text-workspace-muted flex items-center justify-between">
+                        <span class="flex items-center gap-1.5 text-workspace-ink">
                             <span>${getWeatherEmoji(wp.weather)}</span>
                             <span>${wp.weather.condition || 'Kondisi Cuaca'}</span>
-                            <span class="font-mono text-emerald-300 font-bold">&bull; ${wp.weather.temperature ?? 'N/A'}&deg;C</span>
+                            <span class="font-mono text-workspace-ink font-bold">&bull; ${wp.weather.temperature ?? 'N/A'}&deg;C</span>
                         </span>
                         <span class="text-[9px] px-1.5 py-0.2 rounded-full font-bold ${safety.class}">
                             ${safety.label}
                         </span>
                     </div>
-                    <div class="text-[#B8D0DE]/80 text-[10px] mt-1 font-mono flex items-center justify-between">
-                        <span>Angin: <span class="text-sky-300">${wp.weather.wind_speed || wp.weather.windspeed || 'N/A'} km/h</span></span>
+                    <div class="text-workspace-muted text-[10px] mt-1 font-mono flex items-center justify-between">
+                        <span>Angin: <span class="text-workspace-ink">${wp.weather.wind_speed || wp.weather.windspeed || 'N/A'} km/h</span></span>
                         <span>WMO: #${wp.weather.weathercode ?? 0}</span>
                     </div>
                 </div>
             `;
         }
 
+        const waypointBadge = wp.type === 'ORIGIN'
+            ? 'bg-workspace-subtle border-workspace-taupe'
+            : wp.type === 'DESTINATION'
+                ? 'bg-workspace-greige border-workspace-action/42'
+                : 'bg-workspace-panel border-workspace-action';
         const popupContent = `
-            <div class="font-sans text-xs min-w-[210px] p-1.5 text-[#EAF6F4]">
-                <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2 mb-2">
-                    <span class="font-mono font-extrabold text-[10px] px-2 py-0.5 rounded ${
-                        wp.type === 'ORIGIN' ? 'bg-emerald-500/25 text-[#B8D0DE] border border-emerald-400/40' :
-                        wp.type === 'DESTINATION' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : 'bg-[#354B60] text-[#B8D0DE] border border-[#F43F5E]'
-                    }">${isCurrentActive ? 'POSISI AKTIF' : wp.type}</span>
-                    <span class="text-[10px] text-[#B8D0DE]/80 font-mono">${wp.lat.toFixed(4)}, ${normalizeLng(wp.lng).toFixed(4)}</span>
+            <div class="font-sans text-xs min-w-[210px] p-1.5 text-workspace-ink">
+                <div class="flex items-center justify-between gap-2 border-b border-workspace-line pb-2 mb-2">
+                    <span class="font-mono font-extrabold text-[10px] px-2 py-0.5 rounded border ${waypointBadge}">${isCurrentActive ? 'POSISI AKTIF' : wp.type}</span>
+                    <span class="text-[10px] text-workspace-muted font-mono">${wp.lat.toFixed(4)}, ${normalizeLng(wp.lng).toFixed(4)}</span>
                 </div>
-                <div class="font-extrabold text-white text-sm tracking-tight">${wp.name}</div>
-                <div class="text-[11px] text-[#B8D0DE]/80 mt-0.5">${wp.city ? wp.city + ', ' : ''}${wp.country || ''}</div>
-                ${wp.description ? `<p class="mt-1.5 text-[#EAF6F4] font-light text-[11px] leading-relaxed">${wp.description}</p>` : ''}
+                <div class="font-extrabold text-workspace-ink text-sm tracking-tight">${wp.name}</div>
+                <div class="text-[11px] text-workspace-muted mt-0.5">${wp.city ? wp.city + ', ' : ''}${wp.country || ''}</div>
+                ${wp.description ? `<p class="mt-1.5 text-workspace-ink font-light text-[11px] leading-relaxed">${wp.description}</p>` : ''}
                 ${weatherHtml}
-                <div class="mt-2.5 pt-1.5 border-t border-white/15 text-[10px] text-[#B8D0DE] font-mono">
+                <div class="mt-2.5 pt-1.5 border-t border-workspace-line text-[10px] text-workspace-muted font-mono">
                     ${wp.time ? new Date(wp.time).toLocaleString() : '-'}
                 </div>
             </div>
@@ -633,7 +598,7 @@ const initMap = () => {
         const popup = new maplibregl.Popup({
             offset: 20,
             closeButton: false,
-            className: 'maplibre-dark-popup',
+            className: 'workspace-map-popup',
         }).setHTML(popupContent);
 
         const marker = new maplibregl.Marker({ element: markerEl, anchor: 'center' })
@@ -789,7 +754,7 @@ watch(
 );
 
 watch(() => props.mobile, (mobile) => {
-    mapMode.value = mobile ? 'dark' : 'satellite';
+    mapMode.value = mobile ? 'light' : 'satellite';
     nextTick(initMap);
 });
 
@@ -840,28 +805,29 @@ defineExpose({
 </script>
 
 <template>
-    <div :class="['relative w-full rounded-2xl overflow-hidden border border-[#B8D0DE]/20 shadow-xl bg-[#101820]', height === '100%' ? 'h-full flex flex-col flex-1' : '']">
+    <div :class="['relative w-full rounded-2xl overflow-hidden border border-workspace-line shadow-xl bg-workspace-panel', height === '100%' ? 'h-full flex flex-col flex-1' : '']">
         <!-- Map Control Header Bar -->
-        <div class="px-3 sm:px-4 py-2.5 bg-[#101820] border-b border-[#B8D0DE]/18 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: modeVisual.color }"></span>
-                <span class="text-xs font-semibold text-white font-mono truncate">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-workspace-line bg-workspace-panel px-3 py-2.5 sm:px-4">
+            <div class="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
+                <span class="size-2 shrink-0 rounded-full" :style="{ backgroundColor: routeColor }" aria-hidden="true"></span>
+                <span class="text-xs font-semibold text-workspace-ink">
                     {{ modeVisual.label }} ({{ transportMode }})
                 </span>
-                <span class="text-[11px] font-mono text-[#B8D0DE]/80 hidden sm:inline">
-                    &middot; {{ shipment.shipment_number }}
+                <span class="whitespace-nowrap text-[11px] font-mono text-workspace-muted">
+                    {{ shipment.shipment_number }}
                 </span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <!-- Map Layer Switcher: Satelit vs Gelap -->
-                <div class="inline-flex rounded-xl p-0.5 bg-[#354B60] border border-[#B8D0DE]/20 text-[11px] font-mono font-bold">
+            <div class="flex max-w-full flex-none flex-wrap items-center gap-1.5">
+                <!-- Map layer switcher -->
+                <div class="inline-flex rounded-xl border border-workspace-line bg-workspace-subtle p-0.5 text-xs font-semibold" role="group" aria-label="Lapisan peta">
                     <button
                         type="button"
                         @click="setMapMode('satellite')"
+                        :aria-pressed="mapMode === 'satellite'"
                         :class="[
-                            'px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5',
-                            mapMode === 'satellite' ? 'bg-[#F43F5E] text-white shadow-xs' : 'text-[#B8D0DE] hover:text-white'
+                            'flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 transition-colors cursor-pointer',
+                            mapMode === 'satellite' ? 'bg-workspace-action text-workspace-paper shadow-xs' : 'text-workspace-muted hover:text-workspace-ink'
                         ]"
                         title="Mode Peta Citra Satelit Dunia (Esri World Imagery)"
                     >
@@ -870,63 +836,60 @@ defineExpose({
                     </button>
                     <button
                         type="button"
-                        @click="setMapMode('dark')"
+                        @click="setMapMode('light')"
+                        :aria-pressed="mapMode === 'light'"
                         :class="[
-                            'px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5',
-                            mapMode === 'dark' ? 'bg-[#F43F5E] text-white shadow-xs' : 'text-[#B8D0DE] hover:text-white'
+                            'flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 transition-colors cursor-pointer',
+                            mapMode === 'light' ? 'bg-workspace-action text-workspace-paper shadow-xs' : 'text-workspace-muted hover:text-workspace-ink'
                         ]"
-                        :title="mobile ? 'Peta vektor lokal' : 'Mode Peta Gelap Minimalis'"
+                        title="Peta vektor terang"
                     >
-                        <i class="bi bi-moon-stars-fill"></i>
-                        <span>{{ mobile ? 'Peta' : 'Gelap' }}</span>
+                        <i class="bi bi-map"></i>
+                        <span>Peta terang</span>
                     </button>
                 </div>
 
-                <!-- Simulation Trigger Button -->
-                <button
-                    type="button"
-                    @click="isSimulating ? pauseSimulation() : startSimulation()"
-                    :class="[
-                        'min-h-11 px-3 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm',
-                        'bg-white/10 hover:bg-white/15 text-white'
-                    ]"
-                    :title="isSimulating ? 'Jeda Simulasi Pergerakan' : 'Mulai Simulasi Kargo Bergerak'"
-                >
-                    <i :class="isSimulating ? 'bi bi-pause-fill' : 'bi bi-play-fill'" class="text-sm"></i>
-                    <span>{{ isSimulating ? 'Jeda' : (simProgress > 0 && simProgress < 100 ? 'Lanjutkan' : 'Putar rute') }}</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Kontrol rute">
+                    <button
+                        type="button"
+                        @click="isSimulating ? pauseSimulation() : startSimulation()"
+                        class="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-workspace-hover px-2.5 text-xs font-semibold text-workspace-ink transition-colors hover:bg-workspace-subtle cursor-pointer"
+                        :title="isSimulating ? 'Jeda Simulasi Pergerakan' : 'Mulai Simulasi Kargo Bergerak'"
+                    >
+                        <i :class="isSimulating ? 'bi bi-pause-fill' : 'bi bi-play-fill'" class="text-sm"></i>
+                        <span>{{ isSimulating ? 'Jeda' : (simProgress > 0 && simProgress < 100 ? 'Lanjutkan' : 'Putar rute') }}</span>
+                    </button>
 
-                <!-- Reset Simulation Button (Only visible if progress > 0) -->
-                <button
-                    v-if="simProgress > 0"
-                    type="button"
-                    @click="resetSimulation"
-                    class="min-h-11 min-w-11 justify-center px-2 py-1.5 text-xs font-semibold bg-[#354B60] hover:bg-[#101820] border border-[#B8D0DE]/20 rounded-xl text-[#F0F5F7] inline-flex items-center gap-1 transition cursor-pointer"
-                    aria-label="Akhiri pratinjau rute" title="Akhiri pratinjau rute"
-                >
-                    <i class="bi bi-arrow-counterclockwise text-xs"></i>
-                </button>
+                    <button
+                        v-if="simProgress > 0"
+                        type="button"
+                        @click="resetSimulation"
+                        class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-workspace-line bg-workspace-subtle text-workspace-ink transition-colors hover:bg-workspace-panel cursor-pointer"
+                        aria-label="Akhiri pratinjau rute" title="Akhiri pratinjau rute"
+                    >
+                        <i class="bi bi-arrow-counterclockwise text-xs"></i>
+                    </button>
 
-                <!-- Recenter Button -->
-                <button
-                    type="button"
-                    @click="centerMap"
-                    class="px-3 py-1.5 text-xs font-semibold bg-[#101820] hover:bg-[#354B60] border border-[#B8D0DE]/20 rounded-xl text-[#F0F5F7] inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm"
-                >
-                    <i class="bi bi-arrows-fullscreen text-xs"></i>
-                    <span class="hidden sm:inline">Pusatkan</span>
-                </button>
+                    <button
+                        type="button"
+                        @click="centerMap"
+                        class="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-workspace-line bg-workspace-panel px-2.5 text-xs font-semibold text-workspace-ink transition-colors hover:bg-workspace-subtle cursor-pointer"
+                    >
+                        <i class="bi bi-arrows-fullscreen text-xs"></i>
+                        <span>Pusatkan</span>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Simulation Progress & Live Telemetry Bar -->
-        <div v-if="isSimulating || simProgress > 0" class="px-3 sm:px-4 py-2 bg-[#101820] border-b border-[#B8D0DE]/15 flex flex-wrap items-center gap-2 text-xs font-mono">
+        <div v-if="isSimulating || simProgress > 0" class="px-3 sm:px-4 py-2 bg-workspace-panel border-b border-workspace-line flex flex-wrap items-center gap-2 text-xs font-mono">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="font-semibold">Pratinjau rute</span>
-                <span class="text-[#F0F5F7] font-extrabold">{{ simProgress }}%</span>
+                <span class="text-workspace-ink font-extrabold">{{ simProgress }}%</span>
             </div>
-            <div class="flex-1 min-w-16 sm:max-w-44 bg-[#354B60] h-1.5 rounded-full overflow-hidden">
-                <div class="bg-[#F43F5E] h-full transition-all duration-75" :style="{ width: `${simProgress}%` }"></div>
+            <div class="flex-1 min-w-16 sm:max-w-44 bg-workspace-subtle h-1.5 rounded-full overflow-hidden">
+                <div class="bg-workspace-action h-full transition-all duration-75" :style="{ width: `${simProgress}%` }"></div>
             </div>
         </div>
 
@@ -938,21 +901,21 @@ defineExpose({
         >
             <div ref="mapContainer" class="absolute inset-0 w-full h-full z-10"></div>
 
-            <div v-if="mapFallback" class="absolute top-2 left-2 z-20 max-w-[calc(100%-4rem)] rounded-lg bg-[#101820]/90 px-2 py-1 text-[10px] text-white pointer-events-none">
+            <div v-if="mapFallback" class="absolute top-2 left-2 z-20 max-w-[calc(100%-4rem)] rounded-lg bg-workspace-panel px-2 py-1 text-[10px] text-workspace-ink pointer-events-none">
                 {{ mobile ? 'Peta vektor lokal' : 'Peta dasar OpenStreetMap' }}
             </div>
 
             <!-- Dynamic Hardware-Accelerated SVG Nautical/Transit Line Overlay -->
             <svg v-if="svgRoutePath" class="absolute inset-0 w-full h-full pointer-events-none z-15">
                 <!-- Outer Dark Boundary Shadow -->
-                <path :d="svgRoutePath" fill="none" stroke="#101820" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                <path :d="svgRoutePath" fill="none" stroke="#eeebe3" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
                 <!-- Mode-Colored Primary Transit Line -->
-                <path :d="svgRoutePath" fill="none" :stroke="modeVisual.color" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path :d="svgRoutePath" fill="none" :stroke="routeColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
                 <!-- Inner Navigation Dash Track -->
                 <path
                     :d="svgRoutePath"
                     fill="none"
-                    stroke="#F0F5F7"
+                    stroke="#eeebe3"
                     stroke-width="1.6"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -964,22 +927,22 @@ defineExpose({
             <!-- Floating Telemetry HUD Overlay -->
             <div
                 v-if="liveMode && shipment && activeWaypoint"
-                class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-[#101820]/90 backdrop-blur-[12px] border border-[#B8D0DE]/25 rounded-2xl p-3 sm:p-3.5 text-white shadow-xl flex flex-wrap items-center justify-between gap-3"
+                class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 pointer-events-auto bg-workspace-panel border border-workspace-line rounded-2xl p-3 sm:p-3.5 text-workspace-ink shadow-xl flex flex-wrap items-center justify-between gap-3"
             >
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#F43F5E] flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-workspace-subtle border border-workspace-line text-workspace-ink flex items-center justify-center shrink-0">
                         <i class="bi bi-geo-alt-fill text-sm"></i>
                     </div>
                     <div class="min-w-0">
-                        <div class="text-[10px] font-mono text-[#B8D0DE] uppercase tracking-wider font-bold flex items-center gap-1.5">
+                        <div class="text-[10px] font-mono text-workspace-muted uppercase tracking-wider font-bold flex items-center gap-1.5">
                             <span>{{ activeWaypoint.type === 'ORIGIN' ? 'Lokasi asal' : activeWaypoint.type === 'DESTINATION' ? 'Lokasi tujuan' : 'Checkpoint terakhir' }}</span>
                         </div>
-                        <div class="text-xs sm:text-sm font-extrabold truncate text-white">
+                        <div class="text-xs sm:text-sm font-extrabold truncate text-workspace-ink">
                             {{ activeWaypoint.name }}
                         </div>
-                        <div class="text-[11px] text-[#B8D0DE] truncate">
+                        <div class="text-[11px] text-workspace-muted truncate">
                             {{ activeWaypoint.city ? activeWaypoint.city + ', ' : '' }}{{ activeWaypoint.country || '' }}
-                            <span v-if="shipment.destination_location" class="text-white/60">
+                            <span v-if="shipment.destination_location" class="text-workspace-ink">
                                 &rarr; Menuju: {{ shipment.destination_location.name }} ({{ shipment.destination_location.code }})
                             </span>
                         </div>
@@ -988,34 +951,34 @@ defineExpose({
 
                 <div class="flex items-center gap-3">
                     <!-- Live Maritime Weather Badge Chip -->
-                    <div v-if="activeWeather" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#354B60]/75 border border-[#B8D0DE]/20 shadow-xs">
+                    <div v-if="activeWeather" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-workspace-subtle border border-workspace-line shadow-xs">
                         <span class="text-base">{{ getWeatherEmoji(activeWeather) }}</span>
                         <div class="leading-tight">
-                            <div class="text-[9px] font-mono text-[#B8D0DE] uppercase font-bold flex items-center gap-1.5">
+                            <div class="text-[9px] font-mono text-workspace-muted uppercase font-bold flex items-center gap-1.5">
                                 <span>Cuaca Rute</span>
                                 <span :class="getSafetyBadge(activeWeather.safety_status).class" class="px-1.5 py-0.2 rounded-full text-[8px] font-bold">
                                     {{ getSafetyBadge(activeWeather.safety_status).label }}
                                 </span>
                             </div>
-                            <div class="text-xs font-black text-white font-mono flex items-center gap-1.5">
+                            <div class="text-xs font-black text-workspace-ink font-mono flex items-center gap-1.5">
                                 <span>{{ activeWeather.temperature }}&deg;C</span>
-                                <span class="text-[#B8D0DE]/40">&bull;</span>
-                                <span class="text-sky-300">{{ activeWeather.windspeed || activeWeather.wind_speed }} km/h</span>
-                                <span class="text-[#B8D0DE] font-sans text-[11px] font-medium hidden lg:inline">({{ activeWeather.condition }})</span>
+                                <span class="text-workspace-muted">&bull;</span>
+                                <span class="text-workspace-ink">{{ activeWeather.windspeed || activeWeather.wind_speed }} km/h</span>
+                                <span class="text-workspace-muted font-sans text-[11px] font-medium hidden lg:inline">({{ activeWeather.condition }})</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="text-right font-mono hidden sm:block">
-                        <div class="text-[10px] text-[#B8D0DE] uppercase tracking-wider font-semibold">Estimasi Tiba</div>
-                        <div class="text-xs font-black text-emerald-400">
+                        <div class="text-[10px] text-workspace-muted uppercase tracking-wider font-semibold">Estimasi Tiba</div>
+                        <div class="text-xs font-black text-workspace-ink">
                             {{ shipment.estimated_arrival ? new Date(shipment.estimated_arrival).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Tepat Waktu' }}
                         </div>
                     </div>
                     <Link
                         v-if="!compact"
                         :href="`/shipments/${shipment.id}`"
-                        class="px-3.5 py-1.5 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-[#F0F5F7] text-xs font-bold transition shadow-sm cursor-pointer whitespace-nowrap"
+                        class="px-3.5 py-1.5 rounded-xl bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper text-xs font-bold transition shadow-sm cursor-pointer whitespace-nowrap"
                     >
                         Lihat Detail &rarr;
                     </Link>
@@ -1024,12 +987,12 @@ defineExpose({
         </div>
 
         <!-- No Coordinates Fallback -->
-        <div v-else class="flex flex-col items-center justify-center p-8 text-center bg-[#101820]" :style="{ height }">
-            <div class="w-12 h-12 rounded-2xl bg-[#354B60] border border-[#B8D0DE]/20 text-[#B8D0DE] flex items-center justify-center mb-3">
+        <div v-else class="flex flex-col items-center justify-center p-8 text-center bg-workspace-panel" :style="{ height }">
+            <div class="w-12 h-12 rounded-2xl bg-workspace-subtle border border-workspace-line text-workspace-muted flex items-center justify-center mb-3">
                 <i class="bi bi-geo-alt-slash text-2xl"></i>
             </div>
-            <div class="text-sm font-bold text-white mb-1">Koordinat Geospasial Belum Tersedia</div>
-            <p class="text-xs text-[#B8D0DE] max-w-sm">
+            <div class="text-sm font-bold text-workspace-ink mb-1">Koordinat Geospasial Belum Tersedia</div>
+            <p class="text-xs text-workspace-muted max-w-sm">
                 Pelabuhan asal atau tujuan pengiriman ini belum memiliki koordinat lintang/bujur terdaftar.
             </p>
         </div>
@@ -1039,7 +1002,7 @@ defineExpose({
 <style>
 /* MapLibre Canvas Styling */
 .maplibre-map-container .maplibregl-map {
-    background: #0b141d !important;
+    background: var(--color-workspace-paper) !important;
 }
 
 /* Custom Marker Pins */
@@ -1049,52 +1012,50 @@ defineExpose({
     border: none !important;
 }
 
-/* MapLibre Dark Popups */
-.maplibre-dark-popup .maplibregl-popup-content {
-    background: #101820 !important;
-    border: 1px solid rgba(184, 208, 222, 0.25) !important;
+/* MapLibre popups */
+.workspace-map-popup .maplibregl-popup-content {
+    background: var(--color-workspace-panel) !important;
+    border: 1px solid var(--color-workspace-line) !important;
     border-radius: 18px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6) !important;
-    color: #F0F5F7 !important;
+    box-shadow: 0 16px 36px rgb(74 70 64 / .18) !important;
+    color: var(--color-workspace-ink) !important;
     padding: 10px 14px !important;
 }
 
-.maplibre-dark-popup .maplibregl-popup-tip {
-    border-top-color: #101820 !important;
-    border-bottom-color: #101820 !important;
+.workspace-map-popup .maplibregl-popup-tip {
+    border-top-color: var(--color-workspace-panel) !important;
+    border-bottom-color: var(--color-workspace-panel) !important;
 }
 
-/* Navigation Control Dark styling */
+/* MapLibre controls */
 .maplibre-map-container .maplibregl-ctrl-group {
-    background: #101820 !important;
-    border: 1px solid rgba(184, 208, 222, 0.25) !important;
+    background: var(--color-workspace-panel) !important;
+    border: 1px solid var(--color-workspace-line) !important;
     border-radius: 12px !important;
     overflow: hidden !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 8px 24px rgb(74 70 64 / .14) !important;
 }
 
 .maplibre-map-container .maplibregl-ctrl-group button {
-    border-bottom: 1px solid rgba(184, 208, 222, 0.15) !important;
+    border-bottom: 1px solid var(--color-workspace-line) !important;
 }
 
 .maplibre-map-container .maplibregl-ctrl-group button:last-child {
     border-bottom: none !important;
 }
 
-.maplibre-map-container .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-    filter: invert(1) brightness(1.8) !important;
-}
+.maplibre-map-container .custom-vehicle-marker svg { filter: grayscale(1) sepia(.2); }
 
 .maplibre-map-container .maplibregl-ctrl-attrib {
-    background: rgba(16, 24, 32, 0.8) !important;
-    color: #B8D0DE !important;
+    background: var(--color-workspace-panel) !important;
+    color: var(--color-workspace-muted) !important;
     font-size: 10px !important;
     border-radius: 6px !important;
     margin: 4px !important;
 }
 
 .maplibre-map-container .maplibregl-ctrl-attrib a {
-    color: #B8D0DE !important;
+    color: var(--color-workspace-muted) !important;
 }
 
 

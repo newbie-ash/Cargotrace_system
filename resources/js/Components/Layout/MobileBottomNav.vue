@@ -29,7 +29,7 @@ const isMoreCurrent = computed(() => props.menuOpen || !staffItems.some(item => 
     <nav
         id="mobile-bottom-nav"
         aria-label="Navigasi utama mobile"
-        class="fixed inset-x-0 bottom-0 z-30 border-t border-[#B8D0DE]/20 bg-[#101820]/95 backdrop-blur-xl px-2 pt-1.5 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden"
+        class="fixed inset-x-0 bottom-0 z-30 border-t border-workspace-muted/20 bg-workspace-panel px-2 pt-1.5 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden"
     >
         <div class="grid grid-cols-4 gap-1 max-w-lg mx-auto">
             <Link
@@ -37,7 +37,7 @@ const isMoreCurrent = computed(() => props.menuOpen || !staffItems.some(item => 
                 :key="item.href"
                 :href="item.href"
                 :aria-current="isCurrent(item.href) ? 'page' : undefined"
-                :class="isCurrent(item.href) ? 'text-[#F43F5E]' : 'text-[#B8D0DE] hover:text-white'"
+                :class="isCurrent(item.href) ? 'bg-workspace-greige text-workspace-ink' : 'text-workspace-muted hover:text-workspace-ink'"
                 class="min-w-0 min-h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors"
             >
                 <i :class="[item.icon, 'text-lg leading-none']" aria-hidden="true"></i>
@@ -49,7 +49,7 @@ const isMoreCurrent = computed(() => props.menuOpen || !staffItems.some(item => 
                 aria-label="Buka menu lengkap"
                 :aria-expanded="menuOpen"
                 @click="$emit('openMenu')"
-                :class="isMoreCurrent ? 'text-[#F43F5E]' : 'text-[#B8D0DE] hover:text-white'"
+                :class="isMoreCurrent ? 'bg-workspace-greige text-workspace-ink' : 'text-workspace-muted hover:text-workspace-ink'"
                 class="min-w-0 min-h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer"
             >
                 <i class="bi bi-list text-lg leading-none" aria-hidden="true"></i>

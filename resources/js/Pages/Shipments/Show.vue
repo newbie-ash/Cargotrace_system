@@ -125,13 +125,13 @@ const submitTransition = () => {
 
 const statusBadgeClass = (st) => {
     switch (st) {
-        case 'CREATED': return 'bg-white/[0.06] text-[#B8D0DE] border-white/15';
+        case 'CREATED': return 'bg-workspace-subtle text-workspace-muted border-workspace-line';
         case 'BOOKED':
-        case 'PICKED_UP': return 'bg-sky-500/15 text-sky-300 border-sky-400/25';
-        case 'IN_TRANSIT': return 'bg-amber-500/15 text-amber-300 border-amber-400/25';
-        case 'DELIVERED': return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25';
-        case 'CANCELLED': return 'bg-rose-500/15 text-rose-300 border-rose-400/25';
-        default: return 'bg-white/[0.06] text-[#B8D0DE] border-white/15';
+        case 'PICKED_UP': return 'bg-workspace-subtle text-workspace-ink border-workspace-taupe';
+        case 'IN_TRANSIT': return 'bg-workspace-hover text-workspace-ink border-workspace-taupe';
+        case 'DELIVERED': return 'bg-workspace-subtle text-workspace-ink border-workspace-taupe';
+        case 'CANCELLED': return 'bg-workspace-greige text-workspace-ink border-workspace-action/42';
+        default: return 'bg-workspace-subtle text-workspace-muted border-workspace-line';
     }
 };
 </script>
@@ -141,52 +141,52 @@ const statusBadgeClass = (st) => {
         <Head :title="`Shipment ${shipment.shipment_number}`" />
 
         <!-- Minimal Header -->
-        <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 mb-5 text-[#F0F5F7] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 mb-5 text-workspace-ink flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <h1 class="text-xl sm:text-2xl font-semibold font-mono tracking-tight text-[#F0F5F7]">
+                    <h1 class="text-xl sm:text-2xl font-semibold font-mono tracking-tight text-workspace-ink">
                         {{ shipment.shipment_number }}
                     </h1>
                     <span :class="['px-2.5 py-0.5 rounded-lg border font-mono text-xs', statusBadgeClass(shipment.current_status)]">
                         {{ shipment.current_status }}
                     </span>
-                    <span v-if="shipment.is_delayed" class="px-2.5 py-0.5 rounded-lg bg-rose-500/15 border border-rose-400/25 text-rose-300 text-xs font-mono tabular-nums">
+                    <span v-if="shipment.is_delayed" class="px-2.5 py-0.5 rounded-lg bg-workspace-greige border border-workspace-action/42 text-workspace-ink text-xs font-mono tabular-nums">
                         +{{ shipment.delay_duration_hours }}j Delay
                     </span>
                     <button
                         type="button"
                         @click="isAutoSync = !isAutoSync"
-                        class="px-2.5 py-0.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-mono text-[#B8D0DE] inline-flex items-center gap-1.5 cursor-pointer"
+                        class="px-2.5 py-0.5 rounded-lg bg-workspace-subtle border border-workspace-line text-[11px] font-mono text-workspace-muted inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                        <span class="w-1.5 h-1.5 rounded-full" :class="isAutoSync ? 'bg-emerald-400' : 'bg-white/30'"></span>
+                        <span class="w-1.5 h-1.5 rounded-full" :class="isAutoSync ? 'bg-workspace-subtle' : 'bg-workspace-subtle'"></span>
                         <span>{{ isAutoSync ? 'Sync 20s' : 'Paused' }}</span>
                     </button>
                 </div>
-                <p class="text-xs text-[#B8D0DE]/70">
+                <p class="text-xs text-workspace-muted">
                     {{ shipment.customer?.name || 'Customer' }} &middot; {{ shipment.customer?.company_name || 'Client' }}
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <Link href="/shipments" class="px-3.5 py-2 border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-xs font-medium rounded-xl text-[#F0F5F7] transition-colors inline-flex items-center gap-1.5">
+                <Link href="/shipments" class="px-3.5 py-2 border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium rounded-xl text-workspace-ink transition-colors inline-flex items-center gap-1.5">
                     <i class="bi bi-arrow-left"></i>
                     <span>Kembali</span>
                 </Link>
-                <button type="button" @click="copyPublicTrackingLink" class="px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-xs font-medium text-[#F0F5F7] transition-colors cursor-pointer">
+                <button type="button" @click="copyPublicTrackingLink" class="px-3.5 py-2 rounded-xl border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium text-workspace-ink transition-colors cursor-pointer">
                     {{ copiedLink ? 'Tersalin' : 'Bagikan' }}
                 </button>
-                <button type="button" @click="showBolModal = true" class="px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-xs font-medium text-[#F0F5F7] transition-colors cursor-pointer">
+                <button type="button" @click="showBolModal = true" class="px-3.5 py-2 rounded-xl border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium text-workspace-ink transition-colors cursor-pointer">
                     e-B/L
                 </button>
 
                 <template v-if="isAdmin || isOperator">
-                    <button type="button" @click="showCheckpointModal = true" class="px-4 py-2 bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer">
+                    <button type="button" @click="showCheckpointModal = true" class="px-4 py-2 bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper text-xs font-medium rounded-xl transition-colors cursor-pointer">
                         Catat Checkpoint
                     </button>
-                    <button type="button" @click="showTransitionModal = true" class="px-3.5 py-2 bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 text-xs font-medium rounded-xl text-[#F0F5F7] transition-colors cursor-pointer">
+                    <button type="button" @click="showTransitionModal = true" class="px-3.5 py-2 bg-workspace-subtle hover:bg-workspace-hover border border-workspace-line text-xs font-medium rounded-xl text-workspace-ink transition-colors cursor-pointer">
                         Ubah Status
                     </button>
-                    <Link :href="`/shipments/${shipment.id}/edit`" class="p-2 border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-[#F0F5F7] rounded-xl text-xs transition-colors" aria-label="Edit Metadata">
+                    <Link :href="`/shipments/${shipment.id}/edit`" class="p-2 border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-workspace-ink rounded-xl text-xs transition-colors" aria-label="Edit Metadata">
                         <i class="bi bi-pencil"></i>
                     </Link>
                 </template>
@@ -197,7 +197,7 @@ const statusBadgeClass = (st) => {
 
         <!-- Map + Timeline -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-white/10">
+            <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-workspace-line">
                 <ShipmentRouteMap ref="routeMapRef" :shipment="shipment" height="420px" :live-mode="true" />
             </div>
             <div class="lg:col-span-5">

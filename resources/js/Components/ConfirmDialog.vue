@@ -44,24 +44,24 @@ const config = computed(() => {
         case 'warning':
             return {
                 icon: 'bi-exclamation-triangle-fill',
-                iconColor: 'text-amber-600',
-                btnBg: 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20',
-                badgeBg: 'bg-amber-500/15 text-amber-900 border-amber-500/30',
+                iconColor: 'text-workspace-ink',
+                btnBg: 'bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper',
+                badgeBg: 'bg-workspace-hover text-workspace-ink border-workspace-taupe',
             };
         case 'info':
             return {
                 icon: 'bi-info-circle-fill',
-                iconColor: 'text-[#B8D0DE]',
-                btnBg: 'bg-[#101820] hover:bg-[#101820] text-white shadow-sm',
-                badgeBg: 'bg-[#101820] text-[#F0F5F7] border-[#B8D0DE]/20',
+                iconColor: 'text-workspace-muted',
+                btnBg: 'bg-workspace-panel hover:bg-workspace-panel text-workspace-ink shadow-sm',
+                badgeBg: 'bg-workspace-panel text-workspace-ink border-workspace-line',
             };
         case 'danger':
         default:
             return {
                 icon: 'bi-trash3-fill',
-                iconColor: 'text-rose-600',
-                btnBg: 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/25',
-                badgeBg: 'bg-rose-500/15 text-rose-900 border-rose-500/30',
+                iconColor: 'text-workspace-ink',
+                btnBg: 'bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper',
+                badgeBg: 'bg-workspace-greige text-workspace-ink border-workspace-action/42',
             };
     }
 });
@@ -71,17 +71,17 @@ const config = computed(() => {
     <Modal :show="show" max-width="md" @close="emit('close')">
         <div class="text-center flex flex-col items-center">
             <div class="relative flex items-center justify-center mb-4">
-                <div class="relative w-12 h-12 rounded-2xl bg-[#101820]/80 border border-[#B8D0DE]/20 flex items-center justify-center shadow-sm">
+                <div class="relative w-12 h-12 rounded-2xl bg-workspace-panel border border-workspace-line flex items-center justify-center shadow-sm">
                     <i :class="['bi text-xl', config.icon, config.iconColor]" aria-hidden="true"></i>
                 </div>
             </div>
 
             <!-- Title & Message -->
-            <h3 class="text-base sm:text-lg font-bold text-[#F0F5F7] tracking-tight">
+            <h3 class="text-base sm:text-lg font-bold text-workspace-ink tracking-tight">
                 {{ title }}
             </h3>
 
-            <p class="text-xs text-[#B8D0DE] mt-1.5 leading-relaxed max-w-sm">
+            <p class="text-xs text-workspace-muted mt-1.5 leading-relaxed max-w-sm">
                 {{ message }}
             </p>
 
@@ -96,7 +96,7 @@ const config = computed(() => {
                     type="button"
                     @click="emit('close')"
                     :disabled="loading"
-                    class="px-5 py-2 rounded-full border border-[#B8D0DE]/20 bg-[#354B60] hover:bg-[#3E576F] text-xs font-semibold text-[#F0F5F7] transition cursor-pointer disabled:opacity-60"
+                    class="px-5 py-2 rounded-full border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-semibold text-workspace-ink transition cursor-pointer disabled:opacity-60"
                 >
                     {{ cancelText }}
                 </button>

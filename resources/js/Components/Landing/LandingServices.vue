@@ -35,19 +35,19 @@ const services = [
     },
 ];
 
-function movePhoto(event) {
-    if (event.pointerType !== 'mouse') return;
+function moveCardMagnet(event) {
+    if (event.pointerType !== 'mouse' || event.buttons) return;
 
-    const photo = event.currentTarget;
-    const { left, top, width, height } = photo.getBoundingClientRect();
+    const item = event.currentTarget;
+    const { left, top, width, height } = item.getBoundingClientRect();
     const x = Math.max(-1, Math.min(1, 2 * (event.clientX - left) / width - 1));
     const y = Math.max(-1, Math.min(1, 2 * (event.clientY - top) / height - 1));
 
-    photo.style.setProperty('--magnet-x', x);
-    photo.style.setProperty('--magnet-y', y);
+    item.style.setProperty('--magnet-x', x);
+    item.style.setProperty('--magnet-y', y);
 }
 
-function resetPhoto(event) {
+function resetCardMagnet(event) {
     event.currentTarget.style.removeProperty('--magnet-x');
     event.currentTarget.style.removeProperty('--magnet-y');
 }
@@ -58,33 +58,39 @@ function resetPhoto(event) {
         <div class="landing-frame">
             <h2 id="services-heading" class="delixie-section-title">{{ t('landing.services') }}</h2>
             <ul class="service-list">
-                <li v-for="service in services" :key="service.tool" class="service-item">
-                    <button
-                        type="button"
-                        class="service-photo"
-                        :data-tool="service.tool"
-                        :aria-label="t(service.action)"
-                        @pointermove="movePhoto"
-                        @pointerleave="resetPhoto"
-                        @pointercancel="resetPhoto"
-                        @click="emit('openUtility', service.tool)"
-                    >
-                        <span class="service-image-frame" aria-hidden="true">
-                            <img
-                                src="/images/delixie-hero/services.webp"
-                                alt=""
-                                width="1536"
-                                height="1024"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </span>
-                        <span class="service-cue" aria-hidden="true"><ArrowUpRight :size="19" /></span>
-                        <span class="service-popover" aria-hidden="true">{{ t(service.action) }}</span>
-                    </button>
-                    <div class="service-copy">
-                        <h3>{{ service.title[locale] }}</h3>
-                        <p>{{ service.description[locale] }}</p>
+                <li
+                    v-for="service in services"
+                    :key="service.tool"
+                    class="service-item"
+                    @pointermove="moveCardMagnet"
+                    @pointerleave="resetCardMagnet"
+                    @pointercancel="resetCardMagnet"
+                >
+                    <div class="service-card">
+                        <button
+                            type="button"
+                            class="service-photo"
+                            :data-tool="service.tool"
+                            :aria-label="t(service.action)"
+                            @click="emit('openUtility', service.tool)"
+                        >
+                            <span class="service-image-frame" aria-hidden="true">
+                                <img
+                                    src="/images/delixie-hero/services.webp"
+                                    alt=""
+                                    width="1536"
+                                    height="1024"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </span>
+                            <span class="service-cue" aria-hidden="true"><ArrowUpRight :size="19" /></span>
+                            <span class="service-popover" aria-hidden="true">{{ t(service.action) }}</span>
+                        </button>
+                        <div class="service-copy">
+                            <h3>{{ service.title[locale] }}</h3>
+                            <p>{{ service.description[locale] }}</p>
+                        </div>
                     </div>
                 </li>
             </ul>
@@ -106,10 +112,14 @@ function resetPhoto(event) {
 }
 
 .service-item {
+    position: relative;
+    min-width: 0;
+}
+
+.service-card {
     display: grid;
     align-content: start;
     grid-template-rows: auto 1fr;
-    min-width: 0;
 }
 
 .service-photo {
@@ -175,21 +185,25 @@ function resetPhoto(event) {
 .service-photo:is(:hover, :focus-visible) .service-popover { opacity: 1; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .service-image-frame, .service-cue, .service-popover {
-        transition: transform .25s ease-out, opacity .18s ease;
+    .service-item::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
     }
 
-    .service-photo:hover .service-image-frame {
-        transform: translate(calc(var(--magnet-x, 0) * 6px), calc(var(--magnet-y, 0) * 4px)) scale(1.075);
+    .service-card {
+        position: relative;
+        transform: translate(calc(var(--magnet-x, 0) * 10px), calc(var(--magnet-y, 0) * 8px));
+        transition: transform .22s ease-out;
     }
 
-    .service-photo:hover .service-cue {
-        transform: translate(calc(var(--magnet-x, 0) * 8px), calc(var(--magnet-y, 0) * 6px));
+    .service-popover {
+        transform: translateY(6px);
+        transition: transform .22s ease-out, opacity .18s ease;
     }
 
-    .service-popover { transform: translateY(6px); }
     .service-photo:is(:hover, :focus-visible) .service-popover {
-        transform: translate(calc(var(--magnet-x, 0) * 8px), calc(var(--magnet-y, 0) * 5px));
+        transform: translateY(0);
     }
 }
 

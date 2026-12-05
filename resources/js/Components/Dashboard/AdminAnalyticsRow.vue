@@ -44,12 +44,12 @@ const props = defineProps({
 });
 
 const statusLabels = [
-    { key: 'CREATED', label: 'Created', color: '#B8D0DE', active: false },
-    { key: 'BOOKED', label: 'Booked', color: '#F43F5E', active: false },
-    { key: 'PICKED_UP', label: 'Picked', color: '#E11D48', active: false },
-    { key: 'IN_TRANSIT', label: 'Transit', color: '#F43F5E', active: true },
-    { key: 'DELIVERED', label: 'Delivered', color: '#10B981', active: false },
-    { key: 'CANCELLED', label: 'Cancelled', color: '#94A3B8', active: false },
+    { key: 'CREATED', label: 'Created', active: false },
+    { key: 'BOOKED', label: 'Booked', active: false },
+    { key: 'PICKED_UP', label: 'Picked', active: false },
+    { key: 'IN_TRANSIT', label: 'Transit', active: true },
+    { key: 'DELIVERED', label: 'Delivered', active: false },
+    { key: 'CANCELLED', label: 'Cancelled', active: false },
 ];
 
 const totalShipments = computed(() => {
@@ -79,7 +79,7 @@ const carrierLegend = computed(() => {
     const shown = entries.slice(0, 3);
     const remainder = entries.slice(3).reduce((sum, [, count]) => sum + Number(count), 0);
     if (remainder) shown.push(['Lainnya', remainder]);
-    const colors = ['#F43F5E', '#10B981', '#38BDF8', '#F59E0B'];
+    const colors = ['var(--color-workspace-action)', 'var(--color-workspace-taupe)', 'var(--color-workspace-greige)', 'var(--color-workspace-line)'];
     return shown.map(([name, count], idx) => ({ name, count: Number(count), color: colors[idx] }));
 });
 
@@ -99,18 +99,18 @@ const carrierArcs = computed(() => {
 <template>
     <div ref="rowRef" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
         <!-- Left: Status Distribution Bar Chart -->
-        <div class="analytics-card lg:col-span-8 rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 flex flex-col justify-between text-[#F0F5F7]">
+        <div class="analytics-card lg:col-span-8 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink">
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                     <div>
-                        <h2 class="text-base font-semibold text-[#F0F5F7]">Volume Kargo per Status</h2>
-                        <p class="text-xs text-[#B8D0DE]/70 mt-0.5 tabular-nums">{{ totalShipments }} total pengiriman</p>
+                        <h2 class="text-base font-semibold text-workspace-ink">Volume Kargo per Status</h2>
+                        <p class="text-xs text-workspace-muted mt-0.5 tabular-nums">{{ totalShipments }} total pengiriman</p>
                     </div>
 
                     <div class="flex items-center gap-2">
                         <Link
                             href="/shipments/create"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#F0F5F7] bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-colors"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-workspace-ink bg-workspace-subtle hover:bg-workspace-hover border border-workspace-line transition-colors"
                         >
                             <i class="bi bi-plus-lg"></i>
                             <span>Dispatch</span>
@@ -119,8 +119,8 @@ const carrierArcs = computed(() => {
                 </div>
 
                 <!-- Custom Bar Chart -->
-                <div v-if="totalShipments" class="relative h-44 sm:h-52 w-full mt-8 flex items-end justify-between gap-1.5 sm:gap-4 pl-7 sm:pl-9 pr-1 sm:pr-4 pb-6 border-b border-white/10">
-                    <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] font-mono text-[#B8D0DE]/50 tabular-nums select-none">
+                <div v-if="totalShipments" class="relative h-44 sm:h-52 w-full mt-8 flex items-end justify-between gap-1.5 sm:gap-4 pl-7 sm:pl-9 pr-1 sm:pr-4 pb-6 border-b border-workspace-line">
+                    <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] font-mono text-workspace-muted tabular-nums select-none">
                         <span>{{ maxCount }}</span>
                         <span>{{ Math.round(maxCount * 0.66) }}</span>
                         <span>{{ Math.round(maxCount * 0.33) }}</span>
@@ -134,7 +134,7 @@ const carrierArcs = computed(() => {
                     >
                         <div
                             v-if="item.active && item.count > 0"
-                            class="absolute -top-6 px-2 py-0.5 rounded-lg bg-[#101820]/90 border border-[#F43F5E]/60 text-[10px] font-mono font-medium text-[#F43F5E] whitespace-nowrap tabular-nums"
+                            class="absolute -top-6 px-2 py-0.5 rounded-lg bg-workspace-panel border border-workspace-action/30 text-[10px] font-mono font-medium text-workspace-action whitespace-nowrap tabular-nums"
                         >
                             {{ item.count }} kargo
                         </div>
@@ -143,53 +143,53 @@ const carrierArcs = computed(() => {
                             class="chart-bar w-full max-w-[30px] sm:max-w-[48px] rounded-t-xl transition-colors"
                             :style="{ height: `${item.heightPercent}%` }"
                             :class="item.active
-                                ? 'bg-[#F43F5E]'
-                                : 'bg-white/15 hover:bg-white/25'"
+                                ? 'bg-workspace-action'
+                                : 'bg-workspace-line hover:bg-workspace-muted/45'"
                         ></div>
 
                         <span
                             class="text-[10px] sm:text-[11px] font-medium mt-2 truncate max-w-full"
-                            :class="item.active ? 'text-[#F43F5E]' : 'text-[#B8D0DE]/70'"
+                            :class="item.active ? 'text-workspace-action' : 'text-workspace-muted'"
                         >
                             {{ item.label }}
                         </span>
                     </div>
                 </div>
-                <div v-else class="h-44 sm:h-52 mt-8 flex items-center justify-center border border-dashed border-white/10 rounded-xl text-xs text-[#B8D0DE]/70">
+                <div v-else class="h-44 sm:h-52 mt-8 flex items-center justify-center border border-dashed border-workspace-line rounded-xl text-xs text-workspace-muted">
                     Belum ada pengiriman untuk ditampilkan.
                 </div>
             </div>
         </div>
 
         <!-- Right: Carrier Allocation Donut Chart -->
-        <div class="analytics-card lg:col-span-4 rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 flex flex-col justify-between text-[#F0F5F7]">
+        <div class="analytics-card lg:col-span-4 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink">
             <div>
-                <h2 class="text-base font-semibold text-[#F0F5F7]">Alokasi Mitra Armada</h2>
-                <p class="text-xs text-[#B8D0DE]/70 mt-0.5">Proporsi volume per carrier</p>
+                <h2 class="text-base font-semibold text-workspace-ink">Alokasi Mitra Armada</h2>
+                <p class="text-xs text-workspace-muted mt-0.5">Proporsi volume per carrier</p>
 
                 <div class="relative w-40 h-40 mx-auto my-4 flex items-center justify-center">
                     <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="rgba(255,255,255,0.08)" stroke-width="12" />
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--color-workspace-line)" stroke-width="12" />
                         <circle v-for="arc in carrierArcs" :key="arc.name" class="donut-arc" cx="50" cy="50" r="38" fill="transparent" :stroke="arc.color" stroke-width="12" :stroke-dasharray="`${arc.length} ${circumference}`" :stroke-dashoffset="arc.offset" />
                     </svg>
 
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span class="text-xl font-semibold text-white font-mono tabular-nums">{{ carrierTotal }}</span>
-                        <span class="text-[10px] text-[#B8D0DE]/70">Kargo per carrier</span>
+                        <span class="text-xl font-semibold text-workspace-ink font-mono tabular-nums">{{ carrierTotal }}</span>
+                        <span class="text-[10px] text-workspace-muted">Kargo per carrier</span>
                     </div>
                 </div>
             </div>
 
-            <div v-if="carrierLegend.length" class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/10 text-xs">
+            <div v-if="carrierLegend.length" class="grid grid-cols-2 gap-2.5 pt-3 border-t border-workspace-line text-xs">
                 <div v-for="(carrier, idx) in carrierLegend" :key="idx" class="flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: carrier.color }"></span>
                     <div class="truncate">
-                        <p class="text-[11px] text-[#F0F5F7] font-medium truncate">{{ carrier.name }}</p>
-                        <p class="text-[11px] text-[#B8D0DE]/75 font-mono tabular-nums">{{ carrier.count }} kargo</p>
+                        <p class="text-[11px] text-workspace-ink font-medium truncate">{{ carrier.name }}</p>
+                        <p class="text-[11px] text-workspace-muted font-mono tabular-nums">{{ carrier.count }} kargo</p>
                     </div>
                 </div>
             </div>
-            <p v-else class="pt-3 border-t border-white/10 text-xs text-[#B8D0DE]/70">Belum ada kargo yang dialokasikan ke carrier.</p>
+            <p v-else class="pt-3 border-t border-workspace-line text-xs text-workspace-muted">Belum ada kargo yang dialokasikan ke carrier.</p>
         </div>
     </div>
 </template>

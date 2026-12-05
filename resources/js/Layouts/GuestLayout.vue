@@ -30,7 +30,6 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
                                 <DelixieLogo size-class="size-8" wordmark-class="text-lg font-extrabold text-[#211923]" />
                             </Link>
                         </div>
-                        <Link href="/" class="auth-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Beranda</Link>
                         <slot />
                     </div>
                 </main>
@@ -96,16 +95,6 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
 .auth-panel { display: grid; align-items: center; padding: clamp(1.25rem, 4vw, 3.25rem); }
 .auth-panel-inner { position: relative; width: min(100%, 25rem); margin-inline: auto; }
 .auth-mobile-bar { display: none; }
-.auth-back {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: .55rem;
-    margin-bottom: 1rem;
-    color: #5e5260;
-    font-size: .875rem;
-}
-.auth-back:hover { color: #a60057; }
 .auth-panel :deep(.auth-heading) {
     margin-bottom: 1.5rem;
     font: 400 clamp(2.2rem, 5vw, 3.4rem)/1 Georgia, "Times New Roman", serif;
@@ -150,7 +139,6 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
 @media (max-width: 47.999rem) {
     .auth-art p { display: none; }
     .auth-panel { padding-block: .75rem 1.5rem; }
-    .auth-back { margin-bottom: .4rem; }
 }
 @media (max-height: 690px) and (max-width: 47.999rem) {
     .auth-art { display: none; }

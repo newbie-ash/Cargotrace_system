@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
-import { router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
+import DelixieLogo from '@/Components/DelixieLogo.vue';
 import NotificationBell from '@/Components/NotificationBell.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
 
@@ -15,29 +16,25 @@ const handleSearch = () => {
 </script>
 
 <template>
-    <header class="app-glass w-full relative z-40 rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4 text-[#F0F5F7]">
-        <!-- Left: Global Search Input -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-xl">
-            <div class="relative flex-1 min-w-0">
-                <i class="bi bi-search absolute left-3 top-2.5 text-[#B8D0DE]/60 text-xs"></i>
-                <input
-                    v-model="searchInput"
-                    @keyup.enter="handleSearch"
-                    type="text"
-                    placeholder="Cari nomor kargo..."
-                    class="w-full h-9 pl-8 sm:pl-9 pr-3 sm:pr-14 rounded-2xl bg-[#354B60]/30 border border-[#B8D0DE]/20 text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E] focus:border-[#F43F5E] transition"
-                />
-            </div>
-        </div>
+    <header class="flex w-full max-w-2xl items-center gap-2 px-2.5 py-1.5 text-workspace-ink sm:gap-3 sm:px-3.5">
+        <Link href="/dashboard" aria-label="Buka Dashboard" class="grid size-9 shrink-0 place-items-center rounded-full bg-workspace-action lg:hidden">
+            <DelixieLogo size-class="size-5" :show-wordmark="false" />
+        </Link>
 
-        <!-- Right: Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <!-- Language Toggle Pill -->
+        <form class="relative min-w-0 flex-1" role="search" @submit.prevent="handleSearch">
+            <i class="bi bi-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-workspace-muted" aria-hidden="true"></i>
+            <input
+                v-model="searchInput"
+                type="search"
+                aria-label="Cari nomor kargo"
+                placeholder="Cari nomor kargo..."
+                class="h-10 w-full rounded-full border border-workspace-line bg-workspace-subtle pl-8 pr-3 text-xs text-workspace-ink placeholder-workspace-muted"
+            />
+        </form>
+
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div class="hidden lg:block"><LanguageToggle /></div>
-
-            <!-- Notification Bell -->
             <NotificationBell />
-
         </div>
     </header>
 </template>

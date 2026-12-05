@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import CalculatorResultCard from '@/Components/Calculator/CalculatorResultCard.vue';
@@ -8,6 +8,12 @@ defineProps({
     locations: { type: Array, default: () => [] },
     tariffs: { type: Array, default: () => [] },
 });
+
+const transportModes = {
+    SEA: { icon: 'bi-water', label: 'Laut', image: 'ship', vehicle: 'Kapal kargo' },
+    AIR: { icon: 'bi-airplane', label: 'Udara', image: 'plane', vehicle: 'Pesawat kargo' },
+    LAND: { icon: 'bi-truck', label: 'Darat', image: 'truck', vehicle: 'Truk kontainer' },
+};
 
 const form = ref({
     origin_id: '',
@@ -20,6 +26,9 @@ const isCalculating = ref(false);
 const result = ref(null);
 const errorMessage = ref('');
 const copiedEstimate = ref(false);
+const previewVehicle = computed(() =>
+    transportModes[result.value?.transport_mode] ?? transportModes[form.value.transport_mode]
+);
 
 const calculate = async () => {
     if (!form.value.origin_id || !form.value.destination_id) {
@@ -82,67 +91,68 @@ const copyEstimate = () => {
     <AuthenticatedLayout>
         <Head title="Kalkulator Tarif & Emisi Karbon" />
 
-        <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 mb-5 text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 mb-5 text-workspace-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#F0F5F7]">Kalkulator Tarif &amp; Karbon</h1>
-                <p class="text-xs text-[#B8D0DE]/70 mt-1">Simulasi biaya kirim, durasi transit, dan estimasi emisi CO₂</p>
+                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-workspace-ink">Kalkulator Tarif &amp; Karbon</h1>
+                <p class="text-xs text-workspace-muted mt-1">Simulasi biaya kirim, durasi transit, dan estimasi emisi CO₂</p>
             </div>
 
-            <Link href="/shipments" class="self-start sm:self-auto px-4 py-2 border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] text-xs font-medium rounded-xl text-[#F0F5F7] transition-colors inline-flex items-center gap-1.5">
+            <Link href="/shipments" class="self-start sm:self-auto px-4 py-2 border border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-xs font-medium rounded-xl text-workspace-ink transition-colors inline-flex items-center gap-1.5">
                 <i class="bi bi-box-seam"></i>
                 <span>Kargo Aktif</span>
             </Link>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div class="lg:col-span-5 rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 text-[#F0F5F7] p-5 sm:p-6 flex flex-col">
-                <h2 class="text-xs font-medium text-[#B8D0DE] pb-3 border-b border-white/10 mb-4 shrink-0">Parameter Pengiriman</h2>
+            <div class="lg:col-span-5 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line text-workspace-ink p-5 sm:p-6 flex flex-col">
+                <h2 class="text-xs font-medium text-workspace-muted pb-3 border-b border-workspace-line mb-4 shrink-0">Parameter Pengiriman</h2>
 
-                <div v-if="errorMessage" class="p-3 mb-4 rounded-xl bg-rose-500/15 border border-rose-400/25 text-rose-300 text-xs shrink-0">
+                <div v-if="errorMessage" class="p-3 mb-4 rounded-xl bg-workspace-greige border border-workspace-action/42 text-workspace-ink text-xs shrink-0">
                     {{ errorMessage }}
                 </div>
 
                 <form @submit.prevent="calculate" class="flex-1 flex flex-col gap-4 text-xs">
                     <div class="space-y-4">
                         <div>
-                            <label class="block text-[#B8D0DE] font-medium mb-1.5">Moda Pengangkutan</label>
+                            <label class="block text-workspace-muted font-medium mb-1.5">Moda Pengangkutan</label>
                             <div class="grid grid-cols-3 gap-2">
                                 <button
-                                    v-for="m in [{ id: 'SEA', icon: 'bi-water', label: 'Laut' }, { id: 'AIR', icon: 'bi-airplane', label: 'Udara' }, { id: 'LAND', icon: 'bi-truck', label: 'Darat' }]"
-                                    :key="m.id"
+                                    v-for="(mode, id) in transportModes"
+                                    :key="id"
                                     type="button"
-                                    @click="form.transport_mode = m.id"
+                                    @click="form.transport_mode = id"
+                                    :aria-pressed="form.transport_mode === id"
                                     :class="[
                                         'p-3 rounded-xl border text-center transition-colors cursor-pointer flex flex-col items-center gap-1',
-                                        form.transport_mode === m.id
-                                            ? 'bg-[#F43F5E]/15 text-[#F43F5E] border-[#F43F5E]/50 font-medium'
-                                            : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-[#F0F5F7]'
+                                        form.transport_mode === id
+                                            ? 'bg-workspace-action/12 text-workspace-ink border-workspace-action/42 font-medium'
+                                            : 'bg-workspace-subtle hover:bg-workspace-hover border-workspace-line text-workspace-ink'
                                     ]"
                                 >
-                                    <i :class="['bi text-base', m.icon]"></i>
-                                    <span>{{ m.label }}</span>
+                                    <i :class="['bi text-base', mode.icon]" aria-hidden="true"></i>
+                                    <span>{{ mode.label }}</span>
                                 </button>
                             </div>
                         </div>
 
                         <div>
-                            <label for="origin" class="block text-[#B8D0DE] font-medium mb-1">Lokasi asal</label>
-                            <select id="origin" v-model="form.origin_id" required class="w-full min-h-11 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7]">
+                            <label for="origin" class="block text-workspace-muted font-medium mb-1">Lokasi asal</label>
+                            <select id="origin" v-model="form.origin_id" required class="w-full min-h-11 px-3 bg-workspace-panel border border-workspace-line rounded-xl text-workspace-ink">
                                 <option value="" disabled>Pilih lokasi</option>
                                 <option v-for="l in locations" :key="l.id" :value="l.id">{{ l.code }} &middot; {{ l.name }}</option>
                             </select>
                         </div>
 
                         <div>
-                            <label for="destination" class="block text-[#B8D0DE] font-medium mb-1">Lokasi tujuan</label>
-                            <select id="destination" v-model="form.destination_id" required class="w-full min-h-11 px-3 bg-[#101820]/80 border border-white/10 rounded-xl text-[#F0F5F7]">
+                            <label for="destination" class="block text-workspace-muted font-medium mb-1">Lokasi tujuan</label>
+                            <select id="destination" v-model="form.destination_id" required class="w-full min-h-11 px-3 bg-workspace-panel border border-workspace-line rounded-xl text-workspace-ink">
                                 <option value="" disabled>Pilih lokasi</option>
                                 <option v-for="l in locations" :key="l.id" :value="l.id">{{ l.code }} &middot; {{ l.name }}</option>
                             </select>
                         </div>
 
                         <div>
-                            <label for="weight" class="mb-1 block font-medium text-[#B8D0DE]">Berat muatan (kg)</label>
+                            <label for="weight" class="mb-1 block font-medium text-workspace-muted">Berat muatan (kg)</label>
                             <input
                                 id="weight"
                                 v-model.number="form.weight_kg"
@@ -151,16 +161,16 @@ const copyEstimate = () => {
                                 max="500000"
                                 step="any"
                                 required
-                                class="w-full min-h-11 px-3 bg-white/[0.05] border border-white/10 rounded-xl font-mono text-[#F0F5F7] tabular-nums"
+                                class="w-full min-h-11 px-3 bg-workspace-subtle border border-workspace-line rounded-xl font-mono text-workspace-ink tabular-nums"
                             />
                         </div>
                     </div>
 
-                    <div class="mt-auto pt-4 border-t border-white/10 space-y-3">
+                    <div class="mt-auto pt-4 border-t border-workspace-line space-y-3">
                         <button
                             type="submit"
                             :disabled="isCalculating"
-                            class="w-full min-h-11 bg-[#F43F5E] hover:bg-[#E11D48] text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                            class="w-full min-h-11 bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper font-medium rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                             <i :class="['bi', isCalculating ? 'bi-arrow-clockwise animate-spin' : 'bi-calculator']"></i>
                             <span>{{ isCalculating ? 'Menghitung...' : 'Hitung Estimasi' }}</span>
@@ -169,8 +179,30 @@ const copyEstimate = () => {
                 </form>
             </div>
 
-            <div class="lg:col-span-7 flex flex-col">
+            <div
+                class="lg:col-span-7 workspace-panel flex min-w-0 flex-col rounded-2xl border border-workspace-line bg-workspace-panel p-5 sm:p-8"
+                :class="result ? 'gap-4' : 'justify-center'"
+            >
+                <figure class="flex flex-col items-center text-center">
+                    <div
+                        class="w-full bg-[radial-gradient(ellipse_at_center,var(--color-workspace-greige),transparent_69%)] motion-safe:transition-[max-width] motion-safe:duration-300"
+                        :class="result ? 'max-w-44 sm:max-w-60' : 'max-w-xl'"
+                    >
+                        <img
+                            :src="'/images/delixie-fleet/' + previewVehicle.image + '.png'"
+                            :alt="previewVehicle.vehicle + ' Delixie'"
+                            class="block h-auto max-h-80 w-full object-contain"
+                            width="1200"
+                            height="800"
+                            decoding="async"
+                        />
+                    </div>
+                    <figcaption v-if="!result" class="mt-2 text-sm text-workspace-muted" aria-live="polite">
+                        {{ isCalculating ? 'Sedang menghitung estimasi…' : 'Isi asal, tujuan, dan berat muatan untuk melihat estimasi.' }}
+                    </figcaption>
+                </figure>
                 <CalculatorResultCard
+                    v-if="result"
                     :result="result"
                     :copied-estimate="copiedEstimate"
                     @copy-estimate="copyEstimate"

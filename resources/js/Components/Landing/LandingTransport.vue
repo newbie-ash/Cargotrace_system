@@ -59,17 +59,15 @@ const copy = computed(() => locale.value === 'id'
         labels: ['Muatan yang cocok', 'Sebelum kirim', 'Kecepatan, kapasitas, dan biaya'] }
     : { open: 'View details', close: 'Close details', previous: 'Previous mode', next: 'Next mode',
         labels: ['Suitable cargo', 'Before shipping', 'Speed, capacity, and cost'] });
-const selected = ref(1);
+const orbitIndex = ref(1);
+const selected = computed(() => ((orbitIndex.value % modes.length) + modes.length) % modes.length);
 const currentMode = computed(() => modes[selected.value]);
 const detailsOpen = ref(false);
 const detailDialog = ref(null);
 const detailScroll = ref(null);
-const detailDirection = ref(1);
 const closeButton = ref(null);
 const cards = [];
 const imagePending = ref(Object.fromEntries(modes.map(({ id }) => [id, true])));
-const swipeDistance = 44;
-const dragOffset = ref(0);
 const dragging = ref(false);
 let gesture = null;
 let suppressClick = false;
@@ -80,22 +78,22 @@ function cardPosition(index) {
     return ['center', 'right', 'left'][offset];
 }
 
-function selectMode(index, direction = Math.sign(index - selected.value)) {
-    if (index === selected.value) return;
-    detailDirection.value = direction;
-    selected.value = index;
-    if (detailScroll.value) detailScroll.value.scrollTop = 0;
+function selectMode(index) {
+    const forward = (index - selected.value + modes.length) % modes.length;
+    if (forward) step(forward > modes.length / 2 ? forward - modes.length : forward);
 }
 
 function step(amount) {
-    selectMode((selected.value + amount + modes.length) % modes.length, amount);
+    orbitIndex.value += amount;
+    if (detailScroll.value) detailScroll.value.scrollTop = 0;
 }
 
 function startSwipe(event) {
     if (gesture || !event.isPrimary || event.button !== 0) return;
 
     suppressClick = false;
-    gesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    const distance = Math.max(44, Math.min(84, event.currentTarget.clientWidth * .15));
+    gesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, distance };
 }
 
 function trackSwipe(event) {
@@ -115,7 +113,11 @@ function trackSwipe(event) {
         event.currentTarget.setPointerCapture(event.pointerId);
     }
 
-    dragOffset.value = Math.max(-72, Math.min(72, dx * .75));
+    const steps = Math.trunc(dx / gesture.distance);
+    if (steps === 0) return;
+
+    gesture.x += steps * gesture.distance;
+    step(-steps);
 }
 
 function resetSwipe(event) {
@@ -123,15 +125,6 @@ function resetSwipe(event) {
 
     gesture = null;
     dragging.value = false;
-    dragOffset.value = 0;
-}
-
-function finishSwipe(event) {
-    if (gesture?.pointerId !== event.pointerId) return;
-
-    const dx = event.clientX - gesture.x;
-    if (dragging.value && Math.abs(dx) >= swipeDistance) step(dx < 0 ? 1 : -1);
-    resetSwipe(event);
 }
 
 function leaveSwipeArea(event) {
@@ -149,13 +142,29 @@ function preventSwipeClick(event) {
 const swipeHandlers = {
     pointerdown: startSwipe,
     pointermove: trackSwipe,
-    pointerup: finishSwipe,
+    pointerup: resetSwipe,
     pointercancel: resetSwipe,
     pointerleave: leaveSwipeArea,
     lostpointercapture: (event) => {
         if (event.target === event.currentTarget) resetSwipe(event);
     },
 };
+
+function moveCardMagnet(event) {
+    if (event.pointerType !== 'mouse' || event.buttons || gesture) return;
+
+    const slot = event.currentTarget;
+    const { left, top, width, height } = slot.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, 2 * (event.clientX - left) / width - 1));
+    const y = Math.max(-1, Math.min(1, 2 * (event.clientY - top) / height - 1));
+    slot.style.setProperty('--magnet-x', x);
+    slot.style.setProperty('--magnet-y', y);
+}
+
+function resetCardMagnet(event) {
+    event.currentTarget.style.removeProperty('--magnet-x');
+    event.currentTarget.style.removeProperty('--magnet-y');
+}
 
 async function activateCard(index) {
     if (selected.value !== index) {
@@ -214,45 +223,53 @@ function navigate(event) {
                 <div
                     class="transport-carousel"
                     :class="{ 'transport-carousel--dragging': dragging }"
-                    :style="{ '--drag-offset': dragOffset + 'px' }"
                     role="group"
                     :aria-label="t('landing.modes')"
                     v-on="swipeHandlers"
                     @click.capture="preventSwipeClick"
                 >
-                    <button
+                    <div
                         v-for="(mode, index) in modes"
                         :key="mode.id"
-                        :ref="element => cards[index] = element"
-                        class="transport-card"
+                        class="transport-slot"
                         :data-position="cardPosition(index)"
-                        :data-mode="mode.id"
-                        type="button"
-                        :aria-label="[mode.label[locale], t('landing.' + mode.key), selected === index ? copy.open : ''].filter(Boolean).join(', ')"
-                        :aria-current="selected === index ? 'true' : undefined"
-                        :aria-expanded="selected === index ? detailsOpen : undefined"
-                        aria-controls="transport-details"
-                        @click="activateCard(index)"
+                        :style="{ '--orbit-angle': (index - orbitIndex) * (360 / modes.length) + 'deg' }"
+                        @pointermove="moveCardMagnet"
+                        @pointerleave="resetCardMagnet"
+                        @pointerdown="resetCardMagnet"
+                        @pointercancel="resetCardMagnet"
                     >
-                        <span class="vehicle-art" :class="{ 'vehicle-pending': imagePending[mode.id] }">
-                            <img
-                                :src="'/images/delixie-fleet/' + mode.id + '.png'"
-                                alt=""
-                                decoding="async"
-                                loading="lazy"
-                                draggable="false"
-                                @load="imagePending[mode.id] = false"
-                                @error="imagePending[mode.id] = false"
-                            />
-                        </span>
-                        <span class="transport-card-caption">
-                            <span class="transport-mode">{{ mode.label[locale] }}</span>
-                            <strong>{{ t('landing.' + mode.key) }}</strong>
-                            <span v-if="selected === index" class="transport-detail-link">
-                                {{ copy.open }} <ArrowUpRight :size="15" aria-hidden="true" />
+                        <button
+                            :ref="element => cards[index] = element"
+                            class="transport-card"
+                            :data-mode="mode.id"
+                            type="button"
+                            :aria-label="[mode.label[locale], t('landing.' + mode.key), selected === index ? copy.open : ''].filter(Boolean).join(', ')"
+                            :aria-current="selected === index ? 'true' : undefined"
+                            :aria-expanded="selected === index ? detailsOpen : undefined"
+                            aria-controls="transport-details"
+                            @click="activateCard(index)"
+                        >
+                            <span class="vehicle-art" :class="{ 'vehicle-pending': imagePending[mode.id] }">
+                                <img
+                                    :src="'/images/delixie-fleet/' + mode.id + '.png'"
+                                    alt=""
+                                    decoding="async"
+                                    loading="lazy"
+                                    draggable="false"
+                                    @load="imagePending[mode.id] = false"
+                                    @error="imagePending[mode.id] = false"
+                                />
                             </span>
-                        </span>
-                    </button>
+                            <span class="transport-card-caption">
+                                <span class="transport-mode">{{ mode.label[locale] }}</span>
+                                <strong>{{ t('landing.' + mode.key) }}</strong>
+                                <span v-if="selected === index" class="transport-detail-link">
+                                    {{ copy.open }} <ArrowUpRight :size="15" aria-hidden="true" />
+                                </span>
+                            </span>
+                        </button>
+                    </div>
                 </div>
 
                 <dialog
@@ -268,7 +285,6 @@ function navigate(event) {
                         ref="detailScroll"
                         class="transport-detail-scroll"
                         :class="{ 'transport-detail-scroll--dragging': dragging }"
-                        :style="{ '--drag-offset': dragOffset + 'px', '--detail-entry': detailDirection * 24 + 'px' }"
                         role="region"
                         aria-labelledby="transport-detail-title"
                         tabindex="0"
@@ -358,25 +374,37 @@ function navigate(event) {
 .transport-showcase { margin-top: clamp(.9rem, 2.6svh, 1.5rem); }
 
 .transport-carousel {
+    --orbit-radius: 36cqi;
     position: relative;
     block-size: clamp(13rem, min(40vw, 48svh), 20rem);
+    container-type: inline-size;
     perspective: 1100px;
+    transform-style: preserve-3d;
     touch-action: pan-y pinch-zoom;
     user-select: none;
 }
 
-.transport-card {
-    --offset: -50%;
+.transport-slot {
     --angle: 0deg;
     --size: 1;
-    --glass-tint: 158 87 129;
-    --glass-solid: #272537;
     position: absolute;
     left: 50%;
     top: 0;
+    width: 43%;
+    height: 100%;
+    transform: translateX(-50%) scaleZ(.26) translateZ(calc(-1 * var(--orbit-radius)))
+        rotateY(var(--orbit-angle)) translateZ(var(--orbit-radius)) rotateY(calc(-1 * var(--orbit-angle)))
+        rotateY(var(--angle)) scale(var(--size));
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+.transport-card {
+    --glass-tint: 158 87 129;
+    --glass-solid: #272537;
+    position: relative;
     display: flex;
     flex-direction: column;
-    width: 43%;
+    width: 100%;
     height: 100%;
     justify-content: space-between;
     align-items: stretch;
@@ -390,8 +418,8 @@ function navigate(event) {
         inset 0 -1px 0 rgb(255 255 255 / .07),
         0 16px 34px rgb(2 7 18 / .29);
     text-align: left;
-    transform: translateX(calc(var(--offset) + var(--drag-offset, 0px))) rotateY(var(--angle)) scale(var(--size));
-    transition: transform .38s ease, border-color .2s ease;
+    opacity: .68;
+    transition: opacity .24s ease, border-color .2s ease;
     cursor: grab;
 }
 
@@ -400,30 +428,42 @@ function navigate(event) {
     cursor: grabbing;
 }
 
-.transport-carousel--dragging .transport-card { transition: none; }
-
 .transport-card[data-mode="plane"] { --glass-tint: 113 166 210; --glass-solid: #23344a; }
 .transport-card[data-mode="ship"] { --glass-tint: 90 169 173; --glass-solid: #1d363e; }
-.transport-card[data-position="center"] {
-    z-index: 2;
+.transport-slot[data-position="center"] .transport-card {
+    --glass-base: rgb(11 20 33 / .88);
     border-color: rgb(231 240 250 / .5);
+    opacity: 1;
 }
 
-.transport-card[data-position="left"], .transport-card[data-position="right"] {
+.transport-slot[data-position="left"], .transport-slot[data-position="right"] {
     --size: .84;
 }
 
-.transport-card[data-position="left"] { --offset: -117%; --angle: 25deg; }
-.transport-card[data-position="right"] { --offset: 17%; --angle: -25deg; }
+.transport-slot[data-position="left"] { --angle: 25deg; }
+.transport-slot[data-position="right"] { --angle: -25deg; }
 .transport-card:hover { border-color: rgb(231 240 250 / .68); }
-.transport-card:focus-visible { z-index: 3; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .transport-slot::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+    }
+
+    .transport-card { transition: transform .22s ease-out, opacity .24s ease, border-color .2s ease; }
+    .transport-carousel:not(.transport-carousel--dragging) .transport-card {
+        transform: translate(calc(var(--magnet-x, 0) * 10px), calc(var(--magnet-y, 0) * 8px));
+    }
+}
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .transport-card {
         background:
             radial-gradient(ellipse at 14% 0%, rgb(255 255 255 / .16), transparent 59%),
             linear-gradient(145deg, rgb(var(--glass-tint) / .19), transparent 68%),
-            linear-gradient(180deg, rgb(11 20 33 / .10), rgb(11 20 33 / .21) 58%, rgb(11 20 33 / .88));
+            linear-gradient(180deg, rgb(11 20 33 / .10), rgb(11 20 33 / .21) 58%, rgb(11 20 33 / .88))
+            var(--glass-base, transparent);
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
     }
@@ -513,8 +553,6 @@ function navigate(event) {
 .transport-detail-slide {
     width: min(100%, 66rem);
     margin-inline: auto;
-    transform: translateX(var(--drag-offset, 0px));
-    transition: transform .23s cubic-bezier(.22, 1, .36, 1);
 }
 
 .transport-detail-scroll--dragging {
@@ -522,19 +560,35 @@ function navigate(event) {
     user-select: none;
 }
 
-.transport-detail-scroll--dragging .transport-detail-slide { transition: none; }
-
 .transport-detail-page {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
     align-items: center;
     gap: clamp(1rem, 3vw, 2.4rem);
-    animation: detail-slide-in .26s cubic-bezier(.22, 1, .36, 1) both;
 }
 
-@keyframes detail-slide-in {
-    from { opacity: .55; transform: translateX(var(--detail-entry, 0px)); }
-    to { opacity: 1; transform: translateX(0); }
+@keyframes detail-fade-in {
+    from { opacity: .45; }
+    to { opacity: 1; }
+}
+
+@keyframes detail-text-fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .detail-art { animation: detail-fade-in .24s ease-out both; }
+
+    .transport-detail-copy > :is(h2, p),
+    .transport-detail-copy dl > div {
+        animation: detail-text-fade-up .3s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .transport-detail-copy > p { animation-delay: .035s; }
+    .transport-detail-copy dl > div { animation-delay: .07s; }
+    .transport-detail-copy dl > div:nth-child(2) { animation-delay: .105s; }
+    .transport-detail-copy dl > div:nth-child(3) { animation-delay: .14s; }
 }
 
 .detail-art {
@@ -608,21 +662,21 @@ function navigate(event) {
 @media (max-width: 48rem) {
     .transport-section { display: grid; align-content: center; }
     .transport-heading { text-align: center; }
-    .transport-carousel { block-size: clamp(12rem, min(52vw, 43svh), 17rem); }
-    .transport-card { width: 54%; }
-    .transport-card[data-position="left"] { --offset: -95%; }
-    .transport-card[data-position="right"] { --offset: -5%; }
-    .transport-card[data-position="left"] .transport-card-caption,
-    .transport-card[data-position="right"] .transport-card-caption { visibility: hidden; }
+    .transport-carousel {
+        --orbit-radius: 29cqi;
+        block-size: clamp(12rem, min(52vw, 43svh), 17rem);
+    }
+    .transport-slot { width: 54%; }
+    .transport-slot[data-position="left"] .transport-card-caption,
+    .transport-slot[data-position="right"] .transport-card-caption { visibility: hidden; }
     .transport-detail-page { grid-template-columns: minmax(0, 1fr); }
     .detail-art { max-block-size: min(31svh, 15rem); }
     .transport-detail-controls { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .transport-slot,
     .transport-card,
-    .transport-detail-slide,
     .transport-pagination button span { transition: none; }
-    .transport-detail-page { animation: none; }
 }
 </style>

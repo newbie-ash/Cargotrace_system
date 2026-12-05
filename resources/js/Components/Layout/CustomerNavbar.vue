@@ -55,65 +55,64 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="w-full relative z-40">
-        <header class="app-glass w-full rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-3 text-[#F0F5F7]">
-            <!-- Left: Brand Logo -->
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+    <header class="flex w-full max-w-4xl items-center justify-between gap-2 px-2.5 py-1.5 text-workspace-ink sm:gap-3 sm:px-3.5">
+        <!-- Left: Brand Logo -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <Link href="/dashboard" class="flex items-center min-w-0 hover:opacity-90 transition" aria-label="Delixie Dashboard">
-                    <DelixieLogo size-class="w-7 h-7" wordmark-class="font-extrabold text-sm sm:text-lg tracking-tight text-[#F0F5F7]" />
+                    <DelixieLogo size-class="size-8 rounded-full bg-workspace-action p-1.5" wordmark-class="font-bold text-sm tracking-tight text-workspace-ink" />
                 </Link>
-            </div>
+        </div>
 
-            <!-- Center: Horizontal Navigation (Desktop) -->
-            <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold">
+        <!-- Center: Horizontal Navigation (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold">
                 <Link
                     v-for="item in navItems"
                     :key="item.href"
                     :href="item.href"
                     :class="[
-                        'flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200',
+                        'flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 transition-colors',
                         isCurrent(item.href)
-                            ? 'bg-[#F43F5E] text-white'
-                            : 'text-[#F0F5F7]/75 hover:bg-[#354B60]/40 hover:text-[#F0F5F7]'
+                            ? 'bg-workspace-action text-workspace-paper'
+                            : 'text-workspace-ink/75 hover:bg-workspace-hover/40 hover:text-workspace-ink'
                     ]"
+                    :aria-current="isCurrent(item.href) ? 'page' : undefined"
                 >
                     <i :class="[item.icon, 'text-xs']"></i>
                     <span>{{ item.label }}</span>
                 </Link>
-            </nav>
+        </nav>
 
-            <!-- Right: Actions & Profile -->
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Right: Actions & Profile -->
+        <div class="flex shrink-0 items-center gap-2">
                 <div class="hidden lg:block"><LanguageToggle /></div>
                 <NotificationBell />
 
-                <div ref="accountMenuRef" class="relative flex items-center gap-2 lg:pl-2 lg:border-l lg:border-[#B8D0DE]/15">
-                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden w-9 h-9 rounded-full bg-[#F43F5E] text-white font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer">
+                <div ref="accountMenuRef" class="relative flex items-center gap-2 lg:pl-2 lg:border-l lg:border-workspace-muted/15">
+                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden w-9 h-9 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer">
                         {{ initials }}
                     </button>
-                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="hidden lg:flex w-9 h-9 rounded-full bg-[#F43F5E] text-white font-semibold text-xs items-center justify-center font-mono shrink-0">
+                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="hidden lg:flex w-9 h-9 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs items-center justify-center font-mono shrink-0">
                         {{ initials }}
                     </Link>
-                    <div v-if="accountMenuOpen" class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-[#B8D0DE]/20 bg-[#101820] shadow-2xl lg:hidden">
+                    <div v-if="accountMenuOpen" class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl lg:hidden">
                         <p class="text-xs font-semibold truncate px-2 mb-3">{{ user.name || 'Customer' }}</p>
                         <div class="px-2 mb-3"><LanguageToggle /></div>
-                        <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-white/10"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
-                        <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-white/10 cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
+                        <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
+                        <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
                     </div>
-                    <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="hidden lg:flex w-7 h-7 rounded-xl bg-white/5 hover:bg-white/10 text-[#B8D0DE] items-center justify-center transition-colors shrink-0">
+                    <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="hidden lg:flex size-8 rounded-full bg-workspace-subtle hover:bg-workspace-hover text-workspace-muted items-center justify-center transition-colors shrink-0">
                         <i class="bi bi-gear text-xs" aria-hidden="true"></i>
                     </Link>
                     <button
                         type="button"
                         @click="logout"
-                        title="Sign Out"
-                        class="hidden lg:flex w-7 h-7 rounded-xl bg-white/5 hover:bg-[#F43F5E]/20 hover:text-[#F43F5E] text-[#B8D0DE] items-center justify-center transition cursor-pointer shrink-0"
+                        title="Keluar"
+                        aria-label="Keluar"
+                        class="hidden lg:flex size-8 rounded-full bg-workspace-subtle hover:bg-workspace-action/20 hover:text-workspace-action text-workspace-muted items-center justify-center transition cursor-pointer shrink-0"
                     >
                         <i class="bi bi-box-arrow-right text-xs"></i>
                     </button>
                 </div>
-            </div>
-        </header>
-
-    </div>
+        </div>
+    </header>
 </template>

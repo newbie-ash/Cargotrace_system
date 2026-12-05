@@ -22,7 +22,10 @@ useStaggerEntrance(shellRef, '.workspace-nav', { y: 8, duration: 0.5 });
 </script>
 
 <template>
-    <div ref="shellRef" :class="['min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col font-sans selection:bg-[#F43F5E] selection:text-white relative', isCustomer ? 'overflow-x-hidden' : 'overflow-x-clip']">
+    <div
+        ref="shellRef"
+        class="workspace-theme relative flex min-h-screen flex-col overflow-x-clip bg-workspace-paper font-sans text-workspace-ink selection:bg-workspace-action selection:text-workspace-paper"
+    >
 
         <!-- Dynamic Island Flash Notification -->
         <DynamicIslandToast />

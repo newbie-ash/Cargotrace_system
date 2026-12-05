@@ -130,13 +130,13 @@ const executeDeleteShipment = () => {
 };
 
 const BADGE_CLASSES = {
-    BOOKED: 'bg-sky-500/15 text-sky-300 border-sky-400/25',
-    PICKED_UP: 'bg-sky-500/15 text-sky-300 border-sky-400/25',
-    IN_TRANSIT: 'bg-amber-500/15 text-amber-300 border-amber-400/25',
-    DELIVERED: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25',
-    CANCELLED: 'bg-rose-500/15 text-rose-300 border-rose-400/25',
+    BOOKED: 'bg-workspace-subtle text-workspace-ink border-workspace-taupe',
+    PICKED_UP: 'bg-workspace-subtle text-workspace-ink border-workspace-taupe',
+    IN_TRANSIT: 'bg-workspace-hover text-workspace-ink border-workspace-taupe',
+    DELIVERED: 'bg-workspace-subtle text-workspace-ink border-workspace-taupe',
+    CANCELLED: 'bg-workspace-greige text-workspace-ink border-workspace-action/42',
 };
-const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-white/[0.06] text-[#B8D0DE] border-white/15';
+const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-workspace-subtle text-workspace-muted border-workspace-line';
 </script>
 
 <template>
@@ -144,17 +144,17 @@ const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-white/[0.06] text-[#B8
         <Head :title="isCustomer ? 'Kargo Saya' : 'Daftar Pengiriman'" />
 
         <!-- Minimal Header -->
-        <div class="rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 mb-5 text-[#F0F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 mb-5 text-workspace-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#F0F5F7]">
+                    <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-workspace-ink">
                         {{ isCustomer ? 'Kargo Saya' : 'Daftar Pengiriman' }}
                     </h1>
-                    <span class="px-2.5 py-0.5 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-mono text-[#B8D0DE] tabular-nums">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-workspace-subtle border border-workspace-line text-xs font-mono text-workspace-muted tabular-nums">
                         {{ shipments.total || 0 }} kargo
                     </span>
                 </div>
-                <p class="text-xs text-[#B8D0DE]/70 mt-1">
+                <p class="text-xs text-workspace-muted mt-1">
                     {{ isCustomer ? 'Pantau armada, bagikan resi, dan unduh dokumen e-B/L' : 'Monitor pengiriman multimoda lintas pelabuhan secara langsung' }}
                 </p>
             </div>
@@ -163,19 +163,19 @@ const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-white/[0.06] text-[#B8
                 <a
                     :href="exportCsvUrl"
                     download="cargotrace_shipments.csv"
-                    class="h-9 px-3.5 bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 text-[#F0F5F7] text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
+                    class="h-9 px-3.5 bg-workspace-subtle hover:bg-workspace-hover border border-workspace-line text-workspace-ink text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
-                    <i class="bi bi-file-earmark-spreadsheet text-emerald-300"></i>
+                    <i class="bi bi-file-earmark-spreadsheet text-workspace-ink"></i>
                     <span class="hidden sm:inline">CSV</span>
                 </a>
 
-                <div class="flex items-center bg-white/[0.04] border border-white/10 p-1 rounded-xl text-xs font-medium">
+                <div class="flex items-center bg-workspace-subtle border border-workspace-line p-1 rounded-xl text-xs font-medium">
                     <button
                         v-for="mode in [{ k: 'split', icon: 'bi-layout-split', l: 'Split' }, { k: 'table', icon: 'bi-table', l: 'Tabel' }, { k: 'grid', icon: 'bi-grid-fill', l: 'Kartu' }]"
                         :key="mode.k"
                         type="button"
                         @click="setViewMode(mode.k)"
-                        :class="viewMode === mode.k ? 'bg-[#F43F5E] text-white' : 'text-[#B8D0DE]/80 hover:text-white'"
+                        :class="viewMode === mode.k ? 'bg-workspace-action text-workspace-paper' : 'text-workspace-muted hover:text-workspace-ink'"
                         class="px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer"
                     >
                         <i :class="['bi', mode.icon]"></i>
@@ -186,7 +186,7 @@ const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-white/[0.06] text-[#B8
                 <Link
                     v-if="isAdmin || isOperator"
                     href="/shipments/create"
-                    class="h-9 px-4 bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
+                    class="h-9 px-4 bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
                     <i class="bi bi-plus-lg"></i>
                     <span>Buat Pengiriman</span>
@@ -246,7 +246,7 @@ const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-white/[0.06] text-[#B8
         />
 
         <!-- Pagination -->
-        <div v-if="shipments.links?.length > 3" class="mt-4 rounded-2xl bg-white/[0.04] bg-[#101820]/50 backdrop-blur-xl border border-white/10 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B8D0DE]">
+        <div v-if="shipments.links?.length > 3" class="mt-4 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-workspace-muted">
             <div class="tabular-nums">
                 {{ shipments.from || 0 }} - {{ shipments.to || 0 }} dari {{ shipments.total }} kargo
             </div>
@@ -255,11 +255,11 @@ const statusBadgeClass = (st) => BADGE_CLASSES[st] || 'bg-white/[0.06] text-[#B8
                     <Link
                         v-if="link.url"
                         :href="link.url"
-                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition-colors', link.active ? 'bg-[#F43F5E] text-white border-[#F43F5E]' : 'border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-[#F0F5F7]']"
+                        :class="['px-3 py-1 rounded-lg border font-mono text-xs transition-colors', link.active ? 'bg-workspace-action text-workspace-paper border-workspace-action' : 'border-workspace-line bg-workspace-subtle hover:bg-workspace-hover text-workspace-ink']"
                         v-html="link.label"
                         preserve-state
                     />
-                    <span v-else class="px-3 py-1 rounded-lg text-[#B8D0DE]/50 font-mono text-xs" v-html="link.label" />
+                    <span v-else class="px-3 py-1 rounded-lg text-workspace-muted font-mono text-xs" v-html="link.label" />
                 </template>
             </div>
         </div>

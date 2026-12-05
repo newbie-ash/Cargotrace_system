@@ -175,7 +175,9 @@ onUnmounted(() => {
                     <X v-if="menuOpen" :size="18" aria-hidden="true" />
                     <Menu v-else :size="18" aria-hidden="true" />
                 </button>
-                <Link :href="accountHref" class="landing-action landing-action-primary landing-nav-start whitespace-nowrap">{{ t('landing.start') }}</Link>
+                <Link :href="accountHref" class="landing-action landing-action-primary landing-nav-start whitespace-nowrap">
+                    {{ accountHref === '/dashboard' ? (isId ? 'Buka Dashboard' : 'Open Dashboard') : t('nav.login') }}
+                </Link>
             </div>
         </nav>
     </header>

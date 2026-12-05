@@ -15,6 +15,90 @@
     --color-accent: #F43F5E;
     --color-accent-hover: #E11D48;
     --color-border-hairline: rgba(184, 208, 222, 0.20);
+    --color-workspace-paper: #eeebe3;
+    --color-workspace-greige: #cfc8be;
+    --color-workspace-taupe: #9e9589;
+    --color-workspace-ink: #4a4640;
+    --color-workspace-panel: color-mix(in srgb, var(--color-workspace-paper) 74%, white);
+    --color-workspace-subtle: color-mix(in srgb, var(--color-workspace-greige) 32%, var(--color-workspace-paper));
+    --color-workspace-hover: color-mix(in srgb, var(--color-workspace-greige) 66%, var(--color-workspace-paper));
+    --color-workspace-line: color-mix(in srgb, var(--color-workspace-taupe) 44%, var(--color-workspace-greige));
+    --color-workspace-muted: color-mix(in srgb, var(--color-workspace-ink) 81%, var(--color-workspace-taupe));
+    --color-workspace-action: var(--color-workspace-ink);
+    --color-workspace-action-hover: color-mix(in srgb, var(--color-workspace-ink) 88%, black);
+}
+
+@custom-variant workspace (.workspace-theme &);
+
+.workspace-theme {
+    color-scheme: light;
+}
+
+:root:has(.workspace-content) {
+    color-scheme: light;
+}
+
+:root:has(.workspace-content) body {
+    background-color: var(--color-workspace-paper);
+}
+
+.workspace-theme .app-glass {
+    background-color: var(--color-workspace-panel);
+    border-color: var(--color-workspace-line);
+    box-shadow: 0 7px 22px rgb(74 70 64 / .09);
+}
+
+.workspace-theme aside.app-glass {
+    background-color: var(--color-workspace-greige);
+}
+
+.workspace-theme :is(.dark-input, .apple-input) {
+    background-color: var(--color-workspace-panel);
+    color: var(--color-workspace-ink);
+    border-color: var(--color-workspace-taupe);
+}
+
+.workspace-theme :is(.dark-input, .apple-input):focus {
+    border-color: var(--color-workspace-action);
+    box-shadow: none;
+}
+
+.workspace-theme :is(input, select, textarea) {
+    accent-color: var(--color-workspace-action);
+}
+
+.workspace-theme .workspace-panel {
+    box-shadow: 0 4px 16px rgb(74 70 64 / .06);
+}
+
+.workspace-nav {
+    --workspace-pill-inset: max(.75rem, env(safe-area-inset-top));
+    --workspace-pill-height: 3.5rem;
+    position: sticky;
+    inset-block-start: var(--workspace-pill-inset);
+    z-index: 40;
+    min-block-size: var(--workspace-pill-height);
+    margin-inline: auto;
+    border: 1px solid var(--color-workspace-line);
+    border-radius: 999px;
+    background: var(--color-workspace-panel);
+    box-shadow: 0 8px 22px rgb(74 70 64 / .13);
+}
+
+.workspace-content .workspace-heading {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.85rem, 3.25vw, 3rem);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.workspace-theme :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-workspace-action);
+    outline-offset: 2px;
+}
+
+.workspace-theme .delixie-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-workspace-taupe);
 }
 
 :root {
@@ -59,9 +143,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-.app-glass,
-.workspace-content [class~="bg-white/[0.04]"],
-.workspace-content :is(.bento-kpi-card, .analytics-card) {
+.app-glass {
     background-color: #182634;
     border-color: rgb(184 208 222 / 16%);
     backdrop-filter: none;

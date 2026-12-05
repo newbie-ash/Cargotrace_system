@@ -1,5 +1,5 @@
 <script setup>
-import { usePage } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import { useI18n } from '@/Utils/i18n';
 
@@ -57,9 +57,10 @@ const navigation = [
                                 {{ t('nav.tariff_calculator') }}
                             </button>
                         </li>
-                        <li v-if="page.props.auth?.user">
-                            <a href="/dashboard" class="footer-link">{{ t('nav.dashboard') }}</a>
-                        </li>
+                        <template v-if="page.props.auth?.user">
+                            <li><a href="/dashboard" class="footer-link">{{ isId ? 'Buka Dashboard' : 'Open Dashboard' }}</a></li>
+                            <li><Link href="/logout" method="post" as="button" replace class="footer-link">{{ isId ? 'Keluar' : 'Sign out' }}</Link></li>
+                        </template>
                         <template v-else>
                             <li><a href="/login" class="footer-link">{{ t('nav.login') }}</a></li>
                             <li><a href="/register" class="footer-link">{{ t('nav.register') }}</a></li>

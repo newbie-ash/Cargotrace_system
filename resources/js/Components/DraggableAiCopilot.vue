@@ -251,7 +251,7 @@ const formatMarkdown = (txt) => {
     return escapeHtml(txt)
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/`(.*?)`/g, '<code class="bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/18 px-1 py-0.5 rounded font-mono text-[10px]">$1</code>')
+        .replace(/`(.*?)`/g, '<code class="bg-[#354B60] workspace:bg-workspace-subtle text-[#F0F5F7] workspace:text-workspace-ink border border-[#B8D0DE]/18 workspace:border-workspace-line px-1 py-0.5 rounded font-mono text-[10px]">$1</code>')
         .replace(/\n/g, '<br/>');
 };
 
@@ -291,14 +291,14 @@ onUnmounted(() => {
                 @pointermove="onPointerMove"
                 @pointerup="onPointerUp"
                 @pointercancel="onPointerUp"
-                class="w-13 h-13 rounded-xl bg-[#182634] hover:bg-[#354B60] text-[#F0F5F7] shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-white/25 [touch-action:none] select-none"
+                class="w-13 h-13 rounded-xl bg-[#182634] workspace:bg-workspace-panel hover:bg-[#354B60] workspace:hover:bg-workspace-subtle text-[#F0F5F7] workspace:text-workspace-ink shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-white/25 workspace:border-workspace-line [touch-action:none] select-none"
                 title="Asisten AI Fixie (Bisa digeser)"
                 aria-label="Asisten AI Fixie"
-                :class="{ 'ring-2 ring-[#B8D0DE]': isOpen }"
+                :class="{ 'ring-2 ring-[#B8D0DE] workspace:ring-workspace-action': isOpen }"
             >
 
-                <i v-if="isOpen" class="bi bi-chevron-down text-lg text-white pointer-events-none" aria-hidden="true"></i>
-                <svg v-else viewBox="0 0 24 24" class="w-6 h-6 fill-white transition-transform group-hover:scale-105 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                <i v-if="isOpen" class="bi bi-chevron-down text-lg text-white workspace:text-workspace-ink pointer-events-none" aria-hidden="true"></i>
+                <svg v-else viewBox="0 0 24 24" class="w-6 h-6 fill-white workspace:fill-workspace-ink transition-transform group-hover:scale-105 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
                 </svg>
             </button>
@@ -316,18 +316,18 @@ onUnmounted(() => {
             <div
                 v-if="isOpen"
                 :style="chatWindowStyle"
-                class="bg-[#101820] border border-[#B8D0DE]/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F0F5F7]"
+                class="bg-[#101820] workspace:bg-workspace-panel border border-[#B8D0DE]/20 workspace:border-workspace-line rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F0F5F7] workspace:text-workspace-ink"
             >
                 <!-- Chat Window Header -->
-                <div class="px-4 py-3 bg-[#101820] text-[#F0F5F7] flex items-center justify-between border-b border-[#B8D0DE]/18 shrink-0">
+                <div class="px-4 py-3 bg-[#101820] workspace:bg-workspace-panel text-[#F0F5F7] workspace:text-workspace-ink flex items-center justify-between border-b border-[#B8D0DE]/18 workspace:border-workspace-line shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#F43F5E] text-white flex items-center justify-center text-sm shadow-xs">
-                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white" xmlns="http://www.w3.org/2000/svg">
+                        <div class="w-8 h-8 rounded-xl bg-[#F43F5E] workspace:bg-workspace-action text-white workspace:text-workspace-paper flex items-center justify-center text-sm shadow-xs">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white workspace:fill-workspace-ink" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
                             </svg>
                         </div>
                         <div>
-                            <div class="font-bold text-xs tracking-tight text-white flex items-center gap-1.5">
+                            <div class="font-bold text-xs tracking-tight text-white workspace:text-workspace-ink flex items-center gap-1.5">
                                 <span>Asisten Fixie</span>
                             </div>
                         </div>
@@ -336,7 +336,7 @@ onUnmounted(() => {
                     <button
                         type="button"
                         @click="closeChat"
-                        class="size-11 rounded-lg hover:bg-[#354B60]/50 text-[#B8D0DE] hover:text-white flex items-center justify-center transition cursor-pointer"
+                        class="size-11 rounded-lg hover:bg-[#354B60]/50 workspace:hover:bg-workspace-subtle text-[#B8D0DE] workspace:text-workspace-muted hover:text-white workspace:hover:text-workspace-ink flex items-center justify-center transition cursor-pointer"
                         title="Tutup Chat Fixie"
                     >
                         <i class="bi bi-x-lg text-xs"></i>
@@ -344,7 +344,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Chat Messages Scroll Container -->
-                <div ref="chatScrollRef" class="flex-1 p-3.5 overflow-y-auto space-y-3 delixie-scrollbar text-xs bg-[#101820]/90">
+                <div ref="chatScrollRef" class="flex-1 p-3.5 overflow-y-auto space-y-3 delixie-scrollbar text-xs bg-[#101820]/90 workspace:bg-workspace-panel">
                     <div
                         v-for="(msg, idx) in messages"
                         :key="idx"
@@ -354,15 +354,15 @@ onUnmounted(() => {
                             :class="[
                                 'max-w-[85%] rounded-2xl p-3 shadow-2xs leading-relaxed text-[11px]',
                                 msg.sender === 'user'
-                                    ? 'bg-[#F43F5E] text-white rounded-tr-none'
-                                    : 'bg-[#354B60] text-[#F0F5F7] border border-[#B8D0DE]/18 rounded-tl-none'
+                                    ? 'bg-[#F43F5E] workspace:bg-workspace-action text-white workspace:text-workspace-paper rounded-tr-none'
+                                    : 'bg-[#354B60] workspace:bg-workspace-subtle text-[#F0F5F7] workspace:text-workspace-ink border border-[#B8D0DE]/18 workspace:border-workspace-line rounded-tl-none'
                             ]"
                         >
                             <div v-html="formatMarkdown(msg.text)"></div>
                             <span
                                 :class="[
                                     'text-[8px] font-mono block mt-1',
-                                    msg.sender === 'user' ? 'text-white/70 text-right' : 'text-[#B8D0DE]/70'
+                                    msg.sender === 'user' ? 'text-white/70 workspace:text-workspace-ink text-right' : 'text-[#B8D0DE]/70 workspace:text-workspace-muted'
                                 ]"
                             >
                                 {{ msg.timestamp }}
@@ -371,38 +371,38 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Typing indicator -->
-                    <div v-if="isThinking" class="flex items-center gap-1.5 bg-[#354B60] border border-[#B8D0DE]/18 px-3 py-2 rounded-2xl w-fit shadow-2xs">
-                        <span class="text-[10px] text-[#B8D0DE] font-mono ml-1">Menunggu jawaban…</span>
+                    <div v-if="isThinking" class="flex items-center gap-1.5 bg-[#354B60] workspace:bg-workspace-subtle border border-[#B8D0DE]/18 workspace:border-workspace-line px-3 py-2 rounded-2xl w-fit shadow-2xs">
+                        <span class="text-[10px] text-[#B8D0DE] workspace:text-workspace-muted font-mono ml-1">Menunggu jawaban…</span>
                     </div>
                 </div>
 
                 <!-- Quick Suggestion Chips -->
-                <div class="px-3 py-2 border-t border-[#B8D0DE]/18 bg-[#101820] flex items-center gap-1.5 overflow-x-auto delixie-scrollbar shrink-0">
+                <div class="px-3 py-2 border-t border-[#B8D0DE]/18 workspace:border-workspace-line bg-[#101820] workspace:bg-workspace-panel flex items-center gap-1.5 overflow-x-auto delixie-scrollbar shrink-0">
                     <button
                         v-for="(sug, sIdx) in suggestions"
                         :key="sIdx"
                         type="button"
                         @click="sendQuery(sug)"
-                        class="min-h-11 whitespace-nowrap px-3 rounded-lg bg-[#354B60]/60 hover:bg-[#354B60] hover:text-white border border-[#B8D0DE]/18 text-[10px] font-medium text-[#F0F5F7] transition cursor-pointer shadow-2xs shrink-0"
+                        class="min-h-11 whitespace-nowrap px-3 rounded-lg bg-[#354B60]/60 workspace:bg-workspace-subtle hover:bg-[#354B60] workspace:hover:bg-workspace-subtle hover:text-white workspace:hover:text-workspace-ink border border-[#B8D0DE]/18 workspace:border-workspace-line text-[10px] font-medium text-[#F0F5F7] workspace:text-workspace-ink transition cursor-pointer shadow-2xs shrink-0"
                     >
                         {{ sug }}
                     </button>
                 </div>
 
                 <!-- Input Field & Send Action -->
-                <div class="p-2.5 bg-[#101820] border-t border-[#B8D0DE]/18 flex items-center gap-2 shrink-0">
+                <div class="p-2.5 bg-[#101820] workspace:bg-workspace-panel border-t border-[#B8D0DE]/18 workspace:border-workspace-line flex items-center gap-2 shrink-0">
                     <input
                         v-model="userInput"
                         @keyup.enter="sendQuery()"
                         type="text"
                         placeholder="Tanya resi, rute, atau delay..."
-                        class="flex-1 h-9 px-3 bg-[#182430] border border-[#B8D0DE]/18 rounded-xl text-xs text-[#F0F5F7] placeholder-[#B8D0DE]/50 focus:outline-none focus:ring-1 focus:ring-[#F43F5E]"
+                        class="flex-1 h-9 px-3 bg-[#182430] workspace:bg-workspace-panel border border-[#B8D0DE]/18 workspace:border-workspace-line rounded-xl text-xs text-[#F0F5F7] workspace:text-workspace-ink placeholder-[#B8D0DE]/50 workspace:placeholder-workspace-muted focus:outline-none focus:ring-1 focus:ring-[#F43F5E] workspace:focus:ring-workspace-action"
                     />
                     <button
                         type="button"
                         @click="sendQuery()"
                         :disabled="!userInput.trim() || isThinking"
-                        class="h-9 px-3 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-semibold transition disabled:opacity-40 cursor-pointer shadow-xs inline-flex items-center justify-center"
+                        class="h-9 px-3 rounded-xl bg-[#F43F5E] workspace:bg-workspace-action hover:bg-[#E11D48] workspace:hover:bg-workspace-action-hover text-white workspace:text-workspace-paper text-xs font-semibold transition disabled:opacity-40 cursor-pointer shadow-xs inline-flex items-center justify-center"
                     >
                         <i class="bi bi-send-fill text-xs"></i>
                     </button>
