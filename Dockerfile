@@ -13,7 +13,7 @@ RUN npm run build
 # ==========================================
 # Stage 2: Production PHP + Nginx Runtime
 # ==========================================
-FROM php:8.3-fpm-alpine
+FROM php:8.4-fpm-alpine
 
 # Install system dependencies & Nginx
 RUN apk update && apk add --no-cache \
@@ -53,12 +53,15 @@ COPY . .
 COPY --from=frontend /app/public/build ./public/build
 
 # Install Composer production dependencies & optimize autoloader
-RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --ignore-platform-reqs
+RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
 # Copy Docker configurations
 COPY docker/nginx.conf /etc/nginx/nginx.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+# Log early PHP failures without returning stack traces to browsers.
+RUN printf 'display_errors = Off\nlog_errors = On\n' > "$PHP_INI_DIR/conf.d/production-errors.ini"
 
 # Fix line endings (CRLF to LF) and make entrypoint executable
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
