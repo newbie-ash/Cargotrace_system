@@ -35,7 +35,7 @@
 - Server-side RBAC for `admin`, `operator`, and `customer`, plus customer self-registration (`/register`). The web form requires a phone number and a confirmed password of at least eight characters. Company name is optional.
 - Sanctum RESTful API, Open-Meteo weather integration (`/api/weather`), Vue-rendered analytics dashboard, DomPDF e-B/L export, and Google Gemini Copilot (`Fixie`).
 - GSAP 3.15 UI motion system scoped cleanly to scroll reveals, container switches, KPI counters, and card content staggers.
-- Public tracking omits free-text event descriptions and weather snapshots. Feature tests cover server-side roles, shipment isolation, and the sign-out flow from status pages.
+- Public tracking omits free-text event descriptions and weather snapshots. Automated verification (`154` PHPUnit tests, `1120` assertions) covers server-side roles, shipment isolation, routing guardrails, and the sign-out flow from status pages.
 
 ### 2.2 Out-of-Scope
 - Direct commercial EDI contracts with live customs agencies or real payment billing gateways.

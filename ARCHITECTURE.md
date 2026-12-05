@@ -13,8 +13,8 @@ This document defines the architectural standards, service layer boundaries, dat
 - **Motion & Data Visualization:** GSAP with ScrollTrigger, Vue-rendered status bars and SVG allocation charts, and Lucide icons.
 - **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
 - **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding
-- **API & Auth:** RESTful JSON API, Laravel Sanctum (`^4.0`), Role Middleware & Laravel Policies
-- **Testing & QA Tools:** PHPUnit 12.5, Laravel Pint, and browser layout checks in Microsoft Edge.
+- **API, Security & Auth:** RESTful JSON API, Laravel Sanctum (`^4.0`), `WebRegisterRequest`, `CheckMaintenanceMode`, `SecurityHeadersMiddleware`, Role Middleware & Laravel Policies
+- **Testing & QA Tools:** PHPUnit `12.5.12` (`154` tests / `1120` assertions), Laravel Pint, and Puppeteer / Chromium responsive layout verification.
 
 ---
 

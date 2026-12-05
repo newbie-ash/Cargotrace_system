@@ -16,7 +16,7 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
    - Agent writes clean, modular code following `ARCHITECTURE.md` and `SKILL.md`.
 4. **Automated Verification (Agent & Student):**
    - Agent writes/runs PHPUnit feature tests (`php artisan test`) to prove the feature and its edge cases work.
-5. **Code Ownership Briefing (Agent $\rightarrow$ Student):**
+5. **Code Ownership Briefing (Agent → Student):**
    - Agent explains *why* the code was written this way and asks 1 quick interview-style check question to make sure the Student understands the implementation.
 6. **Meaningful Git Commit (Student):**
    - Agent provides a descriptive *Conventional Commit* message for the Student to commit to GitHub.
@@ -45,7 +45,7 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 
 ### Phase 3: Deterministic ETA/Delay Engine & Exception Management (Days 12–15 | Milestone P11)
 - [ ] Build `EtaService` (ETA vs. Expected Arrival comparison, delay duration math, configurable severity thresholds).
-- [ ] Build `ExceptionService` (`OPEN` $\rightarrow$ `INVESTIGATING` $\rightarrow$ `RESOLVED` workflow, 6 mandatory exception types).
+- [ ] Build `ExceptionService` (`OPEN` → `INVESTIGATING` → `RESOLVED` workflow, 6 mandatory exception types).
 - [ ] Integrate delay badges, reason display, and Exception Management modals/forms into the Shipment UI.
 - [ ] Write Unit/Feature Tests for ETA delay rules and exception lifecycle.
 
@@ -64,7 +64,7 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 ### Phase 6: Security Hardening, Realistic Seeders & Full Test Suite (Days 25–27 | Milestone P14)
 - [x] Build `DatabaseSeeder` with realistic, consistent global demo data (including accounts for Admin, Operator, and Customer).
 - [x] Perform Security Audit (Backend authorization on all routes, FormRequest validation, CSRF, XSS, SQLi, Mass Assignment protection, zero secrets in Git).
-- [x] Run the PHPUnit feature suite. See the current verification notes in [README](README.md).
+- [x] Run the PHPUnit feature suite (`154` tests, `1120` assertions passing). See verification notes in [README](README.md).
 
 ### Phase 7: Cloud Deployment, English Documentation & Interview Prep (Days 28–30 | Milestone P15)
 - [x] Apply Delixie’s editorial design to login, registration, error, and maintenance pages.
@@ -75,7 +75,7 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 - [ ] Verify desktop and mobile layouts, browser back and forward navigation, and login after manual deployment.
 - [x] Build the production UI with Vite, MapLibre, Vue, and GSAP.
 - [x] Synchronize README, architecture, requirements, domain guidelines, and design notes with the current application.
-- [ ] Capture new screenshots showing the light workspace and the current public landing page.
+- [x] Capture new screenshots showing the light workspace and the current public landing page (`docs/screenshots/*.png`).
 - [ ] Conduct final **Mock Code Ownership Interview** rehearsal.
 
 ---

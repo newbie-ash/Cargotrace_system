@@ -14,7 +14,8 @@ The landing page uses port photography, serif typography, and magenta accents. T
 - The floating navigation pill includes an ID/EN language switcher. The account action opens the login form for guests and the dashboard for users with an active session.
 - The Transport carousel shows air, road, and sea freight. Swiping keeps the carousel centered. The active card is more opaque, while detail text fades in and rises and the illustration fades in. On pointer devices, the magnetic effect moves the Transport and Services card frames.
 - Hub Network uses one MapLibre canvas for globe and flat-map views. Visitors can select ports or open sample routes from the Cargo List. The globe rotates when the view supports it. The map distinguishes estimated routes from recorded checkpoints.
-- Login and registration use port photography. Error pages use the landing page's imagery, typography, and colors. **Keluar ke Beranda** (Sign out and return home) ends the active session before returning to the public site.
+- Login and registration use port photography. Error and maintenance pages use the landing page's imagery, typography, and colors, with standalone Blade fallbacks (`delixie-status.blade.php`). **Keluar ke Beranda** (Sign out and return home) ends the active session before returning to the public site.
+- Account Settings (`Account/Settings.vue`) provides profile edits, password-confirmed email changes, and audited password updates for Admin, Operator, and Customer roles.
 
 ### Workspace
 
