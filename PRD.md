@@ -19,7 +19,7 @@
 - Unified management for shipments, manifests, carriers, strategic hubs, tariffs, and chronological events.
 - Mode-specific global routing engine (`SEA` weighted ocean corridors including North Pacific & Panama Canal, `AIR` shortest Great-Circle arcs, `LAND` OSRM roads + ocean-separation guard).
 - Individual project scenario: origin and destination are selected from global hubs rather than restricted to one group route; six exception types and multiple operational KPIs remain available.
-- Interactive MapLibre GL + Three.js (`Globe.gl`) geospatial visualization with Open-Meteo weather telemetry.
+- Interactive MapLibre GL globe and flat-map views with Open-Meteo weather telemetry.
 - Deterministic delay detection, GLEC carbon accounting, DomPDF e-Bill of Lading export, and Gemini AI Copilot (`Fixie`).
 
 ---
@@ -32,10 +32,10 @@
 - Cross-ocean `LAND` trucking prevention (`RoutePathService` + `ShipmentRequest` + frontend UI warning).
 - Deterministic ETA vs. Expected Arrival delay classification and exception lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`).
 - Configurable delay alert at 6 hours by default; an unknown delay cause is not automatically classified as weather.
-- Server-side RBAC for `admin`, `operator`, and `customer`, plus customer self-registration (`/register`).
-- Sanctum RESTful API, Open-Meteo weather integration (`/api/weather`), Chart.js analytics dashboard, DomPDF e-B/L export, and Google Gemini Copilot (`Fixie`).
+- Server-side RBAC for `admin`, `operator`, and `customer`, plus customer self-registration (`/register`). The web form requires a phone number and a confirmed password of at least eight characters. Company name is optional.
+- Sanctum RESTful API, Open-Meteo weather integration (`/api/weather`), Vue-rendered analytics dashboard, DomPDF e-B/L export, and Google Gemini Copilot (`Fixie`).
 - GSAP 3.15 UI motion system scoped cleanly to scroll reveals, container switches, KPI counters, and card content staggers.
-- 132 automated PHPUnit tests (`844` assertions); public tracking now omits free-text event descriptions and weather snapshots.
+- Public tracking omits free-text event descriptions and weather snapshots. Feature tests cover server-side roles, shipment isolation, and the sign-out flow from status pages.
 
 ### 2.2 Out-of-Scope
 - Direct commercial EDI contracts with live customs agencies or real payment billing gateways.
@@ -51,14 +51,15 @@ All web/Inertia and API endpoints enforce backend authorization (`RoleMiddleware
 | Capability / Feature | Administrator (`admin`) | Operator (`operator`) | Customer (`customer`) |
 | :--- | :---: | :---: | :---: |
 | Manage Users & RBAC Roles | Yes | No | No |
-| Manage Master Data (`Carriers`, `Locations`) | Yes | View / Manage Ops | No |
+| Manage Master Data (`Carriers`, `Locations`) | Yes | View only | No |
 | View Operational Dashboard & Charts | Yes | Yes | No (Customer Portal) |
 | Create & Update Shipments | Yes | Yes | No |
 | Log & Simulate Tracking Events | Yes | Yes | No |
 | Create, Investigate & Resolve Exceptions | Yes | Yes | View Relevant Only |
 | View Own Shipments, Timeline, Route Map & e-B/L | Yes | Yes | Yes (Strictly Own) |
+| Use the authenticated tariff and emissions calculator | Yes | Yes | Yes |
 | Query AI Copilot (`Fixie`) | Yes | Yes | Yes (Scoped) |
-| View System Audit Logs (`/audit-logs`) | Yes | Activity View | No |
+| View System Audit Logs (`/audit-logs`) | Yes | No | No |
 
 ---
 
@@ -84,9 +85,13 @@ All web/Inertia and API endpoints enforce backend authorization (`RoleMiddleware
 - **Weather:** Cached Open-Meteo integration (`ExternalIntegrationService`) displaying live temperature, wind speed, and maritime safety badges.
 
 ### FR-05: Operational Dashboard, Tariff Calculator & AI Copilot
-- Dynamic Chart.js status volume & carrier share charts + 8 Bento KPIs (`AdminBentoKpiGrid`) and 4 customer KPIs (`CustomerBentoKpiGrid`).
-- Interactive Tariff & GLEC CO₂ Calculator (`/calculator` and `/#utility-hub`).
+- Database-backed shipment and carrier charts, eight staff KPIs, and four customer KPIs. All three roles use the light workspace palette and a persistent floating pill.
+- The public and authenticated calculators estimate freight cost, transit duration, and CO2e. On `/calculator`, the selected vehicle remains visible above the result in a smaller size.
 - Draggable Gemini AI Copilot (`Fixie`) grounded strictly to user-authorized shipment records.
 
 ### FR-06: REST API & Quality Contract
-- Laravel Sanctum authentication (`/api/login`, `/api/logout`, `/api/user`), shipment/tracking/exception endpoints, public tracking (`/api/tracking/public`), and consistent HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`).
+- Laravel Sanctum authentication (`/api/login`, `/api/logout`, `/api/user`), shipment/tracking/exception endpoints, public tracking (`/track-public` on the web routes), and consistent HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`).
+
+### FR-07: Account Access and Status Pages
+- Signed-in users can end their session through **Keluar ke Beranda** on web status pages. Public landing navigation shows the dashboard action for a signed-in user.
+- Web status pages use the landing page design. API errors keep their JSON contract.

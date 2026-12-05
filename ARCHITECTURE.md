@@ -10,11 +10,11 @@ This document defines the architectural standards, service layer boundaries, dat
 - **Database:** SQLite (Local / CI) & MySQL 8+ (Production InnoDB, composite indexes, strict foreign keys)
 - **Frontend SPA Bridge & UI:** Vue 3.5 (`@inertiajs/vue3: ^3.10`), Inertia.js Laravel (`^3.6`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Geospatial & 3D Visualization:** MapLibre GL (6.20) handles globe and flat projections. World Atlas and topojson-client provide local land geometry. OSRM provides driving routes, and Esri provides satellite imagery.
-- **Motion & Data Visualization:** GSAP (`3.15` + `ScrollTrigger`), Chart.js (`4.6.1`), Lucide Icons
+- **Motion & Data Visualization:** GSAP with ScrollTrigger, Vue-rendered status bars and SVG allocation charts, and Lucide icons.
 - **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
 - **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding
 - **API & Auth:** RESTful JSON API, Laravel Sanctum (`^4.0`), Role Middleware & Laravel Policies
-- **Testing & QA Tools:** PHPUnit `12.5.12`, Laravel Pint, Puppeteer (headless browser visual verification)
+- **Testing & QA Tools:** PHPUnit 12.5, Laravel Pint, and browser layout checks in Microsoft Edge.
 
 ---
 
@@ -92,7 +92,17 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
   - `routePathGenerator.js` (`157` lines): Great-Circle `AIR` arcs, `SEA` corridors, OSRM `LAND` fetching, antimeridian-safe `calculateBearing` & `buildDenseRoute`.
   - `vehicleMarkers3d.js` (`152` lines): Top-down 3D shaded SVG vessel, plane, and truck markers rotated dynamically by heading.
 - **Role-Based Portals & Landing (`resources/js/Pages/`, `resources/js/Components/`):**
-  - Modular subcomponents include HeroSection.vue, HubNetwork.vue, ShipmentSplitView.vue, and AdminBentoKpiGrid.vue.
+  - The public landing page composes `HeroSection.vue`, `LandingTransport.vue`, `HubNetwork.vue`, and `FloatingUtilityWidget.vue`. The hub map uses one MapLibre instance for globe and Mercator projections, with local land geometry and optional external imagery and labels.
+  - `AuthenticatedLayout.vue` chooses staff or customer navigation. Both use a sticky pill and light tokens from `resources/css/app.css`. `ShipmentRouteMap.vue` shares route rendering across shipment and customer views. Mobile initially uses the bundled light vector map.
+  - The authenticated calculator switches from a full-size vehicle preview to a compact image above the result. Its result mode drives the image after submission.
+  - The Next.js prototype lives in `landing-next/` and has a separate build.
+
+### 4.1 Web errors and session boundaries
+
+- `bootstrap/app.php` renders 403, 404, 419, 500, and 503 as Inertia status pages for web requests. The web fallback loads session middleware for unmatched browser URLs. API errors retain JSON responses.
+- The status page uses `sessionActive` to show a public link or an explicit `POST /logout` action. Logout invalidates the server session, regenerates the CSRF token, and clears Inertia history before redirecting to the landing page.
+- Authenticated responses with a web session use `Cache-Control: private, no-store`. Inertia history encryption is enabled for authenticated HTTPS requests.
+- The maintenance middleware serves the scheduled status page and returns HTTP 503 JSON for API requests during maintenance. Blade 403/503 fallbacks share a standalone design.
 
 ---
 

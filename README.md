@@ -7,20 +7,22 @@
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-6.20-396B94?style=for-the-badge&logo=maplibre&logoColor=white)](https://maplibre.org)
 [![GSAP](https://img.shields.io/badge/GSAP-3.15-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com)
-[![Test Suite](https://img.shields.io/badge/Tests-124%20Passed%20(813%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
+[![Feature Tests](https://img.shields.io/badge/Feature_Tests-PHPUnit-2965A2?style=for-the-badge&logo=phpunit&logoColor=white)](tests/Feature/)
 
 > **Academic Milestone:** Web Programming 2 Final Project (UAS)  
 > **Architecture:** Service-Layer Monolith with Inertia.js (Vue 3) & RESTful Sanctum API  
-> **UI Design Language:** Delixie Obsidian Telemetry — Deep Obsidian Canvas (`#101820`), Studio Surface (`#0B1218`), Coral Accent (`#F43F5E`), Ice Frost (`#B8D0DE`), and Crisp High-Contrast Typography (`#F0F5F7`).
+> **Interface:** An editorial Delixie landing page, light role-based workspaces, and responsive floating navigation.
 
 ---
 
 ## Platform Interface & Screenshots
 
-### 1. Public Landing Page, 3D Globe & Multimodal Fleet Showcase
-*Interactive MapLibre globe and flat map, bilingual toggle (ID/EN), scroll-triggered GSAP reveals, ocean, air and overland transport showcase, public shipment tracking, and tariff and carbon calculator.*
+The screenshots below show an earlier UI revision. The descriptions reflect the current application. See the [design notes](desain.md) for the current palette and interaction details.
 
-| Hero & 3D Globe (`/`) | Multimodal Fleet Showcase (`/#fleet`) |
+### 1. Public Landing Page, 3D Globe & Multimodal Fleet Showcase
+*The public site includes a hub directory with an interactive MapLibre globe and flat map, a swipeable sea, air, and road showcase, public shipment tracking, and a tariff and emissions calculator. The floating navigation supports Indonesian and English.*
+
+| Landing Page | Transport Showcase |
 |:---:|:---:|
 | ![CargoTrace Landing Hero](docs/screenshots/landing_page_preview.png) | ![Multimodal Fleet Showcase](docs/screenshots/landing_fleet_showcase.png) |
 
@@ -61,11 +63,18 @@
 ---
 
 ### 6. Customer Self-Registration & Authentication
-*Role-locked onboarding flow (`/register`) and glassmorphic authentication cards (`/login`) over live telemetry wave canvas backgrounds.*
+*Customer self-registration and login use a split layout with port imagery. Web registration requires a phone number and a password of at least eight characters. The company name is optional. Password recovery is available from the login form. For a signed-in user, **Keluar ke Beranda** on error pages ends the current session before returning home.*
 
-| Customer Registration (`/register`) | Liquid Glass Login (`/login`) |
+| Customer Registration (`/register`) | Login (`/login`) |
 |:---:|:---:|
-| ![Customer Registration](docs/screenshots/customer_register_preview.png) | ![Liquid Glass Login](docs/screenshots/login_preview.png) |
+| ![Customer Registration](docs/screenshots/customer_register_preview.png) | ![Login](docs/screenshots/login_preview.png) |
+
+
+## Project Documentation
+
+- [Architecture](ARCHITECTURE.md) and [product requirements](PRD.md)
+- [UI and motion design](desain.md) and [project workflow](WORKFLOW.md)
+- [Data dictionary](docs/DATA_DICTIONARY.md) and [implementation history](docs/laporan-perubahan-delixie.md)
 
 ---
 
@@ -93,7 +102,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - **Air Freight (`AIR`):** Shortest spherical Great-Circle flight arcs across the Pacific/polar corridors with monotonic longitude unwrapping (`unwrapLongitudeSequence`).
 - **Overland Trucking (`LAND`):** Live driving road geometry fetched from OSRM (`router.project-osrm.org`) with curated Trans-Java toll fallback (`IDJKT` ↔ `IDSUB`) and strict cross-ocean validation in both `Shipments/Create.vue` and `ShipmentRequest.php` rejecting ocean-separated `LAND` routes (e.g., Korea → USA).
 - **3D Mode-Specific Markers & Simulation:** Custom top-down rotated 3D ship, cargo aircraft, and box-truck markers (`vehicleMarkers3d.js`) gliding smoothly across unwrapped MapLibre camera bounds (`computeUnwrappedView`).
-- **Mobile Map Resilience:** Customer desktop and mobile views share `ShipmentRouteMap.vue` and MapLibre GL. Mobile starts with the bundled `world-atlas` land geometry in a dark vector style, so coastlines and routes remain visible without raster tile access. Satellite mode uses Esri imagery; tile errors return mobile users to the local vector style. The map container has a bounded mobile height to initialize at a measurable size.
+- **Mobile Map Resilience:** Customer desktop and mobile views share `ShipmentRouteMap.vue` and MapLibre GL. Mobile starts with the bundled `world-atlas` land geometry in a light vector style, so coastlines and routes remain visible without raster tile access. Satellite mode uses Esri imagery; tile errors return mobile users to the local vector style. The map container has a bounded mobile height to initialize at a measurable size.
 
 ### 2.3 Append-Only Chronological Tracking Engine
 - Non-decreasing timestamp validation in `TrackingService`: checkpoints cannot be inserted earlier than the latest recorded event.
@@ -120,9 +129,10 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - Printable modal (`BillOfLadingModal.vue`) and DomPDF server-side document export (`barryvdh/laravel-dompdf`).
 - Pure client-side SVG QR verification linking to public tracking (`/?track=CT-...`), SHA-256 verification digest, and native Web Share / clipboard fallback.
 
-### 2.7 Modular Architecture (`< 300` Lines) & GSAP Motion System
-- Decoupled Vue 3 micro-components kept strictly under 300 lines per file (`HeroFleetShowcase.vue`, `ShipmentSplitView.vue`, `useGsapMotion.js`, `nauticalCorridors.js`, `routePathGenerator.js`).
-- Centralized GSAP 3.15 motion handles scroll reveals, container switches, and card content staggers. The landing globe resumes rotation after gestures and respects reduced-motion preferences.
+### 2.7 Workspace Navigation & Motion
+- Admin, Operator, and Customer share a light workspace palette and a centered floating pill that stays visible while scrolling. Admin and Operator can search for shipments from the pill. Customer can open navigation, notifications, and account controls.
+- GSAP handles page entrances, scroll reveals, and KPI counters. The landing transport carousel uses pointer gestures and CSS transforms, while MapLibre manages the globe. Motion follows the system reduced-motion preference.
+- The authenticated tariff calculator displays the selected vehicle before submission. The illustration shrinks above the result and follows the transport mode returned with the estimate.
 
 ---
 
@@ -130,7 +140,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 
 ### 3.1 In-App AI Copilot Agent (`Fixie`)
 - **Backend Engine (`app/Services/GeminiAiService.php` & `AiCopilotController`):** Powered by Google Gemini (`gemini-3.5-flash-lite` via `services.gemini.api_key`), grounded exclusively with tenant-scoped active shipment telemetry (`origin`, `destination`, `status`, `ETA`, `delay_hours`, `cargo_type`). Includes deterministic offline fallback responses if no API key is configured.
-- **Frontend Interface (`DraggableAiCopilot.vue` & `FixieAssistantFab.vue`):** Repositionable pointer/touch-draggable floating copilot supporting delay diagnosis, tracking queries, and tariff advice scoped to the user's RBAC role.
+- **Frontend Interface (`DraggableAiCopilot.vue`):** Repositionable pointer/touch-draggable floating copilot supporting delay diagnosis, tracking queries, and tariff advice scoped to the user's RBAC role.
 ### 3.2 Geospatial, Atmospheric & Motion Tools
 | Tool / Library | Role in CargoTrace |
 |---|---|
@@ -139,8 +149,8 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 | **GSAP (`3.15`) + `ScrollTrigger`** | GPU-friendly entrance, container switch, KPI count-up, and viewport-safe scroll reveals (`ctx.revert()` cleanup). |
 | **Open-Meteo API** | Cached (`/api/weather`) port temperature, wind velocity, WMO weather codes, and maritime safety badges. |
 | **OSRM Driving Engine + Nominatim** | Live highway geometry for connected overland `LAND` corridors and location geocoding fallback. |
-| **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards and downloadable PDF waybills. |
-| **Puppeteer + PHPUnit (`12.5`)** | Headless Chromium visual/DOM verification (1280px desktop & mobile drawer) and 132 automated feature tests. |
+| **Vue and SVG; DomPDF** | Shipment status bars and carrier allocation SVG charts in the dashboard, plus server-rendered PDF waybills. |
+| **PHPUnit and Microsoft Edge** | Feature-test coverage and desktop/mobile browser checks with simulated data. |
 
 ### 3.3 Engineering Skills & Agent Rules
 Project coding standards and automation guardrails are codified in repository skills and instruction manifests:
@@ -152,7 +162,7 @@ Project coding standards and automation guardrails are codified in repository sk
   - `testing-best-practices` — `RefreshDatabase` feature test isolation, HTTP contract assertions, and RBAC boundary proofs.
   - `tailwindcss-development` — Tailwind CSS v4 `@theme` design tokens, responsive drawer/grid layouts, and de-noised surfaces.
   - `infer-conventions` & `deploying-to-cloud` — Convention alignment and deployment checklist readiness.
-- **Collaboration & Code Ownership Blueprint ([`AGENTS.md`](AGENTS.md)):** Enforces plan-before-coding, zero-assumption clarification, strict `< 300`-line file modularity, and **Code Ownership Breakdown** readiness per feature.
+- **Collaboration & Code Ownership Blueprint ([`AGENTS.md`](AGENTS.md)):** Enforces plan-before-coding, clarification of ambiguous business rules and a **Code Ownership Breakdown** for each completed feature.
 
 ---
 
@@ -239,29 +249,30 @@ erDiagram
 
 ## 6. Role-Based Access Control (RBAC) Matrix
 
-| Feature / Resource | Administrator (`admin`) | Operator (`operator`) | Customer (`customer`) | Guest / Public |
-|---|:---:|:---:|:---:|:---:|
-| **Public Landing Page, 3D Globe & Fleet Showcase** | ✅ | ✅ | ✅ | ✅ |
-| **Public Waybill Tracking (`/?track=`)** | ✅ | ✅ | ✅ | ✅ |
-| **Customer Self-Registration (`/register`)** | ❌ (Redirect) | ❌ (Redirect) | ❌ (Redirect) | ✅ |
-| **Operational Command Dashboard** | ✅ (Full View) | ✅ (Operational View) | ❌ | ❌ |
-| **Customer Tracking Portal** | ❌ | ❌ | ✅ (Own Shipments) | ❌ |
-| **Create Shipments (with LAND Ocean Validation)** | ✅ | ✅ | ❌ | ❌ |
-| **Log & Simulate Checkpoints** | ✅ | ✅ | ❌ | ❌ |
-| **Create & Resolve Exceptions** | ✅ | ✅ | View Relevant Only | ❌ |
-| **Print & Download PDF e-B/L** | ✅ | ✅ | ✅ (Own Cargo) | ✅ (Public Verify) |
-| **Audit Log Console (`/audit-logs`)** | ✅ | ✅ (Activity View) | ❌ | ❌ |
-| **User Management & RBAC (`/users`)** | ✅ | ❌ | ❌ | ❌ |
+| Feature | Admin | Operator | Customer | Guest |
+|---|---|---|---|---|
+| Landing page, public tracking, and public tariff estimates | Yes | Yes | Yes | Yes |
+| Self-register as a customer | Sign out first | Sign out first | Sign out first | Yes |
+| Staff dashboard, shipment operations, and checkpoint logging | Yes | Yes | No | No |
+| Customer tracking dashboard | No | No | Own shipments | No |
+| Shipment details, e-B/L archive, and exports | Yes | Yes | Own shipments | No |
+| Authenticated tariff and emissions calculator | Yes | Yes | Yes | No |
+| Carrier and location records | Manage | View | No | No |
+| System audit log and user management | Yes | No | No | No |
 
 ---
 
-## 7. RESTful API Specification (Sanctum Authenticated)
+## 7. REST and Web Endpoints
 
-Authenticate via Bearer Token from `POST /api/login`.
+Use a Sanctum bearer token from `POST /api/login` for protected REST endpoints.
 
-- **Auth:** `POST /api/login`, `POST /api/logout`, `GET /api/user`
-- **Shipments & Exceptions:** `GET /api/shipments`, `POST /api/shipments`, `GET /api/shipments/{id}`, `PUT /api/shipments/{id}`, `POST /api/shipments/{id}/events`, `POST /api/shipments/{id}/exceptions`, `PUT /api/exceptions/{id}/resolve`
-- **Public & AI Telemetry:** `GET /api/tracking/public?shipment_number=CT-2026-XXXXXX`, `GET /api/weather?latitude={lat}&longitude={lng}`, `POST /api/copilot/ask`
+- **Authentication:** `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/user`.
+- **Shipments:** List and create with `/api/shipments`. View, update, and delete at `/api/shipments/{id}` subject to role and resource policies.
+- **Tracking and exceptions:** Read or append tracking events at `/api/shipments/{id}/tracking`. List or create exceptions at `/api/shipments/{id}/exceptions`, and update them with `PATCH /api/exceptions/{id}`.
+- **Public endpoints:** `GET /track-public?tracking_number=…`, `GET /estimate-tariff`, and `GET /api/weather?latitude=…&longitude=…`.
+- **Web features:** The authenticated calculator submits to `POST /calculator/estimate`. Fixie uses `POST /copilot/query`.
+
+See the [web routes](routes/web.php), [API routes](routes/api.php), and [Postman collection](docs/CargoTrace_Postman_Collection.json) for the complete route definitions and example requests.
 
 ---
 
@@ -269,22 +280,25 @@ Authenticate via Bearer Token from `POST /api/login`.
 
 ### Prerequisites
 - PHP >= 8.3 (SQLite3 / MySQL, cURL, MBString, BCMath, GD)
-- Composer >= 2.x & Node.js >= 20.x
+- Composer 2.x and Node.js 20.19+ on Node 20, or 22.12+. See the [Laravel server requirements](https://laravel.com/docs/13.x/deployment#server-requirements) and [Vite compatibility notes](https://vite.dev/guide/#scaffolding-your-first-vite-project).
 
 ### Quickstart
 ```bash
-git clone https://github.com/newbie-ash/Cargotrace_system.git
+git clone https://github.com/newbie-ash/Cargotrace_system.git cargotracer
 cd cargotracer
 composer install
-npm install
+npm ci
 cp .env.example .env
 php artisan key:generate
-php artisan migrate:fresh --seed
+# Configure DB_* in .env for a local development database.
+php artisan migrate --seed
 npm run build
 php artisan serve
 ```
 
-Access the application at `http://127.0.0.1:8000`.
+The example environment uses MySQL. To use SQLite, create an empty `database/database.sqlite` file, set `DB_CONNECTION=sqlite`, and remove `DB_DATABASE` from `.env` before migrating.
+
+Open [the local application](http://127.0.0.1:8000). The separate [Next.js landing prototype](landing-next/README.md) has its own setup.
 
 ### Production deployment (Render)
 
@@ -316,10 +330,9 @@ These accounts exist only after running the demo seeder outside production.
 php artisan test
 ```
 
-**Latest Observed Verification Results:**
-```json
-{"tool":"phpunit","result":"passed","tests":124,"passed":124,"assertions":813,"duration_ms":16848}
-```
+Run the feature suite against the isolated SQLite database configured in [phpunit.xml](phpunit.xml). If local Laravel configuration and routes are cached, run `php artisan config:clear` and `php artisan route:clear` before testing. Run `npm run build` to verify production assets.
+
+Local verification on 5 December 2026 passed 153 feature tests with 1,119 assertions using an isolated test configuration. The production asset build also passed.
 
 ### Key Feature Test Suites
 - `tests/Feature/MultimodalRoutingTest.php` — Cross-ocean `LAND` rejection, overland Java acceptance, and Trans-Pacific `180°` checkpoint verification.
@@ -344,8 +357,9 @@ php artisan test
 
 - The world map can display shipments between configured hubs worldwide. Detailed maritime corridors are curated for selected trade lanes; other sea pairs use geographic interpolation and should not be presented as verified navigable routes.
 - Weather data supplies context only. An ETA deviation triggers a delay warning without assigning a weather cause; operators record a specific exception once verified.
+- The transport backdrop is served from `public/images/transports/atlas-night.webp`. Vite currently leaves its absolute URL for the server to resolve at runtime.
 - Deployment availability depends on configuring the production database and application key. The repository's Render configuration alone does not prove that a live instance is running.
 
 ---
 
-*Developed by Fikri Haykal Rananta Sinulingga (Delixie) — Web Programming 2 Final Project (UAS).*
+*Developed by Fikri Haykal Rananta Sinulingga (Delixie) — Web Programming.*

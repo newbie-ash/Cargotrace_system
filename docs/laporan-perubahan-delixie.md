@@ -1,59 +1,60 @@
-# Laporan perubahan Delixie / CargoTrace
+# Delixie / CargoTrace Change Report
 
-Laporan ini merangkum pekerjaan dari perbaikan portal dan deployment hingga iterasi terbaru landing page dan kartu transportasi. Riwayat commit, isi workspace, dan hasil pengujian yang tercatat menjadi dasar status di bawah ini.
+This report covers portal and deployment work, landing page revisions, and updates to the transport showcase. It draws on commit history, the workspace, and recorded test results.
 
-## Versi yang ada sekarang
+## Current implementation
 
-| Versi | Alamat lokal | Implementasi saat ini |
+- The main application uses Laravel, Vue, and Inertia. The landing page presents the hero, About, Services, Transport, Hub Network, and public tracking. MapLibre renders both the globe and the flat map.
+- Admin, Operator, and Customer use a light palette and a floating topbar pill that stays visible while scrolling. The calculator, e-B/L pages, and shipment maps use the same palette.
+- The vehicle illustration stays visible when the calculator displays a result. Map control groups can wrap, and the Delivered Shipments KPI uses a package icon with a check mark.
+- Error pages for HTTP 403, 404, 419, 500, and 503 follow the landing page design. **Keluar ke Beranda** (Sign out and return home) ends the session and takes the user to the public site.
+- The Next.js prototype has its own build in `landing-next`. See the [design notes](../desain.md) and [README](../README.md) for the current application.
+
+## Portal, maintenance, and documentation
+
+| Area | Recorded change | Evidence |
 | --- | --- | --- |
-| Laravel + Vue/Inertia | `http://127.0.0.1:8000/` | Landing utama. Hero foto penuh, Jaringan Hub di bawah hero, Tentang, Layanan dengan coverflow Vue, lalu formulir pelacakan dan kalkulator publik. |
-| Next.js | `http://127.0.0.1:3000/` | Prototipe terpisah di `landing-next`. Jaringan Hub dan Lacak Resi menyatu, dengan fokus kamera otomatis ke rute hasil pencarian. Bagian Layanan memakai hero card bertab. |
+| Mobile navigation | Refined the customer navbar and staff header, including notification controls, narrow layouts, and safe spacing around display cutouts. Added bottom navigation to the mobile portal. | `05c1b47`, `5e1f394`, `56229d2` |
+| Admin and Operator sidebar | Moved the profile, account settings, and sign-out controls to the staff sidebar. The desktop sidebar has a viewport height limit and scrolls independently. | `56229d2`, [AdminSidebar.vue](../resources/js/Components/Layout/AdminSidebar.vue) |
+| Customer shipment map | Desktop and mobile use MapLibre GL. Mobile initially uses the local vector map, with Esri satellite imagery available as an option. The map retains checkpoints and mode-specific markers. | `5e1f394`, [README](../README.md) |
+| Operator e-B/L | Adjusted the modal, cargo table, print sizing, and narrow-screen layout. | `56229d2`, `df5c5b2`, [BillOfLadingModal.vue](../resources/js/Components/BillOfLadingModal.vue) |
+| Password recovery | Added Vue pages and routes for password recovery and reset, rate limiting for submissions, and feature tests. | `d2c4ea8`, [routes/web.php](../routes/web.php) |
+| Maintenance | Middleware directs web visitors to the Vue/Inertia page at `/maintenance`. API requests receive HTTP 503 with a JSON response. Laravel also has a Blade 503 fallback. | `df5c5b2`, [CheckMaintenanceMode.php](../app/Http/Middleware/CheckMaintenanceMode.php) |
+| UI cleanup | Simplified decorative elements, promotional copy, and legacy landing components. The changes also covered authentication, the calculator, document pages, and dashboard views. | `d2c4ea8`, `df5c5b2` |
+| README | An earlier revision refreshed screenshots for the public site, fleet, maps, authentication, and dashboards. The README also records the use of Codex and Antigravity and lists the documented models. | `d2c4ea8`, [README](../README.md) |
 
-## Portal, pemeliharaan, dan dokumentasi
+## Docker and the Admin account
 
-| Bagian | Perubahan yang tercatat | Bukti |
-| --- | --- | --- |
-| Navigasi mobile | Navbar pelanggan dan header staf dirapikan, termasuk kontrol notifikasi, penyesuaian layar sempit, dan jarak aman untuk area potongan layar. Bottom navigation ditambahkan untuk portal mobile. | `05c1b47`, `5e1f394`, `56229d2` |
-| Sidebar admin dan operator | Profil, pengaturan akun, dan tombol keluar dipindahkan ke sidebar staf. Sidebar desktop memiliki batas tinggi viewport dan scroll sendiri. | `56229d2`, [AdminSidebar.vue](../resources/js/Components/Layout/AdminSidebar.vue) |
-| Peta pengiriman pelanggan | Desktop dan mobile menggunakan MapLibre GL. Mobile memakai peta vektor lokal sebagai tampilan awal, dengan satelit Esri sebagai opsi. Peta rute mempertahankan checkpoint dan penanda moda. | `5e1f394`, [README](../README.md) |
-| e-B/L operator | Tata letak modal, tabel muatan, dan ukuran halaman cetak disesuaikan, termasuk penanganan layar sempit. | `56229d2`, `df5c5b2`, [BillOfLadingModal.vue](../resources/js/Components/BillOfLadingModal.vue) |
-| Pemulihan kata sandi | Halaman Vue untuk lupa kata sandi dan reset ditambahkan. Rute tampilan serta pengajuan tersedia, dengan pembatasan laju pada pengajuan. Terdapat tes fitur pemulihan. | `d2c4ea8`, [routes/web.php](../routes/web.php) |
-| Maintenance | Pengunjung web diarahkan oleh middleware ke `/maintenance`, yang dirender sebagai halaman Vue/Inertia. Respons maintenance untuk API berbentuk JSON 503. Blade `errors/503.blade.php` tersedia sebagai halaman kesalahan 503 Laravel. | `df5c5b2`, [CheckMaintenanceMode.php](../app/Http/Middleware/CheckMaintenanceMode.php) |
-| Penyederhanaan UI | Elemen dekoratif, teks promosi tanpa data pendukung, dan sejumlah komponen landing lama dirapikan atau dihapus. Perubahan juga mencakup autentikasi, kalkulator, dokumen, dan sejumlah tampilan dashboard. | `d2c4ea8`, `df5c5b2` |
-| README | Screenshot landing, armada, peta, login, registrasi, serta dashboard diperbarui pada iterasi sebelumnya. README mencantumkan penggunaan Codex dan Antigravity beserta model yang didokumentasikan. | `d2c4ea8`, [README](../README.md) |
+- An earlier verification run built the `cargotrace:verify` image successfully.
+- The entrypoint checks `APP_KEY` before startup. It runs migrations when `AUTO_MIGRATE=true`. Admin account setup uses `BOOTSTRAP_ADMIN` and account details from the environment.
+- Startup stopped as expected when the key was missing. With a test key, startup reached migrations and stopped because the container could not reach MySQL at `127.0.0.1:3306`.
+- The recorded verification covers the image build and both startup outcomes. Startup with a live database and admin account provisioning on a deployment remain to be verified.
 
-## Docker dan akun admin
+## Early Laravel and Vue landing page revisions
 
-- Image `cargotrace:verify` berhasil dibangun dalam pengujian sebelumnya.
-- Entrypoint memeriksa `APP_KEY` sebelum startup. Migrasi dijalankan bila `AUTO_MIGRATE=true`. Bootstrap admin dapat diaktifkan melalui `BOOTSTRAP_ADMIN` dan konfigurasi akun dari environment.
-- Pengujian gagal terkendali saat `APP_KEY` kosong. Setelah kunci uji diisi, startup mencapai langkah migrasi dan berhenti karena MySQL di `127.0.0.1:3306` tidak dapat dijangkau dari container.
-- Bukti yang tersedia mencakup build Docker dan jalur kegagalan tersebut. Startup container dengan database aktif dan keberadaan akun admin pada deployment tertentu belum dikonfirmasi dalam sesi ini.
+1. **Visual direction.** Trackivo informed the section order and page narrative. Delixie adopted broken white, charcoal, and magenta, a floating navigation pill, full-screen logistics photography, and a visible shipment tracking action. Assets included ports, warehouses, coastal roads, and container terminals.
+2. **Navigation and map placement.** One revision placed Hub Network directly after the hero, with the carrier list on the left and the map on the right on desktop. **Lacak Resi** (Track Shipment) opened the public form and focused the tracking input.
+3. **Satellite globe.** In that revision, Globe.gl and `topojson-client` rendered the globe and country boundaries with a Blue Marble texture. Clicking or zooming switched to MapLibre and moved the camera toward the selected area. Pins focused individual hubs, and visitors could return to the globe.
+4. **Transport carousel.** An expandable list became a 3D coverflow for air, road, and sea freight, with road selected initially. Each image had its own loading placeholder. The carousel used local Delixie artwork and supported an optional image endpoint.
+5. **Transport details.** Opening details moved the vehicle left into a full-width section. The text appeared on the right on wide screens and below the image on narrow ones. Each mode used a different backdrop with Georgia headings.
+6. **Detail content.** Each mode described suitable freight, preparation before shipping, and qualitative guidance on speed, capacity, and cost. The text followed the ID/EN language setting.
 
-## Redesign landing Laravel/Vue
+See [Welcome.vue](../resources/js/Pages/Welcome.vue), [LandingServices.vue](../resources/js/Components/Landing/LandingServices.vue), and [HubNetwork.vue](../resources/js/Components/Landing/HubNetwork.vue) for files involved in these revisions. The early direction is recorded in the [redesign plan](redesign-cargotrace.md).
 
-1. **Arah visual.** Referensi Trackivo dipakai untuk susunan bagian dan narasi halaman. Delixie mengadopsi broken white, charcoal, dan magenta, topbar floating pill, foto logistik layar penuh, serta aksi **Lacak Resi** yang terlihat di hero. Aset pelabuhan, gudang, jalan pesisir, dan terminal kontainer masuk ke workspace.
-2. **Navigasi dan penempatan peta.** Jaringan Hub dipindah tepat setelah hero. Daftar Mitra Ekspedisi berada di kiri dan peta di kanan pada tampilan desktop. Tombol **Lacak Resi** membawa pengguna ke formulir publik dan memfokuskan kolom resi.
-3. **Globe satelit.** Globe.gl dan `topojson-client` menampilkan globe dan batas negara. Tekstur Blue Marble dipakai untuk permukaan bumi. Klik atau zoom dari globe membuka MapLibre dengan pengalihan bertahap ke area yang dipilih. Klik pin mengarah ke hub, dan pengguna bisa kembali ke globe.
-4. **Carousel transportasi.** Bagian layanan berubah dari daftar yang bisa dibuka menjadi coverflow 3D dengan pilihan Udara, Darat, dan Laut. Darat aktif saat awal. Setiap gambar punya skeleton sendiri, dengan ilustrasi lokal Delixie dan dukungan pengambilan gambar lewat endpoint opsional.
-5. **Detail transportasi.** Saat dibuka, kendaraan berpindah ke kiri. Bagian memakai latar selebar halaman, tanpa kotak pembungkus. Detail tampil di kanan pada layar lebar dan di bawah gambar pada layar sempit. Latar berbeda per moda, dengan judul serif Georgia.
-6. **Isi detail terbaru.** Tiap moda memiliki contoh muatan yang cocok, persiapan sebelum kirim, serta keterangan kecepatan, kapasitas, dan biaya. Deskripsi bersifat kualitatif dan mengikuti pilihan bahasa ID/EN.
+## Next.js landing prototype
 
-Berkas utama ada di [Welcome.vue](../resources/js/Pages/Welcome.vue), [LandingServices.vue](../resources/js/Components/Landing/LandingServices.vue), dan [HubNetwork.vue](../resources/js/Components/Landing/HubNetwork.vue). Arah desain awal tercatat di [rencana desain ulang](redesign-cargotrace.md).
+1. The prototype uses Next.js, Tailwind CSS, and Framer Motion. Its layout follows a full-screen photo hero, About, Services, and a combined Hub Network and tracking section.
+2. Shipment lookup uses Laravel's public endpoint. A valid result moves the camera to the route and draws a magenta line. A failed lookup clears the previous result and route.
+3. Globe and flat-map views use a single MapLibre canvas with adaptive projection. Estimated routes connect hubs by transport mode and handle the international date line for Pacific crossings. The MapLibre worker is served as a local asset.
+4. Stars, a moon, and a ringed planet frame the globe. **Lihat dunia** (View World) and **Fokus rute** (Focus Route) are available after a tracking result is found.
+5. The Services section uses tabs for trucks, aircraft, and ships. The three Delixie vehicle renders were also reused in the Vue carousel.
 
-## Prototipe landing Next.js
+Setup instructions are in the [prototype README](../landing-next/README.md). The map and route logic are in [hub-map.jsx](../landing-next/app/hub-map.jsx) and [tracking-route.js](../landing-next/app/tracking-route.js).
 
-1. Dibuat menggunakan Next.js, Tailwind CSS, dan Framer Motion. Susunan akhir mengikuti hero foto penuh, Tentang, Layanan, lalu Jaringan Hub dan Lacak Resi dalam satu bagian.
-2. Pencarian resi memakai endpoint publik Laravel. Hasil valid menggeser kamera ke rute dan menampilkan garis magenta. Pencarian yang gagal membersihkan hasil dan garis sebelumnya.
-3. Globe dan peta datar memakai satu kanvas MapLibre dengan proyeksi adaptif. Rute memakai geometri perkiraan antarhub sesuai moda, termasuk penanganan garis tanggal internasional untuk lintas Pasifik. Worker MapLibre disajikan sebagai aset lokal agar garis dapat dirender.
-4. Latar globe menampilkan bintang, bulan, dan planet bercincin. Kontrol **Lihat dunia** dan **Fokus rute** tersedia setelah hasil pelacakan ditemukan.
-5. Bagian Layanan memakai hero card bertab untuk Truk, Pesawat, dan Kapal. Tiga render PNG 3D bermerek Delixie dibuat untuk tab tersebut dan dipakai ulang oleh carousel Vue.
+## Verification during the early revisions
 
-Kode dan cara menjalankan tersedia di [landing-next](../landing-next/README.md). Komponen peta dan pengolahan rute ada di [hub-map.jsx](../landing-next/app/hub-map.jsx) dan [tracking-route.js](../landing-next/app/tracking-route.js).
-
-## Verifikasi dan status penyerahan
-
-- **Laravel/Vue:** Build Vite berhasil. Pengujian browser mencakup pemuatan tiga gambar, pemilihan moda, buka-tutup detail, serta posisi informasi di kanan gambar pada lebar 862 px tanpa overflow horizontal.
-- **Next.js:** Build produksi berhasil. Pengujian browser mencakup navigasi layanan, tiga tab armada, resi Jakarta–Surabaya, pergerakan kamera, garis magenta pada peta satelit, dan penghapusan hasil ketika resi tidak ditemukan. Geometri lintas Pasifik juga diuji untuk arah pergi dan balik pada moda laut dan udara.
-- **Masih perlu verifikasi:** Tampilan dan swipe pada perangkat fisik, hasil cetak e-B/L pada berbagai ukuran dan jumlah halaman, serta pengoperasian Docker dengan database aktif.
-- **Status Git:** Perubahan redesign terbaru dan prototipe Next.js masih berada di workspace saat laporan ini dibuat. Status ini tidak menyatakan commit, push, atau deployment produksi.
-- **Status screenshot:** Screenshot README mendokumentasikan iterasi sebelumnya. Dokumentasi visual untuk versi coverflow terbaru belum diperbarui dalam laporan ini.
+- **Laravel and Vue.** The Vite build passed. Browser checks covered the three vehicle images, mode selection, opening and closing details, and the right-hand detail column at 862 px without horizontal overflow.
+- **Next.js.** The production build passed. Browser checks covered service navigation, the three vehicle tabs, Jakarta–Surabaya tracking, camera movement, the magenta satellite route, and clearing the result for an unknown tracking number. Transpacific sea and air routes were checked in both directions.
+- **Follow-up verification.** The report recorded pending checks for layout and swipe on physical devices, e-B/L printing at different sizes and page counts, and Docker startup with an active database.
+- **Git status at the time.** The redesign and Next.js prototype were still in the workspace.
+- **Screenshots.** The README images document an earlier UI revision. Updated coverflow screenshots were pending when this report was written.

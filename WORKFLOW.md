@@ -56,25 +56,26 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 - [ ] Export and verify the **Postman Collection**.
 
 ### Phase 5: Operational Dashboard, Search/Filter & Notifications (Days 21–24 | Milestone P13)
-- [ ] Build dynamic Operational Dashboard powered by real database queries and **Chart.js** (Total Shipments, In Transit, Delivered, Delayed, Open Exceptions, Shipment by Status/Carrier, Delay/Exception Rate).
-- [ ] Refactor UI architecture from liquid-glass translucency to **Clean Minimalist & Solid Design** (Solid Warm Bone `#FAEFDB` surfaces, crisp 1px `#012B23/10` borders, zero GPU blur artifacts, high data density).
-- [ ] Implement multi-parameter Search & Filter (shipment/reference number, status, carrier, origin, destination, date range, delay status) with sorting and server-side pagination.
-- [ ] Implement In-App Notifications (and optional Email notifications) for status updates, delays, and exceptions.
+- [x] Render database-backed staff and customer dashboards with KPI cards, shipment status charts, and carrier allocation.
+- [x] Apply the light workspace palette across Admin, Operator, and Customer, including solid panels and a sticky floating pill.
+- [x] Implement shipment search, filters, sorting, and server-side pagination.
+- [x] Implement in-app notifications for shipment events and delays.
 
 ### Phase 6: Security Hardening, Realistic Seeders & Full Test Suite (Days 25–27 | Milestone P14)
 - [x] Build `DatabaseSeeder` with realistic, consistent global demo data (including accounts for Admin, Operator, and Customer).
 - [x] Perform Security Audit (Backend authorization on all routes, FormRequest validation, CSRF, XSS, SQLi, Mass Assignment protection, zero secrets in Git).
-- [x] Run full automated test suite (132 tests / 844 assertions passing; verified through direct PHPUnit bootstrap on this OneDrive workspace).
+- [x] Run the PHPUnit feature suite. See the current verification notes in [README](README.md).
 
 ### Phase 7: Cloud Deployment, English Documentation & Interview Prep (Days 28–30 | Milestone P15)
-- [x] Gunakan `TelemetryWaveBg` varian landing pada login/register, semua peran, error dan maintenance; terapkan liquid glass ringan pada panel serta navigasi dengan fallback solid.
-- [x] Tambahkan Pengaturan Akun untuk admin, operator, dan customer: edit profil pribadi, konfirmasi sandi saat mengganti email, dan ganti kata sandi dengan audit aman; akses melalui navigasi akun.
-- [x] Selaraskan animasi masuk pada halaman admin, operator, customer, login, dan register; rapikan layout operasional dan form autentikasi dengan permukaan solid dan efek yang lebih tenang.
-- [x] Implementasikan hero bertema peta batimetri: SVG kontur dekoratif, parallax ringan pada desktop, masking text tanpa highlight, dan fallback reduced motion.
-- [x] Tambahkan page transition singkat melalui `usePageEntrance` untuk layout admin/customer dan guest tanpa animasi masuk ganda.
-- [ ] Uji visual desktop/mobile, back/forward, dan login di browser setelah deployment manual.
-- [x] Build production UI (`Welcome.vue`, `HeroFleetShowcase.vue`, Role Dashboards, MapLibre + Globe.gl + GSAP motion system).
-- [x] Write & sync English documentation (`README.md`, `ARCHITECTURE.md`, `PRD.md`, `SKILL.md`, `desain.md`) with fresh Puppeteer UI screenshots.
+- [x] Apply Delixie’s editorial design to login, registration, error, and maintenance pages.
+- [x] Add account settings for Admin, Operator, and Customer, including profile edits, password confirmation for email changes, and audited password changes.
+- [x] Align entrance animations across dashboards and authentication pages. Use solid surfaces and restrained motion in operational layouts and forms.
+- [x] Use port photography in the hero, service cards, and a transport carousel with details for each mode.
+- [x] Add a short page transition through `usePageEntrance` for staff, customer, and guest layouts, with one entrance animation per navigation.
+- [ ] Verify desktop and mobile layouts, browser back and forward navigation, and login after manual deployment.
+- [x] Build the production UI with Vite, MapLibre, Vue, and GSAP.
+- [x] Synchronize README, architecture, requirements, domain guidelines, and design notes with the current application.
+- [ ] Capture new screenshots showing the light workspace and the current public landing page.
 - [ ] Conduct final **Mock Code Ownership Interview** rehearsal.
 
 ---
@@ -94,7 +95,7 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 - Role-scoped Gemini AI copilot widget with tracking analysis and tariff insights.
 
 ### Extension 5: GSAP Scroll, Container & Card Motion System (`useGsapMotion.js`) — Shipped
-- Lightweight entrance/scroll/counter motion with `prefers-reduced-motion` support while preserving `HeroGlobe3D` rotation.
+- Lightweight entrance/scroll/counter motion with `prefers-reduced-motion` support while preserving MapLibre globe rotation.
 
 ---
 

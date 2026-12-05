@@ -53,7 +53,7 @@ public function canTransition(string $from, string $to): bool
 - **HTTP Client:** Wrap external calls (Open-Meteo Weather, Gemini AI, Nominatim) in `try / catch` with timeouts/retries and safe fallback arrays.
 - **GSAP Motion (`useGsapMotion.js`):**
   - Restrict entrance/reveal motion to scroll sections, containers, KPI counters, and card content staggers (`transform` + `opacity` only, `clearProps: 'transform,opacity'`).
-  - Keep 3D vehicle cutouts static without distracting motion; preserve `HeroGlobe3D` native `autoRotate`.
+  - Use the shared MapLibre globe view and respect reduced-motion preferences. Keep vehicle and overlay motion scoped to its component.
   - Always clean up contexts (`ctx.revert()`) on unmount, skip above-fold elements (`top < innerHeight * 0.95`), and respect `prefers-reduced-motion: reduce`.
 - **File Modularity:** Keep Vue pages/components and utility modules cleanly decoupled below **300 lines**.
 
