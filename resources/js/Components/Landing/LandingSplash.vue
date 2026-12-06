@@ -39,11 +39,11 @@ function play() {
             yPercent: -100,
             duration: 0.9,
             ease: 'power4.inOut',
-            onStart: () => emit('revealed'),
             onComplete: () => {
                 visible.value = false;
             },
-        }, '+=0.05');
+        }, '+=0.05')
+        .call(() => emit('revealed'), null, '-=0.45');
 }
 
 async function replay() {

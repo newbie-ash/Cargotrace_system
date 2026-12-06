@@ -1,8 +1,10 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
+import { motion } from 'motion-v';
 import CustomerHeaderGreeting from '@/Components/Dashboard/CustomerHeaderGreeting.vue';
 import CustomerBentoKpiGrid from '@/Components/Dashboard/CustomerBentoKpiGrid.vue';
 import CustomerTrackingDetail from '@/Components/Dashboard/CustomerTrackingDetail.vue';
+import { dashboardCardMotion } from '@/Utils/motionPresets';
 
 const props = defineProps({
     stats: {
@@ -106,7 +108,11 @@ const statusBadge = (st) => {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start lg:items-stretch">
             <!-- Left: Minimal Shipment Selector & Checkpoint Timeline -->
             <div class="contents lg:block lg:col-span-4 lg:space-y-4">
-                <div class="order-1 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 sm:p-5 text-workspace-ink">
+                <motion.div
+                    v-bind="dashboardCardMotion(0, { hoverY: -3, hoverScale: 1.004 })"
+                    :whilePress="undefined"
+                    class="order-1 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 sm:p-5 text-workspace-ink"
+                >
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-xs font-medium text-workspace-muted">Daftar Kargo</h3>
                         <span class="text-xs font-mono text-workspace-muted tabular-nums">{{ filteredShipments.length }}</span>
@@ -157,10 +163,15 @@ const statusBadge = (st) => {
                             Tidak ada kargo ditemukan
                         </p>
                     </div>
-                </div>
+                </motion.div>
 
                 <!-- Minimal Checkpoint Timeline -->
-                <div v-if="selectedShipment" class="order-3 lg:order-none rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 sm:p-5 text-workspace-ink">
+                <motion.div
+                    v-if="selectedShipment"
+                    v-bind="dashboardCardMotion(1, { hoverY: -3, hoverScale: 1.004 })"
+                    :whilePress="undefined"
+                    class="order-3 lg:order-none rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-4 sm:p-5 text-workspace-ink"
+                >
                     <h3 class="text-xs font-medium text-workspace-muted mb-3">Rute Checkpoint</h3>
                     <div class="relative pl-4 space-y-3 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-workspace-line">
                         <div class="relative">
@@ -179,18 +190,23 @@ const statusBadge = (st) => {
                             <p class="text-xs font-medium text-workspace-ink truncate">{{ selectedShipment.destination_location?.name }}</p>
                         </div>
                     </div>
-                </div>
+                </motion.div>
             </div>
 
             <!-- Right: Selected Shipment Map & Specs -->
-            <div v-if="selectedShipment" class="order-2 lg:order-none lg:col-span-8 flex flex-col min-w-0">
+            <motion.div
+                v-if="selectedShipment"
+                v-bind="dashboardCardMotion(2, { hoverY: -3, hoverScale: 1.003 })"
+                :whilePress="undefined"
+                class="order-2 lg:order-none lg:col-span-8 flex flex-col min-w-0"
+            >
                 <CustomerTrackingDetail
                     :shipment="selectedShipment"
                     :copied-link="copiedLink"
                     @copy-tracking-link="copyTrackingLink"
                     @open-bol-modal="emit('openBolModal', $event)"
                 />
-            </div>
+            </motion.div>
         </div>
     </div>
 </template>

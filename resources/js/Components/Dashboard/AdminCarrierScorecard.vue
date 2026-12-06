@@ -1,4 +1,7 @@
 <script setup>
+import { motion } from 'motion-v';
+import { dashboardCardMotion } from '@/Utils/motionPresets';
+
 const props = defineProps({
     scorecards: {
         type: Array,
@@ -16,7 +19,12 @@ const modeIcon = (mode) => {
 </script>
 
 <template>
-    <div v-if="scorecards.length" class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 mb-6 text-workspace-ink">
+    <motion.div
+        v-if="scorecards.length"
+        v-bind="dashboardCardMotion(2, { hoverY: -3, hoverScale: 1.003 })"
+        :whilePress="undefined"
+        class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 mb-6 text-workspace-ink"
+    >
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <div>
                 <h3 class="text-sm font-semibold text-workspace-ink">Carrier SLA Scorecard</h3>
@@ -70,7 +78,7 @@ const modeIcon = (mode) => {
                 </tbody>
             </table>
         </div>
-    </div>
+    </motion.div>
     <div v-else class="rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 text-workspace-ink">
         <h3 class="text-sm font-semibold">Carrier Scorecard</h3>
         <p class="text-xs text-workspace-muted mt-2">Belum ada carrier aktif untuk dinilai.</p>

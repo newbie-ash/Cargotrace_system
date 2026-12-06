@@ -2,10 +2,10 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import gsap from 'gsap';
-import { useStaggerEntrance } from '@/Composables/useGsapMotion';
+import { motion } from 'motion-v';
+import { dashboardCardMotion } from '@/Utils/motionPresets';
 
 const rowRef = ref(null);
-useStaggerEntrance(rowRef, '.analytics-card', { y: 12, stagger: 0.08, duration: 0.44 });
 
 let chartCtx = null;
 onMounted(() => {
@@ -99,7 +99,11 @@ const carrierArcs = computed(() => {
 <template>
     <div ref="rowRef" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
         <!-- Left: Status Distribution Bar Chart -->
-        <div class="analytics-card lg:col-span-8 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink">
+        <motion.div
+            v-bind="dashboardCardMotion(0, { hoverY: -3, hoverScale: 1.005 })"
+            :whilePress="undefined"
+            class="analytics-card lg:col-span-8 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink"
+        >
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                     <div>
@@ -159,10 +163,14 @@ const carrierArcs = computed(() => {
                     Belum ada pengiriman untuk ditampilkan.
                 </div>
             </div>
-        </div>
+        </motion.div>
 
         <!-- Right: Carrier Allocation Donut Chart -->
-        <div class="analytics-card lg:col-span-4 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink">
+        <motion.div
+            v-bind="dashboardCardMotion(1, { hoverY: -3, hoverScale: 1.005 })"
+            :whilePress="undefined"
+            class="analytics-card lg:col-span-4 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink"
+        >
             <div>
                 <h2 class="text-base font-semibold text-workspace-ink">Alokasi Mitra Armada</h2>
                 <p class="text-xs text-workspace-muted mt-0.5">Proporsi volume per carrier</p>
@@ -190,6 +198,6 @@ const carrierArcs = computed(() => {
                 </div>
             </div>
             <p v-else class="pt-3 border-t border-workspace-line text-xs text-workspace-muted">Belum ada kargo yang dialokasikan ke carrier.</p>
-        </div>
+        </motion.div>
     </div>
 </template>

@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-vue-next';
 import { Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
+import { scrollToTarget } from '@/Composables/useLenis';
 import { useI18n } from '@/Utils/i18n';
 
 defineProps({ accountHref: { type: String, required: true } });
@@ -50,7 +51,7 @@ function useLogo() {
         return;
     }
     emit('replaySplash');
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    scrollToTarget(0);
 }
 
 function closeExpanded() {

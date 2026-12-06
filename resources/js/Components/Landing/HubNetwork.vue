@@ -115,6 +115,12 @@ const networkStyle = {
 
 let map;
 let markers = [];
+
+function syncScrollZoom(event) {
+    if (!map) return;
+    if (event.ctrlKey || event.metaKey) map.scrollZoom.enable();
+    else map.scrollZoom.disable();
+}
 const motion = useHubMapMotion({
     getMap: () => map,
     isFlat,
@@ -229,7 +235,8 @@ onMounted(() => {
                 projection: { type: ['interpolate', ['linear'], ['zoom'], 3, 'vertical-perspective', flatZoom, 'mercator'] },
                 layers: mapStyle.layers.filter(layer => layer.id !== 'satellite'),
             } : mapStyle,
-            maxPitch: 0, cooperativeGestures: true,
+            maxPitch: 0,
+            scrollZoom: false,
             ...(props.showCorridors ? {
                 attributionControl: { compact: true }, dragRotate: false, touchPitch: false,
             } : {}),
@@ -278,7 +285,7 @@ onBeforeUnmount(() => {
         <div
             ref="container" class="map-canvas" role="region"
             :aria-label="t(route ? 'landing.tracking_map' : 'landing.map_label')"
-            @pointerdown="motion.pause" @wheel.passive="motion.pause" @keydown="motion.pause"
+            @pointerdown="motion.pause" @wheel.capture.passive="syncScrollZoom" @keydown="motion.pause"
         ></div>
         <div v-if="available" class="map-actions">
             <button type="button" @click="showWorld">{{ t('landing.show_world') }}</button>

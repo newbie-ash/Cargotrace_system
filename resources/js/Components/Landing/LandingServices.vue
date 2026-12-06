@@ -1,6 +1,8 @@
 <script setup>
 import { ArrowUpRight } from 'lucide-vue-next';
+import { motion } from 'motion-v';
 import { useI18n } from '@/Utils/i18n';
+import { landingCardMotion } from '@/Utils/motionPresets';
 
 const emit = defineEmits(['openUtility']);
 const { locale, t } = useI18n();
@@ -56,12 +58,13 @@ function resetCardMagnet(event) {
 <template>
     <section id="layanan" class="delixie-services scroll-mt-28" aria-labelledby="services-heading">
         <div class="landing-frame">
-            <h2 id="services-heading" :key="locale" class="delixie-section-title">{{ t('landing.services') }}</h2>
+            <h2 id="services-heading" :key="locale" class="delixie-section-title">{{ t('landing.services_title') }}</h2>
             <ul class="service-list">
-                <li
-                    v-for="service in services"
+                <motion.li
+                    v-for="(service, index) in services"
                     :key="service.tool"
                     class="service-item"
+                    v-bind="landingCardMotion(index)"
                     @pointermove="moveCardMagnet"
                     @pointerleave="resetCardMagnet"
                     @pointercancel="resetCardMagnet"
@@ -92,7 +95,7 @@ function resetCardMagnet(event) {
                             <p>{{ service.description[locale] }}</p>
                         </div>
                     </div>
-                </li>
+                </motion.li>
             </ul>
         </div>
     </section>

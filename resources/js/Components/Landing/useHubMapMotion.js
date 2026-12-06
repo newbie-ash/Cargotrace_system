@@ -50,7 +50,7 @@ export function useHubMapMotion({ getMap, isFlat, demoRoute, mode, autoRotate, a
         lastFrameTime = now;
 
         const map = getMap();
-        if (!map) return;
+        if (!map || document.documentElement.classList.contains('lenis-scrolling')) return;
         if (delta > 0 && autoRotate() && !motionPreference.matches && !isFlat.value && !heldPointers.size && !map.isMoving()) {
             const { lng, lat } = map.getCenter();
             map.setCenter([(lng + Math.min(delta, 80) * 0.004 + 540) % 360 - 180, lat]);

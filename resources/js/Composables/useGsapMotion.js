@@ -12,22 +12,36 @@ const prefersReducedMotion = () =>
 export function useStaggerEntrance(rootRef, selector, opts = {}) {
     let ctx = null;
 
-    onMounted(() => {
+    const setup = () => {
         if (!rootRef.value || prefersReducedMotion()) return;
+        ctx?.revert();
         ctx = gsap.context(() => {
             const targets = gsap.utils.toArray(selector);
             if (!targets.length) return;
-            gsap.from(targets, {
-                y: opts.y ?? 12,
-                opacity: 0,
-                duration: opts.duration ?? 0.4,
-                stagger: opts.stagger ?? 0.045,
-                ease: opts.ease ?? 'power3.out',
-                clearProps: 'transform,opacity',
-            });
+            if (opts.ready && !opts.ready()) {
+                gsap.set(targets, { y: opts.y ?? 12, opacity: 0 });
+                return;
+            }
+            gsap.fromTo(
+                targets,
+                { y: opts.y ?? 12, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: opts.duration ?? 0.4,
+                    delay: opts.delay ?? 0,
+                    stagger: opts.stagger ?? 0.045,
+                    ease: opts.ease ?? 'power3.out',
+                    clearProps: 'transform,opacity',
+                }
+            );
         }, rootRef.value);
-    });
+    };
 
+    onMounted(setup);
+    if (opts.watchSource) {
+        watch(opts.watchSource, () => nextTick(setup));
+    }
     onUnmounted(() => ctx?.revert());
 }
 
@@ -225,6 +239,11 @@ export function useWordScrollReveal(rootRef, selector, opts = {}) {
             gsap.utils.toArray(selector).forEach((el) => {
                 const words = splitElementIntoWords(el, opts.excludeSelector ?? null);
                 if (!words.length) return;
+
+                if (opts.ready && !opts.ready()) {
+                    gsap.set(words, { yPercent: opts.yPercent ?? 105, opacity: 0 });
+                    return;
+                }
 
                 const repeat = opts.scroll !== false && opts.once === false;
                 const inViewport = el.getBoundingClientRect().top < window.innerHeight * 0.92;

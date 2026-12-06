@@ -1,6 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
+import { motion } from 'motion-v';
 import NavbarPill from '@/Components/Landing/NavbarPill.vue';
 import LandingSplash from '@/Components/Landing/LandingSplash.vue';
 import HeroSection from '@/Components/Landing/HeroSection.vue';
@@ -10,7 +11,9 @@ import FooterSection from '@/Components/Landing/FooterSection.vue';
 import LandingServices from '@/Components/Landing/LandingServices.vue';
 import LandingTransport from '@/Components/Landing/LandingTransport.vue';
 import { hubSimulationRoutes, shipmentRoute } from '@/Utils/publicShipmentRoute';
+import { scrollToTarget } from '@/Composables/useLenis';
 import { useCountUp, useScrollReveal, useWordScrollReveal } from '@/Composables/useGsapMotion';
+import { landingCardMotion } from '@/Utils/motionPresets';
 import { useI18n } from '@/Utils/i18n';
 import '../../css/delixie-landing.css';
 
@@ -73,6 +76,8 @@ const trackingPreviewItems = computed(() => isId.value ? [
     { icon: 'bi-geo-alt', title: 'Shipment history', detail: 'Explore checkpoints and play the route simulation.' },
 ]);
 let hubMapObserver;
+let warmupHandle = null;
+let cancelWarmup = null;
 const countries = computed(() => new Set(props.locations.map(({ country }) => country).filter(Boolean)).size);
 const routeInput = computed(() => {
     if (!shipment.value) return '';
@@ -141,7 +146,7 @@ const scrollToUtility = async (tab) => {
     const target = { track: 'tracking-main-input', tariff: 'origin-select', hubs: 'hub-search' }[tab];
     document.getElementById(target)?.focus({ preventScroll: true });
     const section = opensHubDirectory ? networkSection.value : trackingSection.value;
-    section?.scrollIntoView({ block: 'start' });
+    if (section) scrollToTarget(section);
 };
 
 onMounted(() => {
@@ -151,6 +156,19 @@ onMounted(() => {
         ? document.getElementById(hash.slice(1))
         : (params.get('track') || params.get('number')) && trackingSection.value;
     if (section?.classList.contains('landing-section')) section.scrollIntoView({ block: 'start' });
+
+    const warmupHubMap = () => {
+        hubMapReady.value = true;
+        hubMapObserver?.disconnect();
+    };
+
+    if ('requestIdleCallback' in window) {
+        warmupHandle = window.requestIdleCallback(warmupHubMap, { timeout: 1400 });
+        cancelWarmup = () => window.cancelIdleCallback(warmupHandle);
+    } else {
+        warmupHandle = window.setTimeout(warmupHubMap, 900);
+        cancelWarmup = () => window.clearTimeout(warmupHandle);
+    }
 
     if (!('IntersectionObserver' in window)) {
         hubMapReady.value = true;
@@ -162,32 +180,35 @@ onMounted(() => {
             hubMapReady.value = true;
             observer.disconnect();
         }
-    }, { rootMargin: '240px' });
+    }, { rootMargin: '800px' });
     hubMapObserver.observe(hubMapSlot.value);
 });
 
-onUnmounted(() => hubMapObserver?.disconnect());
+onUnmounted(() => {
+    cancelWarmup?.();
+    hubMapObserver?.disconnect();
+});
 
 useWordScrollReveal(landingRoot, '.delixie-section-title', {
     duration: 0.6,
     stagger: 0.05,
     start: 'top 90%',
-    once: false,
+    once: true,
     watchSource: () => [locale.value, activeTool.value],
 });
 
-useScrollReveal(landingRoot, '.about-description, .network-description, .tracking-caption, .tracking-preview', {
+useScrollReveal(landingRoot, '.about-description, .transport-description, .network-description, .tracking-caption', {
     y: 16,
     duration: 0.6,
     start: 'top 92%',
-    once: false,
+    once: true,
 });
 
 useCountUp(landingRoot, '.network-stats dd', {
     scrollTrigger: true,
     start: 'top 92%',
     duration: 0.6,
-    once: false,
+    once: true,
 });
 </script>
 
@@ -214,7 +235,7 @@ useCountUp(landingRoot, '.network-stats dd', {
             <section id="bento" ref="networkSection" class="network-section landing-section" aria-labelledby="network-heading">
                 <div class="landing-frame hub-overview">
                     <div class="hub-intro min-w-0">
-                        <h2 id="network-heading" :key="locale" class="delixie-section-title">{{ t('nav.hub_network') }}</h2>
+                        <h2 id="network-heading" :key="locale" class="delixie-section-title">{{ t('landing.network_title') }}</h2>
                         <p class="network-description">{{ t('landing.network_description') }}</p>
                         <dl class="network-stats">
                             <div v-if="locations.length"><dt>{{ t('landing.hubs_registered') }}</dt><dd>{{ locations.length }}</dd></div>
@@ -237,7 +258,7 @@ useCountUp(landingRoot, '.network-stats dd', {
                 <div class="landing-frame tracking-shell" :class="{ 'tracking-shell--preview': showTrackingPreview }">
                     <div class="min-w-0">
                         <h2 id="tracking-heading" :key="`${locale}-${activeTool}`" class="delixie-section-title">
-                            {{ t(activeTool === 'tariff' ? 'nav.tariff_calculator' : 'hero.cta_track') }}
+                            {{ t(activeTool === 'tariff' ? 'landing.tariff_title' : 'landing.tracking_title') }}
                         </h2>
                         <p class="about-description">{{ t(activeTool === 'tariff' ? 'landing.tariff_description' : 'landing.tracking_description') }}</p>
                         <div class="tracking-layout" :class="{ 'tracking-layout--with-map': route && activeTool === 'track' }">
@@ -264,7 +285,12 @@ useCountUp(landingRoot, '.network-stats dd', {
                         </div>
                     </div>
 
-                    <aside v-if="showTrackingPreview" class="tracking-preview" aria-labelledby="tracking-preview-title">
+                    <motion.aside
+                        v-if="showTrackingPreview"
+                        class="tracking-preview"
+                        aria-labelledby="tracking-preview-title"
+                        v-bind="landingCardMotion(0, { y: 24, scale: 0.98, hoverY: -4, hoverScale: 1.01 })"
+                    >
                         <h3 id="tracking-preview-title">{{ isId ? 'Informasi yang tersedia' : 'What you can see' }}</h3>
                         <ul class="tracking-preview-list">
                             <li v-for="item in trackingPreviewItems" :key="item.icon">
@@ -279,7 +305,7 @@ useCountUp(landingRoot, '.network-stats dd', {
                             {{ isId ? 'Coba simulasi kargo' : 'Try a cargo simulation' }}
                             <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                         </a>
-                    </aside>
+                    </motion.aside>
                 </div>
             </section>
         </main>

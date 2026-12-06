@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref } from 'vue';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-vue-next';
+import { motion } from 'motion-v';
 import { useI18n } from '@/Utils/i18n';
 
 defineEmits(['track']);
@@ -218,8 +219,16 @@ function navigate(event) {
         aria-labelledby="transport-heading"
     >
         <div class="landing-frame transport-frame">
-            <h2 id="transport-heading" :key="locale" class="delixie-section-title transport-heading">{{ t('landing.transport') }}</h2>
-            <div class="transport-showcase" @keydown="navigate">
+            <h2 id="transport-heading" :key="locale" class="delixie-section-title transport-heading">{{ t('landing.transport_title') }}</h2>
+            <p class="transport-description">{{ t('landing.transport_description') }}</p>
+            <motion.div
+                class="transport-showcase"
+                :initial="{ opacity: 0, y: 24, scale: 0.98 }"
+                :whileInView="{ opacity: 1, y: 0, scale: 1 }"
+                :inViewOptions="{ once: true, amount: 0.15 }"
+                :transition="{ type: 'spring', stiffness: 240, damping: 24 }"
+                @keydown="navigate"
+            >
                 <div
                     class="transport-carousel"
                     :class="{ 'transport-carousel--dragging': dragging }"
@@ -235,6 +244,12 @@ function navigate(event) {
                         :data-position="cardPosition(index)"
                         :style="{ '--orbit-angle': (index - orbitIndex) * (360 / modes.length) + 'deg' }"
                     >
+                        <motion.div
+                            class="h-full w-full"
+                            :whileHover="dragging ? undefined : { y: -6, scale: 1.02 }"
+                            :whilePress="{ scale: 0.985 }"
+                            :transition="{ type: 'spring', stiffness: 340, damping: 26 }"
+                        >
                         <button
                             :ref="element => cards[index] = element"
                             class="transport-card"
@@ -269,6 +284,7 @@ function navigate(event) {
                                 </span>
                             </span>
                         </button>
+                        </motion.div>
                     </div>
                 </div>
 
@@ -341,7 +357,7 @@ function navigate(event) {
                         </div>
                     </footer>
                 </dialog>
-            </div>
+            </motion.div>
         </div>
     </section>
 </template>
@@ -371,7 +387,14 @@ function navigate(event) {
 .transport-details[data-detail="ship"] { --atlas-tint: 13 32 36; }
 .transport-frame { max-width: 59rem; }
 .transport-heading { font-size: clamp(2rem, min(4.25vw, 7svh), 3.35rem); }
-.transport-showcase { margin-top: clamp(.9rem, 2.6svh, 1.5rem); }
+.transport-description {
+    margin-top: .7rem;
+    max-width: 58ch;
+    color: #d6dce6;
+    font-size: clamp(.92rem, 1.25vw, 1.02rem);
+    line-height: 1.6;
+}
+.transport-showcase { margin-top: clamp(1rem, 2.8svh, 1.65rem); }
 
 .transport-carousel {
     --orbit-radius: 36cqi;

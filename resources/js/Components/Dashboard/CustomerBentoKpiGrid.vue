@@ -1,9 +1,10 @@
 <script setup>
 import { ref, computed } from 'vue';
-import { useStaggerEntrance, useCountUp } from '@/Composables/useGsapMotion';
+import { motion } from 'motion-v';
+import { useCountUp } from '@/Composables/useGsapMotion';
+import { dashboardCardMotion } from '@/Utils/motionPresets';
 
 const gridRef = ref(null);
-useStaggerEntrance(gridRef, '.bento-kpi-card', { y: 10, stagger: 0.045, duration: 0.38 });
 useCountUp(gridRef, '.kpi-number');
 
 const props = defineProps({
@@ -48,9 +49,10 @@ const cards = computed(() => [
 
 <template>
     <div ref="gridRef" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <div
-            v-for="card in cards"
+        <motion.div
+            v-for="(card, index) in cards"
             :key="card.label"
+            v-bind="dashboardCardMotion(index)"
             class="bento-kpi-card rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-3.5 sm:p-5 flex flex-col justify-between transition-colors hover:border-workspace-muted/40 min-w-0"
         >
             <div class="flex items-center justify-between gap-2 mb-2 sm:mb-4">
@@ -73,6 +75,6 @@ const cards = computed(() => [
                     {{ card.label }}
                 </p>
             </div>
-        </div>
+        </motion.div>
     </div>
 </template>

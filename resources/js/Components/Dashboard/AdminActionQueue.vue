@@ -1,5 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
+import { motion } from 'motion-v';
+import { dashboardCardMotion } from '@/Utils/motionPresets';
 
 const props = defineProps({
     exceptions: {
@@ -37,7 +39,11 @@ const formatDate = (dateStr) => {
 <template>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
         <!-- Exceptions Action Queue -->
-        <div class="lg:col-span-7 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 text-workspace-ink">
+        <motion.div
+            v-bind="dashboardCardMotion(0, { hoverY: -3, hoverScale: 1.004 })"
+            :whilePress="undefined"
+            class="lg:col-span-7 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 text-workspace-ink"
+        >
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div class="flex items-center gap-2.5">
                     <h3 class="text-sm font-semibold text-workspace-ink">Tiket Exception</h3>
@@ -86,10 +92,14 @@ const formatDate = (dateStr) => {
                     </button>
                 </div>
             </div>
-        </div>
+        </motion.div>
 
         <!-- Recent Audit Log Trail -->
-        <div class="lg:col-span-5 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink">
+        <motion.div
+            v-bind="dashboardCardMotion(1, { hoverY: -3, hoverScale: 1.004 })"
+            :whilePress="undefined"
+            class="lg:col-span-5 rounded-2xl workspace-panel bg-workspace-panel border border-workspace-line p-5 sm:p-6 flex flex-col justify-between text-workspace-ink"
+        >
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-semibold text-workspace-ink">Audit Trail Terbaru</h3>
@@ -119,6 +129,6 @@ const formatDate = (dateStr) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </motion.div>
     </div>
 </template>
