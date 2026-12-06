@@ -56,34 +56,34 @@ const savePassword = () => passwordForm.put('/account/password', {
                         <div>
                             <label for="account-name" class="block text-xs font-medium mb-1.5">Nama lengkap</label>
                             <input id="account-name" v-model="profileForm.name" type="text" required autocomplete="name" class="dark-input w-full h-11 px-3 text-sm" />
-                            <p v-if="profileForm.errors.name" class="text-xs text-workspace-ink mt-1">{{ profileForm.errors.name }}</p>
+                            <p v-if="profileForm.errors.name" class="text-xs text-rose-700 font-medium mt-1">{{ profileForm.errors.name }}</p>
                         </div>
                         <div>
                             <label for="account-email" class="block text-xs font-medium mb-1.5">Email</label>
                             <input id="account-email" v-model="profileForm.email" type="email" required autocomplete="email" class="dark-input w-full h-11 px-3 text-sm" />
-                            <p v-if="profileForm.errors.email" class="text-xs text-workspace-ink mt-1">{{ profileForm.errors.email }}</p>
+                            <p v-if="profileForm.errors.email" class="text-xs text-rose-700 font-medium mt-1">{{ profileForm.errors.email }}</p>
                         </div>
                         <div>
                             <label for="account-phone" class="block text-xs font-medium mb-1.5">Nomor telepon</label>
                             <input id="account-phone" v-model="profileForm.phone" type="tel" autocomplete="tel" class="dark-input w-full h-11 px-3 text-sm" />
-                            <p v-if="profileForm.errors.phone" class="text-xs text-workspace-ink mt-1">{{ profileForm.errors.phone }}</p>
+                            <p v-if="profileForm.errors.phone" class="text-xs text-rose-700 font-medium mt-1">{{ profileForm.errors.phone }}</p>
                         </div>
                         <div>
                             <label for="account-company" class="block text-xs font-medium mb-1.5">Perusahaan</label>
                             <input id="account-company" v-model="profileForm.company_name" type="text" autocomplete="organization" class="dark-input w-full h-11 px-3 text-sm" />
-                            <p v-if="profileForm.errors.company_name" class="text-xs text-workspace-ink mt-1">{{ profileForm.errors.company_name }}</p>
+                            <p v-if="profileForm.errors.company_name" class="text-xs text-rose-700 font-medium mt-1">{{ profileForm.errors.company_name }}</p>
                         </div>
                     </div>
 
                     <div v-if="profileForm.email.toLowerCase() !== profile.email.toLowerCase()">
                         <label for="email-current-password" class="block text-xs font-medium mb-1.5">Kata sandi saat ini untuk mengganti email</label>
                         <input id="email-current-password" v-model="profileForm.current_password" type="password" required autocomplete="current-password" class="dark-input w-full h-11 px-3 text-sm" />
-                        <p v-if="profileForm.errors.current_password" class="text-xs text-workspace-ink mt-1">{{ profileForm.errors.current_password }}</p>
+                        <p v-if="profileForm.errors.current_password" class="text-xs text-rose-700 font-medium mt-1">{{ profileForm.errors.current_password }}</p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-workspace-line">
                         <p class="text-xs text-workspace-muted">Peran: <span class="text-workspace-ink font-medium">{{ roleLabel }}</span> <span class="ml-1">(hanya admin yang mengelola peran dari menu Users)</span></p>
-                        <button type="submit" :disabled="profileForm.processing" class="shrink-0 rounded-xl bg-workspace-action hover:bg-workspace-action-hover px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer">Simpan profil</button>
+                        <button type="submit" :disabled="profileForm.processing" class="shrink-0 rounded-xl bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer">Simpan profil</button>
                     </div>
                 </form>
             </section>
@@ -98,21 +98,21 @@ const savePassword = () => passwordForm.put('/account/password', {
                     <div>
                         <label for="current-password" class="block text-xs font-medium mb-1.5">Kata sandi saat ini</label>
                         <input id="current-password" v-model="passwordForm.current_password" type="password" required autocomplete="current-password" class="dark-input w-full h-11 px-3 text-sm" />
-                        <p v-if="passwordForm.errors.current_password" class="text-xs text-workspace-ink mt-1">{{ passwordForm.errors.current_password }}</p>
+                        <p v-if="passwordForm.errors.current_password" class="text-xs text-rose-700 font-medium mt-1">{{ passwordForm.errors.current_password }}</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="new-password" class="block text-xs font-medium mb-1.5">Kata sandi baru</label>
                             <input id="new-password" v-model="passwordForm.password" type="password" required minlength="8" autocomplete="new-password" class="dark-input w-full h-11 px-3 text-sm" />
-                            <p v-if="passwordForm.errors.password" class="text-xs text-workspace-ink mt-1">{{ passwordForm.errors.password }}</p>
+                            <p v-if="passwordForm.errors.password" class="text-xs text-rose-700 font-medium mt-1">{{ passwordForm.errors.password }}</p>
                         </div>
                         <div>
                             <label for="confirm-password" class="block text-xs font-medium mb-1.5">Konfirmasi kata sandi baru</label>
                             <input id="confirm-password" v-model="passwordForm.password_confirmation" type="password" required minlength="8" autocomplete="new-password" class="dark-input w-full h-11 px-3 text-sm" />
                         </div>
                     </div>
-                    <div class="flex justify-end pt-3 border-t border-workspace-line">
-                        <button type="submit" :disabled="passwordForm.processing" class="rounded-xl bg-workspace-action hover:bg-workspace-action-hover px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer">Ganti kata sandi</button>
+                    <div class="flex flex-col sm:flex-row sm:justify-end pt-3 border-t border-workspace-line">
+                        <button type="submit" :disabled="passwordForm.processing" class="rounded-xl bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer">Ganti kata sandi</button>
                     </div>
                 </form>
             </section>
