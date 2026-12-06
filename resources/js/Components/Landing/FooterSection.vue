@@ -16,14 +16,14 @@ const navigation = [
 </script>
 
 <template>
-    <footer class="border-t border-white/10 bg-[#101820] text-[var(--landing-paper)]">
+    <footer class="border-t border-white/10 dark:border-[#966DFF]/20 bg-[#101820] dark:bg-[#0D0229] text-[#f8f7f4] dark:text-[#E8DFFF]">
         <div class="landing-frame pt-6 pb-4 lg:pt-8">
             <div class="grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-[2fr_1fr_1fr]">
                 <div class="col-span-2 lg:col-span-1">
                     <a href="/" class="group inline-flex min-h-11 items-center lg:min-h-8">
                         <DelixieLogo
                             size-class="size-6"
-                            wordmark-class="text-lg font-extrabold tracking-tight text-[var(--landing-paper)]"
+                            wordmark-class="text-lg font-extrabold tracking-tight text-[#f8f7f4] dark:text-[#E8DFFF]"
                         />
                     </a>
                     <p class="mt-1 max-w-[22rem] text-sm leading-5 text-slate-300">

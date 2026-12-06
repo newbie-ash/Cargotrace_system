@@ -6,6 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title inertia>{{ config('app.name', 'Delixie') }}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <script>
+        try {
+            if (localStorage.getItem('delixie.theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+    </script>
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

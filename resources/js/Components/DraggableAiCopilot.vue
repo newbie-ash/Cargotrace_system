@@ -292,13 +292,13 @@ onUnmounted(() => {
                 @pointermove="onPointerMove"
                 @pointerup="onPointerUp"
                 @pointercancel="onPointerUp"
-                class="w-13 h-13 rounded-2xl bg-[#f8f7f4] workspace:bg-workspace-panel hover:bg-white workspace:hover:bg-workspace-subtle text-[#4a4640] workspace:text-workspace-ink shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-[#e6007a]/40 workspace:border-workspace-brand/40 [touch-action:none] select-none"
+                class="w-13 h-13 rounded-2xl bg-[#f8f7f4] dark:bg-[#1E055E] workspace:bg-workspace-panel hover:bg-white dark:hover:bg-[#280B75] workspace:hover:bg-workspace-subtle text-[#4a4640] dark:text-[#E8DFFF] workspace:text-workspace-ink shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-[#e6007a]/40 dark:border-[#966DFF]/45 workspace:border-workspace-brand/40 [touch-action:none] select-none"
                 title="Asisten AI Fixie (Bisa digeser)"
                 aria-label="Asisten AI Fixie"
-                :class="{ 'ring-2 ring-[#e6007a] workspace:ring-workspace-brand': isOpen }"
+                :class="{ 'ring-2 ring-[#e6007a] dark:ring-[#966DFF] workspace:ring-workspace-brand': isOpen }"
             >
 
-                <i v-if="isOpen" class="bi bi-chevron-down text-lg text-[#e6007a] workspace:text-workspace-brand pointer-events-none" aria-hidden="true"></i>
+                <i v-if="isOpen" class="bi bi-chevron-down text-lg text-[#e6007a] dark:text-[#966DFF] workspace:text-workspace-brand pointer-events-none" aria-hidden="true"></i>
                 <FixieBotIcon v-else size-class="w-8 h-8 transition-transform group-hover:scale-105 pointer-events-none" />
             </button>
         </div>

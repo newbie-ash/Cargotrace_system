@@ -7,27 +7,37 @@
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-6.20-396B94?style=for-the-badge&logo=maplibre&logoColor=white)](https://maplibre.org)
 [![GSAP](https://img.shields.io/badge/GSAP-3.15-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com)
-[![Test Suite](https://img.shields.io/badge/Tests-154%20Passed%20(1120%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
+[![Motion-v](https://img.shields.io/badge/Motion_for_Vue-2.13-FFF312?style=for-the-badge&logo=framer&logoColor=black)](https://motion.dev)
+[![Lenis](https://img.shields.io/badge/Lenis-1.3-1C1C1E?style=for-the-badge)](https://lenis.darkroom.engineering)
+[![Test Suite](https://img.shields.io/badge/Tests-158%20Passed%20(1143%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
 
 > **Academic Milestone:** Web Programming 2 Final Project (UAS)  
 > **Architecture:** Service-Layer Monolith with Inertia.js 3 (Vue 3.5) & RESTful Sanctum API  
-> **UI Design Language:** Delixie Warm Paper Editorial — Warm Paper (`#eeebe3`), Greige Sidebar (`#cfc8be`), Taupe Borders (`#9e9589`), Ink Typography (`#4a4640`), Serif Editorial Display, and High-Contrast Harbor Auth (`#101820` + `#F43F5E`).
+> **UI Design Language:** Dual-Theme Delixie Editorial — **Warm Paper Light** (`#eeebe3` / `#cfc8be` / `#9e9589` / `#4a4640` + `#E6007A`) and **Midnight Violet Dark Mode** (`#14033E` / `#1E055E` / `#966DFF` / `#E8DFFF` + `#FF78BE`) with circular `View Transitions` wipe and Nocturnal Harbor Auth (`#101820` + `#F43F5E`).
 
 ---
 
 ## Platform Interface & Screenshots
 
-### 1. Public Editorial Landing Page (`/`)
-*Warm paper editorial hero with serif typography (`Follow your cargo, from departure to arrival`), floating glass navbar with bilingual toggle (`ID`/`EN`), multimodal transport showcase (`LandingTransport`), interactive MapLibre GL world hub directory (`HubNetwork` & `HubCargoDirectory`), public shipment tracker, and tariff/CO₂ calculator.*
+### 1. Public Editorial Landing Page (`/`) — Light & Dark Modes
+*Warm paper editorial hero with aligned single-step L-cutout (`#delixie-hero-cutout`), hover warehouse video (`warehouse-hover.mp4`), synchronized splash reveal (`LandingSplash.vue`), floating glass navbar with bilingual toggle (`ID`/`EN`) and circular `ThemeToggle` (`Sun`/`Moon`), multimodal transport coverflow (`LandingTransport`), interactive MapLibre GL world hub directory (`HubNetwork`), public shipment tracker, and live FX tariff/CO₂ calculator.*
 
-![CargoTrace Editorial Landing Page](docs/screenshots/landing_page_preview.png)
+| Warm Paper Light Mode (`/`) | Midnight Violet Dark Mode (`/`) |
+|:---:|:---:|
+| ![CargoTrace Editorial Landing Page Light](docs/screenshots/landing_page_preview.png) | ![CargoTrace Editorial Landing Page Dark](docs/screenshots/landing_dark_preview.png) |
+
+| Transport Coverflow Showcase (`#transportasi`) | World Hub Network Globe (`#bento`) |
+|:---:|:---:|
+| ![CargoTrace Fleet Showcase](docs/screenshots/landing_fleet_showcase.png) | ![CargoTrace Hub Network Globe](docs/screenshots/landing_route_map_preview.png) |
 
 ---
 
-### 2. Administrator Operational Command Dashboard
-*Warm paper mission control for Administrators featuring greige floating sidebar, 8 Bento KPI cards, exception review queue (`Tiket Exception`), recent immutable audit trail feed (`Audit Trail Terbaru`), and full User/RBAC administration.*
+### 2. Administrator Operational Command Dashboard — Light & Dark Modes
+*Mission control for Administrators featuring Light Warm Paper / Dark Midnight Violet styling (`#14033E` / `#1E055E` / `#966DFF` / `#E8DFFF` / `#FF78BE`), floating sidebar, 8 Motion-v animated Bento KPI cards, exception review queue (`Tiket Exception`), recent immutable audit trail feed (`Audit Trail Terbaru`), theme-reactive analytics charts, and full User/RBAC administration.*
 
-![CargoTrace Operational Admin Dashboard](docs/screenshots/admin_dashboard_preview.png)
+| Admin Dashboard Light Mode | Admin Dashboard Dark Mode (`#1E055E` / `#966DFF`) |
+|:---:|:---:|
+| ![CargoTrace Operational Admin Dashboard](docs/screenshots/admin_dashboard_preview.png) | ![CargoTrace Admin Dashboard Dark Mode](docs/screenshots/admin_dashboard_dark_preview.png) |
 
 ---
 
@@ -38,10 +48,12 @@
 
 ---
 
-### 4. Customer Interactive Cargo Tracking Portal
-*Streamlined warm-paper customer portal featuring role-isolated cargo stats, 30s live telemetry refresh, searchable shipment list, checkpoint timeline, and full-height MapLibre GL satellite route simulation.*
+### 4. Customer Interactive Cargo Tracking Portal — Light & Dark Modes
+*Streamlined customer portal featuring role-isolated cargo stats, 30s live telemetry refresh, searchable shipment list, checkpoint timeline, and full-height MapLibre GL satellite route simulation in both Warm Paper Light and Midnight Violet Dark themes.*
 
-![CargoTrace Customer Tracking Dashboard](docs/screenshots/customer_dashboard_preview.png)
+| Customer Portal Light Mode | Customer Portal Dark Mode |
+|:---:|:---:|
+| ![CargoTrace Customer Tracking Dashboard](docs/screenshots/customer_dashboard_preview.png) | ![CargoTrace Customer Portal Dark Mode](docs/screenshots/customer_dashboard_dark_preview.png) |
 
 ---
 
@@ -111,9 +123,10 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - Printable modal (`BillOfLadingModal.vue`) and DomPDF server-side document export (`barryvdh/laravel-dompdf`).
 - Pure client-side SVG QR verification linking to public tracking (`/?track=CT-...`), SHA-256 verification digest, and native Web Share / clipboard fallback.
 
-### 2.7 Warm Paper Editorial UI, Custom Status Pages & GSAP Motion
-- Unified **Warm Paper Editorial** workspace (`--color-workspace-paper: #eeebe3`, `--color-workspace-greige: #cfc8be`, `--color-workspace-ink: #4a4640`) paired with custom Inertia/Blade status & maintenance views (`Error.vue`, `Maintenance.vue`, `errors/delixie-status.blade.php`, `CheckMaintenanceMode`, `SecurityHeadersMiddleware`).
-- Centralized GSAP 3.15 motion (`useGsapMotion.js`) scoped cleanly to scroll reveals (`ScrollTrigger`), container transitions, KPI count-ups, and card staggers while honoring `prefers-reduced-motion`.
+### 2.7 Dual-Theme UI, Motion-v + Lenis & Full-Bleed Status Pages
+- Unified CSS-token theme system spanning **Warm Paper Light** (`#eeebe3` / `#cfc8be` / `#4a4640` / `#E6007A`) and **Midnight Violet Dark Mode** (`#14033E` / `#1E055E` / `#966DFF` / `#E8DFFF` + `#FF78BE` legible accents & `--color-chart-*` tokens), persisted via `delixie.theme` with an inline anti-FOUC script and circular `View Transitions` wipe (`useTheme.js` + `ThemeToggle.vue`).
+- Full-bleed Inertia/Blade status & maintenance views (`Error.vue`, `Maintenance.vue`, `errors/delixie-status.blade.php`, `CheckMaintenanceMode`, `SecurityHeadersMiddleware`) framed over `auth-harbor.webp` with directional scrims and oversized `#ff6eb4` status codes.
+- Hybrid animation architecture pairing `motion-v` (`^2.13.0` via `motionPresets.js` + `<MotionConfig reducedMotion="user">`) for viewport/hover card reveals, `lenis` (`^1.3.30` via `useLenis.js`) for ScrollTrigger-synced smooth scroll with WebGL map pause, and GSAP (`3.15` via `useGsapMotion.js`) for curtain reveals and KPI counters.
 
 ---
 
@@ -131,18 +144,19 @@ Platform ini dirancang dan dikembangkan menggunakan kolaborasi dua ekosistem age
 | **Antigravity Orchestrator** | `Gemini 4 Neon`, `Gemini 4 Carbon`, `Claude Opus 5.5` | Architecture planning, multi-file refactoring, Warm Paper Editorial UI/UX redesign, MapLibre GL geospatial routing, and Puppeteer visual verification. |
 | **Codex Agent** | `GPT-6.2 Astra`, `GPT-6 Sol`, `GPT-6.1 Terra` | Feature implementation, Laravel Service Layer & security hardening, Vue component engineering, and PHPUnit feature test coverage. |
 
-### 3.3 Geospatial, Atmospheric & Motion Tools
+### 3.3 Geospatial, Atmospheric, Currency & Motion Tools
 | Tool / Library | Role in CargoTrace |
 |---|---|
-| **MapLibre GL (`6.20`) + `topojson-client`** | Unified geospatial engine for Landing Hub Network, Split Cockpit, and Shipment Detail with satellite/light styles, 3D markers, and unwrapped `180°` bounds. |
-| **GSAP (`3.15`) + `ScrollTrigger`** | Entrance, container switch, KPI count-up, and viewport-safe scroll reveals (`ctx.revert()` cleanup). |
-| **Open-Meteo API** | Cached (`/api/weather`) port temperature, wind velocity, WMO weather codes, and maritime safety badges. |
+| **MapLibre GL (`6.20`) + `topojson-client`** | Unified geospatial engine for Landing Hub Network, Split Cockpit, and Shipment Detail with satellite/light styles, 3D markers, `Ctrl`/`Meta` zoom guard, idle preloading, and unwrapped `180°` bounds. |
+| **Motion for Vue (`2.13`) + Lenis (`1.3`) + GSAP (`3.15`)** | Declarative card reveal/hover presets (`motionPresets.js`), ScrollTrigger-synced smooth scroll (`useLenis.js` pausing MapLibre orbit during scroll), KPI counters, and splash curtain choreography. |
+| **Open-Meteo API & Live FX (Frankfurter / open.er-api)** | Cached (`/api/weather`) port telemetry and real-time USD/IDR currency conversion inside `TariffEstimatorService` with static fallback. |
 | **OSRM Driving Engine + Nominatim** | Live highway geometry for connected overland `LAND` corridors and location geocoding fallback. |
-| **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards and downloadable PDF waybills. |
-| **Puppeteer + PHPUnit (`12.5`)** | Headless Chromium visual verification and 154 automated feature tests (`1120` assertions). |
+| **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards (using Light/Dark CSS chart tokens) and downloadable PDF waybills. |
+| **Puppeteer + PHPUnit (`12.5`)** | Headless Edge/Chromium visual verification (`1440×900` Light/Dark screenshots) and `158` automated feature tests (`1143` assertions). |
 
-### 3.4 Engineering Skills & Agent Rules
-- **Domain & Architecture Skill ([`SKILL.md`](SKILL.md)):** Enforces Service-Layer separation, FSM state machine validation, append-only `TrackingEvent` chronology, Antimeridian routing standards, and external API resilience.
+### 3.4 Engineering Skills, Data Dictionary & Agent Rules
+- **Domain & Architecture Skill ([`SKILL.md`](SKILL.md)):** Enforces Service-Layer separation, FSM state machine validation, append-only `TrackingEvent` chronology, Antimeridian routing standards, Motion/Lenis hygiene, and Light/Dark CSS-token rules.
+- **Database Schema Reference ([`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md)):** Complete column & constraint reference across all 11 application tables (`users`, `carriers`, `locations`, `shipments`, `shipment_items`, `tracking_events`, `shipment_exceptions`, `notifications`, `audit_logs`, `system_settings`, `shipping_tariffs`).
 - **Repository `.claude/skills/`:** `laravel-best-practices`, `testing-best-practices`, `tailwindcss-development`, `infer-conventions`, and `deploying-to-cloud`.
 - **Collaboration & Code Ownership Blueprint ([`AGENTS.md`](AGENTS.md)):** Governs plan-before-coding, zero-assumption clarification, modular component sizing, and **Code Ownership Breakdown** readiness.
 
@@ -167,7 +181,7 @@ Thin Controllers (app/Http/Controllers/)
         ├──▶ RoutePathService           (World Sea Corridors, 180° Unwrap, Land Check)
         ├──▶ EtaService                 (Haversine ETA Math & Delay Severity)
         ├──▶ ExceptionService           (Incident Lifecycle & Resolution Metrics)
-        ├──▶ TariffEstimatorService     (Multimodal Cost & GLEC CO₂ Estimator)
+        ├──▶ TariffEstimatorService     (Multimodal Cost, Live USD/IDR FX & GLEC CO₂)
         ├──▶ ExternalIntegrationService (Open-Meteo Weather & Nominatim Cache)
         ├──▶ GeminiAiService            (Scoped Fixie Copilot AI Reasoning)
         └──▶ AuditLogService            (Immutable Mutation Audit Trail)
@@ -202,6 +216,7 @@ erDiagram
         bigint id PK
         string transport_mode UK
         string service_name
+        string benchmark_source
         decimal base_fee_usd
         decimal rate_per_kg_usd
         decimal rate_per_km_usd
@@ -300,7 +315,7 @@ php artisan test
 
 **Latest Observed Verification Results:**
 ```json
-{"tool":"phpunit","result":"passed","tests":154,"passed":154,"assertions":1120,"duration_ms":12806}
+{"tool":"phpunit","result":"passed","tests":158,"passed":158,"assertions":1143,"duration_ms":11326}
 ```
 
 ### Key Feature Test Suites

@@ -64,18 +64,18 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 ### Phase 6: Security Hardening, Realistic Seeders & Full Test Suite (Days 25–27 | Milestone P14)
 - [x] Build `DatabaseSeeder` with realistic, consistent global demo data (including accounts for Admin, Operator, and Customer).
 - [x] Perform Security Audit (Backend authorization on all routes, FormRequest validation, CSRF, XSS, SQLi, Mass Assignment protection, zero secrets in Git).
-- [x] Run the PHPUnit feature suite (`154` tests, `1120` assertions passing). See verification notes in [README](README.md).
+- [x] Run the PHPUnit feature suite (`158` tests, `1143` assertions passing). See verification notes in [README](README.md).
 
 ### Phase 7: Cloud Deployment, English Documentation & Interview Prep (Days 28–30 | Milestone P15)
-- [x] Apply Delixie’s editorial design to login, registration, error, and maintenance pages.
+- [x] Apply Delixie’s editorial design to login, registration, full-bleed error (`Error.vue` / `delixie-status.blade.php`), and maintenance pages.
 - [x] Add account settings for Admin, Operator, and Customer, including profile edits, password confirmation for email changes, and audited password changes.
-- [x] Align entrance animations across dashboards and authentication pages. Use solid surfaces and restrained motion in operational layouts and forms.
-- [x] Use port photography in the hero, service cards, and a transport carousel with details for each mode.
-- [x] Add a short page transition through `usePageEntrance` for staff, customer, and guest layouts, with one entrance animation per navigation.
+- [x] Align entrance animations across landing, dashboards, and authentication pages using `motion-v` (`motionPresets.js`), `lenis` (`useLenis.js`), and GSAP (`useGsapMotion.js`) while keeping operational panels solid and smooth.
+- [x] Use port photography & hover video (`warehouse-hover.mp4`) in the aligned L-cutout hero, synchronized splash curtain (`LandingSplash.vue`), service cards, and Transport coverflow carousel.
+- [x] Implement full-platform Light & Dark Mode (`#14033E` / `#1E055E` / `#966DFF` / `#E8DFFF` / `#FF78BE`) with circular View Transition wipe (`useTheme.js` + `ThemeToggle.vue`).
 - [ ] Verify desktop and mobile layouts, browser back and forward navigation, and login after manual deployment.
-- [x] Build the production UI with Vite, MapLibre, Vue, and GSAP.
-- [x] Synchronize README, architecture, requirements, domain guidelines, and design notes with the current application.
-- [x] Capture new screenshots showing the light workspace and the current public landing page (`docs/screenshots/*.png`).
+- [x] Build the production UI with Vite 8, MapLibre, Vue 3.5, `motion-v`, `lenis`, and GSAP 3.15.
+- [x] Synchronize README, architecture, requirements, domain guidelines, design notes, change report, and data dictionary with the current application.
+- [x] Capture fresh screenshots covering Light & Dark views and the current public landing page (`docs/screenshots/*.png`).
 - [ ] Conduct final **Mock Code Ownership Interview** rehearsal.
 
 ---
@@ -94,8 +94,14 @@ To ensure two-way communication and 100% readiness for the **Code Ownership Inte
 ### Extension 4: Draggable Logistics AI Copilot `Fixie` (`GeminiAiService`) — Shipped
 - Role-scoped Gemini AI copilot widget with tracking analysis and tariff insights.
 
-### Extension 5: GSAP Scroll, Container & Card Motion System (`useGsapMotion.js`) — Shipped
-- Lightweight entrance/scroll/counter motion with `prefers-reduced-motion` support while preserving MapLibre globe rotation.
+### Extension 5: GSAP, Motion-v & Lenis Smooth Motion System — Shipped
+- Combined GSAP (`useGsapMotion.js`), declarative `motion-v` card viewport/hover presets (`motionPresets.js` under `<MotionConfig reducedMotion="user">`), and Lenis smooth scroll (`useLenis.js`) with MapLibre idle preloading, `Ctrl`/`Meta` zoom guard, and automatic globe/dash throttling during active scrolling to eliminate WebGL flicker.
+
+### Extension 6: Global Dark Mode & Circular View Transition (`useTheme.js`) — Shipped
+- Tokenized Midnight Violet Dark Mode (`#14033E` canvas, `#1E055E` surfaces, `#966DFF` violet actions, `#E8DFFF` crisp lilac text, `#FF78BE` high-contrast brand links, and theme-reactive chart variables) toggled via `ThemeToggle.vue` across public landing, guest auth, Admin, Operator, and Customer views with circular `View Transitions` wipe and inline anti-FOUC initialization.
+
+### Extension 7: Live USD/IDR FX Calibration & Benchmark Attribution (`TariffEstimatorService`) — Shipped
+- Automated live USD/IDR exchange rate lookup (`Frankfurter` + `open.er-api` cached failover with static fallback) and public freight benchmark source tracking (`shipping_tariffs.benchmark_source`).
 
 ---
 

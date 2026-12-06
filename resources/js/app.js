@@ -4,6 +4,7 @@ import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { MotionConfig } from 'motion-v';
 import { initLenis } from './Composables/useLenis';
+import { initTheme } from './Composables/useTheme';
 import { t, setLocale, currentLocale } from './Utils/i18n';
 
 const appName = 'Delixie';
@@ -31,6 +32,7 @@ createInertiaApp({
         app.config.globalProperties.$t = t;
         app.provide('locale', currentLocale);
         app.provide('setLocale', setLocale);
+        initTheme();
         app.mount(el);
         initLenis();
     },

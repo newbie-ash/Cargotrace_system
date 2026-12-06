@@ -117,7 +117,7 @@
 }
 
 .tracking-section {
-    background: #f0eeed;
+    background: var(--landing-section-alt, #f0eeed);
 }
 
 .tracking-layout {

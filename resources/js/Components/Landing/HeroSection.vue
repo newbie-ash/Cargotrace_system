@@ -167,7 +167,7 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
     min-block-size: 100dvh;
     padding: calc(max(1rem, env(safe-area-inset-top)) + 4.25rem) 0 clamp(1.5rem, 4svh, 3rem);
     color: var(--landing-ink);
-    background: radial-gradient(ellipse at 100% 0%, #ece0d5, transparent 60%), var(--landing-paper);
+    background: radial-gradient(ellipse at 100% 0%, var(--landing-hero-glow, #ece0d5), transparent 60%), var(--landing-paper);
 }
 
 .hero-layout {
@@ -193,7 +193,7 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
     text-wrap: balance;
 }
 
-.hero-headline em { color: #9e0052; }
+.hero-headline em { color: var(--landing-emphasis, #9e0052); }
 
 .hero-copy p {
     max-width: 34ch;
@@ -215,8 +215,8 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
     width: 1.85rem;
     height: 1.85rem;
     border-radius: 999px;
-    background: #fff;
-    color: var(--landing-accent);
+    background: var(--landing-cta-badge-bg, #fff);
+    color: var(--landing-cta-badge-fg, var(--landing-accent));
     transition: transform .2s ease;
 }
 
@@ -319,7 +319,7 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
 
 .hero-feature:hover .hero-feature-arrow {
     background: var(--landing-accent);
-    color: #fff;
+    color: var(--landing-on-accent, #fff);
 }
 
 @media (min-width: 64rem) {

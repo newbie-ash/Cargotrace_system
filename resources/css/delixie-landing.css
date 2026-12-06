@@ -1,13 +1,42 @@
 .delixie-landing {
     --landing-paper: #f8f7f4;
+    --landing-section-alt: #f0eeed;
     --landing-ink: #1c1c1e;
     --landing-panel: #fff;
     --landing-muted: #5b575b;
     --landing-border: #dcd7d3;
     --landing-accent: #e6007a;
     --landing-accent-hover: #c60067;
+    --landing-on-accent: #fff;
+    --landing-cta-badge-bg: #fff;
+    --landing-cta-badge-fg: #e6007a;
+    --landing-pill-bg: #22232b;
+    --landing-pill-border: rgb(255 255 255 / .24);
+    --landing-drawer-bg: #1f1f27;
+    --landing-hero-glow: #ece0d5;
+    --landing-emphasis: #9e0052;
     background: var(--landing-paper);
     color: var(--landing-ink);
+}
+
+html.dark .delixie-landing {
+    color-scheme: dark;
+    --landing-paper: #14033E;
+    --landing-section-alt: #18044B;
+    --landing-ink: #E8DFFF;
+    --landing-panel: #1E055E;
+    --landing-muted: #D2C6F7;
+    --landing-border: rgba(232, 223, 255, 0.22);
+    --landing-accent: #966DFF;
+    --landing-accent-hover: #AB8BFF;
+    --landing-on-accent: #1E055E;
+    --landing-cta-badge-bg: #1E055E;
+    --landing-cta-badge-fg: #E8DFFF;
+    --landing-pill-bg: #1E055E;
+    --landing-pill-border: rgba(232, 223, 255, 0.28);
+    --landing-drawer-bg: #1E055E;
+    --landing-hero-glow: rgba(150, 109, 255, 0.26);
+    --landing-emphasis: #B294FF;
 }
 
 .delixie-landing :is(a, button, input, select, summary):focus-visible {
@@ -63,7 +92,7 @@
 
 .landing-action-primary {
     background: var(--landing-accent);
-    color: #fff;
+    color: var(--landing-on-accent, #fff);
 }
 
 .landing-action-primary:hover {
@@ -75,6 +104,7 @@
 .about-photo { position: relative; overflow: hidden; aspect-ratio: 1.5; border-radius: 2.7rem 2.7rem 2.7rem 32% / 2.7rem 2.7rem 2.7rem 42%; }
 .about-photo img { object-position: 55% center; }
 .services-section { padding-block: clamp(3.8rem, 8vw, 7rem); background: #f0eeed; }
+html.dark .services-section { background: #19044F; }
 .fleet-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin-block: 1.75rem 1rem; }
 .fleet-tab {
   display: flex;

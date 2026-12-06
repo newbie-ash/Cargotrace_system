@@ -260,7 +260,7 @@ defineExpose({
 
 <template>
     <section id="utility-hub" aria-labelledby="landing-tools-title" class="tracking-wrap scroll-mt-28">
-        <div class="rounded-[1.5rem] border border-[var(--landing-border)] bg-white p-5 sm:p-6">
+        <div class="rounded-[1.5rem] border border-[var(--landing-border)] bg-[var(--landing-panel)] p-5 sm:p-6">
             <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--landing-border)] pb-5">
                 <h2 id="landing-tools-title" class="mr-2 text-xl font-semibold tracking-tight lg:text-2xl">
                     {{ t('landing.shipment_tools') }}
@@ -271,7 +271,7 @@ defineExpose({
                         :key="tool.id"
                         type="button"
                         :aria-pressed="activeTab === tool.id"
-                        :class="activeTab === tool.id ? 'bg-[var(--landing-ink)] text-white' : 'text-[var(--landing-muted)] hover:bg-[var(--landing-paper)] hover:text-[var(--landing-ink)]'"
+                        :class="activeTab === tool.id ? 'bg-[var(--landing-ink)] text-[var(--landing-paper)]' : 'text-[var(--landing-muted)] hover:bg-[var(--landing-paper)] hover:text-[var(--landing-ink)]'"
                         class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3.5 text-sm font-medium"
                         @click="activeTab = tool.id"
                     >
@@ -315,8 +315,8 @@ defineExpose({
                     </div>
 
                     <!-- Error Alert -->
-                    <div v-if="trackingError" role="alert" class="mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2.5">
-                        <i class="bi bi-exclamation-triangle-fill text-rose-600 text-base" aria-hidden="true"></i>
+                    <div v-if="trackingError" role="alert" class="mt-4 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-400/30 text-rose-800 dark:text-rose-200 text-xs flex items-center gap-2.5">
+                        <i class="bi bi-exclamation-triangle-fill text-rose-600 dark:text-rose-300 text-base" aria-hidden="true"></i>
                         <span>{{ trackingError }}</span>
                     </div>
                 </div>
@@ -337,7 +337,7 @@ defineExpose({
                                         @click="togglePublicPolling"
                                         :class="[
                                             'min-h-11 px-2 rounded text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer',
-                                            isPublicPolling ? 'bg-[#ece8e4] text-[var(--landing-ink)]' : 'border border-white/15 text-[var(--landing-muted)]'
+                                            isPublicPolling ? 'bg-[var(--landing-paper)] border border-[var(--landing-border)] text-[var(--landing-ink)]' : 'border border-[var(--landing-border)] text-[var(--landing-muted)]'
                                         ]"
                                         :title="isPublicPolling ? 'Klik untuk jeda auto-sync' : 'Klik untuk aktifkan auto-sync'"
                                     >
@@ -349,7 +349,7 @@ defineExpose({
                                         @click="manualRefreshPublic"
                                         :disabled="publicSyncing"
                                         aria-label="Perbarui pelacakan"
-                                        class="min-h-11 min-w-11 justify-center rounded hover:bg-[#ece8e4] text-[var(--landing-muted)] transition cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
+                                        class="min-h-11 min-w-11 justify-center rounded hover:bg-[var(--landing-paper)] text-[var(--landing-muted)] transition cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
                                         title="Sinkronisasi sekarang"
                                     >
                                         <i :class="['bi bi-arrow-clockwise text-xs', publicSyncing ? 'animate-spin text-[var(--landing-accent-hover)]' : 'text-[var(--landing-muted)]']"></i>
@@ -457,7 +457,7 @@ defineExpose({
                 </div>
 
                 <!-- Tariff Error -->
-                <div v-if="calcError" class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+                <div v-if="calcError" class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-400/30 text-rose-800 dark:text-rose-200 text-xs flex items-center gap-2">
                     <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
                     <span>{{ calcError }}</span>
                 </div>
@@ -468,7 +468,7 @@ defineExpose({
                     enter-from-class="opacity-0 -translate-y-2"
                     enter-to-class="opacity-100 translate-y-0"
                 >
-                    <div v-if="calcResult" class="p-5 rounded-2xl bg-white border border-[var(--landing-border)] text-[var(--landing-ink)] space-y-3 text-xs shadow-sm">
+                    <div v-if="calcResult" class="p-5 rounded-2xl bg-[var(--landing-panel)] border border-[var(--landing-border)] text-[var(--landing-ink)] space-y-3 text-xs shadow-sm">
                         <div class="flex items-center justify-between pb-3 border-b border-[var(--landing-border)]">
                             <div>
                                 <span class="text-[10px] text-[var(--landing-muted)] font-mono font-semibold block">KORIDOR RUTE</span>

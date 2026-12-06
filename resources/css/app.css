@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant workspace (.workspace-theme &);
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
@@ -30,10 +33,75 @@
     --color-workspace-brand-hover: #c60067;
 }
 
-@custom-variant workspace (.workspace-theme &);
+@custom-variant workspace-dark (.dark .workspace-theme &, .dark.workspace-theme &);
 
 .workspace-theme {
     color-scheme: light;
+}
+
+html.dark .workspace-theme {
+    color-scheme: dark;
+    --color-workspace-paper: #14033E;
+    --color-workspace-greige: #1E055E;
+    --color-workspace-taupe: #8D74D6;
+    --color-workspace-ink: #E8DFFF;
+    --color-workspace-panel: color-mix(in srgb, #1E055E 94%, #14033E);
+    --color-workspace-subtle: #280B75;
+    --color-workspace-hover: #351194;
+    --color-workspace-line: rgba(232, 223, 255, 0.22);
+    --color-workspace-muted: #D2C6F7;
+    --color-workspace-action: #966DFF;
+    --color-workspace-action-hover: #AC8BFF;
+    --color-workspace-brand: #FF6EB4;
+    --color-workspace-brand-hover: #FF8BC4;
+    --color-chart-1: #966DFF;
+    --color-chart-2: #FF6EB4;
+    --color-chart-3: #38BDF8;
+    --color-chart-4: #E8DFFF;
+    --color-chart-track: rgba(232, 223, 255, 0.28);
+    --color-chart-active: #FF6EB4;
+}
+
+html.dark .workspace-theme .text-workspace-action,
+html.dark .workspace-theme .text-workspace-brand {
+    color: #FF78BE;
+}
+
+html.dark .workspace-theme .app-glass {
+    box-shadow: 0 10px 28px rgba(7, 1, 24, 0.45);
+}
+
+html.dark .workspace-theme .workspace-panel {
+    box-shadow: 0 8px 24px rgba(7, 1, 24, 0.38);
+}
+
+html.dark .workspace-nav {
+    box-shadow: 0 10px 28px rgba(7, 1, 24, 0.5);
+}
+
+/* Mode switch transition (radial View Transition + smooth color fallback) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+html.theme-transitioning,
+html.theme-transitioning * {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        fill 0.35s ease,
+        stroke 0.35s ease !important;
 }
 
 :root:has(.workspace-content) {

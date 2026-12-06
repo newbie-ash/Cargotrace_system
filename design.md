@@ -2,29 +2,32 @@
 
 ## Current implementation
 
-The landing page uses port photography, serif typography, and magenta accents. The Admin, Operator, and Customer workspaces use a light neutral palette.
+The landing page pairs port photography and video (`warehouse-hover.mp4`) with serif display typography (`Cormorant Garamond` / editorial fallback), an aligned single-step L-cutout (`#delixie-hero-cutout`), and Light/Dark theme switching persisted in `localStorage` (`delixie.theme`) via an inline anti-FOUC script and circular `View Transitions` wipe (`useTheme.js`).
 
-| Area | Palette | Source |
-| --- | --- | --- |
-| Landing page | Broken White #F8F7F4, Charcoal #1C1C1E, Magenta #E6007A | [delixie-landing.css](resources/css/delixie-landing.css) |
-| Workspace | Broken White #EEEBE3, Soft Greige #CFC8BE, Warm Taupe #9E9589, Deep Espresso #4A4640, Brand Accent Bridge #E6007A | [app.css](resources/css/app.css) |
+| Area | Light Palette | Dark Mode Palette | Source |
+| --- | --- | --- | --- |
+| Landing page | Broken White `#F8F7F4`, Charcoal `#1C1C1E`, Magenta `#E6007A` | Deep Abyss Indigo `#14033E`, Midnight Violet `#1E055E`, Indigo Accent `#966DFF`, Magenta `#FF78BE` | [delixie-landing.css](resources/css/delixie-landing.css) |
+| Workspace | Broken White `#EEEBE3`, Soft Greige `#CFC8BE`, Warm Taupe `#9E9589`, Deep Espresso `#4A4640`, Brand Accent Bridge `#E6007A` | Canvas `#14033E`, Card Surface `#1E055E`, Accent Violet `#966DFF`, Crisp Lilac `#E8DFFF`, High-Contrast Text/Brand `#FF78BE` | [app.css](resources/css/app.css) |
+| Auth Stage | Warm Paper form surface + nocturnal `auth-harbor.webp` split | Dark surface `.auth-stage--dark` (`#14033E` / `#1E055E` / `#E8DFFF`) | [GuestLayout.vue](resources/js/Layouts/GuestLayout.vue) |
 
 ### Public experience
 
-- The floating navigation pill includes an ID/EN language switcher. The account action opens the login form for guests and the dashboard for users with an active session.
-- The Transport carousel shows air, road, and sea freight. Swiping keeps the carousel centered. The active card is more opaque, while detail text fades in and rises and the illustration fades in. On pointer devices, the magnetic effect moves the Transport and Services card frames.
-- Hub Network uses one MapLibre canvas for globe and flat-map views. Visitors can select ports or open sample routes from the Cargo List. The globe rotates when the view supports it. The map distinguishes estimated routes from recorded checkpoints.
-- Login and registration use port photography. Error and maintenance pages use the landing page's imagery, typography, and colors, with standalone Blade fallbacks (`delixie-status.blade.php`). **Keluar ke Beranda** (Sign out and return home) ends the active session before returning to the public site.
+- The floating navigation pill includes an ID/EN language switcher and circular `ThemeToggle` (`Sun`/`Moon`). The account action opens the login form for guests and the dashboard for users with an active session.
+- `LandingSplash.vue` coordinates its curtain reveal with `HeroSection.vue` (`1.0s` blur-in and word fade-up); the hero uses container queries (`4.4cqi`) on desktop for consistent display scaling.
+- `LandingServices.vue` and `LandingTransport.vue` feature editorial serif titles plus a concise Transport summary; the Transport carousel keeps the active card centered and magnifies detail contrast while pointer devices apply subtle magnetic tilt.
+- Hub Network uses one MapLibre canvas for globe and flat-map views, preloaded smoothly while idle, using `Ctrl`/`Meta`-guarded wheel zoom and pausing globe orbit/dash animation during active Lenis scrolling (`lenis-scrolling`). Visitors can select ports or open sample routes from the Cargo List.
+- Login and registration (`GuestLayout.vue`) use port photography. Error and maintenance pages (`Error.vue`, `Maintenance.vue`, `delixie-status.blade.php`) use a full-bleed `auth-harbor.webp` background, directional dark scrim, and oversized status numerals (`#ff6eb4`). **Keluar ke Beranda** (Sign out and return home) ends the active session before returning to the public site.
 - Account Settings (`Account/Settings.vue`) provides profile edits, password-confirmed email changes, and audited password updates for Admin, Operator, and Customer roles.
 
-### Workspace
+### Workspace, Motion, and Theme Switching
 
-- The Admin, Operator, and Customer topbars stay visible while scrolling. Staff can search for shipments, while customers have navigation and account controls. Bottom navigation provides quick access on narrow screens.
-- The calculator shows a ship, plane, or truck based on the mode. When results appear, the illustration shrinks and stays above the estimate and cost breakdown.
-- Map controls are grouped by map layer and route action. The groups can wrap onto separate rows in narrow panels. The light vector map is available locally. Satellite mode uses Esri imagery.
-- The e-B/L list uses compact text and labels that can wrap. The staff dashboard uses a package icon with a check mark for the **Kargo Terkirim** (Delivered Shipments) KPI.
-
-GSAP handles entrance animations, scroll reveals, and KPI counters. CSS handles carousel and detail transitions. Motion follows the system's `prefers-reduced-motion` setting.
+- The Admin, Operator, and Customer topbars stay visible while scrolling and expose `ThemeToggle.vue`. Staff can search for shipments, while customers have navigation and account controls. Bottom navigation provides quick access on narrow screens.
+- Dashboard analytics (`AdminAnalyticsRow.vue`) read theme-reactive CSS tokens (`--color-chart-1..4`, `--color-chart-track`, `--color-chart-active`) so status bar charts and carrier doughnuts keep crisp contrast in both Warm Paper and Midnight Violet Dark Mode.
+- The calculator shows a ship, plane, or truck based on the mode and calibrates live USD/IDR exchange rates (`TariffEstimatorService`). When results appear, the illustration shrinks and stays above the estimate and cost breakdown.
+- Map controls are grouped by map layer and route action. The groups can wrap onto separate rows in narrow panels. The light vector map is available locally; satellite mode uses Esri imagery.
+- Smooth scrolling (`lenis` `^1.3.30` via `useLenis.js`) synchronizes with `ScrollTrigger.update` and excludes dialogs or `[data-lenis-prevent]` regions.
+- `motion-v` (`^2.13.0`, wrapped in `<MotionConfig reducedMotion="user">` with presets in `motionPresets.js`) powers landing/dashboard card viewport reveals and hover lift alongside GSAP `3.15` (`useGsapMotion.js`) counters and curtain/scroll timelines.
+- Circular theme transitions (`useTheme.js`) animate via `document.startViewTransition` (`500ms`) originating from the clicked `ThemeToggle` coordinates, with a `.theme-transitioning` (`380ms`) CSS fallback when unsupported.
 
 ## Early design exploration
 

@@ -58,7 +58,7 @@ const isCurrent = (path) => {
             <!-- Brand Logo Header -->
             <div :class="['flex items-center justify-between gap-2 px-2 pt-1', collapsed ? 'lg:flex-col lg:items-center lg:gap-2 lg:px-0' : '']">
                 <DelixieLogo
-                    size-class="w-8 h-8 rounded-xl bg-workspace-action p-1.5"
+                    size-class="w-8 h-8 rounded-xl bg-workspace-action dark:bg-[#1E055E] dark:ring-1 dark:ring-[#966DFF]/40 p-1.5"
                     :wordmark-class="collapsed ? 'lg:hidden font-extrabold text-base tracking-tight text-workspace-ink' : 'font-extrabold text-base tracking-tight text-workspace-ink'"
                 />
                 <div class="flex items-center gap-1.5">

@@ -10,11 +10,12 @@ This document defines the architectural standards, service layer boundaries, dat
 - **Database:** SQLite (Local / CI) & MySQL 8+ (Production InnoDB, composite indexes, strict foreign keys)
 - **Frontend SPA Bridge & UI:** Vue 3.5 (`@inertiajs/vue3: ^3.10`), Inertia.js Laravel (`^3.6`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Geospatial & 3D Visualization:** MapLibre GL (6.20) handles globe and flat projections. World Atlas and topojson-client provide local land geometry. OSRM provides driving routes, and Esri provides satellite imagery.
-- **Motion & Data Visualization:** GSAP with ScrollTrigger, Vue-rendered status bars and SVG allocation charts, and Lucide icons.
+- **Motion, Smooth Scroll & Data Visualization:** `motion-v` (`^2.13.0` with `<MotionConfig reducedMotion="user">` & `motionPresets.js`), `lenis` (`^1.3.30` via `useLenis.js`), GSAP (`^3.15.1` + `ScrollTrigger`), Vue-rendered status bars, Chart.js (`^4.6.1`), and Lucide (`^1.0.0`) icons.
+- **Theme Engine & Styling Tokens:** CSS custom property Light/Dark theming in `app.css` / `delixie-landing.css` managed by `useTheme.js` + `ThemeToggle.vue` (`localStorage` key `delixie.theme`, inline pre-paint script in `app.blade.php`, circular `View Transitions` wipe).
 - **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
-- **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding
+- **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding, Frankfurter / open.er-api Exchange Rate APIs
 - **API, Security & Auth:** RESTful JSON API, Laravel Sanctum (`^4.0`), `WebRegisterRequest`, `CheckMaintenanceMode`, `SecurityHeadersMiddleware`, Role Middleware & Laravel Policies
-- **Testing & QA Tools:** PHPUnit `12.5.12` (`154` tests / `1120` assertions), Laravel Pint, and Puppeteer / Chromium responsive layout verification.
+- **Testing & QA Tools:** PHPUnit `12.5.12` (`158` tests / `1143` assertions), Laravel Pint, and Puppeteer / Edge Headless Chromium visual verification.
 
 ---
 
@@ -70,7 +71,8 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
 - Calculates resolution duration for operational SLA KPIs.
 
 ### 3.6 `TariffEstimatorService`
-- Computes shipping rates across `SEA`, `AIR`, and `LAND` tariff schedules (`shipping_tariffs`), route distance (antimeridian-safe Haversine), transit duration, and GLEC carbon emissions.
+- Computes shipping rates across `SEA`, `AIR`, and `LAND` tariff schedules (`shipping_tariffs` including `benchmark_source` reference metadata), route distance (antimeridian-safe Haversine), transit duration, and GLEC carbon emissions.
+- Resolves live USD/IDR exchange rates (`getUsdToIdrRate`) via Frankfurter (ECB) and ExchangeRate-API (`open.er-api`) with `Cache::put` TTL caching and static fallback (`15800`).
 
 ### 3.7 `ExternalIntegrationService`
 - Integrates Open-Meteo Weather & Nominatim Geocoding via Laravel HTTP client (`timeout`, retries, `Cache::remember`) with safe fallback payloads on outage.
@@ -85,15 +87,18 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
 
 ## 4. Frontend Modular Architecture (`< 300` Lines Guideline)
 
-- **Layout & Motion (`resources/js/Composables/useGsapMotion.js`):**
-  - Centralizes GSAP `usePageEntrance`, `useStaggerEntrance`, `useScrollReveal` (with above-fold guard & `onLeave` fallback), and `useCountUp`, always calling `ctx.revert()` on unmount and respecting `prefers-reduced-motion: reduce`.
+- **Layout, Motion, Smooth Scroll & Theme (`resources/js/Composables/`, `resources/js/Utils/`):**
+  - `useGsapMotion.js`: Centralizes GSAP `usePageEntrance`, `useStaggerEntrance`, `useScrollReveal` (with above-fold guard & `onLeave` fallback), and `useCountUp`, always calling `ctx.revert()` on unmount and respecting `prefers-reduced-motion: reduce`.
+  - `motionPresets.js` + `motion-v`: Provides `landingCardMotion` (`once: true, amount: 0.15`) and `dashboardCardMotion` entrance/hover presets wrapped inside `<MotionConfig reducedMotion="user">` in `app.js`.
+  - `useLenis.js` + `lenis`: Coordinates smooth scrolling with GSAP `ScrollTrigger.update`, excludes `dialog` and `[data-lenis-prevent]` overlays, throttles heavy landing WebGL orbit/dash animations via `lenis-scrolling`, and guards map wheel zoom with `Ctrl`/`Meta`.
+  - `useTheme.js` + `ThemeToggle.vue`: Toggles `html.dark` / `data-theme`, avoids `:global(html.dark)` inside `<style scoped>` (stripped by Vite 8 LightningCSS) by driving CSS custom properties (`app.css`, `delixie-landing.css`) and explicit component class bindings (`.auth-stage--dark`, `.workspace-theme`, chart `--color-chart-*` variables).
 - **Geospatial Utilities (`resources/js/Utils/`):**
   - `nauticalCorridors.js` (`281` lines): Haversine-weighted Dijkstra sea corridor router (`HUB_COORDS`, `SEA_EDGES`), `unwrapLongitudeSequence`, `normalizeLng`, `shortestDeltaLng`, and `isLandRouteFeasible`.
   - `routePathGenerator.js` (`157` lines): Great-Circle `AIR` arcs, `SEA` corridors, OSRM `LAND` fetching, antimeridian-safe `calculateBearing` & `buildDenseRoute`.
   - `vehicleMarkers3d.js` (`152` lines): Top-down 3D shaded SVG vessel, plane, and truck markers rotated dynamically by heading.
 - **Role-Based Portals & Landing (`resources/js/Pages/`, `resources/js/Components/`):**
-  - The public landing page composes `HeroSection.vue`, `LandingTransport.vue`, `HubNetwork.vue`, and `FloatingUtilityWidget.vue`. The hub map uses one MapLibre instance for globe and Mercator projections, with local land geometry and optional external imagery and labels.
-  - `AuthenticatedLayout.vue` chooses staff or customer navigation. Both use a sticky pill and light tokens from `resources/css/app.css`. `ShipmentRouteMap.vue` shares route rendering across shipment and customer views. Mobile initially uses the bundled light vector map.
+  - The public landing page composes `LandingSplash.vue`, `HeroSection.vue` (`#delixie-hero-cutout` & hover video), `LandingServices.vue`, `LandingTransport.vue`, `HubNetwork.vue`, and `FloatingUtilityWidget.vue`. The hub map uses one MapLibre instance for globe and Mercator projections, preloaded smoothly via `requestIdleCallback` with local land geometry, `Ctrl`/`Meta` scroll guard (avoiding `cooperativeGestures` dark flashes), and optional external imagery and labels.
+  - `AuthenticatedLayout.vue` chooses staff or customer navigation. Both use a sticky pill (`NavbarPill`, `AdminTopNavPill`, `CustomerNavbar`) with Light/Dark theme toggle and semantic tokens from `resources/css/app.css`. `ShipmentRouteMap.vue` shares route rendering across shipment and customer views. Mobile initially uses the bundled light vector map.
   - The authenticated calculator switches from a full-size vehicle preview to a compact image above the result. Its result mode drives the image after submission.
   - The Next.js prototype lives in `landing-next/` and has a separate build.
 
@@ -115,7 +120,7 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
 5. **`shipment_items`** — `id`, `shipment_id`, `sku`, `description`, `quantity`, `weight_kg`, `volume_cbm`, `declared_value`
 6. **`tracking_events`** — `id`, `shipment_id`, `location_id`, `created_by`, `status`, `event_type`, `latitude`, `longitude`, `description`, `weather_snapshot` (JSON), `occurred_at`
 7. **`shipment_exceptions`** — `id`, `shipment_id`, `tracking_event_id`, `reported_by`, `resolved_by`, `exception_type`, `severity`, `status`, `description`, `resolution_notes`, `detected_at`, `resolved_at`
-8. **`shipping_tariffs`** — `id`, `transport_mode`, `service_name`, `base_fee_usd`, `rate_per_kg_usd`, `rate_per_km_usd`, `min_weight_kg`, `avg_speed_kmh`, `handling_hours`, `is_active`
+8. **`shipping_tariffs`** — `id`, `transport_mode`, `service_name`, `benchmark_source`, `base_fee_usd`, `rate_per_kg_usd`, `rate_per_km_usd`, `min_weight_kg`, `avg_speed_kmh`, `handling_hours`, `is_active`
 9. **`notifications`** — Laravel UUID notification records linked to `User`
 10. **`audit_logs`** — `id`, `user_id`, `action`, `auditable_type`, `auditable_id`, `old_values`, `new_values`, `ip_address`, `user_agent`
 11. **`system_settings`** — Dynamic operational configuration parameters (geocoding/weather providers)

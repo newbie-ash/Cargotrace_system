@@ -4,11 +4,13 @@ This report covers portal and deployment work, landing page revisions, and updat
 
 ## Current implementation
 
-- The main application uses Laravel, Vue, and Inertia. The landing page presents the hero, About, Services, Transport, Hub Network, and public tracking. MapLibre renders both the globe and the flat map.
-- Admin, Operator, and Customer use a light palette and a floating topbar pill that stays visible while scrolling. The calculator, e-B/L pages, and shipment maps use the same palette.
+- The main application uses Laravel 13, Vue 3.5, and Inertia 3. The landing page presents the synchronized `LandingSplash` curtain and L-cutout `HeroSection` (with `warehouse-hover.mp4` hover preview), About, Services, Transport coverflow, Hub Network, and public tracking/calculator tools. MapLibre renders both the globe and the flat map with idle preloading, `Ctrl`/`Meta`-guarded wheel zoom, and active Lenis scroll pause to avoid WebGL flickering.
+- Public pages, guest auth (`GuestLayout.vue`), and all three role workspaces (Admin, Operator, Customer) support both Warm Paper Light Mode (`#EEEBE3` / `#F8F7F4`) and Midnight Violet Dark Mode (`#14033E` / `#1E055E` / `#966DFF` / `#E8DFFF` + `#FF78BE` high-contrast accents) toggled via `ThemeToggle.vue` (`useTheme.js`) with circular `View Transitions` wipe and persisted `localStorage` state (`delixie.theme`).
+- `motion-v` (`^2.13.0`) and `lenis` (`^1.3.30`) drive card reveals, micro-hovers, and smooth scrolling alongside GSAP `3.15` timelines and KPI counters, respecting `prefers-reduced-motion`.
+- `TariffEstimatorService` integrates live USD/IDR exchange rate calibration (Frankfurter ECB + `open.er-api` cached failover) and `benchmark_source` attribution stored on `shipping_tariffs`.
 - The vehicle illustration stays visible when the calculator displays a result. Map control groups can wrap, and the Delivered Shipments KPI uses a package icon with a check mark.
-- Error pages for HTTP 403, 404, 419, 500, and 503 follow the landing page design. **Keluar ke Beranda** (Sign out and return home) ends the session and takes the user to the public site.
-- The Next.js prototype has its own build in `landing-next`. See the [design notes](../desain.md) and [README](../README.md) for the current application.
+- Error pages (`Error.vue` + Blade `delixie-status.blade.php` for 403, 404, 419, 500, and 503) render a full-bleed `auth-harbor.webp` backdrop with directional dark scrim and oversized status codes (`#ff6eb4`). **Keluar ke Beranda** (Sign out and return home) ends the session and takes the user to the public site.
+- The Next.js prototype has its own build in `landing-next`. See the [design notes](../design.md) and [README](../README.md) for the current application.
 
 ## Portal, maintenance, and documentation
 

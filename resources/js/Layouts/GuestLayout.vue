@@ -3,16 +3,19 @@ import { ref } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 import { usePageEntrance } from '@/Composables/useGsapMotion';
+import { useTheme } from '@/Composables/useTheme';
 
 defineProps({ editorial: Boolean });
 
 const guestSlotRef = ref(null);
+const { isDark } = useTheme();
 usePageEntrance(guestSlotRef, { splitColumns: true });
 </script>
 
 <template>
-    <div :class="editorial ? 'auth-stage' : 'min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 relative selection:bg-[#F43F5E] selection:text-white'">
+    <div :class="editorial ? ['auth-stage', { 'auth-stage--dark': isDark }] : 'min-h-screen bg-[#101820] text-[#F0F5F7] flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 relative selection:bg-[#F43F5E] selection:text-white'">
         <DynamicIslandToast />
         <div ref="guestSlotRef" :class="editorial ? 'auth-frame' : 'relative z-10 w-full'">
             <div v-if="editorial" class="auth-shell">
@@ -25,10 +28,11 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
                 </div>
                 <main class="auth-panel">
                     <div class="auth-panel-inner">
-                        <div class="auth-mobile-bar">
-                            <Link href="/" class="inline-flex" aria-label="Delixie, kembali ke beranda">
-                                <DelixieLogo size-class="size-8 rounded-xl bg-[#4a4640] p-1.5" wordmark-class="text-lg font-extrabold text-[#211923]" />
+                        <div class="auth-panel-bar">
+                            <Link href="/" class="auth-mobile-brand inline-flex" aria-label="Delixie, kembali ke beranda">
+                                <DelixieLogo size-class="size-8 rounded-xl bg-[#4a4640] dark:bg-[#280B75] p-1.5" wordmark-class="text-lg font-extrabold text-[#211923] dark:text-[#E8DFFF]" />
                             </Link>
+                            <ThemeToggle compact />
                         </div>
                         <slot />
                     </div>
@@ -94,7 +98,13 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
 }
 .auth-panel { display: grid; align-items: center; padding: clamp(1.25rem, 4vw, 3.25rem); }
 .auth-panel-inner { position: relative; width: min(100%, 25rem); margin-inline: auto; }
-.auth-mobile-bar { display: none; }
+.auth-panel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: .75rem;
+}
+.auth-mobile-brand { display: none; }
 .auth-panel :deep(.auth-heading) {
     margin-bottom: 1.5rem;
     font: 400 clamp(2.2rem, 5vw, 3.4rem)/1 Georgia, "Times New Roman", serif;
@@ -132,6 +142,40 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
 .auth-panel :deep(.auth-text-link) { color: #9a0054; font-weight: 650; text-underline-offset: .2em; }
 .auth-panel :deep(.auth-text-link:hover) { text-decoration: underline; }
 
+.auth-stage--dark {
+    background: radial-gradient(ellipse at 14% 20%, rgba(150, 109, 255, 0.25), transparent 56%), #14033E;
+    color: #E8DFFF;
+}
+.auth-stage--dark .auth-shell {
+    border-color: rgba(150, 109, 255, 0.26);
+    background: #1E055E;
+    box-shadow: 0 1.5rem 5rem rgba(7, 1, 24, 0.65);
+}
+.auth-stage--dark .auth-panel :deep(.auth-input) {
+    border-color: rgba(150, 109, 255, 0.3);
+    background: #14033E;
+    color: #E8DFFF;
+}
+.auth-stage--dark .auth-panel :deep(.auth-input::placeholder) {
+    color: #BEB0EA;
+}
+.auth-stage--dark .auth-panel :deep(.auth-submit) {
+    background: #966DFF;
+    color: #1E055E;
+}
+.auth-stage--dark .auth-panel :deep(.auth-submit:hover:not(:disabled)) {
+    background: #AA88FF;
+}
+.auth-stage--dark .auth-shell :deep(:focus-visible) {
+    outline-color: #966DFF;
+}
+.auth-stage--dark .auth-panel :deep(.auth-text-link) {
+    color: #E8DFFF;
+}
+.auth-stage--dark .auth-panel :deep(.auth-error) {
+    color: #FDA4AF;
+}
+
 @media (min-width: 48rem) {
     .auth-shell { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
     .auth-art { min-height: min(40rem, 78svh); }
@@ -142,6 +186,7 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
 }
 @media (max-height: 690px) and (max-width: 47.999rem) {
     .auth-art { display: none; }
-    .auth-mobile-bar { display: flex; justify-content: flex-end; }
+    .auth-panel-bar { justify-content: space-between; }
+    .auth-mobile-brand { display: inline-flex; }
 }
 </style>

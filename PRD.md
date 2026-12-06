@@ -34,8 +34,9 @@
 - Configurable delay alert at 6 hours by default; an unknown delay cause is not automatically classified as weather.
 - Server-side RBAC for `admin`, `operator`, and `customer`, plus customer self-registration (`/register`). The web form requires a phone number and a confirmed password of at least eight characters. Company name is optional.
 - Sanctum RESTful API, Open-Meteo weather integration (`/api/weather`), Vue-rendered analytics dashboard, DomPDF e-B/L export, and Google Gemini Copilot (`Fixie`).
-- GSAP 3.15 UI motion system scoped cleanly to scroll reveals, container switches, KPI counters, and card content staggers.
-- Public tracking omits free-text event descriptions and weather snapshots. Automated verification (`154` PHPUnit tests, `1120` assertions) covers server-side roles, shipment isolation, routing guardrails, and the sign-out flow from status pages.
+- **Layered Motion & Smooth Scroll:** `motion-v` (`^2.13.0`) card reveal/hover presets (`motionPresets.js`), `lenis` (`^1.3.30` via `useLenis.js`) synchronized with GSAP `3.15` (`ScrollTrigger`, counters, curtain splash), and `useTheme.js` + `ThemeToggle.vue` Light/Dark mode switching with circular `View Transitions` wipe.
+- **Live Currency & Tariff Benchmark Calibration:** `TariffEstimatorService` calculates live USD/IDR exchange rates (Frankfurter ECB + ExchangeRate-API cached failover to Rp 15.800) with public freight index metadata (`benchmark_source`).
+- **Privacy & Automated Verification:** Public tracking omits free-text event descriptions and weather snapshots. Automated verification (`158` PHPUnit tests, `1143` assertions) covers server-side roles, shipment isolation, routing guardrails, live FX conversion fallback, and sign-out flows from full-bleed status pages.
 
 ### 2.2 Out-of-Scope
 - Direct commercial EDI contracts with live customs agencies or real payment billing gateways.
@@ -85,8 +86,8 @@ All web/Inertia and API endpoints enforce backend authorization (`RoleMiddleware
 - **Weather:** Cached Open-Meteo integration (`ExternalIntegrationService`) displaying live temperature, wind speed, and maritime safety badges.
 
 ### FR-05: Operational Dashboard, Tariff Calculator & AI Copilot
-- Database-backed shipment and carrier charts, eight staff KPIs, and four customer KPIs. All three roles use the light workspace palette and a persistent floating pill.
-- The public and authenticated calculators estimate freight cost, transit duration, and CO2e. On `/calculator`, the selected vehicle remains visible above the result in a smaller size.
+- Database-backed shipment and carrier charts, eight staff KPIs, and four customer KPIs. All three roles plus public/auth pages share Warm Paper Light Mode and Midnight Violet Dark Mode (`#14033E`/`#1E055E`/`#966DFF`/`#E8DFFF`) via a persistent floating pill with circular View Transition switching.
+- The public and authenticated calculators estimate freight cost (USD & cached live IDR FX), benchmark source attribution, transit duration, and CO2e. On `/calculator`, the selected vehicle remains visible above the result in a smaller size.
 - Draggable Gemini AI Copilot (`Fixie`) grounded strictly to user-authorized shipment records.
 
 ### FR-06: REST API & Quality Contract
@@ -94,4 +95,4 @@ All web/Inertia and API endpoints enforce backend authorization (`RoleMiddleware
 
 ### FR-07: Account Access and Status Pages
 - Signed-in users can end their session through **Keluar ke Beranda** on web status pages. Public landing navigation shows the dashboard action for a signed-in user.
-- Web status pages use the landing page design. API errors keep their JSON contract.
+- Full-bleed Web status pages (`Error.vue`, `Maintenance.vue`, `delixie-status.blade.php`) use `auth-harbor.webp`, directional dark scrims, and `#ff6eb4` typography, while API errors keep their JSON contract.

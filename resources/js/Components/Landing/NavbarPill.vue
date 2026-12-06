@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-vue-next';
 import { Link } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 import { scrollToTarget } from '@/Composables/useLenis';
 import { useI18n } from '@/Utils/i18n';
 
@@ -167,6 +168,10 @@ onUnmounted(() => {
                         <span class="text-xs font-medium text-white/65">{{ isId ? 'Bahasa' : 'Language' }}</span>
                         <div class="delixie-pill-language"><LanguageToggle compact /></div>
                     </div>
+                    <div class="flex items-center justify-between px-2.5">
+                        <span class="text-xs font-medium text-white/65">{{ isId ? 'Tema' : 'Theme' }}</span>
+                        <ThemeToggle surface="pill" />
+                    </div>
 
                     <div v-if="accountHref === '/dashboard'" class="pt-1">
                         <Link href="/dashboard" class="landing-action landing-action-primary w-full justify-center rounded-full text-sm" @click="closeExpanded">
@@ -185,6 +190,7 @@ onUnmounted(() => {
             </div>
             <div id="delixie-nav-actions" v-show="!compact" class="delixie-pill-content flex items-center gap-2 justify-self-end">
                 <div class="delixie-pill-language hidden lg:block"><LanguageToggle compact /></div>
+                <div class="hidden lg:block"><ThemeToggle compact surface="pill" /></div>
                 <button
                     ref="menuButton"
                     type="button"
@@ -211,8 +217,8 @@ onUnmounted(() => {
     width: min(calc(100% - 2rem), 60rem);
     min-height: 3.125rem;
     padding: .125rem clamp(.6rem, 1.3vw, .95rem);
-    border: 1px solid rgb(255 255 255 / .24);
-    background: #22232b;
+    border: 1px solid var(--landing-pill-border, rgb(255 255 255 / .24));
+    background: var(--landing-pill-bg, #22232b);
     box-shadow: 0 10px 26px rgb(12 13 18 / .21), inset 0 1px 0 rgb(255 255 255 / .22);
     transition: width .42s cubic-bezier(.22, 1, .36, 1), min-height .42s, padding .42s;
 }
@@ -235,7 +241,7 @@ onUnmounted(() => {
 }
 
 .delixie-mobile-drawer {
-    background: #1f1f27;
+    background: var(--landing-drawer-bg, #1f1f27);
 }
 
 .delixie-pill-language :deep([role="group"]) {

@@ -6,7 +6,7 @@ Dokumen spesifikasi struktur basis data resmi untuk platform **CargoTrace (Delix
 
 ## 1. Arsitektur Relasi Basis Data (Entity Relationship)
 
-Platform CargoTrace menggunakan basis data relasional (RDBMS) dengan 9 tabel inti yang saling terintegrasi secara ketat (*referential integrity*):
+Platform CargoTrace menggunakan basis data relasional (RDBMS) dengan 11 tabel domain aplikasi inti yang saling terintegrasi secara ketat (*referential integrity*):
 
 ```
 +---------------+       1:N       +-------------------+       1:N       +----------------------+
@@ -29,7 +29,7 @@ Platform CargoTrace menggunakan basis data relasional (RDBMS) dengan 9 tabel int
 
 ---
 
-## 2. Rincian Spesifikasi Tabel (9 Tabel Inti)
+## 2. Rincian Spesifikasi Tabel (11 Tabel Domain Inti)
 
 ### 2.1 Tabel `users`
 Menyimpan identitas pengguna, autentikasi, serta hak akses berbasis peran (Role-Based Access Control / RBAC).
@@ -210,6 +210,42 @@ Menyimpan jejak audit (*forensic log*) atas setiap aksi perubahan data kritis pa
 | `ip_address` | VARCHAR(45) | Ya | NULL | - | Alamat IP jaringan asal request (IPv4/IPv6) |
 | `user_agent` | TEXT | Ya | NULL | - | Informasi browser / client perangkat pengguna |
 | `created_at` | TIMESTAMP | Tidak | CURRENT_TIMESTAMP | INDEX | Stempel waktu audit (immutable) |
+
+---
+
+### 2.10 Tabel `system_settings`
+Menyimpan parameter konfigurasi operasional dinamis (provider API cuaca/geocoding, threshold SLA, dan flag sistem).
+
+| Nama Kolom | Tipe Data | Nullable | Nilai Default | Kunci / Indeks | Deskripsi Bisnis |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `id` | BIGINT UNSIGNED | Tidak | AUTO_INCREMENT | PRIMARY KEY | Identifikator unik pengaturan sistem |
+| `key` | VARCHAR(50) | Tidak | - | UNIQUE, INDEX | Kunci konfigurasi unik (`delay_threshold_hours`, dll.) |
+| `value` | TEXT | Tidak | - | - | Nilai konfigurasi tersimpan |
+| `type` | VARCHAR(20) | Tidak | `'string'` | - | Tipe casting nilai (`string`, `integer`, `float`, `boolean`, `json`) |
+| `description` | VARCHAR(255) | Ya | NULL | - | Keterangan fungsi parameter konfigurasi |
+| `created_at` | TIMESTAMP | Ya | NULL | - | Waktu pembuatan pengaturan |
+| `updated_at` | TIMESTAMP | Ya | NULL | - | Waktu pembaruan pengaturan |
+
+---
+
+### 2.11 Tabel `shipping_tariffs`
+Menyimpan jadwal tarif dasar per moda transportasi (`SEA`, `AIR`, `LAND`) serta sumber acuan indeks tarif publik (*benchmark calibration*) yang dipakai oleh `TariffEstimatorService`.
+
+| Nama Kolom | Tipe Data | Nullable | Nilai Default | Kunci / Indeks | Deskripsi Bisnis |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `id` | BIGINT UNSIGNED | Tidak | AUTO_INCREMENT | PRIMARY KEY | Identifikator unik jadwal tarif |
+| `transport_mode` | ENUM | Tidak | - | UNIQUE | Moda kargo unik (`SEA`, `AIR`, `LAND`) |
+| `service_name` | VARCHAR(100) | Tidak | - | - | Nama layanan komersial moda |
+| `benchmark_source` | VARCHAR(150) | Ya | NULL | - | Sumber indeks acuan tarif (mis. Freightos FBX, TAC Index) |
+| `base_fee_usd` | DECIMAL(10, 2) | Tidak | - | - | Biaya dasar pengiriman dalam USD |
+| `rate_per_kg_usd` | DECIMAL(10, 4) | Tidak | - | - | Tarif tambahan per kilogram muatan dalam USD |
+| `rate_per_km_usd` | DECIMAL(10, 4) | Tidak | - | - | Tarif jarak per kilometer rute dalam USD |
+| `min_weight_kg` | INTEGER | Tidak | `1` | - | Ambang batas berat minimum penagihan (kg) |
+| `avg_speed_kmh` | INTEGER | Tidak | `35` | - | Kecepatan jelajah rata-rata untuk estimasi durasi transit |
+| `handling_hours` | INTEGER | Tidak | `24` | - | Waktu bongkar muat & pabean dasar (jam) |
+| `is_active` | BOOLEAN | Tidak | `TRUE` | - | Status aktif jadwal tarif di kalkulator |
+| `created_at` | TIMESTAMP | Ya | NULL | - | Waktu pembuatan tarif |
+| `updated_at` | TIMESTAMP | Ya | NULL | - | Waktu pembaruan tarif |
 
 ---
 

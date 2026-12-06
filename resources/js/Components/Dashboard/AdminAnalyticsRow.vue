@@ -79,7 +79,12 @@ const carrierLegend = computed(() => {
     const shown = entries.slice(0, 3);
     const remainder = entries.slice(3).reduce((sum, [, count]) => sum + Number(count), 0);
     if (remainder) shown.push(['Lainnya', remainder]);
-    const colors = ['var(--color-workspace-action)', 'var(--color-workspace-taupe)', 'var(--color-workspace-greige)', 'var(--color-workspace-line)'];
+    const colors = [
+        'var(--color-chart-1, var(--color-workspace-action))',
+        'var(--color-chart-2, var(--color-workspace-taupe))',
+        'var(--color-chart-3, var(--color-workspace-greige))',
+        'var(--color-chart-4, var(--color-workspace-line))',
+    ];
     return shown.map(([name, count], idx) => ({ name, count: Number(count), color: colors[idx] }));
 });
 
@@ -138,7 +143,7 @@ const carrierArcs = computed(() => {
                     >
                         <div
                             v-if="item.active && item.count > 0"
-                            class="absolute -top-6 px-2 py-0.5 rounded-lg bg-workspace-panel border border-workspace-action/30 text-[10px] font-mono font-medium text-workspace-action whitespace-nowrap tabular-nums"
+                            class="absolute -top-6 px-2 py-0.5 rounded-lg bg-workspace-panel border border-workspace-action/40 dark:border-[#FF6EB4]/45 text-[10px] font-mono font-medium text-workspace-action whitespace-nowrap tabular-nums"
                         >
                             {{ item.count }} kargo
                         </div>
@@ -147,8 +152,8 @@ const carrierArcs = computed(() => {
                             class="chart-bar w-full max-w-[30px] sm:max-w-[48px] rounded-t-xl transition-colors"
                             :style="{ height: `${item.heightPercent}%` }"
                             :class="item.active
-                                ? 'bg-workspace-action'
-                                : 'bg-workspace-line hover:bg-workspace-muted/45'"
+                                ? 'bg-[var(--color-chart-active,var(--color-workspace-action))]'
+                                : 'bg-[var(--color-chart-track,var(--color-workspace-line))] hover:bg-workspace-muted/60'"
                         ></div>
 
                         <span

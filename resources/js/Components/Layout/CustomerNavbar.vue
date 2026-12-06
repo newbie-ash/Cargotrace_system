@@ -4,6 +4,7 @@ import { Link, usePage, router } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import NotificationBell from '@/Components/NotificationBell.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 
 const page = usePage();
 const url = computed(() => page.url);
@@ -59,7 +60,7 @@ onUnmounted(() => {
         <!-- Left: Brand Logo -->
         <div class="flex items-center shrink-0">
                 <Link href="/dashboard" class="flex items-center shrink-0 hover:opacity-90 transition" aria-label="Delixie Dashboard">
-                    <DelixieLogo size-class="size-7 rounded-full bg-workspace-action p-1" wordmark-class="font-bold text-sm tracking-tight text-workspace-ink" />
+                    <DelixieLogo size-class="size-7 rounded-full bg-workspace-action dark:bg-[#1E055E] dark:ring-1 dark:ring-[#966DFF]/40 p-1" wordmark-class="font-bold text-sm tracking-tight text-workspace-ink" />
                 </Link>
         </div>
 
@@ -85,6 +86,7 @@ onUnmounted(() => {
         <!-- Right: Actions & Profile -->
         <div class="flex shrink-0 items-center gap-2">
                 <div class="hidden lg:block"><LanguageToggle compact /></div>
+                <div class="hidden lg:block"><ThemeToggle compact /></div>
                 <NotificationBell compact />
 
                 <div ref="accountMenuRef" class="relative flex items-center lg:pl-2 lg:border-l lg:border-workspace-muted/15">
@@ -96,7 +98,8 @@ onUnmounted(() => {
                     </Link>
                     <div v-if="accountMenuOpen" class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl lg:hidden">
                         <p class="text-xs font-semibold truncate px-2 mb-3">{{ user.name || 'Customer' }}</p>
-                        <div class="px-2 mb-3"><LanguageToggle /></div>
+                        <div class="px-2 mb-2"><LanguageToggle /></div>
+                        <div class="px-2 mb-3"><ThemeToggle /></div>
                         <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
                         <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
                     </div>

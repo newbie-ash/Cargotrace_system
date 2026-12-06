@@ -1,6 +1,6 @@
 ---
 name: cargotrace-engineering-standards
-description: Domain rules, architecture patterns, geospatial routing standards, and testing rules for CargoTrace (Delixie). Apply whenever writing or reviewing Models, Services, Controllers, Vue/Inertia views, MapLibre maps, GSAP motion, or Tests.
+description: Domain rules, architecture patterns, geospatial routing standards, and testing rules for CargoTrace (Delixie). Apply whenever writing or reviewing Models, Services, Controllers, Vue/Inertia views, MapLibre maps, Motion/Lenis/GSAP animations, Light/Dark CSS tokens, or Tests.
 ---
 
 # CargoTrace Domain & Engineering Skill
@@ -48,13 +48,17 @@ public function canTransition(string $from, string $to): bool
 - **Antimeridian (`180°` Pacific):** Never draw linear longitude spans across `0°` when the shortest spherical route crosses `180°` (e.g., `KRPUS` → `USLAX`). Always unwrap polyline vertices and marker longitudes using `unwrapLongitudeSequence()` and compute viewport framing via `computeUnwrappedView()`, while normalizing popup coordinates and weather queries back to `[-180, 180]` via `normalizeLng()`.
 - **Cross-Ocean Land Protection:** Never allow `LAND` trucking carriers across ocean-separated ports. Enforce `RoutePathService::isOverlandConnected()` in `ShipmentRequest::after()` and mirror `isLandRouteFeasible()` in `Shipments/Create.vue`.
 
-## 5. External API Resilience & UI Motion Rules
+## 5. External API Resilience, Motion & Theme Engineering Rules
 
-- **HTTP Client:** Wrap external calls (Open-Meteo Weather, Gemini AI, Nominatim) in `try / catch` with timeouts/retries and safe fallback arrays.
-- **GSAP Motion (`useGsapMotion.js`):**
-  - Restrict entrance/reveal motion to scroll sections, containers, KPI counters, and card content staggers (`transform` + `opacity` only, `clearProps: 'transform,opacity'`).
-  - Use the shared MapLibre globe view and respect reduced-motion preferences. Keep vehicle and overlay motion scoped to its component.
-  - Always clean up contexts (`ctx.revert()`) on unmount, skip above-fold elements (`top < innerHeight * 0.95`), and respect `prefers-reduced-motion: reduce`.
+- **HTTP Client:** Wrap external calls (Open-Meteo Weather, Gemini AI, Nominatim, Exchange Rate FX) in `try / catch` with timeouts/retries, caching, and safe fallback arrays.
+- **Motion, Smooth Scroll & MapLibre Hygiene:**
+  - Use `motionPresets.js` (`motion-v` wrapped by `<MotionConfig reducedMotion="user">`) for declarative viewport reveals (`once: true, amount: 0.15`) and micro-hover lifts on Landing and Dashboard cards.
+  - Use GSAP (`useGsapMotion.js`) for timeline choreography, KPI counters, and scroll-triggered transitions, cleaning up via `ctx.revert()` on unmount.
+  - Sync Lenis (`useLenis.js`) with `ScrollTrigger.update`, add `[data-lenis-prevent]` on native scroll containers/modals, guard MapLibre wheel zoom with `Ctrl`/`Meta` (avoid `cooperativeGestures` dark overlays), and pause continuous MapLibre orbit/dash frames while `lenis-scrolling` is active.
+- **Light/Dark Theme CSS Architecture (`useTheme.js` + `ThemeToggle.vue`):**
+  - **NEVER** use `:global(html.dark)` inside Vue `<style scoped>` when compiling with Tailwind v4 / LightningCSS (`vite 8`), because LightningCSS strips `:global(...)` pseudo-functions in scoped CSS bundles.
+  - Drive theme colors exclusively through `:root` / `html.dark` CSS custom properties in `app.css` and `delixie-landing.css` (e.g. `--color-workspace-*`, `--color-chart-*`, `--dlx-*`) or explicit reactive classes (`.auth-stage--dark`).
+  - Maintain legible WCAG contrast in Dark Mode (`#14033E` / `#1E055E` surfaces with `#E8DFFF` body text, `#FF78BE` interactive accent labels, and `#966DFF` primary buttons).
 - **File Modularity:** Keep Vue pages/components and utility modules cleanly decoupled below **300 lines**.
 
 ## 6. Mandatory Automated Test Coverage

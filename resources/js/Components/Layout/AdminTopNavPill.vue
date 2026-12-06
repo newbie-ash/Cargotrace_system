@@ -4,6 +4,7 @@ import { Link, router } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import NotificationBell from '@/Components/NotificationBell.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 
 const searchInput = ref('');
 
@@ -17,7 +18,7 @@ const handleSearch = () => {
 
 <template>
     <header class="flex w-full max-w-xl items-center gap-1.5 px-2 py-1 text-workspace-ink sm:gap-2 sm:px-2.5">
-        <Link href="/dashboard" aria-label="Buka Dashboard" class="grid size-8 shrink-0 place-items-center rounded-full bg-workspace-action lg:hidden">
+        <Link href="/dashboard" aria-label="Buka Dashboard" class="grid size-8 shrink-0 place-items-center rounded-full bg-workspace-action dark:bg-[#1E055E] dark:ring-1 dark:ring-[#966DFF]/40 lg:hidden">
             <DelixieLogo size-class="size-4" :show-wordmark="false" />
         </Link>
 
@@ -34,6 +35,7 @@ const handleSearch = () => {
 
         <div class="flex shrink-0 items-center gap-1.5">
             <div class="hidden lg:block"><LanguageToggle compact /></div>
+            <ThemeToggle compact />
             <NotificationBell compact />
         </div>
     </header>
