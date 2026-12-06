@@ -129,7 +129,7 @@ onUnmounted(() => clearInterval(timer));
                     <p v-if="showingMaintenance" class="maintenance-description">
                         Kami sedang melakukan pembaruan rutin pada infrastruktur dan server untuk meningkatkan kecepatan serta keandalan pelacakan kargo. Layanan akan segera kembali beroperasi. Ditunggu yaaa.
                     </p>
-                    <p v-else class="maintenance-description">Mode pemeliharaan sedang tidak aktif.</p>
+                    <p v-else class="maintenance-description">ALLHAMDULILLAH, Layanan udah normal nihh.</p>
                 </div>
 
                 <section class="maintenance-estimate" aria-labelledby="estimate-heading">
@@ -150,11 +150,10 @@ onUnmounted(() => clearInterval(timer));
                     <template v-if="!showingMaintenance">
                         <template v-if="hasEstimate">
                             <p v-if="!remaining" class="maintenance-note" role="status">
-                                Perkiraan waktu telah berlalu. Cek status layanan untuk memastikan Delixie sudah tersedia.
-                            </p>
+                                Waktu selesai belum diumumkan. Silakan cek kembali secara berkala.</p>
                             <time class="maintenance-date" :datetime="estimatedEndAt">{{ formatter.format(deadline) }} WIB</time>
                         </template>
-                        <p v-else class="maintenance-note">Waktu selesai belum diumumkan. Silakan cek kembali secara berkala.</p>
+                        <p v-else class="maintenance-note">Udah selesai nih, Refresh page gih.</p>
                     </template>
                 </section>
             </section>
