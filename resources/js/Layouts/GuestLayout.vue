@@ -49,7 +49,9 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
     min-height: 100dvh;
     place-items: center;
     padding: clamp(.75rem, 3vw, 2.5rem);
-    background: radial-gradient(ellipse at 14% 20%, #2b1730, transparent 54%), #121620;
+    background:
+        linear-gradient(120deg, #100b2094, #10152553 55%, #090b19b3),
+        url('/images/delixie-hero/auth-harbor.webp') center 54% / cover no-repeat #121620;
     color: #211923;
 }
 .auth-frame { width: min(100%, 72rem); }
@@ -143,7 +145,9 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
 .auth-panel :deep(.auth-text-link:hover) { text-decoration: underline; }
 
 .auth-stage--dark {
-    background: radial-gradient(ellipse at 14% 20%, rgba(150, 109, 255, 0.25), transparent 56%), #14033E;
+    background:
+        linear-gradient(120deg, rgba(20, 3, 62, 0.8), rgba(30, 5, 94, 0.5) 55%, rgba(20, 3, 62, 0.86)),
+        url('/images/delixie-hero/auth-harbor.webp') center 54% / cover no-repeat #14033E;
     color: #E8DFFF;
 }
 .auth-stage--dark .auth-shell {

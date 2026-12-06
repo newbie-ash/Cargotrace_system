@@ -13,12 +13,17 @@ const navigation = [
     { href: '#transportasi', label: 'landing.transport' },
     { href: '#bento', label: 'nav.hub_network' },
 ];
+const contacts = [
+    { label: 'Instagram', handle: '@delixie.logistics', href: 'https://instagram.com/delixie.logistics', icon: 'bi-instagram' },
+    { label: 'WhatsApp', handle: '+62 812-3456-7890', href: 'https://wa.me/6281234567890', icon: 'bi-whatsapp' },
+    { label: 'Telegram', handle: '@delixie_support', href: 'https://t.me/delixie_support', icon: 'bi-telegram' },
+];
 </script>
 
 <template>
-    <footer class="border-t border-white/10 dark:border-[#966DFF]/20 bg-[#101820] dark:bg-[#0D0229] text-[#f8f7f4] dark:text-[#E8DFFF]">
-        <div class="landing-frame pt-6 pb-4 lg:pt-8">
-            <div class="grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-[2fr_1fr_1fr]">
+    <footer class="relative overflow-hidden border-t border-white/10 dark:border-[#966DFF]/20 bg-[#101820] dark:bg-[#0D0229] text-[#f8f7f4] dark:text-[#E8DFFF]">
+        <div class="relative z-10 landing-frame pt-6 pb-4 lg:pt-8">
+            <div class="grid grid-cols-2 gap-x-5 gap-y-5 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
                 <div class="col-span-2 lg:col-span-1">
                     <a href="/" class="group inline-flex min-h-11 items-center lg:min-h-8">
                         <DelixieLogo
@@ -67,9 +72,35 @@ const navigation = [
                         </template>
                     </ul>
                 </nav>
+
+                <nav aria-labelledby="footer-contact" class="col-span-2 lg:col-span-1">
+                    <h2 id="footer-contact" class="footer-heading">
+                        {{ isId ? 'Kontak' : 'Contact' }}
+                    </h2>
+                    <ul>
+                        <li v-for="item in contacts" :key="item.label">
+                            <a :href="item.href" target="_blank" rel="noopener noreferrer" class="footer-link gap-2">
+                                <i :class="['bi', item.icon, 'text-sm shrink-0']" aria-hidden="true"></i>
+                                <span>{{ item.label }} &middot; {{ item.handle }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
 
-            <div class="mt-4 border-t border-white/10 pt-3 text-xs text-slate-400">
+            <div
+                class="footer-silhouette pointer-events-none mt-5 overflow-hidden flex justify-center text-[#f8f7f4]/[0.08] dark:text-[#966DFF]/[0.14]"
+                aria-hidden="true"
+            >
+                <DelixieLogo
+                    silhouette
+                    class="footer-silhouette-mark"
+                    size-class="footer-silhouette-icon"
+                    wordmark-class="footer-silhouette-wordmark"
+                />
+            </div>
+
+            <div class="border-t border-white/15 dark:border-[#966DFF]/25 pt-3.5 pb-2 text-xs text-slate-400">
                 <p>&copy; {{ new Date().getFullYear() }} Delixie. {{ isId ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.' }}</p>
             </div>
         </div>
@@ -104,5 +135,30 @@ button.footer-link { cursor: pointer; }
     color: #fff;
     text-decoration: underline;
     text-underline-offset: .25em;
+}
+
+.footer-silhouette {
+    user-select: none;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 12%, rgba(0, 0, 0, 0.25) 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 12%, rgba(0, 0, 0, 0.25) 86%, transparent 100%);
+}
+
+.footer-silhouette-mark {
+    gap: clamp(.55rem, 1.8vw, 1.35rem);
+    max-width: 100%;
+    transform: translateY(10%);
+}
+
+.footer-silhouette :deep(.footer-silhouette-icon) {
+    width: clamp(2.4rem, 6.8vw, 5.5rem);
+    height: clamp(2.4rem, 6.8vw, 5.5rem);
+}
+
+.footer-silhouette :deep(.footer-silhouette-wordmark) {
+    font-size: clamp(2.7rem, 8.2vw, 6.6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.85;
+    color: currentColor;
 }
 </style>

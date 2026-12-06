@@ -10,7 +10,7 @@ This document defines the architectural standards, service layer boundaries, dat
 - **Database:** SQLite (Local / CI) & MySQL 8+ (Production InnoDB, composite indexes, strict foreign keys)
 - **Frontend SPA Bridge & UI:** Vue 3.5 (`@inertiajs/vue3: ^3.10`), Inertia.js Laravel (`^3.6`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Geospatial & 3D Visualization:** MapLibre GL (6.20) handles globe and flat projections. World Atlas and topojson-client provide local land geometry. OSRM provides driving routes, and Esri provides satellite imagery.
-- **Motion, Smooth Scroll & Data Visualization:** `motion-v` (`^2.13.0` with `<MotionConfig reducedMotion="user">` & `motionPresets.js`), `lenis` (`^1.3.30` via `useLenis.js`), GSAP (`^3.15.1` + `ScrollTrigger`), Vue-rendered status bars, Chart.js (`^4.6.1`), and Lucide (`^1.0.0`) icons.
+- **Motion, Smooth Scroll & Data Visualization:** `motion-v` (`^2.13.0` with `<MotionConfig reducedMotion="user">` & `motionPresets.js`), `lenis` (`^1.3.30` via `useLenis.js`), GSAP (`^3.15.1` + `ScrollTrigger`), Chart.js (`^4.6.1`) canvas Bar & Doughnut charts (theme-synced via `dashboardCharts.js`), and Lucide (`^1.0.0`) icons.
 - **Theme Engine & Styling Tokens:** CSS custom property Light/Dark theming in `app.css` / `delixie-landing.css` managed by `useTheme.js` + `ThemeToggle.vue` (`localStorage` key `delixie.theme`, inline pre-paint script in `app.blade.php`, circular `View Transitions` wipe).
 - **PDF & Reporting:** `barryvdh/laravel-dompdf` (`^3.1`), Client-side SVG QR & SHA-256 Digest
 - **AI & External Integrations:** Google Gemini (`gemini-3.5-flash-lite` via `GeminiAiService`), Open-Meteo Weather API, Nominatim Geocoding, Frankfurter / open.er-api Exchange Rate APIs

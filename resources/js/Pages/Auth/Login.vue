@@ -19,7 +19,7 @@ const submit = () => {
 </script>
 
 <template>
-    <GuestLayout editorial class="login-backdrop" style="--login-scene: url('/images/delixie-hero/auth-harbor.webp')">
+    <GuestLayout editorial>
         <Head title="Masuk ke Akun Delixie" />
         <h1 class="auth-heading">Masuk ke Delixie</h1>
         <form class="grid gap-4" @submit.prevent="submit">
@@ -62,16 +62,8 @@ const submit = () => {
                 <i v-if="!form.processing" class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
         </form>
-        <p class="mt-5 text-center text-sm text-[#5e5260]">
+        <p class="mt-5 text-center text-sm text-[#5e5260] dark:text-[#BEB0EA]">
             Belum punya akun? <Link href="/register" class="auth-text-link">Daftar sekarang</Link>
         </p>
     </GuestLayout>
 </template>
-
-<style scoped>
-.login-backdrop.auth-stage {
-    background:
-        linear-gradient(120deg, #100b2094, #10152553 55%, #090b19b3),
-        var(--login-scene) center 54% / cover no-repeat #121620;
-}
-</style>

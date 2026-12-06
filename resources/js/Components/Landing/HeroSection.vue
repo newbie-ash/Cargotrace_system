@@ -16,12 +16,29 @@ const emit = defineEmits(['scrollToTrack']);
 const { isId, locale, t } = useI18n();
 const heroRoot = ref(null);
 const heroVideoRef = ref(null);
+const featureVideoRef = ref(null);
 const videoActive = ref(false);
+const featureVideoReady = ref(false);
+const featureVisible = ref(true);
 let accentCtx = null;
+let featureObserver = null;
+
+function prefersReducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+function syncFeatureVideoPlayback() {
+    const video = featureVideoRef.value;
+    if (!video) return;
+    if (prefersReducedMotion() || !props.ready || !featureVisible.value) {
+        video.pause();
+        return;
+    }
+    video.play()?.catch(() => {});
+}
 
 function startHeroVideo(event) {
-    if (event.pointerType !== 'mouse') return;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
     videoActive.value = true;
     const video = heroVideoRef.value;
     if (!video) return;
@@ -30,12 +47,32 @@ function startHeroVideo(event) {
     });
 }
 
-function stopHeroVideo() {
+function stopHeroVideo(event) {
+    if (event?.pointerType && event.pointerType !== 'mouse') return;
     videoActive.value = false;
     const video = heroVideoRef.value;
     if (!video) return;
     video.pause();
     video.currentTime = 0;
+}
+
+function toggleHeroVideoTouch(event) {
+    if (event.pointerType === 'mouse' || prefersReducedMotion()) return;
+    if (videoActive.value) {
+        videoActive.value = false;
+        const video = heroVideoRef.value;
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+        return;
+    }
+    videoActive.value = true;
+    const video = heroVideoRef.value;
+    if (!video) return;
+    video.play()?.catch(() => {
+        videoActive.value = false;
+    });
 }
 
 const runAccentFadeUp = () => {
@@ -54,9 +91,30 @@ const runAccentFadeUp = () => {
     }, heroRoot.value);
 };
 
-onMounted(runAccentFadeUp);
-watch(() => [locale.value, props.ready], () => nextTick(runAccentFadeUp));
-onUnmounted(() => accentCtx?.revert());
+onMounted(() => {
+    runAccentFadeUp();
+    if (typeof IntersectionObserver !== 'undefined' && featureVideoRef.value) {
+        featureObserver = new IntersectionObserver(
+            (entries) => {
+                featureVisible.value = entries[0]?.isIntersecting ?? true;
+                syncFeatureVideoPlayback();
+            },
+            { threshold: 0.05 },
+        );
+        featureObserver.observe(featureVideoRef.value);
+    }
+    syncFeatureVideoPlayback();
+});
+watch(() => [locale.value, props.ready], () => {
+    nextTick(() => {
+        runAccentFadeUp();
+        syncFeatureVideoPlayback();
+    });
+});
+onUnmounted(() => {
+    accentCtx?.revert();
+    featureObserver?.disconnect();
+});
 
 useWordScrollReveal(heroRoot, '.hero-headline', {
     scroll: false,
@@ -105,6 +163,7 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
                     @pointerenter="startHeroVideo"
                     @pointerleave="stopHeroVideo"
                     @pointercancel="stopHeroVideo"
+                    @pointerup="toggleHeroVideoTouch"
                 >
                     <img
                         src="/images/delixie-hero/warehouse.webp?v=2"
@@ -137,13 +196,27 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
                     :whilePress="{ scale: 0.985 }"
                     :transition="{ type: 'spring', stiffness: 310, damping: 24, delay: props.ready ? 0.24 : 0 }"
                 >
-                    <img
-                        src="/images/delixie-hero/coastal-road.webp"
-                        alt=""
-                        width="1599"
-                        height="900"
-                        decoding="async"
-                    />
+                    <span class="hero-feature-media" aria-hidden="true">
+                        <img
+                            src="/images/delixie-hero/coastal-road.webp"
+                            alt=""
+                            width="1599"
+                            height="900"
+                            decoding="async"
+                        />
+                        <video
+                            ref="featureVideoRef"
+                            src="/images/delixie-hero/coastal-road.mp4"
+                            poster="/images/delixie-hero/coastal-road.webp"
+                            muted
+                            loop
+                            playsinline
+                            preload="metadata"
+                            class="hero-feature-video"
+                            :class="{ 'hero-feature-video--active': featureVideoReady }"
+                            @playing="featureVideoReady = true"
+                        ></video>
+                    </span>
                     <span class="hero-feature-copy">
                         <strong>{{ t('landing.transport') }}</strong>
                         <small>Sea &bull; Air &bull; Land</small>
@@ -258,7 +331,7 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
     opacity: 1;
 }
 
-.hero-visual img, .hero-feature img {
+.hero-visual img {
     display: block;
     width: 100%;
     height: 100%;
@@ -266,60 +339,117 @@ useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual', {
 }
 
 .hero-feature {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: .75rem;
-    padding: .5rem .75rem .5rem .5rem;
-    border: 1px solid var(--landing-border);
+    gap: .85rem;
+    min-height: 4.75rem;
+    padding: .85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 1.1rem;
-    background: var(--landing-panel);
-    box-shadow: 0 10px 26px rgb(28 28 30 / .08);
+    background: #1c2228;
+    box-shadow: 0 12px 28px rgb(18 20 28 / .18);
     text-decoration: none;
-    color: var(--landing-ink);
-    transition: border-color .2s ease, transform .2s ease;
+    color: #fff;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.hero-feature-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1c2228;
+}
+
+.hero-feature-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(96deg, rgba(14, 16, 24, 0.84) 0%, rgba(14, 16, 24, 0.56) 58%, rgba(14, 16, 24, 0.24) 100%);
+    transition: background .25s ease;
+}
+
+.hero-feature:hover .hero-feature-media::after {
+    background: linear-gradient(96deg, rgba(14, 16, 24, 0.78) 0%, rgba(14, 16, 24, 0.45) 58%, rgba(14, 16, 24, 0.16) 100%);
+}
+
+.hero-feature-media img,
+.hero-feature-media video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.hero-feature-video {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-feature-video--active {
+    opacity: 1;
+}
+
+.hero-feature:hover .hero-feature-media img,
+.hero-feature:hover .hero-feature-media video {
+    transform: scale(1.06);
 }
 
 .hero-feature:hover {
     border-color: var(--landing-accent);
-}
-
-.hero-feature img {
-    height: 3.1rem;
-    border-radius: .75rem;
+    box-shadow: 0 14px 32px rgb(18 20 28 / .24);
 }
 
 .hero-feature-copy {
+    position: relative;
+    z-index: 2;
     min-width: 0;
     display: grid;
-    gap: .1rem;
+    gap: .15rem;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
 }
 
 .hero-feature-copy strong {
-    font-size: .85rem;
+    font-size: .95rem;
     font-weight: 700;
     line-height: 1.15;
+    color: #fff;
 }
 
 .hero-feature-copy small {
-    font-size: .7rem;
-    color: var(--landing-muted);
+    font-size: .74rem;
+    color: rgba(255, 255, 255, 0.84);
 }
 
 .hero-feature-arrow {
+    position: relative;
+    z-index: 2;
     display: grid;
     place-items: center;
-    width: 1.85rem;
-    height: 1.85rem;
+    width: 2rem;
+    height: 2rem;
     border-radius: 999px;
-    background: var(--landing-paper);
-    color: var(--landing-ink);
-    transition: background-color .2s ease, color .2s ease;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1c1c1e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: background-color .2s ease, color .2s ease, transform .25s ease;
 }
 
 .hero-feature:hover .hero-feature-arrow {
     background: var(--landing-accent);
     color: var(--landing-on-accent, #fff);
+    transform: translate(1.5px, -1.5px);
 }
 
 @media (min-width: 64rem) {

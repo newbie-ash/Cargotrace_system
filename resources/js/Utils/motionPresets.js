@@ -7,9 +7,9 @@ export function landingCardMotion(index = 0, { y = 24, scale = 0.97, hoverY = -6
     return {
         initial: { opacity: 0, y, scale },
         whileInView: { opacity: 1, y: 0, scale: 1 },
-        inViewOptions: { once: true, amount: 0.15 },
+        inViewOptions: { once: true, amount: 0.08 },
         whileHover: { y: hoverY, scale: hoverScale },
-        whilePress: { scale: 0.988 },
+        whilePress: { scale: 0.98 },
         transition: {
             type: 'spring',
             stiffness: 270,

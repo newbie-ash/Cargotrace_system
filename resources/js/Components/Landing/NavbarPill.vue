@@ -244,6 +244,24 @@ onUnmounted(() => {
     background: var(--landing-drawer-bg, #1f1f27);
 }
 
+@media (max-width: 63.999rem) {
+    .delixie-mobile-drawer.flex {
+        transform-origin: top center;
+        animation: delixie-drawer-in .26s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes delixie-drawer-in {
+        from {
+            opacity: 0;
+            transform: translateY(-6px) scale(.97);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+}
+
 .delixie-pill-language :deep([role="group"]) {
     padding: 2px;
     border: 1px solid rgb(255 255 255 / .16);

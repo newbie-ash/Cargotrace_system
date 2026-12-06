@@ -71,7 +71,7 @@ onUnmounted(() => {
     <div
         v-if="visible"
         ref="curtainRef"
-        class="delixie-splash fixed inset-0 z-50 grid place-items-center text-[#eeebe3] will-change-transform"
+        class="delixie-splash fixed inset-0 z-[100] grid place-items-center text-[#eeebe3] will-change-transform"
         aria-hidden="true"
     >
         <div class="flex flex-col items-center gap-4">

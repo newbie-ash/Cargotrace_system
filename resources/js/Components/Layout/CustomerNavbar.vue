@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
+import { AnimatePresence, motion } from 'motion-v';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import NotificationBell from '@/Components/NotificationBell.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
@@ -90,19 +91,28 @@ onUnmounted(() => {
                 <NotificationBell compact />
 
                 <div ref="accountMenuRef" class="relative flex items-center lg:pl-2 lg:border-l lg:border-workspace-muted/15">
-                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden size-8 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer">
+                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden size-8 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer active:scale-95 transition-transform duration-150">
                         {{ initials }}
                     </button>
                     <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="hidden lg:flex size-8 rounded-full bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper font-semibold text-xs items-center justify-center font-mono shrink-0 transition-colors">
                         {{ initials }}
                     </Link>
-                    <div v-if="accountMenuOpen" class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl lg:hidden">
-                        <p class="text-xs font-semibold truncate px-2 mb-3">{{ user.name || 'Customer' }}</p>
-                        <div class="px-2 mb-2"><LanguageToggle /></div>
-                        <div class="px-2 mb-3"><ThemeToggle /></div>
-                        <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
-                        <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
-                    </div>
+                    <AnimatePresence>
+                        <motion.div
+                            v-if="accountMenuOpen"
+                            :initial="{ opacity: 0, y: -8, scale: 0.96 }"
+                            :animate="{ opacity: 1, y: 0, scale: 1 }"
+                            :exit="{ opacity: 0, y: -6, scale: 0.96 }"
+                            :transition="{ type: 'spring', stiffness: 360, damping: 28 }"
+                            class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl lg:hidden origin-top-right"
+                        >
+                            <p class="text-xs font-semibold truncate px-2 mb-3">{{ user.name || 'Customer' }}</p>
+                            <div class="px-2 mb-2"><LanguageToggle /></div>
+                            <div class="px-2 mb-3"><ThemeToggle /></div>
+                            <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
+                            <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
         </div>
     </header>

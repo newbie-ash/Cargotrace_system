@@ -58,7 +58,7 @@ const submit = () => {
                 </div>
                 <div class="col-span-full">
                     <label for="reg-company" class="mb-1.5 block text-sm font-semibold">
-                        Nama PT / organisasi <span class="font-normal text-[#5e5260]">(opsional)</span>
+                        Nama PT / organisasi <span class="font-normal text-[#5e5260] dark:text-[#BEB0EA]">(opsional)</span>
                     </label>
                     <input
                         id="reg-company" v-model="form.company_name" type="text" autocomplete="organization" maxlength="150"
@@ -114,7 +114,7 @@ const submit = () => {
                 </button>
             </form>
         </div>
-        <p class="mt-3 text-center text-sm text-[#5e5260]">
+        <p class="mt-3 text-center text-sm text-[#5e5260] dark:text-[#BEB0EA]">
             Sudah punya akun? <Link href="/login" class="auth-text-link">Masuk</Link>
         </p>
     </GuestLayout>

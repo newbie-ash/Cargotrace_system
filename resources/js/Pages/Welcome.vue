@@ -310,7 +310,7 @@ useCountUp(landingRoot, '.network-stats dd', {
             </section>
         </main>
         <FooterSection @scroll-to="scrollToUtility" />
-        <DraggableAiCopilot />
+        <DraggableAiCopilot v-if="heroRevealed" />
     </div>
 </template>
 

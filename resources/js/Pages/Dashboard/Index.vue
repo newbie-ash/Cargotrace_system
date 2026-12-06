@@ -102,18 +102,18 @@ onUnmounted(() => {
             <!-- Bento 8 KPI Stat Cards -->
             <AdminBentoKpiGrid :stats="stats" />
 
+            <!-- Analytics Row: Status Distribution Bar Chart & Carrier Donut Chart -->
+            <AdminAnalyticsRow
+                :status-distribution="stats.status_distribution || {}"
+                :carrier-distribution="stats.carrier_distribution || {}"
+            />
+
             <!-- Mission Control Queue & Audit Trail -->
             <AdminActionQueue
                 :exceptions="stats.pending_exceptions || []"
                 :audits="stats.recent_audits || []"
                 @resolve-exception="openResolveModal"
                 @open-quick-checkpoint="openQuickCheckpoint"
-            />
-
-            <!-- Analytics Row: Status Distribution Bar Chart & Carrier Donut Chart -->
-            <AdminAnalyticsRow
-                :status-distribution="stats.status_distribution || {}"
-                :carrier-distribution="stats.carrier_distribution || {}"
             />
 
             <!-- Carrier SLA & Reliability Scorecard -->
