@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import PasswordInput from '@/Components/PasswordInput.vue';
 
 const props = defineProps({
     user: { type: Object, required: true },
@@ -53,12 +54,12 @@ const submit = () => form.put(`/users/${props.user.id}`);
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-workspace-muted font-medium mb-1">Password Baru (Opsional)</label>
-                            <input v-model="form.password" type="password" placeholder="Kosongkan jika tetap" class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <PasswordInput v-model="form.password" placeholder="Kosongkan jika tetap" autocomplete="new-password" class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
                             <div v-if="form.errors.password" class="text-workspace-ink mt-1">{{ form.errors.password }}</div>
                         </div>
                         <div>
                             <label class="block text-workspace-muted font-medium mb-1">Konfirmasi Password Baru</label>
-                            <input v-model="form.password_confirmation" type="password" placeholder="Ulangi password baru" class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <PasswordInput v-model="form.password_confirmation" placeholder="Ulangi password baru" autocomplete="new-password" class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
                         </div>
                     </div>
 

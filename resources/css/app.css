@@ -73,7 +73,7 @@
 
 .workspace-nav {
     --workspace-pill-inset: max(.75rem, env(safe-area-inset-top));
-    --workspace-pill-height: 3.5rem;
+    --workspace-pill-height: 2.75rem;
     position: sticky;
     inset-block-start: var(--workspace-pill-inset);
     z-index: 40;
@@ -82,7 +82,7 @@
     border: 1px solid var(--color-workspace-line);
     border-radius: 999px;
     background: var(--color-workspace-panel);
-    box-shadow: 0 8px 22px rgb(74 70 64 / .13);
+    box-shadow: 0 6px 18px rgb(74 70 64 / .10);
 }
 
 .workspace-content .workspace-heading {

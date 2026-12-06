@@ -55,43 +55,43 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <header class="flex w-full max-w-4xl items-center justify-between gap-2 px-2.5 py-1.5 text-workspace-ink sm:gap-3 sm:px-3.5">
+    <header class="flex w-full max-w-3xl items-center justify-between gap-1.5 px-2 py-1 text-workspace-ink sm:gap-2.5 sm:px-3">
         <!-- Left: Brand Logo -->
-        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
                 <Link href="/dashboard" class="flex items-center min-w-0 hover:opacity-90 transition" aria-label="Delixie Dashboard">
-                    <DelixieLogo size-class="size-8 rounded-full bg-workspace-action p-1.5" wordmark-class="font-bold text-sm tracking-tight text-workspace-ink" />
+                    <DelixieLogo size-class="size-7 rounded-full bg-workspace-action p-1" wordmark-class="font-bold text-sm tracking-tight text-workspace-ink" />
                 </Link>
         </div>
 
         <!-- Center: Horizontal Navigation (Desktop) -->
-        <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold">
+        <nav class="hidden lg:flex items-center gap-1 text-[11px] font-semibold">
                 <Link
                     v-for="item in navItems"
                     :key="item.href"
                     :href="item.href"
                     :class="[
-                        'flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 transition-colors',
+                        'flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 transition-colors',
                         isCurrent(item.href)
                             ? 'bg-workspace-action text-workspace-paper'
                             : 'text-workspace-ink/75 hover:bg-workspace-hover/40 hover:text-workspace-ink'
                     ]"
                     :aria-current="isCurrent(item.href) ? 'page' : undefined"
                 >
-                    <i :class="[item.icon, 'text-xs']"></i>
+                    <i :class="[item.icon, 'text-[11px]']"></i>
                     <span>{{ item.label }}</span>
                 </Link>
         </nav>
 
         <!-- Right: Actions & Profile -->
-        <div class="flex shrink-0 items-center gap-2">
-                <div class="hidden lg:block"><LanguageToggle /></div>
-                <NotificationBell />
+        <div class="flex shrink-0 items-center gap-1.5">
+                <div class="hidden lg:block"><LanguageToggle compact /></div>
+                <NotificationBell compact />
 
-                <div ref="accountMenuRef" class="relative flex items-center gap-2 lg:pl-2 lg:border-l lg:border-workspace-muted/15">
-                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden w-9 h-9 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer">
+                <div ref="accountMenuRef" class="relative flex items-center gap-1.5 lg:pl-1.5 lg:border-l lg:border-workspace-muted/15">
+                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden size-8 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer">
                         {{ initials }}
                     </button>
-                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="hidden lg:flex w-9 h-9 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs items-center justify-center font-mono shrink-0">
+                    <Link href="/account/settings" aria-label="Pengaturan Akun" class="hidden lg:flex size-8 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs items-center justify-center font-mono shrink-0">
                         {{ initials }}
                     </Link>
                     <div v-if="accountMenuOpen" class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl lg:hidden">

@@ -123,7 +123,15 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - **Backend Engine (`app/Services/GeminiAiService.php` & `AiCopilotController`):** Powered by Google Gemini (`gemini-3.5-flash-lite` via `services.gemini.api_key`), grounded exclusively with tenant-scoped active shipment telemetry (`origin`, `destination`, `status`, `ETA`, `delay_hours`, `cargo_type`). Includes deterministic offline fallback responses if no API key is configured.
 - **Frontend Interface (`DraggableAiCopilot.vue`):** Repositionable pointer/touch-draggable floating copilot supporting delay diagnosis, tracking queries, and tariff advice scoped to the user's RBAC role.
 
-### 3.2 Geospatial, Atmospheric & Motion Tools
+### 3.2 AI Development Agents & Models
+Platform ini dirancang dan dikembangkan menggunakan kolaborasi dua ekosistem agen AI berikut:
+
+| AI Agent / Orchestrator | Models Used | Primary Development Role |
+|---|---|---|
+| **Antigravity Orchestrator** | `Gemini 4 Neon`, `Gemini 4 Carbon`, `Claude Opus 5.5` | Architecture planning, multi-file refactoring, Warm Paper Editorial UI/UX redesign, MapLibre GL geospatial routing, and Puppeteer visual verification. |
+| **Codex Agent** | `GPT-6.2 Astra`, `GPT-6 Sol`, `GPT-6.1 Terra` | Feature implementation, Laravel Service Layer & security hardening, Vue component engineering, and PHPUnit feature test coverage. |
+
+### 3.3 Geospatial, Atmospheric & Motion Tools
 | Tool / Library | Role in CargoTrace |
 |---|---|
 | **MapLibre GL (`6.20`) + `topojson-client`** | Unified geospatial engine for Landing Hub Network, Split Cockpit, and Shipment Detail with satellite/light styles, 3D markers, and unwrapped `180°` bounds. |
@@ -133,7 +141,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 | **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards and downloadable PDF waybills. |
 | **Puppeteer + PHPUnit (`12.5`)** | Headless Chromium visual verification and 154 automated feature tests (`1120` assertions). |
 
-### 3.3 Engineering Skills & Agent Rules
+### 3.4 Engineering Skills & Agent Rules
 - **Domain & Architecture Skill ([`SKILL.md`](SKILL.md)):** Enforces Service-Layer separation, FSM state machine validation, append-only `TrackingEvent` chronology, Antimeridian routing standards, and external API resilience.
 - **Repository `.claude/skills/`:** `laravel-best-practices`, `testing-best-practices`, `tailwindcss-development`, `infer-conventions`, and `deploying-to-cloud`.
 - **Collaboration & Code Ownership Blueprint ([`AGENTS.md`](AGENTS.md)):** Governs plan-before-coding, zero-assumption clarification, modular component sizing, and **Code Ownership Breakdown** readiness.

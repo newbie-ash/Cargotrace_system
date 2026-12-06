@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import PasswordInput from '@/Components/PasswordInput.vue';
 
 const form = useForm({
     name: '',
@@ -49,12 +50,12 @@ const submit = () => form.post('/users');
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-workspace-muted font-medium mb-1">Password *</label>
-                            <input v-model="form.password" type="password" placeholder="Minimal 8 karakter" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <PasswordInput v-model="form.password" placeholder="Minimal 8 karakter" required autocomplete="new-password" class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
                             <div v-if="form.errors.password" class="text-workspace-ink mt-1">{{ form.errors.password }}</div>
                         </div>
                         <div>
                             <label class="block text-workspace-muted font-medium mb-1">Konfirmasi Password *</label>
-                            <input v-model="form.password_confirmation" type="password" placeholder="Ulangi password" required class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
+                            <PasswordInput v-model="form.password_confirmation" placeholder="Ulangi password" required autocomplete="new-password" class="w-full h-10 px-3 bg-workspace-subtle border border-workspace-line rounded-xl text-workspace-ink focus:outline-none focus:border-workspace-action" />
                         </div>
                     </div>
 

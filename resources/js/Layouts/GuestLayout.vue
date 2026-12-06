@@ -27,7 +27,7 @@ usePageEntrance(guestSlotRef, { splitColumns: true });
                     <div class="auth-panel-inner">
                         <div class="auth-mobile-bar">
                             <Link href="/" class="inline-flex" aria-label="Delixie, kembali ke beranda">
-                                <DelixieLogo size-class="size-8" wordmark-class="text-lg font-extrabold text-[#211923]" />
+                                <DelixieLogo size-class="size-8 rounded-xl bg-[#4a4640] p-1.5" wordmark-class="text-lg font-extrabold text-[#211923]" />
                             </Link>
                         </div>
                         <slot />

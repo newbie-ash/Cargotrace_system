@@ -2,6 +2,13 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { usePage, router, Link } from '@inertiajs/vue3';
 
+const props = defineProps({
+    compact: {
+        type: Boolean,
+        default: false,
+    },
+});
+
 const page = usePage();
 const notifications = computed(() => page.props.notifications || { unread_count: 0, recent: [] });
 const canViewAudit = computed(() => page.props.auth?.user?.role === 'admin');
@@ -53,12 +60,15 @@ onUnmounted(() => {
         <button
             @click.stop="toggleDropdown"
             type="button"
-            class="relative grid size-10 place-items-center rounded-full border border-workspace-line bg-workspace-subtle text-workspace-muted transition-colors hover:bg-workspace-hover hover:text-workspace-ink cursor-pointer"
+            :class="[
+                'relative grid place-items-center rounded-full border border-workspace-line bg-workspace-subtle text-workspace-muted transition-colors hover:bg-workspace-hover hover:text-workspace-ink cursor-pointer',
+                compact ? 'size-8' : 'size-10'
+            ]"
             title="Notifikasi Kargo & Operasional"
             aria-label="Notifikasi Kargo"
             :aria-expanded="isOpen"
         >
-            <i class="bi bi-bell text-sm"></i>
+            <i :class="['bi bi-bell', compact ? 'text-xs' : 'text-sm']"></i>
             <span
                 v-if="notifications.unread_count > 0"
                 class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-workspace-action text-workspace-paper font-mono text-[9px] font-extrabold"

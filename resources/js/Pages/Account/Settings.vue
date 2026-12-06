@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import PasswordInput from '@/Components/PasswordInput.vue';
 
 const props = defineProps({
     profile: { type: Object, required: true },
@@ -77,7 +78,7 @@ const savePassword = () => passwordForm.put('/account/password', {
 
                     <div v-if="profileForm.email.toLowerCase() !== profile.email.toLowerCase()">
                         <label for="email-current-password" class="block text-xs font-medium mb-1.5">Kata sandi saat ini untuk mengganti email</label>
-                        <input id="email-current-password" v-model="profileForm.current_password" type="password" required autocomplete="current-password" class="dark-input w-full h-11 px-3 text-sm" />
+                        <PasswordInput id="email-current-password" v-model="profileForm.current_password" required autocomplete="current-password" class="dark-input w-full h-11 px-3 text-sm" />
                         <p v-if="profileForm.errors.current_password" class="text-xs text-rose-700 font-medium mt-1">{{ profileForm.errors.current_password }}</p>
                     </div>
 
@@ -97,18 +98,18 @@ const savePassword = () => passwordForm.put('/account/password', {
                 <form @submit.prevent="savePassword" class="space-y-4">
                     <div>
                         <label for="current-password" class="block text-xs font-medium mb-1.5">Kata sandi saat ini</label>
-                        <input id="current-password" v-model="passwordForm.current_password" type="password" required autocomplete="current-password" class="dark-input w-full h-11 px-3 text-sm" />
+                        <PasswordInput id="current-password" v-model="passwordForm.current_password" required autocomplete="current-password" class="dark-input w-full h-11 px-3 text-sm" />
                         <p v-if="passwordForm.errors.current_password" class="text-xs text-rose-700 font-medium mt-1">{{ passwordForm.errors.current_password }}</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="new-password" class="block text-xs font-medium mb-1.5">Kata sandi baru</label>
-                            <input id="new-password" v-model="passwordForm.password" type="password" required minlength="8" autocomplete="new-password" class="dark-input w-full h-11 px-3 text-sm" />
+                            <PasswordInput id="new-password" v-model="passwordForm.password" required minlength="8" autocomplete="new-password" class="dark-input w-full h-11 px-3 text-sm" />
                             <p v-if="passwordForm.errors.password" class="text-xs text-rose-700 font-medium mt-1">{{ passwordForm.errors.password }}</p>
                         </div>
                         <div>
                             <label for="confirm-password" class="block text-xs font-medium mb-1.5">Konfirmasi kata sandi baru</label>
-                            <input id="confirm-password" v-model="passwordForm.password_confirmation" type="password" required minlength="8" autocomplete="new-password" class="dark-input w-full h-11 px-3 text-sm" />
+                            <PasswordInput id="confirm-password" v-model="passwordForm.password_confirmation" required minlength="8" autocomplete="new-password" class="dark-input w-full h-11 px-3 text-sm" />
                         </div>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:justify-end pt-3 border-t border-workspace-line">
