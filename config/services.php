@@ -30,4 +30,11 @@ return [
         'model' => env('GEMINI_MODEL', 'gemini-1.5-flash'),
     ],
 
+    'exchange_rate' => [
+        'frankfurter_url' => env('FX_FRANKFURTER_URL', 'https://api.frankfurter.app/latest'),
+        'open_er_url' => env('FX_OPEN_ER_URL', 'https://open.er-api.com/v6/latest/USD'),
+        'cache_ttl_seconds' => (int) env('FX_CACHE_TTL_SECONDS', 21600),
+        'timeout_seconds' => (int) env('FX_TIMEOUT_SECONDS', 3),
+    ],
+
 ];

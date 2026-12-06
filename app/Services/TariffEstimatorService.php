@@ -5,10 +5,19 @@ namespace App\Services;
 use App\Models\Location;
 use App\Models\ShippingTariff;
 use DomainException;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 
 class TariffEstimatorService
 {
     public const USD_TO_IDR_RATE = 15800;
+    public const FX_CACHE_KEY = 'cargotrace:fx:usd_idr';
+
+    public const DEFAULT_BENCHMARK_SOURCES = [
+        'SEA' => 'Freightos Baltic Index (FBX) & Drewry WCI',
+        'AIR' => 'TAC Index (Baltic Air Freight Index)',
+        'LAND' => 'Regional Road Freight & Intermodal Index',
+    ];
 
     /**
      * GLEC (Global Logistics Emissions Council) framework standard emission factors
@@ -40,6 +49,79 @@ class TariffEstimatorService
     }
 
     /**
+     * Resolve cached live USD to IDR exchange rate with multi-provider failover and static fallback.
+     */
+    public function getUsdToIdrRate(): array
+    {
+        $cached = Cache::get(self::FX_CACHE_KEY);
+        if (is_array($cached) && isset($cached['rate'])) {
+            return $cached;
+        }
+
+        $timeout = (int) config('services.exchange_rate.timeout_seconds', 3);
+        $ttl = (int) config('services.exchange_rate.cache_ttl_seconds', 21600);
+
+        $providers = [
+            [
+                'url' => (string) config('services.exchange_rate.frankfurter_url', 'https://api.frankfurter.app/latest'),
+                'query' => ['from' => 'USD', 'to' => 'IDR'],
+                'source' => 'Frankfurter (ECB)',
+            ],
+            [
+                'url' => (string) config('services.exchange_rate.open_er_url', 'https://open.er-api.com/v6/latest/USD'),
+                'query' => [],
+                'source' => 'ExchangeRate-API (open.er-api)',
+            ],
+        ];
+
+        foreach ($providers as $provider) {
+            $resolved = $this->fetchFxRate($provider['url'], $provider['query'], $provider['source'], $timeout);
+            if ($resolved !== null) {
+                Cache::put(self::FX_CACHE_KEY, $resolved, $ttl);
+
+                return $resolved;
+            }
+        }
+
+        return [
+            'pair' => 'USD/IDR',
+            'rate' => (float) self::USD_TO_IDR_RATE,
+            'source' => 'Fallback Statis (Rp 15.800)',
+            'is_live' => false,
+            'as_of' => null,
+        ];
+    }
+
+    /**
+     * Fetch and validate USD/IDR spot rate from a single FX provider.
+     */
+    private function fetchFxRate(string $url, array $query, string $source, int $timeoutSeconds): ?array
+    {
+        try {
+            $response = Http::timeout($timeoutSeconds)->acceptJson()->get($url, $query);
+            if (! $response->successful()) {
+                return null;
+            }
+
+            $data = $response->json();
+            $rate = $data['rates']['IDR'] ?? null;
+            if (! is_numeric($rate) || (float) $rate <= 0) {
+                return null;
+            }
+
+            return [
+                'pair' => 'USD/IDR',
+                'rate' => round((float) $rate, 2),
+                'source' => $source,
+                'is_live' => true,
+                'as_of' => is_string($data['date'] ?? null) ? $data['date'] : now()->toDateString(),
+            ];
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /**
      * Estimate shipping cost and transit duration from database tariff table.
      *
      * @throws DomainException
@@ -67,13 +149,15 @@ class TariffEstimatorService
         $weightCostUsd = round($effectiveWeight * (float) $tariff->rate_per_kg_usd, 2);
         $distanceCostUsd = round($distanceKm * (float) $tariff->rate_per_km_usd, 2);
         $totalCostUsd = round($baseFeeUsd + $weightCostUsd + $distanceCostUsd, 2);
-        $totalCostIdr = (int) round($totalCostUsd * self::USD_TO_IDR_RATE);
+        $fx = $this->getUsdToIdrRate();
+        $totalCostIdr = (int) round($totalCostUsd * $fx['rate']);
 
         $transitHours = (int) ceil(($distanceKm / max(1, $tariff->avg_speed_kmh)) + $tariff->handling_hours);
         $transitDays = max(1, (int) ceil($transitHours / 24));
 
         // Carbon Footprint Estimation (GLEC Framework standard)
         $modeKey = strtoupper($tariff->transport_mode);
+        $benchmarkSource = $tariff->benchmark_source ?: (self::DEFAULT_BENCHMARK_SOURCES[$modeKey] ?? self::DEFAULT_BENCHMARK_SOURCES['SEA']);
         $emissionFactor = self::GLEC_EMISSION_FACTORS[$modeKey] ?? self::GLEC_EMISSION_FACTORS['SEA'];
         $weightTonnes = $effectiveWeight / 1000.0;
         $carbonEmissionsKg = round($distanceKm * $weightTonnes * $emissionFactor, 1);
@@ -119,6 +203,8 @@ class TariffEstimatorService
             ],
             'total_cost_usd' => $totalCostUsd,
             'total_cost_idr' => $totalCostIdr,
+            'exchange_rate' => $fx,
+            'benchmark_source' => $benchmarkSource,
             'carbon' => [
                 'emissions_kg' => $carbonEmissionsKg,
                 'factor_kg_tkm' => $emissionFactor,

@@ -12,6 +12,7 @@ class ShippingTariff extends Model
     protected $fillable = [
         'transport_mode',
         'service_name',
+        'benchmark_source',
         'base_fee_usd',
         'rate_per_kg_usd',
         'rate_per_km_usd',

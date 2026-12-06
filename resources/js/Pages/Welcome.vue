@@ -10,7 +10,7 @@ import FooterSection from '@/Components/Landing/FooterSection.vue';
 import LandingServices from '@/Components/Landing/LandingServices.vue';
 import LandingTransport from '@/Components/Landing/LandingTransport.vue';
 import { hubSimulationRoutes, shipmentRoute } from '@/Utils/publicShipmentRoute';
-import { useCountUp, useParallax, useScrollReveal, useWordScrollReveal } from '@/Composables/useGsapMotion';
+import { useCountUp, useScrollReveal, useWordScrollReveal } from '@/Composables/useGsapMotion';
 import { useI18n } from '@/Utils/i18n';
 import '../../css/delixie-landing.css';
 
@@ -188,24 +188,6 @@ useCountUp(landingRoot, '.network-stats dd', {
     start: 'top 92%',
     duration: 0.6,
     once: false,
-});
-
-useParallax(landingRoot, '.about-backdrop img, .service-photo img', {
-    yPercent: 8,
-    scale: 1.15,
-    triggerParent: true,
-});
-
-useParallax(landingRoot, '.hero-visual img, .hero-feature img', {
-    yPercent: 5,
-    scale: 1.06,
-    triggerParent: true,
-});
-
-useParallax(landingRoot, '.transport-section', {
-    mode: 'background',
-    from: '50% 34%, 50% 34%, 50% 32%',
-    to: '50% 66%, 50% 66%, 50% 68%',
 });
 </script>
 

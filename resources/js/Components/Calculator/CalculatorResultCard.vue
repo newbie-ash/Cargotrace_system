@@ -53,6 +53,20 @@ const emit = defineEmits(['copyEstimate']);
                     <div class="text-xs text-workspace-muted font-mono tabular-nums mt-0.5">
                         Rp {{ Number(result.total_cost_idr).toLocaleString() }}
                     </div>
+                    <div v-if="result.exchange_rate" class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-workspace-muted">
+                        <span class="font-mono tabular-nums">1 USD = Rp {{ Number(result.exchange_rate.rate).toLocaleString('id-ID') }}</span>
+                        <span>&bull; {{ result.exchange_rate.source }}</span>
+                        <span
+                            :class="[
+                                'rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                                result.exchange_rate.is_live
+                                    ? 'bg-emerald-500/15 text-emerald-700'
+                                    : 'bg-workspace-subtle text-workspace-muted border border-workspace-line'
+                            ]"
+                        >
+                            {{ result.exchange_rate.is_live ? 'Live' : 'Fallback' }}
+                        </span>
+                    </div>
                 </div>
 
                 <button
@@ -79,6 +93,11 @@ const emit = defineEmits(['copyEstimate']);
                     <span>Biaya jarak ({{ result.distance_km }} km)</span>
                     <span class="text-workspace-ink">${{ result.breakdown?.distance_cost_usd }}</span>
                 </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-workspace-line text-[11px] text-workspace-muted flex flex-wrap items-center justify-between gap-2">
+                <span>Acuan indeks: <strong class="font-medium text-workspace-ink">{{ result.benchmark_source || 'Delixie Standard Matrix' }}</strong></span>
+                <span>Emisi: GLEC Framework</span>
             </div>
         </div>
     </div>

@@ -512,6 +512,16 @@ defineExpose({
                                 <p class="text-[var(--landing-muted)]">{{ calcCarbon.factor_g_tkm }} g CO&#8322;e/tkm</p>
                             </div>
                         </div>
+
+                        <div v-if="calcResult.exchange_rate || calcResult.benchmark_source" class="pt-3 border-t border-[var(--landing-border)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--landing-muted)]">
+                            <span v-if="calcResult.exchange_rate" class="font-mono tabular-nums">
+                                1 USD = Rp {{ Number(calcResult.exchange_rate.rate).toLocaleString('id-ID') }} &bull; {{ calcResult.exchange_rate.source }}
+                                ({{ calcResult.exchange_rate.is_live ? 'Live' : 'Fallback' }})
+                            </span>
+                            <span v-if="calcResult.benchmark_source">
+                                Acuan: <strong class="font-semibold text-[var(--landing-ink)]">{{ calcResult.benchmark_source }}</strong>
+                            </span>
+                        </div>
                     </div>
                 </Transition>
             </div>
