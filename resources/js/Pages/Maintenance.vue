@@ -124,16 +124,16 @@ onUnmounted(() => clearInterval(timer));
 
             <section class="maintenance-copy" aria-labelledby="maintenance-heading">
                 <div class="maintenance-message">
-                    <h1 v-if="showingMaintenance" id="maintenance-heading">Layanan sedang <em>dipelihara</em></h1>
+                    <h1 v-if="showingMaintenance" id="maintenance-heading">Lagi maintenance <em>BOSS</em></h1>
                     <h1 v-else id="maintenance-heading">Status layanan <em>Delixie</em></h1>
                     <p v-if="showingMaintenance" class="maintenance-description">
-                        Kami sedang melakukan pembaruan rutin pada infrastruktur dan server untuk meningkatkan kecepatan serta keandalan pelacakan kargo. Layanan akan segera kembali beroperasi.
+                        Kami sedang melakukan pembaruan rutin pada infrastruktur dan server untuk meningkatkan kecepatan serta keandalan pelacakan kargo. Layanan akan segera kembali beroperasi. Ditunggu yaaa.
                     </p>
                     <p v-else class="maintenance-description">Mode pemeliharaan sedang tidak aktif.</p>
                 </div>
 
                 <section class="maintenance-estimate" aria-labelledby="estimate-heading">
-                    <h2 id="estimate-heading">KEMUNGKINAN SELESAI</h2>
+                    <h2 id="estimate-heading">MUNGKIN SELESAINYA SIH</h2>
 
                     <div
                         class="maintenance-countdown"
