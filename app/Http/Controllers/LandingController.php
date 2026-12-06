@@ -38,9 +38,33 @@ class LandingController extends Controller
 
     public function index(): Response
     {
+        $shipments = Shipment::with([
+            'carrier:id,code,name,transport_mode',
+            'originLocation:id,code,name,city,country,latitude,longitude',
+            'destinationLocation:id,code,name,city,country,latitude,longitude',
+        ])
+            ->where('current_status', '!=', 'CANCELLED')
+            ->whereNotNull('origin_location_id')
+            ->whereNotNull('destination_location_id')
+            ->latest('id')
+            ->take(30)
+            ->get()
+            ->filter(fn ($s) => $s->originLocation && $s->destinationLocation)
+            ->values()
+            ->map(fn ($s) => [
+                'id' => $s->id,
+                'shipment_number' => $s->shipment_number,
+                'current_status' => $s->current_status,
+                'is_delayed' => (bool) $s->is_delayed,
+                'mode' => strtoupper($s->carrier?->transport_mode ?? 'SEA'),
+                'origin' => $s->originLocation,
+                'destination' => $s->destinationLocation,
+            ]);
+
         return Inertia::render('Welcome', [
             'carriers' => Carrier::active()->orderBy('name')->get(['id', 'code', 'name', 'transport_mode']),
             'locations' => Location::orderBy('name')->get(['id', 'code', 'name', 'city', 'country', 'type', 'latitude', 'longitude']),
+            'shipments' => $shipments,
         ]);
     }
 

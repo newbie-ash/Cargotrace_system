@@ -23,21 +23,21 @@ const vehicleAsset = computed(() => {
     switch (normalizedMode.value) {
         case 'AIR':
             return {
-                src: '/images/transports/air_freight_plane.png',
+                src: '/images/delixie-fleet/plane.png',
                 alt: 'Cargo Aircraft',
-                shadowClass: 'via-[#101820]/40',
+                shadowClass: 'via-workspace-ink/25',
             };
         case 'LAND':
             return {
-                src: '/images/transports/land_freight_truck.png',
-                alt: 'White Box Cargo Truck',
-                shadowClass: 'via-[#101820]/45',
+                src: '/images/delixie-fleet/truck.png',
+                alt: 'Cargo Truck',
+                shadowClass: 'via-workspace-ink/30',
             };
         default:
             return {
-                src: '/images/transports/sea_freight_ship.png',
+                src: '/images/delixie-fleet/ship.png',
                 alt: 'Container Vessel',
-                shadowClass: 'via-[#0284C7]/25',
+                shadowClass: 'via-workspace-ink/25',
             };
     }
 });

@@ -5,9 +5,11 @@ import { useI18n } from '@/Utils/i18n';
 
 const props = defineProps({
     locations: { type: Array, required: true },
+    shipments: { type: Array, default: () => [] },
     examples: { type: Object, required: true },
     selectedCode: { type: String, default: null },
     selectedMode: { type: String, default: null },
+    selectedCargoNumber: { type: String, default: null },
 });
 const view = defineModel({ type: String, required: true });
 const emit = defineEmits(['select-hub', 'select-cargo']);
@@ -23,9 +25,30 @@ const demoCargo = {
     AIR: { trackingNumber: 'DEMO-UDARA-01', status: 'transit' },
     SEA: { trackingNumber: 'DEMO-LAUT-01', status: 'late' },
 };
-const cargoEntries = computed(() => Object.entries(props.examples).map(([mode, { origin, destination }]) => ({
-    mode, origin, destination, ...demoCargo[mode],
-})));
+const cargoEntries = computed(() => {
+    if (props.shipments.length) {
+        return props.shipments.map((shipment) => ({
+            key: shipment.shipment_number,
+            selectionKey: shipment.shipment_number,
+            mode: shipment.mode || 'SEA',
+            trackingNumber: shipment.shipment_number,
+            origin: shipment.origin,
+            destination: shipment.destination,
+            status: shipment.current_status === 'DELIVERED'
+                ? 'delivered'
+                : (shipment.is_delayed ? 'late' : 'transit'),
+        }));
+    }
+
+    return Object.entries(props.examples).map(([mode, { origin, destination }]) => ({
+        key: demoCargo[mode].trackingNumber,
+        selectionKey: mode,
+        mode,
+        origin,
+        destination,
+        ...demoCargo[mode],
+    }));
+});
 const visibleCargo = computed(() => {
     const term = query.value.trim().toLowerCase();
     const filter = cargoFilter.value;
@@ -79,12 +102,12 @@ const visibleCargo = computed(() => {
                     </button>
                 </div>
                 <ul v-if="visibleCargo.length" class="cargo-list grid min-h-0 content-start gap-1.5 overflow-y-auto overscroll-y-contain pr-1">
-                    <li v-for="example in visibleCargo" :key="example.trackingNumber">
+                    <li v-for="example in visibleCargo" :key="example.key">
                         <button
                             type="button"
-                            :aria-pressed="selectedMode === example.mode"
+                            :aria-pressed="selectedCargoNumber ? selectedCargoNumber === example.trackingNumber : selectedMode === example.mode"
                             class="grid w-full gap-1 rounded-xl border border-white/10 bg-slate-950/15 px-3 py-2 text-left hover:bg-white/5 focus-visible:outline-offset-[-2px] aria-pressed:border-pink-400/45 aria-pressed:bg-pink-400/10"
-                            @click="emit('select-cargo', example.mode)"
+                            @click="emit('select-cargo', example.selectionKey)"
                         >
                             <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                                 <span class="break-all font-mono text-xs font-semibold text-white">{{ example.trackingNumber }}</span>

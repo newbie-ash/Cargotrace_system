@@ -218,7 +218,7 @@ function navigate(event) {
         aria-labelledby="transport-heading"
     >
         <div class="landing-frame transport-frame">
-            <h2 id="transport-heading" class="delixie-section-title transport-heading">{{ t('landing.transport') }}</h2>
+            <h2 id="transport-heading" :key="locale" class="delixie-section-title transport-heading">{{ t('landing.transport') }}</h2>
             <div class="transport-showcase" @keydown="navigate">
                 <div
                     class="transport-carousel"
@@ -234,10 +234,6 @@ function navigate(event) {
                         class="transport-slot"
                         :data-position="cardPosition(index)"
                         :style="{ '--orbit-angle': (index - orbitIndex) * (360 / modes.length) + 'deg' }"
-                        @pointermove="moveCardMagnet"
-                        @pointerleave="resetCardMagnet"
-                        @pointerdown="resetCardMagnet"
-                        @pointercancel="resetCardMagnet"
                     >
                         <button
                             :ref="element => cards[index] = element"
@@ -249,6 +245,10 @@ function navigate(event) {
                             :aria-expanded="selected === index ? detailsOpen : undefined"
                             aria-controls="transport-details"
                             @click="activateCard(index)"
+                            @pointermove="moveCardMagnet"
+                            @pointerleave="resetCardMagnet"
+                            @pointerdown="resetCardMagnet"
+                            @pointercancel="resetCardMagnet"
                         >
                             <span class="vehicle-art" :class="{ 'vehicle-pending': imagePending[mode.id] }">
                                 <img
@@ -436,8 +436,17 @@ function navigate(event) {
     opacity: 1;
 }
 
+.transport-slot[data-position="center"] {
+    z-index: 3;
+}
+
 .transport-slot[data-position="left"], .transport-slot[data-position="right"] {
     --size: .84;
+    z-index: 2;
+}
+
+.transport-slot[data-position="left"]:hover, .transport-slot[data-position="right"]:hover {
+    z-index: 4;
 }
 
 .transport-slot[data-position="left"] { --angle: 25deg; }
@@ -445,12 +454,6 @@ function navigate(event) {
 .transport-card:hover { border-color: rgb(231 240 250 / .68); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .transport-slot::before {
-        content: "";
-        position: absolute;
-        inset: -8px;
-    }
-
     .transport-card { transition: transform .22s ease-out, opacity .24s ease, border-color .2s ease; }
     .transport-carousel:not(.transport-carousel--dragging) .transport-card {
         transform: translate(calc(var(--magnet-x, 0) * 10px), calc(var(--magnet-y, 0) * 8px));

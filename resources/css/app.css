@@ -26,6 +26,8 @@
     --color-workspace-muted: color-mix(in srgb, var(--color-workspace-ink) 81%, var(--color-workspace-taupe));
     --color-workspace-action: var(--color-workspace-ink);
     --color-workspace-action-hover: color-mix(in srgb, var(--color-workspace-ink) 88%, black);
+    --color-workspace-brand: #e6007a;
+    --color-workspace-brand-hover: #c60067;
 }
 
 @custom-variant workspace (.workspace-theme &);

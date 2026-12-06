@@ -1,17 +1,78 @@
 <script setup>
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import gsap from 'gsap';
 import { ArrowDown, ArrowUpRight } from 'lucide-vue-next';
+import { useStaggerEntrance, useWordScrollReveal } from '@/Composables/useGsapMotion';
 import { useI18n } from '@/Utils/i18n';
 
+const props = defineProps({
+    ready: {
+        type: Boolean,
+        default: true,
+    },
+});
 const emit = defineEmits(['scrollToTrack']);
-const { isId, t } = useI18n();
+const { isId, locale, t } = useI18n();
+const heroRoot = ref(null);
+const heroVideoRef = ref(null);
+const videoActive = ref(false);
+let accentCtx = null;
+
+function startHeroVideo(event) {
+    if (event.pointerType !== 'mouse') return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    videoActive.value = true;
+    const video = heroVideoRef.value;
+    if (!video) return;
+    video.play()?.catch(() => {
+        videoActive.value = false;
+    });
+}
+
+function stopHeroVideo() {
+    videoActive.value = false;
+    const video = heroVideoRef.value;
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+}
+
+const runAccentFadeUp = () => {
+    if (!heroRoot.value || typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    accentCtx?.revert();
+    accentCtx = gsap.context(() => {
+        gsap.fromTo(
+            '.hero-headline em',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, delay: 0.14, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+    }, heroRoot.value);
+};
+
+onMounted(runAccentFadeUp);
+watch(() => [locale.value, props.ready], () => nextTick(runAccentFadeUp));
+onUnmounted(() => accentCtx?.revert());
+
+useWordScrollReveal(heroRoot, '.hero-headline', {
+    scroll: false,
+    duration: 0.6,
+    stagger: 0.045,
+    excludeSelector: 'em',
+    watchSource: () => [locale.value, props.ready],
+});
+useStaggerEntrance(heroRoot, '.hero-copy > p, .hero-cta, .hero-visual, .hero-feature', {
+    y: 14,
+    duration: 0.6,
+    stagger: 0.07,
+});
 </script>
 
 <template>
-    <section id="beranda" class="delixie-hero" aria-labelledby="delixie-hero-title">
+    <section id="beranda" ref="heroRoot" class="delixie-hero" aria-labelledby="delixie-hero-title">
         <div class="hero-layout">
             <div class="hero-copy">
-                <h1 id="delixie-hero-title" class="delixie-hero-title hero-headline">
-                    {{ t('landing.hero_first') }} <em>{{ t('landing.hero_emphasis') }}</em> {{ t('landing.hero_last') }}
+                <h1 id="delixie-hero-title" :key="locale" class="delixie-hero-title hero-headline">
+                    {{ t('landing.hero_first') }} <em class="inline-block">{{ t('landing.hero_emphasis') }}</em> {{ t('landing.hero_last') }}
                 </h1>
                 <p>{{ t('landing.hero_copy') }}</p>
                 <button type="button" class="landing-action landing-action-primary hero-cta" @click="emit('scrollToTrack')">
@@ -19,7 +80,12 @@ const { isId, t } = useI18n();
                 </button>
             </div>
 
-            <div class="hero-visual">
+            <div
+                class="hero-visual"
+                @pointerenter="startHeroVideo"
+                @pointerleave="stopHeroVideo"
+                @pointercancel="stopHeroVideo"
+            >
                 <img
                     src="/images/delixie-hero/warehouse.webp"
                     :alt="isId ? 'Truk kargo di depan gudang distribusi Delixie' : 'A cargo truck outside the Delixie distribution warehouse'"
@@ -28,6 +94,18 @@ const { isId, t } = useI18n();
                     fetchpriority="high"
                     decoding="async"
                 />
+                <video
+                    ref="heroVideoRef"
+                    src="/images/delixie-hero/warehouse-hover.mp4"
+                    poster="/images/delixie-hero/warehouse.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-hidden="true"
+                    class="hero-video"
+                    :class="{ 'hero-video--active': videoActive }"
+                ></video>
             </div>
 
             <a href="#transportasi" class="hero-feature">
@@ -91,6 +169,7 @@ const { isId, t } = useI18n();
 .hero-cta { margin-top: clamp(.75rem, 2svh, 1.2rem); }
 
 .hero-visual {
+    position: relative;
     grid-area: visual;
     align-self: center;
     min-width: 0;
@@ -99,6 +178,21 @@ const { isId, t } = useI18n();
     aspect-ratio: 1599 / 900;
     border-radius: 1.4rem 1.4rem 1.4rem clamp(2rem, 5vw, 4.5rem);
     background: #342924;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+}
+
+.hero-video--active {
+    opacity: 1;
 }
 
 .hero-visual img, .hero-feature img {

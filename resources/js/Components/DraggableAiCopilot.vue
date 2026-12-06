@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import FixieBotIcon from '@/Components/FixieBotIcon.vue';
 
 const isOpen = ref(false);
 
@@ -291,16 +292,14 @@ onUnmounted(() => {
                 @pointermove="onPointerMove"
                 @pointerup="onPointerUp"
                 @pointercancel="onPointerUp"
-                class="w-13 h-13 rounded-xl bg-[#182634] workspace:bg-workspace-panel hover:bg-[#354B60] workspace:hover:bg-workspace-subtle text-[#F0F5F7] workspace:text-workspace-ink shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-white/25 workspace:border-workspace-line [touch-action:none] select-none"
+                class="w-13 h-13 rounded-2xl bg-[#f8f7f4] workspace:bg-workspace-panel hover:bg-white workspace:hover:bg-workspace-subtle text-[#4a4640] workspace:text-workspace-ink shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group cursor-grab active:cursor-grabbing border border-[#e6007a]/40 workspace:border-workspace-brand/40 [touch-action:none] select-none"
                 title="Asisten AI Fixie (Bisa digeser)"
                 aria-label="Asisten AI Fixie"
-                :class="{ 'ring-2 ring-[#B8D0DE] workspace:ring-workspace-action': isOpen }"
+                :class="{ 'ring-2 ring-[#e6007a] workspace:ring-workspace-brand': isOpen }"
             >
 
-                <i v-if="isOpen" class="bi bi-chevron-down text-lg text-white workspace:text-workspace-ink pointer-events-none" aria-hidden="true"></i>
-                <svg v-else viewBox="0 0 24 24" class="w-6 h-6 fill-white workspace:fill-workspace-ink transition-transform group-hover:scale-105 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
-                </svg>
+                <i v-if="isOpen" class="bi bi-chevron-down text-lg text-[#e6007a] workspace:text-workspace-brand pointer-events-none" aria-hidden="true"></i>
+                <FixieBotIcon v-else size-class="w-8 h-8 transition-transform group-hover:scale-105 pointer-events-none" />
             </button>
         </div>
 
@@ -321,10 +320,8 @@ onUnmounted(() => {
                 <!-- Chat Window Header -->
                 <div class="px-4 py-3 bg-[#101820] workspace:bg-workspace-panel text-[#F0F5F7] workspace:text-workspace-ink flex items-center justify-between border-b border-[#B8D0DE]/18 workspace:border-workspace-line shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#F43F5E] workspace:bg-workspace-action text-white workspace:text-workspace-paper flex items-center justify-center text-sm shadow-xs">
-                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white workspace:fill-workspace-ink" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A1.5 1.5 0 0 0 6 14.5 1.5 1.5 0 0 0 7.5 16 1.5 1.5 0 0 0 9 14.5 1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 17c-1.5 0-2.8.7-3.5 1.8h7c-.7-1.1-2-1.8-3.5-1.8Z"/>
-                            </svg>
+                        <div class="w-8 h-8 rounded-xl bg-[#F43F5E] workspace:bg-workspace-brand text-white flex items-center justify-center text-sm shadow-xs">
+                            <FixieBotIcon size-class="w-6 h-6" inverse />
                         </div>
                         <div>
                             <div class="font-bold text-xs tracking-tight text-white workspace:text-workspace-ink flex items-center gap-1.5">
@@ -402,7 +399,7 @@ onUnmounted(() => {
                         type="button"
                         @click="sendQuery()"
                         :disabled="!userInput.trim() || isThinking"
-                        class="h-9 px-3 rounded-xl bg-[#F43F5E] workspace:bg-workspace-action hover:bg-[#E11D48] workspace:hover:bg-workspace-action-hover text-white workspace:text-workspace-paper text-xs font-semibold transition disabled:opacity-40 cursor-pointer shadow-xs inline-flex items-center justify-center"
+                        class="h-9 px-3 rounded-xl bg-[#F43F5E] workspace:bg-workspace-brand hover:bg-[#E11D48] workspace:hover:bg-workspace-brand-hover text-white text-xs font-semibold transition disabled:opacity-40 cursor-pointer shadow-xs inline-flex items-center justify-center"
                     >
                         <i class="bi bi-send-fill text-xs"></i>
                     </button>

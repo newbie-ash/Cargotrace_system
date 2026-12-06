@@ -71,7 +71,7 @@ onUnmounted(() => {
             <i :class="['bi bi-bell', compact ? 'text-xs' : 'text-sm']"></i>
             <span
                 v-if="notifications.unread_count > 0"
-                class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-workspace-action text-workspace-paper font-mono text-[9px] font-extrabold"
+                class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-workspace-brand text-white font-mono text-[9px] font-extrabold shadow-xs"
             >
                 {{ notifications.unread_count > 9 ? '9+' : notifications.unread_count }}
             </span>
@@ -97,7 +97,7 @@ onUnmounted(() => {
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <span v-if="notifications.unread_count > 0" class="px-2 py-0.5 rounded-full bg-workspace-action text-workspace-paper text-[10px] font-bold font-mono shadow-xs">
+                    <span v-if="notifications.unread_count > 0" class="px-2 py-0.5 rounded-full bg-workspace-brand text-white text-[10px] font-bold font-mono shadow-xs">
                         {{ notifications.unread_count }} baru
                     </span>
                     <button

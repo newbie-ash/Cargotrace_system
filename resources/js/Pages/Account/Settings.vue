@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PasswordInput from '@/Components/PasswordInput.vue';
 
@@ -33,6 +33,7 @@ const savePassword = () => passwordForm.put('/account/password', {
     onSuccess: () => passwordForm.reset(),
     onFinish: () => passwordForm.reset('current_password', 'password', 'password_confirmation'),
 });
+const logout = () => router.post('/logout');
 </script>
 
 <template>
@@ -116,6 +117,17 @@ const savePassword = () => passwordForm.put('/account/password', {
                         <button type="submit" :disabled="passwordForm.processing" class="rounded-xl bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer">Ganti kata sandi</button>
                     </div>
                 </form>
+            </section>
+
+            <section aria-labelledby="session-heading" class="app-glass rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 id="session-heading" class="text-lg font-semibold">Sesi Akun</h2>
+                    <p class="text-xs text-workspace-muted mt-1">Akhiri sesi login Anda pada perangkat ini.</p>
+                </div>
+                <button type="button" @click="logout" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border border-rose-700/30 bg-rose-700/10 hover:bg-rose-700 hover:text-white text-rose-800 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    <span>Keluar</span>
+                </button>
             </section>
         </div>
     </AuthenticatedLayout>

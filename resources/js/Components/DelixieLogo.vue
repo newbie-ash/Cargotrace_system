@@ -18,6 +18,10 @@ defineProps({
         type: String,
         default: 'Delixie',
     },
+    accent: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const uid = useId();
@@ -36,10 +40,10 @@ const gradId = `delixie-wing-${uid}`;
             aria-hidden="true"
         >
             <defs>
-                <!-- Warm Greige-Taupe Gradient for Upper Aero Wing -->
+                <!-- Warm Greige-Taupe or Brand Magenta Gradient for Upper Aero Wing -->
                 <linearGradient :id="gradId" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#cfc8be" />
-                    <stop offset="100%" stop-color="#9e9589" />
+                    <stop offset="0%" :stop-color="accent ? '#e6007a' : '#cfc8be'" />
+                    <stop offset="100%" :stop-color="accent ? '#ff4da6' : '#9e9589'" />
                 </linearGradient>
             </defs>
 
@@ -61,10 +65,10 @@ const gradId = `delixie-wing-${uid}`;
                 fill="#eeebe3"
             />
 
-            <!-- Sea Wake Accent Line (Warm Greige Flow Line) -->
+            <!-- Sea Wake Accent Line -->
             <path
                 d="M 24 76 H 52 C 62 76 69 72 73 66"
-                stroke="#cfc8be"
+                :stroke="accent ? '#e6007a' : '#cfc8be'"
                 stroke-width="3.5"
                 stroke-linecap="round"
             />

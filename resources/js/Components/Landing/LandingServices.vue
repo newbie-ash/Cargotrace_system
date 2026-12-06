@@ -56,7 +56,7 @@ function resetCardMagnet(event) {
 <template>
     <section id="layanan" class="delixie-services scroll-mt-28" aria-labelledby="services-heading">
         <div class="landing-frame">
-            <h2 id="services-heading" class="delixie-section-title">{{ t('landing.services') }}</h2>
+            <h2 id="services-heading" :key="locale" class="delixie-section-title">{{ t('landing.services') }}</h2>
             <ul class="service-list">
                 <li
                     v-for="service in services"

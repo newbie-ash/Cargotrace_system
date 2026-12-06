@@ -7,7 +7,7 @@ The landing page uses port photography, serif typography, and magenta accents. T
 | Area | Palette | Source |
 | --- | --- | --- |
 | Landing page | Broken White #F8F7F4, Charcoal #1C1C1E, Magenta #E6007A | [delixie-landing.css](resources/css/delixie-landing.css) |
-| Workspace | Broken White #EEEBE3, Soft Greige #CFC8BE, Warm Taupe #9E9589, Deep Espresso #4A4640 | [app.css](resources/css/app.css) |
+| Workspace | Broken White #EEEBE3, Soft Greige #CFC8BE, Warm Taupe #9E9589, Deep Espresso #4A4640, Brand Accent Bridge #E6007A | [app.css](resources/css/app.css) |
 
 ### Public experience
 

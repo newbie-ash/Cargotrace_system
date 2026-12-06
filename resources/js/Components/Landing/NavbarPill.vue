@@ -7,7 +7,7 @@ import LanguageToggle from '@/Components/LanguageToggle.vue';
 import { useI18n } from '@/Utils/i18n';
 
 defineProps({ accountHref: { type: String, required: true } });
-const emit = defineEmits(['scrollTo']);
+const emit = defineEmits(['scrollTo', 'replaySplash']);
 const { isId, t } = useI18n();
 const nav = ref(null);
 const logoButton = ref(null);
@@ -44,11 +44,12 @@ function onScroll() {
 }
 
 function useLogo() {
-    if (compact.value) {
+    if (compact.value && window.matchMedia('(max-width: 63.999rem)').matches) {
         expandedAt.value = window.scrollY;
-        if (window.matchMedia('(max-width: 63.999rem)').matches) menuOpen.value = true;
+        menuOpen.value = true;
         return;
     }
+    emit('replaySplash');
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
@@ -152,30 +153,50 @@ onUnmounted(() => {
                 id="delixie-nav-links"
                 v-show="!compact"
                 :class="menuOpen ? 'flex' : 'hidden'"
-                class="delixie-pill-content absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl bg-[var(--landing-paper)] p-3 text-[var(--landing-ink)] shadow-lg lg:static lg:m-0 lg:flex lg:flex-row lg:items-center lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-white lg:shadow-none xl:gap-4"
+                class="delixie-pill-content delixie-mobile-drawer absolute inset-x-0 top-full mt-2.5 flex-col gap-0.5 rounded-3xl border border-white/20 p-4 text-white shadow-2xl lg:static lg:m-0 lg:flex lg:flex-row lg:items-center lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-4"
             >
-                <a href="#tentang" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('landing.about') }}</a>
-                <a href="#layanan" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('landing.services') }}</a>
-                <a href="#transportasi" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('landing.transport') }}</a>
-                <a href="#bento" class="inline-flex min-h-11 items-center text-sm hover:underline" @click="closeExpanded">{{ t('nav.hub_network') }}</a>
-                <button type="button" class="min-h-11 cursor-pointer text-left text-sm hover:underline" @click="track">{{ t('hero.cta_track') }}</button>
-                <div class="lg:hidden"><LanguageToggle /></div>
+                <a href="#tentang" class="inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm font-medium text-white/90 hover:bg-white/8 hover:text-white lg:min-h-11 lg:px-0 lg:hover:bg-transparent lg:hover:underline" @click="closeExpanded">{{ t('landing.about') }}</a>
+                <a href="#layanan" class="inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm font-medium text-white/90 hover:bg-white/8 hover:text-white lg:min-h-11 lg:px-0 lg:hover:bg-transparent lg:hover:underline" @click="closeExpanded">{{ t('landing.services') }}</a>
+                <a href="#transportasi" class="inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm font-medium text-white/90 hover:bg-white/8 hover:text-white lg:min-h-11 lg:px-0 lg:hover:bg-transparent lg:hover:underline" @click="closeExpanded">{{ t('landing.transport') }}</a>
+                <a href="#bento" class="inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm font-medium text-white/90 hover:bg-white/8 hover:text-white lg:min-h-11 lg:px-0 lg:hover:bg-transparent lg:hover:underline" @click="closeExpanded">{{ t('nav.hub_network') }}</a>
+                <button type="button" class="inline-flex min-h-10 cursor-pointer items-center rounded-xl px-2.5 text-left text-sm font-medium text-white/90 hover:bg-white/8 hover:text-white lg:min-h-11 lg:px-0 lg:hover:bg-transparent lg:hover:underline" @click="track">{{ t('hero.cta_track') }}</button>
+
+                <div class="mt-2 border-t border-white/15 pt-3 space-y-3 lg:hidden">
+                    <div class="flex items-center justify-between px-2.5">
+                        <span class="text-xs font-medium text-white/65">{{ isId ? 'Bahasa' : 'Language' }}</span>
+                        <div class="delixie-pill-language"><LanguageToggle compact /></div>
+                    </div>
+
+                    <div v-if="accountHref === '/dashboard'" class="pt-1">
+                        <Link href="/dashboard" class="landing-action landing-action-primary w-full justify-center rounded-full text-sm" @click="closeExpanded">
+                            {{ isId ? 'Buka Dashboard' : 'Open Dashboard' }}
+                        </Link>
+                    </div>
+                    <div v-else class="flex flex-col gap-2 pt-1">
+                        <Link href="/login" class="inline-flex min-h-10 items-center justify-center rounded-full text-sm font-semibold text-white/90 hover:bg-white/8 hover:text-white transition-colors" @click="closeExpanded">
+                            {{ isId ? 'Masuk' : 'Sign In' }}
+                        </Link>
+                        <Link href="/register" class="landing-action landing-action-primary w-full justify-center rounded-full text-sm" @click="closeExpanded">
+                            {{ isId ? 'Daftar' : 'Register' }}
+                        </Link>
+                    </div>
+                </div>
             </div>
             <div id="delixie-nav-actions" v-show="!compact" class="delixie-pill-content flex items-center gap-2 justify-self-end">
-                <div class="delixie-pill-language hidden lg:block"><LanguageToggle /></div>
+                <div class="delixie-pill-language hidden lg:block"><LanguageToggle compact /></div>
                 <button
                     ref="menuButton"
                     type="button"
-                    class="grid size-11 shrink-0 place-items-center rounded-full lg:hidden"
+                    class="grid size-9 shrink-0 place-items-center rounded-full border border-white/25 bg-white/5 text-white hover:bg-white/12 transition-colors cursor-pointer lg:hidden"
                     :aria-label="t(menuOpen ? 'landing.close_menu' : 'landing.open_menu')"
                     :aria-expanded="menuOpen"
                     aria-controls="delixie-nav-links"
                     @click="menuOpen = !menuOpen"
                 >
-                    <X v-if="menuOpen" :size="18" aria-hidden="true" />
-                    <Menu v-else :size="18" aria-hidden="true" />
+                    <X v-if="menuOpen" :size="17" aria-hidden="true" />
+                    <Menu v-else :size="17" aria-hidden="true" />
                 </button>
-                <Link :href="accountHref" class="landing-action landing-action-primary landing-nav-start whitespace-nowrap">
+                <Link :href="accountHref" class="landing-action landing-action-primary landing-nav-start hidden lg:inline-flex whitespace-nowrap">
                     {{ accountHref === '/dashboard' ? (isId ? 'Buka Dashboard' : 'Open Dashboard') : t('nav.login') }}
                 </Link>
             </div>
@@ -212,11 +233,15 @@ onUnmounted(() => {
     }
 }
 
+.delixie-mobile-drawer {
+    background: #1f1f27;
+}
+
 .delixie-pill-language :deep([role="group"]) {
-    padding: 0;
-    border: 0;
+    padding: 2px;
+    border: 1px solid rgb(255 255 255 / .16);
     border-radius: 999px;
-    background: rgb(12 14 20 / .25);
+    background: rgb(255 255 255 / .08);
 }
 
 .delixie-pill-language :deep(button) {
@@ -236,24 +261,39 @@ onUnmounted(() => {
 
 @media (max-width: 63.999rem) {
     .delixie-pill .landing-nav-start {
-        min-height: 2.75rem;
-        border-block-width: .375rem;
-        background-clip: padding-box;
+        display: none;
     }
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .delixie-pill {
         background:
-            linear-gradient(115deg, rgb(255 255 255 / .13), transparent 34%),
-            linear-gradient(180deg, rgb(23 23 30 / .57), rgb(19 19 26 / .70));
+            linear-gradient(115deg, rgb(255 255 255 / .12), transparent 34%),
+            linear-gradient(180deg, rgb(23 23 30 / .72), rgb(19 19 26 / .84));
         -webkit-backdrop-filter: blur(16px) saturate(1.35);
         backdrop-filter: blur(16px) saturate(1.35);
+    }
+
+    .delixie-mobile-drawer {
+        background:
+            linear-gradient(145deg, rgb(255 255 255 / .08), transparent 40%),
+            rgb(22 22 29 / .95);
+        -webkit-backdrop-filter: blur(18px) saturate(1.35);
+        backdrop-filter: blur(18px) saturate(1.35);
+    }
+}
+
+@media (min-width: 64rem) {
+    .delixie-mobile-drawer {
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-    .delixie-pill {
+    .delixie-pill,
+    .delixie-mobile-drawer {
         background: #22232b;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;

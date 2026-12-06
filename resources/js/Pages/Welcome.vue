@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
 import NavbarPill from '@/Components/Landing/NavbarPill.vue';
+import LandingSplash from '@/Components/Landing/LandingSplash.vue';
 import HeroSection from '@/Components/Landing/HeroSection.vue';
 import HubCargoDirectory from '@/Components/Landing/HubCargoDirectory.vue';
 import FloatingUtilityWidget from '@/Components/Landing/FloatingUtilityWidget.vue';
@@ -9,6 +10,7 @@ import FooterSection from '@/Components/Landing/FooterSection.vue';
 import LandingServices from '@/Components/Landing/LandingServices.vue';
 import LandingTransport from '@/Components/Landing/LandingTransport.vue';
 import { hubSimulationRoutes, shipmentRoute } from '@/Utils/publicShipmentRoute';
+import { useCountUp, useParallax, useScrollReveal, useWordScrollReveal } from '@/Composables/useGsapMotion';
 import { useI18n } from '@/Utils/i18n';
 import '../../css/delixie-landing.css';
 
@@ -17,12 +19,21 @@ const DraggableAiCopilot = defineAsyncComponent(() => import('@/Components/Dragg
 
 const props = defineProps({
     locations: { type: Array, default: () => [] },
+    shipments: { type: Array, default: () => [] },
 });
 
-const { isId, t } = useI18n();
+const { isId, locale, t } = useI18n();
 const page = usePage();
 const authUser = computed(() => page.props.auth?.user ?? null);
 const accountHref = computed(() => authUser.value ? '/dashboard' : '/login');
+const landingRoot = ref(null);
+const splashRef = ref(null);
+const heroRevealed = ref(false);
+
+function replaySplash() {
+    heroRevealed.value = false;
+    splashRef.value?.replay();
+}
 const utilityRef = ref(null);
 const trackingSection = ref(null);
 const networkSection = ref(null);
@@ -31,8 +42,24 @@ const hubMapReady = ref(false);
 const hubSelection = shallowRef(null);
 const hubView = ref('ports');
 const exampleMode = ref(null);
+const selectedCargoNumber = ref(null);
 const examples = computed(() => hubSimulationRoutes(props.locations));
-const exampleRoute = computed(() => hubView.value === 'cargo' ? examples.value[exampleMode.value] ?? null : null);
+const selectedPublicCargo = computed(() => props.shipments.find((s) => s.shipment_number === selectedCargoNumber.value) ?? null);
+const exampleRoute = computed(() => {
+    if (hubView.value !== 'cargo') return null;
+    if (selectedPublicCargo.value) {
+        const cargo = selectedPublicCargo.value;
+        return shipmentRoute({
+            shipment_number: cargo.shipment_number,
+            current_status: cargo.current_status,
+            origin: cargo.origin,
+            destination: cargo.destination,
+            carrier: { transport_mode: cargo.mode },
+            recent_events: [],
+        }, props.locations);
+    }
+    return examples.value[exampleMode.value] ?? null;
+});
 const activeTool = ref('track');
 const shipment = ref(null);
 const showTrackingPreview = computed(() => activeTool.value === 'track' && !shipment.value);
@@ -69,15 +96,28 @@ function selectHub(hub) {
     revealHubMap();
 }
 
-function selectExample(mode) {
-    exampleMode.value = mode;
+function selectExample(selection) {
+    if (props.shipments.length && props.shipments.some((s) => s.shipment_number === selection)) {
+        selectedCargoNumber.value = selection;
+        exampleMode.value = null;
+    } else {
+        selectedCargoNumber.value = null;
+        exampleMode.value = selection;
+    }
     hubSelection.value = null;
     revealHubMap();
 }
 
 function openTrackingExample() {
     hubView.value = 'cargo';
-    exampleMode.value = examples.value.SEA ? 'SEA' : Object.keys(examples.value)[0];
+    if (props.shipments.length) {
+        const seaShipment = props.shipments.find((s) => s.mode === 'SEA') ?? props.shipments[0];
+        selectedCargoNumber.value = seaShipment.shipment_number;
+        exampleMode.value = null;
+    } else {
+        selectedCargoNumber.value = null;
+        exampleMode.value = examples.value.SEA ? 'SEA' : Object.keys(examples.value)[0];
+    }
     hubSelection.value = null;
     hubMapReady.value = true;
 }
@@ -127,21 +167,63 @@ onMounted(() => {
 });
 
 onUnmounted(() => hubMapObserver?.disconnect());
+
+useWordScrollReveal(landingRoot, '.delixie-section-title', {
+    duration: 0.6,
+    stagger: 0.05,
+    start: 'top 90%',
+    once: false,
+    watchSource: () => [locale.value, activeTool.value],
+});
+
+useScrollReveal(landingRoot, '.about-description, .network-description, .tracking-caption, .tracking-preview', {
+    y: 16,
+    duration: 0.6,
+    start: 'top 92%',
+    once: false,
+});
+
+useCountUp(landingRoot, '.network-stats dd', {
+    scrollTrigger: true,
+    start: 'top 92%',
+    duration: 0.6,
+    once: false,
+});
+
+useParallax(landingRoot, '.about-backdrop img, .service-photo img', {
+    yPercent: 8,
+    scale: 1.15,
+    triggerParent: true,
+});
+
+useParallax(landingRoot, '.hero-visual img, .hero-feature img', {
+    yPercent: 5,
+    scale: 1.06,
+    triggerParent: true,
+});
+
+useParallax(landingRoot, '.transport-section', {
+    mode: 'background',
+    from: '50% 34%, 50% 34%, 50% 32%',
+    to: '50% 66%, 50% 66%, 50% 68%',
+});
 </script>
 
 <template>
     <Head title="Delixie - Pelacakan Kargo" />
 
-    <div class="delixie-landing min-h-screen">
-        <NavbarPill :account-href="accountHref" @scroll-to="scrollToUtility" />
+    <LandingSplash ref="splashRef" @revealed="heroRevealed = true" />
+
+    <div ref="landingRoot" class="delixie-landing min-h-screen">
+        <NavbarPill :account-href="accountHref" @scroll-to="scrollToUtility" @replay-splash="replaySplash" />
         <main class="landing-contents">
-            <HeroSection @scroll-to-track="scrollToUtility('track')" />
+            <HeroSection :ready="heroRevealed" @scroll-to-track="scrollToUtility('track')" />
             <section id="tentang" class="about-section landing-section" aria-labelledby="delixie-intro-title">
                 <div class="about-backdrop" aria-hidden="true">
                     <img src="/images/delixie-hero/sunset-port.webp" alt="" width="1599" height="900" loading="lazy" decoding="async" />
                 </div>
                 <div class="landing-frame about-intro">
-                    <h2 id="delixie-intro-title" class="delixie-section-title">{{ t('landing.about_title') }}</h2>
+                    <h2 id="delixie-intro-title" :key="locale" class="delixie-section-title">{{ t('landing.about_title') }}</h2>
                     <p class="about-description">{{ t('landing.about_description') }}</p>
                 </div>
             </section>
@@ -150,7 +232,7 @@ onUnmounted(() => hubMapObserver?.disconnect());
             <section id="bento" ref="networkSection" class="network-section landing-section" aria-labelledby="network-heading">
                 <div class="landing-frame hub-overview">
                     <div class="hub-intro min-w-0">
-                        <h2 id="network-heading" class="delixie-section-title">{{ t('nav.hub_network') }}</h2>
+                        <h2 id="network-heading" :key="locale" class="delixie-section-title">{{ t('nav.hub_network') }}</h2>
                         <p class="network-description">{{ t('landing.network_description') }}</p>
                         <dl class="network-stats">
                             <div v-if="locations.length"><dt>{{ t('landing.hubs_registered') }}</dt><dd>{{ locations.length }}</dd></div>
@@ -163,8 +245,8 @@ onUnmounted(() => hubMapObserver?.disconnect());
                             :hub-selection="hubSelection" :auto-rotate="hubView === 'ports'" show-corridors @select-hub="selectHub" />
                     </div>
                     <HubCargoDirectory
-                        v-model="hubView" class="hub-directory" :locations="locations" :examples="examples"
-                        :selected-code="hubSelection?.hub.code" :selected-mode="exampleMode"
+                        v-model="hubView" class="hub-directory" :locations="locations" :shipments="shipments" :examples="examples"
+                        :selected-code="hubSelection?.hub.code" :selected-mode="exampleMode" :selected-cargo-number="selectedCargoNumber"
                         @select-hub="selectHub" @select-cargo="selectExample"
                     />
                 </div>
@@ -172,7 +254,7 @@ onUnmounted(() => hubMapObserver?.disconnect());
             <section id="lacak" ref="trackingSection" class="tracking-section landing-section" aria-labelledby="tracking-heading">
                 <div class="landing-frame tracking-shell" :class="{ 'tracking-shell--preview': showTrackingPreview }">
                     <div class="min-w-0">
-                        <h2 id="tracking-heading" class="delixie-section-title">
+                        <h2 id="tracking-heading" :key="`${locale}-${activeTool}`" class="delixie-section-title">
                             {{ t(activeTool === 'tariff' ? 'nav.tariff_calculator' : 'hero.cta_track') }}
                         </h2>
                         <p class="about-description">{{ t(activeTool === 'tariff' ? 'landing.tariff_description' : 'landing.tracking_description') }}</p>
