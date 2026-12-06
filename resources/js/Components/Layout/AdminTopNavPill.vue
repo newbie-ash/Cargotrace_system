@@ -3,7 +3,6 @@ import { ref } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import NotificationBell from '@/Components/NotificationBell.vue';
-import LanguageToggle from '@/Components/LanguageToggle.vue';
 import ThemeToggle from '@/Components/ThemeToggle.vue';
 
 const searchInput = ref('');
@@ -34,7 +33,6 @@ const handleSearch = () => {
         </form>
 
         <div class="flex shrink-0 items-center gap-1.5">
-            <div class="hidden lg:block"><LanguageToggle compact /></div>
             <ThemeToggle compact />
             <NotificationBell compact />
         </div>

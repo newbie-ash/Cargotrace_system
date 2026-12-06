@@ -1,6 +1,7 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
+import { AnimatePresence, motion } from 'motion-v';
 import DelixieLogo from '@/Components/DelixieLogo.vue';
 import LanguageToggle from '@/Components/LanguageToggle.vue';
 
@@ -28,8 +29,60 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'toggle-collapse']);
 
+const profileMenuOpen = ref(false);
+const profileMenuRef = ref(null);
+const profilePopoverRef = ref(null);
+const popoverStyle = ref({});
+
 const closeMobile = () => emit('close');
 const toggleCollapse = () => emit('toggle-collapse');
+
+const updatePopoverPos = () => {
+    if (!profileMenuRef.value || typeof window === 'undefined') return;
+    const rect = profileMenuRef.value.getBoundingClientRect();
+    const isDesktopCollapsed = props.collapsed && window.innerWidth >= 1024;
+    if (isDesktopCollapsed) {
+        popoverStyle.value = {
+            left: `${Math.round(rect.right + 14)}px`,
+            bottom: `${Math.max(12, Math.round(window.innerHeight - rect.bottom))}px`,
+            width: '13.5rem',
+        };
+        return;
+    }
+    popoverStyle.value = {
+        left: `${Math.round(rect.left)}px`,
+        bottom: `${Math.max(12, Math.round(window.innerHeight - rect.top + 8))}px`,
+        width: `${Math.max(196, Math.round(rect.width))}px`,
+    };
+};
+
+const toggleProfileMenu = () => {
+    if (!profileMenuOpen.value) {
+        updatePopoverPos();
+    }
+    profileMenuOpen.value = !profileMenuOpen.value;
+};
+
+const closeProfileMenu = () => {
+    profileMenuOpen.value = false;
+};
+
+const handleOutsideProfileClick = (event) => {
+    const insideTrigger = profileMenuRef.value?.contains(event.target);
+    const insidePopover = profilePopoverRef.value?.contains(event.target);
+    if (!insideTrigger && !insidePopover) {
+        profileMenuOpen.value = false;
+    }
+};
+
+onMounted(() => {
+    document.addEventListener('pointerdown', handleOutsideProfileClick);
+    window.addEventListener('resize', updatePopoverPos);
+});
+onUnmounted(() => {
+    document.removeEventListener('pointerdown', handleOutsideProfileClick);
+    window.removeEventListener('resize', updatePopoverPos);
+});
 
 const isCurrent = (path) => {
     if (path === '/dashboard') return url.value === '/dashboard' || url.value.startsWith('/dashboard?');
@@ -261,24 +314,66 @@ const isCurrent = (path) => {
             </div>
         </div>
 
-        <!-- Bottom: Account controls for admin and operator -->
-        <div class="pt-4 border-t border-workspace-muted/15 space-y-3">
-            <div class="lg:hidden px-1"><LanguageToggle /></div>
-            <div :class="['flex items-center gap-2 min-w-0', collapsed ? 'lg:flex-col lg:items-center lg:gap-2' : '']">
-                <Link href="/account/settings" @click="closeMobile" :title="collapsed ? (user.name || 'Pengaturan Akun') : undefined" class="w-9 h-9 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0" aria-label="Pengaturan Akun">
+        <!-- Bottom: Profile menu trigger for account settings and sign out -->
+        <div ref="profileMenuRef" class="relative pt-4 border-t border-workspace-muted/15 space-y-3">
+            <Teleport to="body">
+                <div
+                    v-if="profileMenuOpen"
+                    ref="profilePopoverRef"
+                    :style="popoverStyle"
+                    class="workspace-theme fixed z-[70]"
+                >
+                    <AnimatePresence>
+                        <motion.div
+                            :initial="{ opacity: 0, y: 8, scale: 0.96 }"
+                            :animate="{ opacity: 1, y: 0, scale: 1 }"
+                            :exit="{ opacity: 0, y: 6, scale: 0.96 }"
+                            :transition="{ type: 'spring', stiffness: 360, damping: 28 }"
+                            class="p-2 rounded-2xl border border-workspace-muted/20 bg-workspace-panel text-workspace-ink shadow-2xl origin-bottom-left"
+                        >
+                            <div class="px-2 pb-2 mb-1.5 border-b border-workspace-line">
+                                <LanguageToggle />
+                            </div>
+                            <Link
+                                href="/account/settings"
+                                @click="closeProfileMenu(); closeMobile()"
+                                class="flex items-center gap-2.5 min-h-10 px-3 rounded-xl text-xs font-medium text-workspace-ink hover:bg-workspace-hover transition-colors"
+                            >
+                                <i class="bi bi-gear text-workspace-muted" aria-hidden="true"></i>
+                                <span>Pengaturan Akun</span>
+                            </Link>
+                            <button
+                                type="button"
+                                @click="closeProfileMenu(); router.post('/logout')"
+                                class="flex items-center gap-2.5 w-full min-h-10 px-3 rounded-xl text-xs font-medium text-workspace-ink hover:bg-workspace-action/15 hover:text-workspace-action transition-colors cursor-pointer"
+                            >
+                                <i class="bi bi-box-arrow-right text-workspace-muted" aria-hidden="true"></i>
+                                <span>Keluar</span>
+                            </button>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </Teleport>
+
+            <button
+                type="button"
+                @click="toggleProfileMenu"
+                :aria-expanded="profileMenuOpen"
+                aria-label="Menu Profil dan Akun"
+                :title="collapsed ? (user.name || 'Menu Profil') : undefined"
+                :class="[
+                    'w-full flex items-center gap-2.5 min-w-0 rounded-2xl p-1 -m-1 hover:bg-workspace-hover/60 transition-colors cursor-pointer text-left active:scale-[0.98]',
+                    collapsed ? 'lg:justify-center' : '',
+                ]"
+            >
+                <span class="w-9 h-9 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0">
                     {{ initials }}
-                </Link>
-                <Link href="/account/settings" @click="closeMobile" :class="['min-w-0 flex-1 leading-tight hover:opacity-80 transition-opacity', collapsed ? 'lg:hidden' : '']" aria-label="Profil dan Pengaturan Akun">
+                </span>
+                <span :class="['min-w-0 flex-1 leading-tight', collapsed ? 'lg:hidden' : '']">
                     <span class="block text-xs font-extrabold text-workspace-ink truncate">{{ user.name || 'Pengguna' }}</span>
                     <span class="block text-[10px] text-workspace-action font-mono uppercase font-bold">{{ user.role || 'Operator' }}</span>
-                </Link>
-                <Link href="/account/settings" @click="closeMobile" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="w-8 h-8 rounded-xl bg-workspace-subtle hover:bg-workspace-hover text-workspace-muted flex items-center justify-center transition-colors shrink-0">
-                    <i class="bi bi-gear text-xs" aria-hidden="true"></i>
-                </Link>
-                <button type="button" @click="router.post('/logout')" aria-label="Keluar" title="Keluar" class="w-8 h-8 rounded-xl bg-workspace-subtle hover:bg-workspace-action/20 hover:text-workspace-action text-workspace-muted flex items-center justify-center transition cursor-pointer shrink-0">
-                    <i class="bi bi-box-arrow-right text-xs" aria-hidden="true"></i>
-                </button>
-            </div>
+                </span>
+            </button>
         </div>
     </aside>
 </template>

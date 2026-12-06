@@ -86,17 +86,13 @@ onUnmounted(() => {
 
         <!-- Right: Actions & Profile -->
         <div class="flex shrink-0 items-center gap-2">
-                <div class="hidden lg:block"><LanguageToggle compact /></div>
                 <div class="hidden lg:block"><ThemeToggle compact /></div>
                 <NotificationBell compact />
 
                 <div ref="accountMenuRef" class="relative flex items-center lg:pl-2 lg:border-l lg:border-workspace-muted/15">
-                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" class="lg:hidden size-8 rounded-full bg-workspace-action text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer active:scale-95 transition-transform duration-150">
+                    <button type="button" @click="accountMenuOpen = !accountMenuOpen" :aria-expanded="accountMenuOpen" aria-label="Menu Akun" title="Menu Profil & Akun" class="size-8 rounded-full bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper font-semibold text-xs flex items-center justify-center font-mono shrink-0 cursor-pointer active:scale-95 transition-all duration-150">
                         {{ initials }}
                     </button>
-                    <Link href="/account/settings" aria-label="Pengaturan Akun" title="Pengaturan Akun" class="hidden lg:flex size-8 rounded-full bg-workspace-action hover:bg-workspace-action-hover text-workspace-paper font-semibold text-xs items-center justify-center font-mono shrink-0 transition-colors">
-                        {{ initials }}
-                    </Link>
                     <AnimatePresence>
                         <motion.div
                             v-if="accountMenuOpen"
@@ -104,13 +100,16 @@ onUnmounted(() => {
                             :animate="{ opacity: 1, y: 0, scale: 1 }"
                             :exit="{ opacity: 0, y: -6, scale: 0.96 }"
                             :transition="{ type: 'spring', stiffness: 360, damping: 28 }"
-                            class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl lg:hidden origin-top-right"
+                            class="absolute right-0 top-full mt-3 w-56 max-w-[calc(100vw-2rem)] p-2.5 rounded-2xl border border-workspace-muted/20 bg-workspace-panel shadow-2xl origin-top-right z-50"
                         >
-                            <p class="text-xs font-semibold truncate px-2 mb-3">{{ user.name || 'Customer' }}</p>
-                            <div class="px-2 mb-2"><LanguageToggle /></div>
-                            <div class="px-2 mb-3"><ThemeToggle /></div>
-                            <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover"><i class="bi bi-gear"></i>Pengaturan Akun</Link>
-                            <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2 rounded-xl text-xs hover:bg-workspace-hover cursor-pointer"><i class="bi bi-box-arrow-right"></i>Keluar</button>
+                            <div class="px-2.5 py-1.5 mb-1.5 border-b border-workspace-line">
+                                <p class="text-xs font-semibold text-workspace-ink truncate">{{ user.name || 'Customer' }}</p>
+                                <p v-if="user.email" class="text-[11px] text-workspace-muted truncate">{{ user.email }}</p>
+                            </div>
+                            <div class="px-2 mb-2 mt-2"><LanguageToggle /></div>
+                            <div class="lg:hidden px-2 mb-2"><ThemeToggle /></div>
+                            <Link href="/account/settings" @click="accountMenuOpen = false" class="flex items-center gap-2 min-h-10 px-2.5 rounded-xl text-xs font-medium text-workspace-ink hover:bg-workspace-hover transition-colors"><i class="bi bi-gear text-workspace-muted"></i>Pengaturan Akun</Link>
+                            <button type="button" @click="logout" class="flex items-center gap-2 w-full min-h-10 px-2.5 rounded-xl text-xs font-medium text-workspace-ink hover:bg-workspace-action/15 hover:text-workspace-action transition-colors cursor-pointer"><i class="bi bi-box-arrow-right text-workspace-muted"></i>Keluar</button>
                         </motion.div>
                     </AnimatePresence>
                 </div>

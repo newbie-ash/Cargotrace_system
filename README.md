@@ -98,7 +98,7 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - **Maritime (`SEA`):** Weighted Dijkstra shortest ocean path routing across real global corridors including Trans-Pacific North routes (`KRPUS`/`CNSHA`/`SGSIN` ↔ `USLAX` crossing the `180°` Pacific continuously), the Panama Canal (`NLRTM` ↔ `USLAX`), Malacca Strait, Suez Canal, and Java Sea — avoiding landmass shortcuts.
 - **Air Freight (`AIR`):** Shortest spherical Great-Circle flight arcs across Pacific/polar corridors with monotonic longitude unwrapping (`unwrapLongitudeSequence`).
 - **Overland Trucking (`LAND`):** Live driving road geometry via OSRM (`router.project-osrm.org`) with curated Trans-Java toll fallback (`IDJKT` ↔ `IDSUB`) and strict cross-ocean validation in both `Shipments/Create.vue` and `ShipmentRequest.php` rejecting ocean-separated `LAND` routes (e.g., Korea → USA).
-- **Interactive MapLibre GL Visualization:** Pure MapLibre GL `6.20` engine with 3D rotated vehicle markers (`vehicleMarkers3d.js`), unwrapped camera framing (`computeUnwrappedView`), and lazy-loaded landing hub network (`HubNetwork.vue` + `useHubMapMotion.js`).
+- **Interactive MapLibre GL Visualization (Upgraded from Leaflet.js):** Uses MapLibre GL `6.20` with OpenStreetMap/OpenFreeMap & Esri attribution instead of standard 2D `Leaflet.js` so visitors can switch seamlessly between a 3D globe and flat Mercator projections, render 3D rotated vehicle markers (`vehicleMarkers3d.js`), and cross the `180°` Pacific Antimeridian smoothly (`computeUnwrappedView`) inside lazy-loaded landing and workspace maps (`HubNetwork.vue`, `ShipmentRouteMap.vue`).
 
 ### 2.3 Append-Only Chronological Tracking Engine
 - Non-decreasing timestamp validation in `TrackingService`: checkpoints cannot be inserted earlier than the latest recorded event.
@@ -106,11 +106,10 @@ International freight forwarding and multimodal logistics (maritime, air, and la
 - Realistic checkpoint simulation (`RoutePathService::interpolateWaypoint`) generating waypoints strictly along real sea/air/land corridors.
 
 ### 2.4 Deterministic ETA & Rule-Based Delay Engine
-- Evaluates `estimated_arrival` against `expected_arrival` inside `EtaService`.
-- Configurable severity classification:
-  - `<= 12 hours` (or `low_max_hours` config): `LOW`
-  - `12 to 48 hours`: `MEDIUM`
-  - `> 48 hours`: `HIGH`
+- Evaluates `estimated_arrival` against `expected_arrival` inside `EtaService` using configurable thresholds in `config/cargotrace.php` (6-hour alert threshold by default):
+  - `0 < delay <= 6 hours` (`low_max_hours`): `LOW`
+  - `> 6 to 24 hours` (`medium_max_hours`): `MEDIUM`
+  - `> 24 hours`: `HIGH`
 - Structured exception lifecycle (`OPEN` → `INVESTIGATING` → `RESOLVED`) covering `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, and `DOCUMENTATION_ISSUE`.
 
 ### 2.5 Green Logistics Carbon Accounting (GLEC Framework)
@@ -279,9 +278,9 @@ Authenticate via Bearer Token from `POST /api/login`.
 - PHP >= 8.3 (SQLite3 / MySQL, cURL, MBString, BCMath, GD)
 - Composer >= 2.x & Node.js >= 20.x
 
-### Quickstart
+### Quickstart (Local)
 ```bash
-git clone https://github.com/username/cargotrace.git
+git clone https://github.com/newbie-ash/Cargotrace_system.git
 cd cargotracer
 composer install
 npm install
@@ -293,6 +292,10 @@ php artisan serve
 ```
 
 Access the application at `http://127.0.0.1:8000`.
+
+### Container Deployment (Docker)
+A production `Dockerfile` is included with multi-stage Node/Composer builds, `APP_KEY` startup validation, optional `AUTO_MIGRATE=true`, and `BOOTSTRAP_ADMIN` seeding support.
+- **Postman Collection:** Import [`docs/CargoTrace_Postman_Collection.json`](docs/CargoTrace_Postman_Collection.json) for pre-configured REST API tests.
 
 ---
 
@@ -336,6 +339,31 @@ php artisan test
    Map projections wrapping `-118.27°` next to `+129.04°` draw polylines backwards across Eurasia. `unwrapLongitudeSequence()` and `computeUnwrappedView()` extend Pacific coordinates monotonically (`129° → 180° → 241.73°`) while normalizing display popups and weather queries back to `[-180, 180]`.
 3. **Why is cross-ocean `LAND` trucking blocked on both `ShipmentRequest` and `Shipments/Create.vue`?**  
    Frontend disabling improves UX immediately, while server-side validation in `ShipmentRequest::after()` enforces data integrity against direct API or modified client payloads.
+
+---
+
+## 12. Known Limitations & Future Work
+
+- **Simulated Telemetry & Routing Estimates:** Waypoint progression (`TrackingService::simulateNextCheckpoint`), GLEC carbon estimates, and sea-lane geometries use seeded hub coordinates, Dijkstra maritime graph corridors, and OSRM road queries rather than hardware satellite GPS transponders or commercial carrier EDI feeds.
+- **Third-Party Rate Limits & Demo Data:** Free public tiers for Nominatim geocoding, OSRM routing, Open-Meteo weather, and Frankfurter/open.er-api FX endpoints are cached (`Cache::remember`) with deterministic fallbacks when offline or rate-limited; shipment manifests and e-B/L seals use realistic synthetic seed data for academic demonstration.
+- **Future Work:** Webhook ingestion for live carrier AIS/ADS-B telemetry, queue-backed email notifications for delay alerts, CI/CD automated test workflows via GitHub Actions, and automated end-to-end Playwright regression suites.
+
+---
+
+## 13. Library, API & Asset Attribution
+
+| Component | Attribution / License | Role in CargoTrace |
+|---|---|---|
+| **Laravel 13, Sanctum, Pint & Inertia.js** | MIT License (`laravel.com`, `inertiajs.com`) | Backend monolith, API token auth, SPA bridge |
+| **Vue 3.5 & Tailwind CSS v4** | MIT License (`vuejs.org`, `tailwindcss.com`) | Component UI, responsive layout & CSS token theming |
+| **MapLibre GL, `topojson-client` & `world-atlas`** | BSD-3 / ISC (`maplibre.org`) | 3D globe & flat vector map rendering with `180°` unwrapping |
+| **OpenStreetMap, OpenFreeMap & Esri World Imagery** | ODbL / Esri Attribution | Vector map data and optional satellite basemap tiles |
+| **Chart.js (`4.6`)** | MIT License (`chartjs.org`) | Interactive bar & doughnut analytics charts |
+| **GSAP (`3.15`), `motion-v` (`2.13`) & Lenis (`1.3`)** | GSAP Standard / MIT (`gsap.com`, `motion.dev`) | ScrollTrigger timelines, spring card reveals, smooth scrolling |
+| **`barryvdh/laravel-dompdf`** | LGPL-2.1 (`github.com/barryvdh/laravel-dompdf`) | Server-side PDF export for manifests and e-B/L |
+| **Lucide Icons & Bootstrap Icons** | ISC / MIT (`lucide.dev`, `icons.getbootstrap.com`) | Interface icons across navigation, KPIs, and footer |
+| **Open-Meteo, Nominatim, OSRM & Frankfurter / open.er-api** | CC BY 4.0 / ODbL / Public API | Live port weather, geocoding, road routing, and USD/IDR FX rates |
+| **Google Gemini (`gemini-3.5-flash-lite`)** | Google AI Terms | Scoped in-app logistics copilot (`Fixie`) |
 
 ---
 

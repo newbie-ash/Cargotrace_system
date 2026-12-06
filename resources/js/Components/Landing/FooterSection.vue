@@ -14,9 +14,9 @@ const navigation = [
     { href: '#bento', label: 'nav.hub_network' },
 ];
 const contacts = [
-    { label: 'Instagram', handle: '@delixie.logistics', href: 'https://instagram.com/delixie.logistics', icon: 'bi-instagram' },
-    { label: 'WhatsApp', handle: '+62 812-3456-7890', href: 'https://wa.me/6281234567890', icon: 'bi-whatsapp' },
-    { label: 'Telegram', handle: '@delixie_support', href: 'https://t.me/delixie_support', icon: 'bi-telegram' },
+    { label: 'Instagram', handle: '@fkrisinulingga', href: 'https://www.instagram.com/fkrisinulingga?jplx=MThza2prMnIwcDlsOQ==', icon: 'bi-instagram' },
+    { label: 'WhatsApp', handle: '+62 895-6013-22323', href: 'https://wa.me/62895601322323?text=Halo%20Dev%20CargoTrace%2C%20saya%20ingin%20bertanya%20bertanya%20seputar%20web.', icon: 'bi-whatsapp' },
+    { label: 'Telegram', handle: '@Fikri_DiGebukAI', href: 'https://t.me/Fikri_DiGebukAI', icon: 'bi-telegram' },
 ];
 </script>
 
