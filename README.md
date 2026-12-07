@@ -10,7 +10,9 @@
 [![Motion-v](https://img.shields.io/badge/Motion_for_Vue-2.13-FFF312?style=for-the-badge&logo=framer&logoColor=black)](https://motion.dev)
 [![Lenis](https://img.shields.io/badge/Lenis-1.3-1C1C1E?style=for-the-badge)](https://lenis.darkroom.engineering)
 [![Test Suite](https://img.shields.io/badge/Tests-158%20Passed%20(1143%20Assertions)-brightgreen?style=for-the-badge&logo=phpunit&logoColor=white)](tests/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=14033E)](https://delixie-trace.onrender.com/)
 
+> **Live Deployment:** https://delixie-trace.onrender.com/  
 > **Academic Milestone:** Web Programming 2 Final Project (UAS)  
 > **Architecture:** Service-Layer Monolith with Inertia.js 3 (Vue 3.5) & RESTful Sanctum API  
 > **UI Design Language:** Dual-Theme Delixie Editorial — **Warm Paper Light** (`#eeebe3` / `#cfc8be` / `#9e9589` / `#4a4640` + `#E6007A`) and **Midnight Violet Dark Mode** (`#14033E` / `#1E055E` / `#966DFF` / `#E8DFFF` + `#FF78BE`) with circular `View Transitions` wipe and Nocturnal Harbor Auth (`#101820` + `#F43F5E`).
