@@ -21,6 +21,12 @@
 
 ---
 
+## Demo Video Walkthrough
+
+https://github.com/user-attachments/assets/2bcecee1-4c1d-45a9-94c9-501104e6a31b
+
+---
+
 ## Platform Interface & Screenshots
 
 ### 1. Public Editorial Landing Page (`/`) — Light & Dark Modes
