@@ -240,8 +240,7 @@ const printDocument = () => {
         background: white !important;
     }
 
-    body:has(#printable-bill-of-lading) .printable-modal-overlay > div:first-child,
-    body:has(#printable-bill-of-lading) .printable-modal-panel > div:first-child {
+    body:has(#printable-bill-of-lading) .printable-modal-overlay > div:first-child {
         display: none !important;
     }
 

@@ -8,7 +8,7 @@ Fondasi visual dan landing desktop sudah diimplementasikan. Tampilan pada lebar 
 
 ## Pembacaan referensi
 
-[Trackivo](https://trackivo.my.id/) membuka halaman dengan pengantar produk, kemudian membahas tiga pekerjaan utama: pemantauan rute multimoda, estimasi tarif, dan penanganan keterlambatan. Pengunjung kemudian melewati bagian jaringan, angka operasional, dan manfaat sebelum menemukan pelacakan publik. Pengelompokan pekerjaan ini membantu menjelaskan produk logistik yang punya banyak fitur.
+[Trackivo](https://trackivo.my.id/) (website milik Ghufran Fadlurahman) membuka halaman dengan pengantar produk, kemudian membahas tiga pekerjaan utama: pemantauan rute multimoda, estimasi tarif, dan penanganan keterlambatan. Pengunjung kemudian melewati bagian jaringan, angka operasional, dan manfaat sebelum menemukan pelacakan publik. Pengelompokan pekerjaan ini membantu menjelaskan produk logistik yang punya banyak fitur.
 
 CargoTrace dapat memakai pola pengelompokan tersebut sambil menempatkan formulir resi lebih awal. Angka promosi seperti persentase akurasi dan klaim pemantauan 24 jam perlu bukti sebelum bisa dipakai. Peta publik CargoTrace menampilkan hub yang tersimpan. Detail pengiriman menampilkan checkpoint tercatat, dengan ETA dan perkiraan rute diberi label sesuai sumbernya.
 
