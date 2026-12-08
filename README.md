@@ -192,10 +192,11 @@ Thin Controllers (app/Http/Controllers/)
         ├──▶ TariffEstimatorService     (Multimodal Cost, Live USD/IDR FX & GLEC CO₂)
         ├──▶ ExternalIntegrationService (Open-Meteo Weather & Nominatim Cache)
         ├──▶ GeminiAiService            (Scoped Fixie Copilot AI Reasoning)
+        ├──▶ AccountSettingsService     (User Profile, Password & Preference Updates)
         └──▶ AuditLogService            (Immutable Mutation Audit Trail)
         │
         ▼
-Eloquent ORM & SQLite / MySQL Database
+Eloquent ORM & SQLite / MySQL / TiDB Cloud Serverless Database
 ```
 
 ---
