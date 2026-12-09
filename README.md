@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/2bcecee1-4c1d-45a9-94c9-501104e6a31b
 ---
 
 ### 6. Editorial Split Harbor Login & Customer Self-Registration
-*Split-card authentication (`GuestLayout.vue`) pairing nocturnal harbor photography (`auth-harbor.webp`) and serif messaging with warm paper form surfaces and strict `WebRegisterRequest` validation.*
+*Split-card authentication (`GuestLayout.vue`) pairing nocturnal harbor photography (`auth-harbor.webp`), ambient `sakura-rain` canvas overlay (`useSakuraRain.js`), and serif messaging with warm paper form surfaces and strict `WebRegisterRequest` validation.*
 
 | Customer Registration (`/register`) | Editorial Split Login (`/login`) |
 |:---:|:---:|
@@ -156,7 +156,7 @@ Platform ini dirancang dan dikembangkan menggunakan kolaborasi dua ekosistem age
 | Tool / Library | Role in CargoTrace |
 |---|---|
 | **MapLibre GL (`6.20`) + `topojson-client`** | Unified geospatial engine for Landing Hub Network, Split Cockpit, and Shipment Detail with satellite/light styles, 3D markers, `Ctrl`/`Meta` zoom guard, idle preloading, and unwrapped `180°` bounds. |
-| **Motion for Vue (`2.13`) + Lenis (`1.3`) + GSAP (`3.15`)** | Declarative card reveal/hover presets (`motionPresets.js`), ScrollTrigger-synced smooth scroll (`useLenis.js` pausing MapLibre orbit during scroll), KPI counters, and splash curtain choreography. |
+| **Motion for Vue (`2.13`), Lenis (`1.3`), GSAP (`3.15`) & `sakura-rain` (`0.1`)** | Declarative card reveal/hover presets (`motionPresets.js`), ScrollTrigger-synced smooth scroll (`useLenis.js` pausing MapLibre orbit during scroll), KPI counters, splash curtain choreography, and ambient petal canvas on editorial Auth pages (`useSakuraRain.js`). |
 | **Open-Meteo API & Live FX (Frankfurter / open.er-api)** | Cached (`/api/weather`) port telemetry and real-time USD/IDR currency conversion inside `TariffEstimatorService` with static fallback. |
 | **OSRM Driving Engine + Nominatim** | Live highway geometry for connected overland `LAND` corridors and location geocoding fallback. |
 | **Chart.js (`4.6`) & DomPDF (`3.1`)** | Interactive status/carrier analytics on dashboards (using Light/Dark CSS chart tokens) and downloadable PDF waybills. |
@@ -369,7 +369,7 @@ php artisan test
 | **MapLibre GL, `topojson-client` & `world-atlas`** | BSD-3 / ISC (`maplibre.org`) | 3D globe & flat vector map rendering with `180°` unwrapping |
 | **OpenStreetMap, OpenFreeMap & Esri World Imagery** | ODbL / Esri Attribution | Vector map data and optional satellite basemap tiles |
 | **Chart.js (`4.6`)** | MIT License (`chartjs.org`) | Interactive bar & doughnut analytics charts |
-| **GSAP (`3.15`), `motion-v` (`2.13`) & Lenis (`1.3`)** | GSAP Standard / MIT (`gsap.com`, `motion.dev`) | ScrollTrigger timelines, spring card reveals, smooth scrolling |
+| **GSAP (`3.15`), `motion-v` (`2.13`), Lenis (`1.3`) & `sakura-rain` (`0.1`)** | GSAP Standard / MIT (`gsap.com`, `motion.dev`) | ScrollTrigger timelines, spring card reveals, smooth scrolling, and Auth ambient canvas |
 | **`barryvdh/laravel-dompdf`** | LGPL-2.1 (`github.com/barryvdh/laravel-dompdf`) | Server-side PDF export for manifests and e-B/L |
 | **Lucide Icons & Bootstrap Icons** | ISC / MIT (`lucide.dev`, `icons.getbootstrap.com`) | Interface icons across navigation, KPIs, and footer |
 | **Open-Meteo, Nominatim, OSRM & Frankfurter / open.er-api** | CC BY 4.0 / ODbL / Public API | Live port weather, geocoding, road routing, and USD/IDR FX rates |

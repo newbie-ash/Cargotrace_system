@@ -92,6 +92,7 @@ CargoTrace strictly separates HTTP transport concerns from domain logic using a 
   - `motionPresets.js` + `motion-v`: Provides `landingCardMotion` (`once: true, amount: 0.15`) and `dashboardCardMotion` entrance/hover presets wrapped inside `<MotionConfig reducedMotion="user">` in `app.js`.
   - `useLenis.js` + `lenis`: Coordinates smooth scrolling with GSAP `ScrollTrigger.update`, excludes `dialog` and `[data-lenis-prevent]` overlays, throttles heavy landing WebGL orbit/dash animations via `lenis-scrolling`, and guards map wheel zoom with `Ctrl`/`Meta`.
   - `useTheme.js` + `ThemeToggle.vue`: Toggles `html.dark` / `data-theme`, avoids `:global(html.dark)` inside `<style scoped>` (stripped by Vite 8 LightningCSS) by driving CSS custom properties (`app.css`, `delixie-landing.css`) and explicit component class bindings (`.auth-stage--dark`, `.workspace-theme`, chart `--color-chart-*` variables).
+  - `useSakuraRain.js` + `sakura-rain`: Mounts a click-through, `prefers-reduced-motion`-aware petal canvas (`zIndex: 60`) exclusively on editorial auth pages (`GuestLayout.vue` when `editorial` is true) and calls `destroy()` on unmount.
 - **Geospatial Utilities (`resources/js/Utils/`):**
   - `nauticalCorridors.js` (`281` lines): Haversine-weighted Dijkstra sea corridor router (`HUB_COORDS`, `SEA_EDGES`), `unwrapLongitudeSequence`, `normalizeLng`, `shortestDeltaLng`, and `isLandRouteFeasible`.
   - `routePathGenerator.js` (`157` lines): Great-Circle `AIR` arcs, `SEA` corridors, OSRM `LAND` fetching, antimeridian-safe `calculateBearing` & `buildDenseRoute`.
