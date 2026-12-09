@@ -4,13 +4,7 @@ return [
     'app_name' => env('CARGOTRACE_APP_NAME', 'CargoTrace'),
 
     /*
-    | Delay Thresholds (in Hours)
-
-    | Deterministic thresholds evaluated by EtaService:
-    | - Delay <= 0: On-Time
-    | - 0 < Delay <= low_max_hours: LOW
-    | - low_max_hours < Delay <= medium_max_hours: MEDIUM
-    | - Delay > medium_max_hours: HIGH
+     Delay Thresholds (in Hours)
     */
     'delay_thresholds' => [
         'low_max_hours'    => (int) env('CARGOTRACE_DELAY_LOW_MAX', 6),
@@ -19,7 +13,7 @@ return [
     ],
 
     /*
-    | Key Performance Indicators
+     Key Performance Indicators
     */
     'kpis' => [
         'target_on_time_rate' => 90.0,
@@ -27,7 +21,7 @@ return [
     ],
 
     /*
-    | External API Services (Nominatim & Open-Meteo)
+     External API Services (Nominatim & Open-Meteo)
     */
     'services' => [
         'geocoding' => [
