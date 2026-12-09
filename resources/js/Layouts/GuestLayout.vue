@@ -5,12 +5,16 @@ import DelixieLogo from '@/Components/DelixieLogo.vue';
 import DynamicIslandToast from '@/Components/DynamicIslandToast.vue';
 import ThemeToggle from '@/Components/ThemeToggle.vue';
 import { usePageEntrance } from '@/Composables/useGsapMotion';
+import { useSakuraRain } from '@/Composables/useSakuraRain';
 import { useTheme } from '@/Composables/useTheme';
 
-defineProps({ editorial: Boolean });
+const props = defineProps({ editorial: Boolean });
 
 const guestSlotRef = ref(null);
 const { isDark } = useTheme();
+if (props.editorial) {
+    useSakuraRain();
+}
 usePageEntrance(guestSlotRef, { splitColumns: true });
 </script>
 
